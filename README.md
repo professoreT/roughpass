@@ -27,3 +27,23 @@ node scripts/check-studio-reference.mjs
 Start with `dist/index.html`. Use the four course entry points, the search box, and a sample download to check a preview. See the handoff prompt for the prior verification scope and open checks.
 
 Third-party notices for the fonts and Three.js are in `dist/assets/`. The classroom draft has no site-wide license declaration in this package.
+
+## Deployment
+
+- Staging address: https://professoret.github.io/roughpass/
+- Deployment branch: `main`
+- Host: GitHub Pages, with the Pages source set to GitHub Actions.
+- Custom domain: not set up yet.
+
+Each push to `main` runs `.github/workflows/pages.yml`. It runs the reference check, then publishes the contents of `dist/` as the site root. Follow the run on the repository's Actions tab.
+
+### Roll back
+
+To undo a bad commit, revert it and push. The revert deploys like any other change.
+
+```sh
+git revert <bad-commit>
+git push origin main
+```
+
+For a quicker temporary fix, open the last successful "Publish site to GitHub Pages" run on the Actions tab and choose **Re-run all jobs**. GitHub limits how long a run can be re-run, and the next push to `main` publishes again.
