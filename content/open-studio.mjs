@@ -11,6 +11,7 @@ export function openStudio({n, planName, planHref, focus}) {
   const week = 9 + n;
   return {
     week,
+    emoji: '🛠️',
     module: `Final Project — Open Studio ${n}`,
     canvas: {startPage: `Week ${week}: Final Project — Open Studio ${n}`},
     kind: 'open-studio',
@@ -18,11 +19,11 @@ export function openStudio({n, planName, planHref, focus}) {
     goals: focus.goals,
     firstPass: {title: focus.title, see: focus.see, try: focus.try, check: focus.check, links: focus.links},
     steps: [
-      {id: 'step-bring', title: 'Bring your plan and files', canvasPage: `Week ${week}: Final Project — Open Studio ${n}`,
+      {id: 'step-bring', icon: 'folder', title: 'Bring your plan and files', canvasPage: `Week ${week}: Final Project — Open Studio ${n}`,
         body: `Bring your ${planName}, your current working files, and one question that is slowing you down.`,
         links: [[planHref, 'Week 9 · Concept and Storyboard']]},
-      {id: 'step-build', title: focus.stepTitle, canvasPage: null, body: focus.stepBody, links: focus.stepLinks},
-      {id: 'step-report', title: 'Write your progress report', canvasPage: null,
+      {id: 'step-build', icon: 'build', title: focus.stepTitle, canvasPage: null, body: focus.stepBody, links: focus.stepLinks},
+      {id: 'step-report', icon: 'note', title: 'Write your progress report', canvasPage: null,
         body: 'Write 3–6 sentences in your own words and attach evidence of the current work: a screenshot, a draft page, or a short clip. Report the real state of the work. A setback or a smaller fallback is useful information.',
         links: [['#progress-note', 'Copy the report prompts']]},
     ],
