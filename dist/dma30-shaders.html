@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en" class="has-lesson-route">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Simple Shader Nodes · Rough Pass</title>
+<link rel="icon" type="image/png" href="assets/rough-pass-icon.png">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="timing.css">
+<link rel="stylesheet" href="dma30.css">
+<script src="dma30-lab.js" defer></script>
+<script src="dma30-shaders.js" defer></script>
+<script src="disclosure-links.js" defer></script>
+<link rel="stylesheet" href="live-models.css">
+<script type="importmap">{"imports":{"three":"./assets/three/build/three.module.min.js"}}</script>
+<script src="live-model-controls.js" defer></script>
+<script src="glossary-data.js" defer></script>
+<script src="glossary-preview.js" defer></script>
+<link rel="stylesheet" href="viewport-input.css">
+<script src="site-footer.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<header class="site-header"><div class="wrap bar">
+<a class="brand" href="./"><span class="brand-mark" aria-hidden="true"></span>Rough Pass</a>
+<nav aria-label="Lesson navigation"><a href="index.html#search">Search Rough Pass</a><a href="dma30-blockout.html">Draw-first blockout</a></nav>
+<span class="draft">Draft · For Review</span>
+</div></header>
+<main id="main" class="wrap lesson" tabindex="-1">
+<p class="eyebrow">DMA 30 · Materials</p>
+<h1>Simple shader nodes</h1>
+<p class="lede">Connect a shader and see how <a class="glossary-term" href="studio-reference.html?q=Roughness">roughness</a> changes a reflection under a fixed light.</p>
+<nav class="lesson-route" aria-label="Course and next step">
+<a href="dma30-course.html#materials">DMA 30 course guide</a><a href="#next-step">Next step</a>
+</nav>
+<p class="analog-note"><strong>Analog.</strong> Sketch the highlight on a glazed mug and a chalky mug. Which one has a small, sharp reflection?</p>
+<div class="tier-controls" role="group" aria-label="Lesson tier" hidden>
+<button type="button" data-tier="understand" aria-controls="understand" aria-pressed="true">Understand</button>
+<button type="button" data-tier="explore" aria-controls="explore" aria-pressed="false">Explore</button>
+<button type="button" data-tier="technical" aria-controls="technical" aria-pressed="false">Technical</button>
+</div>
+<section id="understand" class="tier-copy">
+<h2>Read a wire</h2>
+<p>A <a class="glossary-term" href="studio-reference.html?q=Shader%20node%20and%20socket">shader node</a> does one job. Its <strong>sockets</strong> are the points where wires connect. The <a class="glossary-term" href="studio-reference.html?q=Principled%20BSDF">Principled BSDF</a> node describes how a surface reacts to light. Connect its <strong>BSDF</strong> output to <strong>Surface</strong> on <a class="glossary-term" href="studio-reference.html?q=Material%20Output">Material Output</a> to use that shader.</p>
+</section>
+<section id="explore" class="tier-copy">
+<h2>Keep the light fixed and change roughness</h2>
+<ol class="project-flow">
+<li>Disconnect the Surface wire, then reconnect it.</li>
+<li>Switch between <strong>Glossy</strong> and <strong>Matte</strong> under the same light. Which reflection spreads out more?</li>
+<li>For a second test, open <strong>Add a texture</strong> and connect <strong>Fac</strong> to <strong>Roughness</strong>. What takes over from the slider?</li>
+</ol>
+</section>
+<section id="technical" class="tier-copy">
+<h2>Repeat it in Blender</h2>
+<ol class="project-flow">
+<li>Select a mesh and open the <strong>Shading</strong> workspace. In the Shader Editor, click <strong>New</strong> if the mesh needs a material. Switch the viewport to <strong>Material Preview</strong>.</li>
+<li>Check that the <strong>BSDF</strong> output connects to <strong>Surface</strong>, then change <strong>Roughness</strong>.</li>
+<li>To vary roughness across the surface, add <strong>Noise Texture</strong> in the Shader Editor. Connect its gray <strong>Fac</strong> output to <strong>Roughness</strong> on Principled BSDF.</li>
+</ol>
+<p><strong>Material missing?</strong> Check the assigned <a class="glossary-term" href="studio-reference.html?q=Material%2C%20shader%2C%20and%20texture">material</a> slot, the Surface wire, and the viewport shading mode.</p>
+<p><a href="https://docs.blender.org/manual/en/latest/render/shader_nodes/shader/principled.html">Blender manual · Principled BSDF</a></p>
+<details id="python-roughness" class="shader-extra">
+<summary>Optional · Set roughness with Blender Python</summary>
+<p>Select a mesh with its own Principled BSDF material. In Blender’s <strong>Scripting</strong> workspace, create a new text block, paste the code, and choose <strong>Run Script</strong>. Try <code>0.2</code> and <code>0.8</code> under the same light.</p>
+<label for="roughness-code">Blender Python example</label>
+<textarea id="roughness-code" class="code-example" rows="20" readonly>import bpy
+
+obj = bpy.context.active_object
+material = obj.active_material if obj else None
+if not material or not material.use_nodes:
+    raise ValueError("Select an object with a node-based material.")
+
+shader = next(
+    (node for node in material.node_tree.nodes if node.type == "BSDF_PRINCIPLED"),
+    None,
+)
+if shader is None:
+    raise ValueError("Add a Principled BSDF node first.")
+
+roughness = shader.inputs["Roughness"]
+if roughness.is_linked:
+    raise ValueError("Disconnect the Roughness wire to use a fixed value.")
+
+roughness.default_value = 0.2
+</textarea>
+<button id="copy-roughness-code" type="button" class="secondary" hidden>Copy Python</button>
+<p id="copy-roughness-status" role="status"></p>
+<p><a href="https://docs.blender.org/api/5.2/info_overview.html">Blender Python API overview</a> · <a href="dma30-python.html#lighting-recipes">Optional Python recipes for lighting and cameras</a></p>
+</details>
+<figure class="app-shot">
+  <a href="assets/tool-visuals/blender-shader-editor.png" aria-label="View full size. Blender Shader Editor with material nodes and round sockets connected by wires.">
+    <img src="assets/tool-visuals/blender-shader-editor.png" width="711" height="565" alt="Blender Shader Editor with material nodes and round sockets connected by wires." loading="lazy" decoding="async">
+    <span class="app-shot-action">View full size</span>
+  </a>
+  <figcaption>In the <strong>Shader Editor</strong>, follow the wires between the round sockets.</figcaption>
+</figure>
+<p class="tool-reference"><a href="tool-visuals.html#shaders">Find this tool · Shader Editor</a></p>
+</section>
+
+<details class="lesson-history" id="history">
+<summary>History · Why surface roughness changes a highlight</summary>
+<p>In 1982, Robert Cook and Kenneth Torrance published a reflection model that accounted for a surface’s tiny facets. A rougher surface spreads the reflected light over more directions, which usually gives a broader highlight. Keep the light fixed in the lab and compare a low and a high Roughness setting. <a href="https://www.graphics.cornell.edu/~westin/consortium-home/cook-tog.pdf">Cook and Torrance · A Reflectance Model for Computer Graphics (PDF)</a></p>
+<p><a href="#shader-lab">Test two roughness settings</a></p>
+</details>
+
+<section class="lesson-section" id="shader-lab" aria-labelledby="lab-title">
+<h2 id="lab-title">Wire a surface</h2>
+<div class="control-panel dma30-lab shader-lab" data-model-source hidden>
+<div class="lab-preview">
+<div data-model-fallback>
+<canvas id="shader-view" class="dma30-viewport" width="420" height="300" aria-hidden="true"></canvas>
+<p class="preview-caption">Illustrated preview under a fixed studio light</p>
+</div>
+<div class="live-model" id="live-material" data-live-model="material">
+<button type="button" class="secondary" data-model-open aria-controls="live-material-stage" aria-expanded="false" hidden>Open live 3D</button>
+<p data-model-status role="status"></p>
+<div id="live-material-stage" data-model-stage hidden>
+<p id="live-material-input-help" class="viewport-help">Use the roughness slider, presets, or shader connections to change the model under a fixed light. These controls work by touch or keyboard.</p>
+<div data-model-viewport aria-hidden="true" aria-describedby="live-material-input-help"></div>
+</div>
+</div>
+<p id="shader-status" class="lab-status" role="status"></p>
+</div>
+<div class="shader-graph" role="group" aria-label="Shader graph">
+<div class="shader-node">
+<h3>Principled BSDF</h3>
+<label for="base-color">Base color</label>
+<select data-model-sync id="base-color"><option value="teal">Teal</option><option value="clay">Clay</option><option value="slate">Slate</option></select>
+<label for="roughness">Roughness <span class="lab-value" id="roughness-value" aria-hidden="true">0.25</span></label>
+<input data-model-sync id="roughness" type="range" min="0" max="1" step="0.01" value="0.25" aria-describedby="roughness-source">
+<div class="transport shader-presets" role="group" aria-label="Roughness presets">
+<button type="button" class="secondary" data-model-sync data-roughness="0.25" aria-pressed="true">Glossy · 0.25</button>
+<button type="button" class="secondary" data-model-sync data-roughness="0.8" aria-pressed="false">Matte · 0.80</button>
+</div>
+<p id="roughness-source">Lower values give sharper reflections.</p>
+<p>Output <strong>BSDF</strong> · the surface shader</p>
+</div>
+<label class="lab-choice graph-wire" id="surface-connection" data-connected="true">
+<input data-model-sync id="surface-wire" type="checkbox" checked>
+<span class="visually-hidden">Connect BSDF to Surface</span>
+<span class="wire-preview" aria-hidden="true">
+<span class="wire-link"><strong>BSDF</strong><span class="wire-line"></span><strong>Surface</strong></span>
+<span class="wire-state" id="surface-connection-state">Connected</span>
+</span>
+</label>
+<div class="shader-node">
+<h3>Material Output</h3>
+<p>Input <strong>Surface</strong> · the shader used by the material</p>
+</div>
+<details class="shader-extra">
+<summary>Add a texture</summary>
+<div class="shader-node">
+<h3>Noise Texture</h3>
+<p>Output <strong>Fac</strong> · a number from 0 to 1 that varies across the surface</p>
+</div>
+<label class="lab-choice graph-wire" id="noise-connection" data-connected="false">
+<input data-model-sync id="noise-wire" type="checkbox">
+<span class="visually-hidden">Connect Fac to Roughness</span>
+<span class="wire-preview" aria-hidden="true">
+<span class="wire-link"><strong>Fac</strong><span class="wire-line"></span><strong>Roughness</strong></span>
+<span class="wire-state" id="noise-connection-state">Disconnected</span>
+</span>
+</label>
+</details>
+<button data-model-sync id="shader-reset" type="button" class="secondary">Reset material</button>
+</div>
+</div>
+<details class="lesson-history" id="shader-text">
+<summary>Read what the material controls change</summary>
+<p>When BSDF is disconnected from Surface, the material preview loses the shader. With it connected, low roughness gives a small, sharp highlight and high roughness spreads the highlight out. Connecting Noise Texture to Roughness makes sharp and soft highlights vary across the surface.</p>
+</details>
+</section>
+<p><strong>Rough.</strong> Try one material change in Blender. <strong>Finalize.</strong> Keep it if the highlight helps the shape read in your shot.</p>
+<nav class="lesson-end" aria-label="Continue learning">
+<a class="lesson-end-next" id="next-step" href="dma30-lighting.html"><span>Next step</span><strong>Test lighting with the material fixed</strong></a>
+<a href="dma30-course.html#materials">DMA 30 course guide</a>
+</nav>
+</main>
+<footer class="site-footer">
+<div class="wrap">
+<div class="footer-layout">
+<div>
+<p class="footer-motto"><span class="footer-nib" aria-hidden="true">✒️</span>Art is your right.</p>
+<p class="footer-credit-text">Built for the Community at <a href="https://lbcc.edu/" aria-label="LBCC, Long Beach City College">LBCC</a> by Professor T.</p>
+</div>
+<div>
+<p class="footer-label" id="footer-resources">Resources</p>
+<nav class="footer-links" aria-labelledby="footer-resources">
+<a href="https://lbcc.edu/digitalmedia">LBCC Digital Media Arts</a>
+<a href="https://lbcc.edu/disabled-student-services">Disabled Student Services</a>
+<a href="https://lbcc.edu/sthd">Student Tech Help Desk</a>
+<a href="accessibility.html">Rough Pass Accessibility</a>
+</nav>
+</div>
+<div>
+<p class="footer-label">Something broken?</p>
+<a class="footer-contact-link" href="mailto:dgarcia@lbcc.edu">Email Professor T</a>
+</div>
+</div>
+<div class="footer-meta">
+<p>Rough Pass · <time data-footer-year datetime="2026">2026</time></p>
+</div>
+</div>
+</footer>
+</body>
+</html>

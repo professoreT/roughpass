@@ -1,0 +1,77 @@
+.foundation-terms {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .65rem;
+  margin-block: .8rem 1rem;
+}
+.foundation-polygon-terms { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.foundation-terms div {
+  padding: .75rem;
+  border: 1px solid var(--soft-line);
+  border-radius: .45rem;
+  background: var(--surface);
+}
+.foundation-terms dt { font-weight: 750; }
+.foundation-terms dd { margin: .3rem 0 0; }
+.foundation-apps a { display: inline-block; margin-top: .25rem; }
+.foundation-anatomy { max-width: 42rem; margin: .75rem 0; }
+.foundation-anatomy img { display: block; width: 100%; border: 1px solid var(--soft-line); border-radius: .45rem; }
+.foundation-anatomy figcaption { display: flex; flex-wrap: wrap; gap: .25rem 1.1rem; padding-block: .5rem; }
+.foundation-shapes { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 5.35rem), 1fr)); gap: .5rem; max-width: 25rem; margin-block: .65rem; }
+.foundation-shapes div { padding: .65rem .35rem; border: 1px solid var(--soft-line); border-radius: .45rem; background: var(--surface); text-align: center; }
+.foundation-shapes dd { margin: .15rem 0 0; }
+.foundation-shape { display: block; width: 2.1rem; height: 2.1rem; margin: 0 auto .35rem; background: var(--teal); }
+.shape-tri { clip-path: polygon(50% 0, 100% 96%, 0 96%); }
+.shape-quad { clip-path: polygon(3% 10%, 94% 10%, 94% 92%, 3% 92%); }
+.shape-ngon { clip-path: polygon(30% 2%, 78% 2%, 100% 42%, 81% 87%, 28% 98%, 0 59%); }
+.foundation-lab canvas {
+  display: block;
+  width: 100%;
+  max-width: 34rem;
+  height: auto;
+  margin: .75rem auto;
+  border: 1px solid var(--soft-line);
+  border-radius: .45rem;
+  background: var(--paper);
+}
+.foundation-lab button[aria-pressed="true"] {
+  background: var(--lime);
+  border-color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+.foundation-lab .readout { margin: 0; }
+.foundation-options {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: .5rem 1rem;
+  margin-block: .5rem;
+}
+.foundation-options label {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  gap: .55rem;
+  margin: 0;
+}
+.foundation-options input { width: 1.15rem; height: 1.15rem; margin: 0; accent-color: var(--violet); }
+.budget-figure { max-width: 26.25rem; margin: .75rem auto; }
+.foundation-lab .budget-figure canvas { margin: 0; }
+.budget-caption { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .5rem; margin-top: .35rem; text-align: center; }
+.axes-settings { max-width: 18rem; margin-top: .5rem; }
+.axes-settings select { width: 100%; }
+.axes-note { margin-block: .4rem .7rem; color: var(--muted); }
+.foundation-lab #axes-diagram { max-width: 27rem; }
+.axis-inputs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: .8rem;
+  margin-block-start: .9rem;
+}
+.axis-inputs label { display: flex; justify-content: space-between; }
+.axis-inputs input { width: 100%; min-height: 2.75rem; }
+.axis-inputs span { font-variant-numeric: tabular-nums; }
+@media (max-width: 38rem) {
+  .foundation-terms { grid-template-columns: 1fr; }
+}

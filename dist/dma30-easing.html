@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en" class="has-lesson-route">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Easing and the Graph Editor · Rough Pass</title>
+<meta name="description" content="Compare four ways to move a Blender primitive. Follow the curve, step through frames, and try the same keys in Blender.">
+<link rel="icon" type="image/png" href="assets/rough-pass-icon.png">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="timing.css">
+<link rel="stylesheet" href="dma30-easing.css">
+<script type="importmap">
+{"imports":{"three":"./assets/three/build/three.module.min.js"}}
+</script>
+<script src="dma30-lab.js" defer></script>
+<script src="motion-easing.js" defer></script>
+<script src="dma30-easing.js" defer></script>
+<script src="disclosure-links.js" defer></script>
+<script src="glossary-data.js" defer></script>
+<script src="glossary-preview.js" defer></script>
+<link rel="stylesheet" href="viewport-input.css">
+<script src="site-footer.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<header class="site-header"><div class="wrap bar">
+<a class="brand" href="./"><span class="brand-mark" aria-hidden="true"></span>Rough Pass</a>
+<nav aria-label="Lesson navigation"><a href="index.html#search">Search Rough Pass</a><a href="#easing-lab">Motion lab</a><a href="#technical">Blender steps</a></nav>
+<span class="draft">Draft · For Review</span>
+</div></header>
+<main id="main" class="wrap lesson" tabindex="-1">
+<p class="eyebrow">DMA 30 · <a class="glossary-term" href="studio-reference.html?q=Graph%20Editor">Graph Editor</a> extension</p>
+<h1>Easing and the Graph Editor</h1>
+<p class="lede">Keep the same two <a class="glossary-term" href="studio-reference.html?q=Key%20pose%20and%20keyframe">keyframes</a>. Change the curve to see where the same shape speeds up and slows down.</p>
+<nav class="lesson-route" aria-label="Course and next step">
+<a href="dma30-course.html#timing">DMA 30 course guide</a><a href="#next-step">Next step</a>
+</nav>
+<p class="analog-note"><strong>Analog.</strong> Draw two paths of the same length. Mark seven frame positions on each. Space them evenly on one path and bunch them near the finish on the other.</p>
+
+<div class="tier-controls" role="group" aria-label="Lesson tier" hidden>
+<button type="button" data-tier="understand" aria-controls="understand" aria-pressed="true">Understand</button>
+<button type="button" data-tier="explore" aria-controls="explore" aria-pressed="false">Explore</button>
+<button type="button" data-tier="technical" aria-controls="technical" aria-pressed="false">Technical</button>
+</div>
+
+<section class="tier-copy" id="understand" aria-labelledby="graph-reading">
+<h2 id="graph-reading">Read the slope</h2>
+<p>An <strong><a class="glossary-term" href="studio-reference.html?q=F-curve">F-curve</a></strong> shows how one animated property changes over time. In the straight-line example, the bottom axis shows frames and the side axis shows <strong>X Location</strong> in Blender units. A flatter part of the curve means the shape moves less each frame. A steeper part means it moves more.</p>
+<dl class="easing-terms">
+<div><dt>Linear</dt><dd>Move the same distance each frame.</dd></div>
+<div><dt>Ease In</dt><dd>Start slowly, then speed up.</dd></div>
+<div><dt>Ease Out</dt><dd>Start quickly, then slow toward the next key.</dd></div>
+<div><dt>Ease In Out</dt><dd>Start slowly, move fastest in the middle, and slow near the next key.</dd></div>
+</dl>
+</section>
+
+<section class="tier-copy" id="explore" aria-labelledby="easing-explore-title">
+<h2 id="easing-explore-title">Compare the same frame</h2>
+<ol class="project-flow">
+<li>Compare Ease In and Ease Out at frame 7. Which shape has traveled farther?</li>
+<li>Jump to frame 19 and compare the <strong>distance moved since the last frame</strong>. Which shape is moving less as it approaches the finish?</li>
+<li>Switch to Circle and open the 3D view. Choose Top to compare the spacing around each lap. Follow the ring around the shape and the dot on the graph.</li>
+</ol>
+</section>
+
+<section class="tier-copy" id="technical" aria-labelledby="easing-technical-title">
+<h2 id="easing-technical-title">Try it in Blender</h2>
+<figure class="app-shot">
+  <a href="assets/tool-visuals/blender-graph.png" aria-label="View full size. Blender Graph Editor showing channels at left and keyframe curves in the main area.">
+    <img src="assets/tool-visuals/blender-graph.png" width="2344" height="798" alt="Blender Graph Editor showing channels at left and keyframe curves in the main area." loading="lazy" decoding="async">
+    <span class="app-shot-action">View full size</span>
+  </a>
+  <figcaption>In the <strong>Graph Editor</strong>, choose a channel on the left and look for its curve in the main area.</figcaption>
+</figure>
+<p><a href="templates/dma30/easing-presets.blend" download>Download the Blender practice file (.blend)</a> and open it on a lab or desktop computer. Choose Cube, UV Sphere, or Cone from the Scene selector. Each of those scenes contains all four <a class="glossary-term" href="studio-reference.html?q=Easing">easing</a> presets. The Circle Path scene compares Linear and Ease Out.</p>
+<ol class="project-flow">
+<li><strong>Make the two keys.</strong> To build your own test, use <strong>Add → Mesh</strong> and add a Cube, UV Sphere, or Cone. Set the scene to 24 fps and the playback range to frames 1–25. In Object Mode, key <strong>X Location</strong> at 0 on frame 1 and at 6 on frame 25. Right-click the X field to insert a keyframe.</li>
+<li><strong>Find the curve.</strong> Change an area to <strong>Graph Editor</strong>. Select your object, expand its Location channels, and choose <strong>X Location</strong>. Use <kbd>Home</kbd> in the editor to frame the curve. In the supplied Circle Path scene, inspect the sphere’s <strong>Offset Factor</strong> curve instead.</li>
+<li><strong>Change the segment.</strong> Select the first key. In <strong>Key → <a class="glossary-term" href="studio-reference.html?q=Interpolation">Interpolation</a> Mode</strong>, try <strong>Linear</strong>, then <strong>Quadratic</strong>. With Quadratic selected, choose <strong>Key → Easing Type</strong> and compare <strong>Ease In</strong>, <strong>Ease Out</strong>, and <strong>Ease In Out</strong>. The interpolation on the first key controls the segment leading to the second key.</li>
+<li><strong>Check the move.</strong> Play the same frames or step to frames 7 and 19. Keep the endpoint values and frame numbers while comparing. Then try <strong>Bézier</strong> with <strong>Key → Handle Type → Auto Clamped</strong> and compare its shape. Bézier handles give you a different way to shape the slope.</li>
+</ol>
+<details class="lesson-history">
+<summary>Make your own circle path</summary>
+<p>Add a <strong>Bézier Circle</strong>. Start with a mesh at the world origin and add a <strong>Follow Path</strong> constraint targeting the circle. Enable <strong>Fixed Position</strong>. Key <strong>Offset Factor</strong> at 0 on frame 1 and 1 on frame 25. Change that channel’s interpolation in the Graph Editor. The start and finish share a position after one lap. <a href="https://docs.blender.org/manual/en/4.5/animation/constraints/relationship/follow_path.html">Blender Manual · Follow Path</a></p>
+</details>
+<p class="tool-reference"><a href="#easing-lab">Return to the motion comparison</a> · <a href="https://docs.blender.org/manual/en/5.0/editors/graph_editor/fcurves/properties.html">Blender Manual · F-curve properties</a> · <a href="https://docs.blender.org/manual/en/5.0/editors/graph_editor/fcurves/editing.html">Blender Manual · Editing F-curves</a> · <a href="tool-visuals.html#animation-curves">See the Graph Editor controls</a></p>
+</section>
+
+<details class="lesson-history">
+<summary>History · Turning spacing into a reusable rule</summary>
+<p>Animators can plan a slow start by spacing the early drawings close together. In software, a formula can do that spacing between two keys. The Blender manual credits Robert Penner’s easing equations for its preset easing curves. <a href="https://docs.blender.org/manual/en/5.0/editors/graph_editor/fcurves/properties.html">Blender Manual · Easing presets</a></p>
+</details>
+
+<section class="lesson-section" id="easing-lab" aria-labelledby="easing-lab-title">
+<h2 id="easing-lab-title">Move a shape with the curve</h2>
+<div class="control-panel easing-lab" id="easing-controls" hidden>
+<div class="easing-settings">
+<div><label for="easing-mode">Your Try curve</label><select id="easing-mode"><option value="linear">Linear</option><option value="in">Ease In</option><option value="out" selected>Ease Out</option><option value="in-out">Ease In Out</option></select></div>
+<div><label for="easing-shape">Shape</label><select id="easing-shape"><option value="cube">Cube</option><option value="sphere">UV Sphere</option><option value="cone">Cone</option></select></div>
+<div><label for="easing-path">Path</label><select id="easing-path"><option value="line">Straight line</option><option value="circle">Circle</option></select></div>
+</div>
+<label for="easing-frame">Compare frame <span aria-hidden="true" class="visual-value" id="easing-frame-label">7 of 25</span></label>
+<input id="easing-frame" type="range" min="1" max="25" value="7">
+<div class="transport" role="group" aria-label="Playback and frame controls">
+<button type="button" id="easing-play">Play both</button>
+<button type="button" class="secondary" data-easing-step="-1">Previous frame</button>
+<button type="button" class="secondary" data-easing-step="1">Next frame</button>
+<button type="button" class="secondary" data-easing-frame="7">Near start · 7</button>
+<button type="button" class="secondary" data-easing-frame="19">Near finish · 19</button>
+</div>
+<p id="easing-status" class="visually-hidden" role="status"></p>
+<figure class="easing-graph">
+<figcaption><strong>F-curves</strong><span id="easing-axis">Vertical · X Location (Blender units). Horizontal · Frame.</span></figcaption>
+<div class="easing-legend"><span class="easing-reference-key">Reference · Linear</span><span class="easing-practice-key" id="easing-curve-name">Your Try · Ease Out</span></div>
+<canvas id="easing-graph" width="650" height="300" aria-hidden="true"></canvas>
+</figure>
+<div class="easing-view-actions">
+<button type="button" class="secondary" id="easing-open-3d" aria-controls="easing-3d-panel" aria-expanded="false">Open 3D view</button>
+<p id="easing-3d-status" role="status"></p>
+</div>
+<div id="easing-3d-panel" hidden>
+<div class="transport easing-camera" role="group" aria-label="Camera for both motion examples">
+<button type="button" class="secondary" data-easing-camera="perspective" aria-pressed="true">Perspective</button>
+<button type="button" class="secondary" data-easing-camera="front" aria-pressed="false">Front</button>
+<button type="button" class="secondary" data-easing-camera="side" aria-pressed="false">Side</button>
+<button type="button" class="secondary" data-easing-camera="top" aria-pressed="false">Top</button>
+</div>
+<p id="easing-input-help" class="easing-camera-help viewport-help">Click or tap the view to enter, then drag to orbit both models. Press Escape or tap Exit 3D controls to leave. The camera buttons also work by touch or keyboard.</p>
+<div class="easing-viewport" id="easing-3d-viewport" aria-hidden="true" aria-describedby="easing-input-help">
+<span class="easing-view-label">Reference</span><span class="easing-view-label easing-view-label-practice">Your Try</span>
+</div>
+</div>
+<div class="comparison">
+<section class="sample">
+<h3>Reference · Linear</h3>
+<canvas class="easing-preview" id="easing-reference" width="420" height="211" aria-hidden="true"></canvas>
+<p id="easing-reference-readout" class="readout"></p>
+</section>
+<section class="sample">
+<h3 id="easing-practice-title">Your Try · Ease Out</h3>
+<canvas class="easing-preview" id="easing-practice" width="420" height="211" aria-hidden="true"></canvas>
+<p id="easing-practice-readout" class="readout"></p>
+</section>
+</div>
+<p class="easing-path-note" id="easing-path-note">Each small dot is a position four frames apart. The ring marks the current position.</p>
+<p class="tool-reference"><a href="#technical">Try the same keys in Blender</a></p>
+</div>
+<details class="lesson-history" id="easing-text">
+<summary>Compare the curves in words and numbers</summary>
+<p>At frame 7, Linear has covered 25% of the path. Ease In has covered 6.25% and Ease Out has covered 43.75%. Ease In Out is at 12.5%. All reach the finish on frame 25. At frame 19, compare the distance moved since frame 18. Ease Out is slowing while Ease In is speeding up.</p>
+<p>The lab uses Quadratic easing for the three eased presets. In Circle view, the graph shows progress along the path. Values of 0% and 100% share a position after one lap.</p>
+</details>
+</section>
+
+<nav class="lesson-end" aria-label="Continue learning">
+<a class="lesson-end-next" id="next-step" href="dma30-arm.html#arm-comparison"><span>Next step</span><strong>Apply easing to the tool arm</strong></a>
+<a href="dma30-course.html#timing">DMA 30 course guide</a>
+<a href="dma20-easing.html">Compare 2D easing and drawing holds in DMA 20</a>
+</nav>
+</main>
+<footer class="site-footer">
+<div class="wrap">
+<div class="footer-layout">
+<div>
+<p class="footer-motto"><span class="footer-nib" aria-hidden="true">✒️</span>Art is your right.</p>
+<p class="footer-credit-text">Built for the Community at <a href="https://lbcc.edu/" aria-label="LBCC, Long Beach City College">LBCC</a> by Professor T.</p>
+</div>
+<div>
+<p class="footer-label" id="footer-resources">Resources</p>
+<nav class="footer-links" aria-labelledby="footer-resources">
+<a href="https://lbcc.edu/digitalmedia">LBCC Digital Media Arts</a>
+<a href="https://lbcc.edu/disabled-student-services">Disabled Student Services</a>
+<a href="https://lbcc.edu/sthd">Student Tech Help Desk</a>
+<a href="accessibility.html">Rough Pass Accessibility</a>
+</nav>
+</div>
+<div>
+<p class="footer-label">Something broken?</p>
+<a class="footer-contact-link" href="mailto:dgarcia@lbcc.edu">Email Professor T</a>
+</div>
+</div>
+<div class="footer-meta">
+<p>Rough Pass · <time data-footer-year datetime="2026">2026</time></p>
+</div>
+</div>
+</footer>
+</body>
+</html>

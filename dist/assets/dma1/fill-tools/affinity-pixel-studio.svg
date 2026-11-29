@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg width="100%" height="100%" viewBox="0 0 18 18" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xml:space="preserve" xmlns:serif="http://www.serif.com/" style="fill-rule:evenodd;clip-rule:evenodd;stroke-linejoin:round;stroke-miterlimit:2;">
+    <g transform="matrix(1,0,0,1,-7,-56)">
+        <g transform="matrix(0.0581841,0,0,0.0105118,0,50)">
+            <g id="persona_photo_off" transform="matrix(15.4681,0,0,95.1313,-16245,-190.263)">
+                <rect x="1058" y="8" width="20" height="18" style="fill:none;"/>
+                <clipPath id="_clip1">
+                    <rect x="1058" y="8" width="20" height="18"/>
+                </clipPath>
+                <g clip-path="url(#_clip1)">
+                    <g transform="matrix(1.25,0,0,1.125,1046.75,-58.375)">
+                        <path d="M17,59C21.415,59 25,62.585 25,67C25,71.415 21.415,75 17,75C12.585,75 9,71.415 9,67C9,62.585 12.585,59 17,59ZM17,60.778C13.566,60.778 10.778,63.566 10.778,67C10.778,70.434 13.566,73.222 17,73.222C20.434,73.222 23.222,70.434 23.222,67C23.222,63.566 20.434,60.778 17,60.778Z" style="fill:white;"/>
+                    </g>
+                    <g transform="matrix(0.694444,0,0,0.625,1056.19,-24.875)">
+                        <path d="M17,59.946C17,59.691 17.107,59.447 17.296,59.274C17.484,59.102 17.737,59.017 17.991,59.041C21.614,59.509 24.491,62.386 24.939,66.011C24.962,66.26 24.879,66.507 24.711,66.691C24.542,66.876 24.304,66.981 24.054,66.981C23.594,67 23.048,67 22.608,67C22.151,66.999 21.766,66.659 21.708,66.206C21.397,64.192 19.808,62.603 17.797,62.266C17.357,62.21 17.027,61.836 17.027,61.392C17,60.952 17,60.406 17,59.946Z" style="fill:white;"/>
+                    </g>
+                </g>
+            </g>
+        </g>
+    </g>
+</svg>

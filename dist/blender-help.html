@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="en" class="has-lesson-route">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blender Help · Rough Pass</title>
+<link rel="icon" type="image/png" href="assets/rough-pass-icon.png">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="timing.css">
+<link rel="stylesheet" href="blender-help.css">
+<script src="blender-help.js" defer></script>
+<script src="blender-viewport.js" defer></script>
+<script src="blender-transforms.js" defer></script>
+<script src="disclosure-links.js" defer></script>
+<script src="glossary-data.js" defer></script>
+<script src="glossary-preview.js" defer></script>
+<script src="site-footer.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<header class="site-header"><div class="wrap bar">
+<a class="brand" href="./"><span class="brand-mark" aria-hidden="true"></span>Rough Pass</a>
+<nav aria-label="Lesson navigation"><a href="index.html#search">Search Rough Pass</a><a href="blender-practice.html">DMA 1 Blender practice</a><a href="#drawing-in-space">Orbit the drawing</a><a href="#panic-button">Panic Button</a></nav>
+<span class="draft">Draft · For Review</span>
+</div></header>
+<main class="wrap lesson" id="main" tabindex="-1">
+<h1>Blender Help</h1>
+<p class="lede">Get your bearings in Blender, find a missing object, or look up the next tool you need.</p>
+<nav class="lesson-route" aria-label="Course and next step">
+<a href="index.html?q=Blender#results">Blender lessons by course</a><a href="#next-step">Next step</a>
+</nav>
+<nav class="section-nav" aria-label="Blender help topics">
+<a href="#blender-start">Start with the interface</a><a href="#viewport-modes">Viewport modes</a><a href="#transform-practice">Transform hotkeys</a><a href="#blender-scenes">Scenes and layers</a><a href="#blender-addons">Free add-ons</a><a href="app-manuals.html#blender">Blender manuals</a>
+</nav>
+
+<section class="lesson-section" id="blender-start" aria-labelledby="blender-start-title">
+<h2 id="blender-start-title">Find your way around Blender</h2>
+<p><strong>Understand.</strong> In the default <strong>Layout</strong> workspace, start with four places. Move the pointer into the editor you want to use before pressing a shortcut.</p>
+<p>If <kbd>F3</kbd> triggers a system action, try holding <kbd>Fn</kbd> or <kbd>Globe</kbd> as you press it, depending on your keyboard. You can also open <strong>Edit → Menu Search</strong>. <a href="interface-help.html#function-keys">See the Mac and Windows F-key fixes</a>.</p>
+<dl class="blender-editor-map" aria-label="Default Layout editors">
+<div class="blender-map-viewport"><dt>3D <a class="glossary-term" href="studio-reference.html?q=Viewport">Viewport</a> · center</dt><dd>See, select, and move things in the scene. The mode menu at the top left changes what you’re editing.</dd></div>
+<div class="blender-map-outliner"><dt><a class="glossary-term" href="studio-reference.html?q=Outliner">Outliner</a> · upper right</dt><dd>Find objects and the collections that group them. Select a name to locate it in the scene.</dd></div>
+<div class="blender-map-properties"><dt><a class="glossary-term" href="studio-reference.html?q=Properties%20Editor">Properties</a> · lower right</dt><dd>This is where to look for an “inspector.” The tabs show settings such as Object, Modifiers, Material, Output, and Render.</dd></div>
+<div class="blender-map-timeline"><dt>Timeline · bottom</dt><dd>Move the playhead to a frame and play or pause the scene.</dd></div>
+</dl>
+<p>The tabs across the top are <strong>workspaces</strong>. Layout helps you get oriented, UV Editing pairs the mesh with its flat map, and <a class="glossary-term" href="studio-reference.html?q=Viewport%20shading">Shading</a> brings up the node editor. Use the separate Scene selector when you want to switch setups.</p>
+<p><a href="https://docs.blender.org/manual/en/5.0/interface/window_system/workspaces.html">Blender Manual · Default workspaces</a> · <a href="https://docs.blender.org/manual/en/5.0/editors/properties_editor.html">Properties Editor</a></p>
+<details id="blender-modes">
+<summary>Technical · Switch between Object Mode and Edit Mode</summary>
+<ol class="project-flow">
+<li>In <strong>Object Mode</strong>, select the whole cube in the viewport or by name in the Outliner. Use <strong>View → Frame Selected</strong> to bring it into view. Move, rotate, or scale to transform the whole cube.</li>
+<li>With the cube selected, use the mode menu at the top left of the 3D Viewport or point inside the viewport and press <kbd>Tab</kbd>. In <strong><a class="glossary-term" href="studio-reference.html?q=Edit%20Mode">Edit Mode</a></strong>, use the vertex, edge, and face buttons to choose which parts of the mesh you can select and change.</li>
+<li>In the viewport, <kbd>T</kbd> toggles the left <strong>Toolbar</strong>. <kbd>N</kbd> toggles the right <strong>Sidebar</strong>. Its <strong>Item</strong> tab shows values such as the active object’s transforms. In the separate <strong>Properties</strong> editor, use the tab that matches the setting you need.</li>
+<li>Use the navigation gizmo or <strong>View → Viewpoint</strong> for Front, Right, or Top. Return to Object Mode when you want to select a different object.</li>
+</ol>
+<p><a href="https://docs.blender.org/manual/en/5.0/editors/3dview/introduction.html">Blender Manual · Viewport and modes</a> · <a href="https://docs.blender.org/manual/en/5.0/editors/3dview/sidebar.html">Viewport Sidebar</a> · <a href="studio-reference.html?view=shortcuts&amp;app=blender">Blender shortcuts by version</a></p>
+</details>
+</section>
+
+<section class="lesson-section" id="viewport-modes" aria-labelledby="viewport-modes-title">
+<h2 id="viewport-modes-title">Choose what the viewport shows</h2>
+<dl class="blender-view-terms">
+<div><dt>Solid</dt><dd>Read the shape while you model.</dd></div>
+<div><dt><a class="glossary-term" href="studio-reference.html?q=Wireframe">Wireframe</a></dt><dd>See the mesh edges through the form.</dd></div>
+<div><dt>Material Preview</dt><dd>Check the material and textures under preview lighting.</dd></div>
+<div><dt>Rendered</dt><dd>Preview the current scene with its render engine, lights, and world.</dd></div>
+</dl>
+<div id="viewport-demo" class="control-panel blender-viewport-demo" hidden>
+<h3>Explore · Select through a shape</h3>
+<p>Try the same box selection in <strong>Solid</strong>, first with X-Ray off, then on. Look for which vertices get selected.</p>
+<div class="blender-view-controls">
+<div><label for="viewport-shading">Viewport shading</label><select id="viewport-shading"><option value="solid">Solid</option><option value="wireframe">Wireframe</option><option value="material">Material Preview</option><option value="rendered">Rendered</option></select></div>
+<label class="blender-view-toggle" for="viewport-xray"><input type="checkbox" id="viewport-xray">X-Ray in Solid view</label>
+<button type="button" class="secondary" id="viewport-select">Try box selection</button>
+</div>
+<canvas id="viewport-study" width="480" height="252" aria-hidden="true"></canvas>
+<p id="viewport-result" role="status"></p>
+</div>
+<p id="viewport-fallback">Imagine two sets of vertices lined up behind one another. In Solid mesh Edit Mode, X-Ray lets a box selection reach the hidden set too.</p>
+<details id="viewport-steps">
+<summary>Technical · Find shading and X-Ray on the cube</summary>
+<ol class="project-flow">
+<li>Start with a cube in <strong>Solid</strong> shading. Use the four shading icons at the top right of the viewport or press <kbd>Z</kbd> for the shading menu. Try <strong>Wireframe</strong> and return to Solid.</li>
+<li>In mesh <strong>Edit Mode</strong>, use vertex selection. Deselect the mesh, face the cube, and press <kbd>B</kbd> to box-select a small area. Turn on <a class="glossary-term" href="studio-reference.html?q=X-Ray">X-Ray</a> with the overlapping-squares button or <kbd>Alt</kbd> + <kbd>Z</kbd> in Solid. Deselect, repeat the box selection, then orbit to see what was selected on the far side.</li>
+<li>Turn X-Ray off after the test. Use <strong>Material Preview</strong> when you need to check textures. Use <strong>Rendered</strong> when you need to check the scene’s actual lighting.</li>
+</ol>
+<p><a href="https://docs.blender.org/manual/en/5.0/editors/3dview/display/shading.html">Blender Manual · Viewport shading</a> · <a href="#look-and-frame">Find the front or side view</a></p>
+</details>
+</section>
+
+<section class="lesson-section" id="transform-practice" aria-labelledby="transform-title">
+<h2 id="transform-title">Practice Blender’s transform hotkeys</h2>
+<p><strong>Understand.</strong> In <a class="glossary-term" href="studio-reference.html?q=Object%20Mode">Object Mode</a>, <kbd>G</kbd> moves the whole object, <kbd>R</kbd> turns it, and <kbd>S</kbd> resizes it. In mesh <strong>Edit Mode</strong>, the same keys act on the selected vertices, edges, or faces. This practice shows Object Mode using the scene’s <a class="glossary-term" href="studio-reference.html?q=Global%20and%20local%20transforms">global axes</a> and the block’s center as its <a class="glossary-term" href="studio-reference.html?q=Pivot">pivot</a>.</p>
+<p><strong>Try each from Reset.</strong> <kbd>G</kbd> <kbd>Z</kbd> <kbd>2</kbd> <kbd>Enter</kbd> lifts the block two units. <kbd>R</kbd> <kbd>Z</kbd> <kbd>4</kbd> <kbd>5</kbd> <kbd>Enter</kbd> turns it 45°. <kbd>S</kbd> <kbd>X</kbd> <kbd>2</kbd> <kbd>Enter</kbd> doubles its width along X.</p>
+<div id="transform-lab" class="control-panel transform-lab" hidden>
+<h3>Explore · Move, turn, or resize the block</h3>
+<p id="transform-key-help">Click or tap the practice view, or choose Use transform keys. Press Enter to apply a change. Press Escape or tap Exit transform keys to leave and cancel any preview. The transform, axis, and Apply buttons also work by touch.</p>
+<button type="button" id="transform-enter" class="secondary" aria-controls="transform-view" aria-pressed="false">Use transform keys</button>
+<div id="transform-view" class="transform-view" role="region" aria-label="Transform practice view" aria-describedby="transform-key-help" tabindex="-1">
+<canvas id="transform-canvas" width="480" height="280" aria-hidden="true"></canvas>
+<p id="transform-location">Location · X 0 · Y 0 · Z 0</p>
+<button type="button" id="transform-exit" class="secondary" hidden>Exit transform keys</button>
+</div>
+<div class="transport transform-choices" role="group" aria-label="Transform command">
+<button class="secondary" type="button" data-transform="g" aria-pressed="false">Move · <kbd>G</kbd></button>
+<button class="secondary" type="button" data-transform="r" aria-pressed="false">Rotate · <kbd>R</kbd></button>
+<button class="secondary" type="button" data-transform="s" aria-pressed="false">Scale · <kbd>S</kbd></button>
+</div>
+<div class="transport transform-choices" role="group" aria-label="Constrain to global axes">
+<button class="secondary" type="button" data-transform-axis="x" aria-pressed="false" disabled><kbd>X</kbd></button>
+<button class="secondary" type="button" data-transform-axis="y" aria-pressed="false" disabled><kbd>Y</kbd></button>
+<button class="secondary" type="button" data-transform-axis="z" aria-pressed="false" disabled><kbd>Z</kbd></button>
+<button class="secondary" type="button" data-transform-axis="all" aria-pressed="false" disabled>All axes</button>
+</div>
+<label id="transform-amount-label" for="transform-amount">Amount</label>
+<input type="text" id="transform-amount" inputmode="decimal" maxlength="9" autocomplete="off" disabled>
+<div class="transport transform-actions">
+<button type="button" id="transform-apply" disabled>Apply</button>
+<button class="secondary" type="button" id="transform-cancel" disabled>Cancel</button>
+<button class="secondary" type="button" id="transform-undo" disabled>Undo</button>
+<button class="secondary" type="button" id="transform-reset">Reset</button>
+</div>
+<p id="transform-status" role="status"></p>
+</div>
+<details id="transform-blender">
+<summary>Technical · Repeat the shortcuts on Blender’s default cube</summary>
+<p>In <strong>Object Mode</strong>, select the cube and choose <strong>Global</strong> from the Transform Orientation menu. Point inside the 3D Viewport and run each shortcut above. Use the <strong>Item</strong> tab in the <kbd>N</kbd> Sidebar to read Location, Rotation, and Scale. Undo between tests so you can compare one change at a time.</p>
+<p><strong>Compare the same move in Edit Mode.</strong> Start with the cube in its original position. Press <kbd>Tab</kbd>, choose Face Select in the viewport header, deselect all, and select just the top face. Press <kbd>G</kbd> <kbd>Z</kbd> <kbd>2</kbd> <kbd>Enter</kbd>. The face rises and the cube stretches from its base. Undo, then press <kbd>Tab</kbd> to return to Object Mode.</p>
+<p>Try <kbd>S</kbd> <kbd>2</kbd> <kbd>Enter</kbd> for uniform scale. Then try <kbd>S</kbd> <kbd>X</kbd> <kbd>2</kbd> and press <kbd>Esc</kbd>. Check that cancel restores the original cube.</p>
+<p><a href="https://docs.blender.org/manual/en/5.0/scene_layout/object/editing/transform/introduction.html">Blender Manual · Move, rotate, and scale</a> · <a href="dma30-foundations.html#coordinates">Compare axes across apps</a></p>
+</details>
+</section>
+
+<section class="lesson-section" id="blender-scenes" aria-labelledby="blender-scenes-title">
+<h2 id="blender-scenes-title">Organize a scene, a collection, and a View Layer</h2>
+<ul class="project-flow">
+<li>A <strong>Scene</strong> is a setup inside the <code>.blend</code>, with its own settings, objects, and active camera. Use the <strong>Scene</strong> selector in the top bar to switch scenes.</li>
+<li>A <strong>Collection</strong> groups objects inside a scene. In Object Mode, select a few objects and use <kbd>M</kbd> → <strong>New Collection</strong> to group them. Look for the group in the Outliner.</li>
+<li>A <strong><a class="glossary-term" href="studio-reference.html?q=Scene%2C%20Collection%2C%20and%20View%20Layer">View Layer</a></strong> chooses which collections are included in a view or render of that scene. Use the <strong>View Layer</strong> selector beside Scene, then the collection checkbox in the Outliner to exclude a collection from that View Layer. The eye is a temporary viewport-visibility control. A <a class="glossary-term" href="studio-reference.html?q=Grease%20Pencil">Grease Pencil</a> drawing layer is inside a drawing object.</li>
+</ul>
+<details id="blender-new-scene">
+<summary>Technical · Make a new scene or a lighting test</summary>
+<ol class="project-flow">
+<li>In the top bar beside the <strong>Scene</strong> selector, use the new scene button. Choose <strong>New</strong> for an empty scene or <strong>Full Copy</strong> for a separate copy to experiment on. <strong>Copy Settings</strong> starts empty and carries over render and world settings. <strong>Link Copy</strong> shares scene contents, so shared object edits can appear in both scenes.</li>
+<li>Name the test scene, change one light, and switch back to the first scene to compare. To test a different set of collections in the same scene, use the add button next to the <strong>View Layer</strong> selector, name the layer, and set its collection checkboxes in the Outliner.</li>
+</ol>
+<p><a href="https://docs.blender.org/manual/en/5.0/scene_layout/scene/introduction.html">Blender Manual · Scenes and copy options</a> · <a href="https://docs.blender.org/manual/en/5.0/render/layers/introduction.html">View Layers</a> · <a href="https://docs.blender.org/manual/en/5.0/editors/outliner/interface.html">Outliner visibility controls</a></p>
+</details>
+</section>
+
+<section class="lesson-section" id="blender-addons" aria-labelledby="blender-addons-title">
+<h2 id="blender-addons-title">Find and install free Blender add-ons</h2>
+<p>Blender calls plugins <strong>add-ons</strong>. Start with the official free, open-source catalog. Search by the job you need to do, then check the add-on’s compatibility and where its tools appear. You can use the course’s built-in Blender steps on a lab computer with managed preferences. <a href="https://extensions.blender.org/add-ons/">Browse Blender Extensions</a></p>
+<details id="blender-install-addons">
+<summary>Technical · Install and find an add-on in Blender 4.2 or newer</summary>
+<ol class="project-flow">
+<li>Check your Blender version on the splash screen and compare it with the extension listing.</li>
+<li>For an online install, open <strong>Edit → Preferences → Get Extensions</strong>. If prompted, allow online access, then search for the add-on and choose <strong>Install</strong>.</li>
+<li>For a local install, download the compatible release ZIP from its listing or developer. In <strong>Get Extensions</strong>, open the top-right menu, choose <strong>Install from Disk</strong>, and select the ZIP. A legacy add-on can also be a compatible <code>.py</code> or <code>.zip</code> package. Check its enable checkbox in <strong>Preferences → Add-ons</strong>.</li>
+<li>Search for the installed add-on under <strong>Preferences → Add-ons</strong> to check whether it’s enabled. Then open the editor and mode listed by the developer. If it uses the Sidebar, point inside that editor and press <kbd>N</kbd>.</li>
+</ol>
+<p><a href="https://docs.blender.org/manual/en/5.0/editors/preferences/extensions.html">Blender Manual · Get Extensions and Install from Disk</a> · <a href="https://docs.blender.org/manual/en/5.0/editors/preferences/addons.html">Enable and find add-ons</a></p>
+</details>
+<details id="blender-addon-picks">
+<summary>Three free tools to explore</summary>
+<ul class="project-flow">
+<li><strong>Mio3 UV.</strong> Straighten and arrange UVs. Find <strong>Mio3</strong> in the UV Editor’s Sidebar. <a href="https://extensions.blender.org/add-ons/mio3-uv/">Mio3 UV listing</a> · <a href="dma30-course.html#uv-mio3">Try it on a UV island</a></li>
+<li><strong>LoopTools.</strong> Try Circle or Relax on selected mesh geometry. Find it in the 3D Viewport Sidebar’s <strong>Edit</strong> tab or the Edit Mode context menu. <a href="https://extensions.blender.org/add-ons/looptools/">LoopTools listing</a></li>
+<li><strong>Node Wrangler.</strong> Explore shortcuts for inspecting and connecting nodes. Find its panel in the node editor’s Sidebar. <a href="https://extensions.blender.org/add-ons/node-wrangler/">Node Wrangler listing</a> · <a href="https://docs.blender.org/manual/en/5.1/addons/node/node_wrangler.html">Node Wrangler manual</a></li>
+</ul>
+</details>
+</section>
+
+<section class="lesson-section" id="panic-button" aria-labelledby="panic-title">
+<h2 id="panic-title">Blender Panic Button</h2>
+<details id="workspace-layout">
+<summary>One editor fills the window or an editor changed</summary>
+<p>With the pointer inside a maximized editor, press <kbd>Ctrl</kbd> + <kbd>Space</kbd>. If an editor switched to a different tool, choose the one you need from its <strong>Editor Type</strong> selector, at the start of its header.</p>
+<p><a href="interface-help.html?app=blender">Find Blender’s Toolbar, Sidebar, or Timeline</a></p>
+</details>
+<details id="object-missing">
+<summary>My object vanished</summary>
+<ol class="project-flow">
+<li>Use <strong>Object → Show/Hide → Show Hidden</strong> if the object was hidden. In Object Mode, the shortcut is <kbd>Alt</kbd> + <kbd>H</kbd>.</li>
+<li>Look for <strong>Local View</strong> in the viewport. If it’s active, use <strong>View → Local View → Toggle Local View</strong> to see the whole scene again.</li>
+<li>Select the object in the Outliner and choose <strong>View → Frame Selected</strong>. Choose <strong>View → Frame All</strong> to get your bearings.</li>
+</ol>
+</details>
+<details id="x-ray">
+<summary>Everything looks see-through</summary>
+<p>Check the <strong>X-Ray</strong> option in the viewport shading popover. In Object or Edit Mode, <kbd>Alt</kbd> + <kbd>Z</kbd> toggles X-Ray. In Pose Mode the same shortcut affects how the armature is drawn.</p>
+<p><a href="#viewport-modes">Compare Solid, Wireframe, and X-Ray</a></p>
+</details>
+<details id="mode-check">
+<summary>I can’t select or edit what I want</summary>
+<p>Check the mode dropdown in the upper left of the viewport. Use Object Mode to select whole objects and Edit Mode to change a mesh. In mesh Edit Mode, check whether vertex, edge, or face selection is active.</p>
+<p><a href="#blender-modes">Find the mode menu</a> · <a href="#transform-blender">Compare the same move in both modes</a></p>
+</details>
+<details id="look-and-frame">
+<summary>I’m looking at my model from the wrong angle</summary>
+<p>Orbit with the middle mouse button, or drag the navigation gizmo. Use <strong>View → Viewpoint</strong> to choose Front, Right, or Top. Check a silhouette from two angles before changing the model.</p>
+<figure class="app-shot">
+  <a href="assets/tool-visuals/blender-gizmo.png" aria-label="View full size. Blender’s navigation gizmo shows the X, Y, and Z axes with viewport controls beneath.">
+    <img src="assets/tool-visuals/blender-gizmo.png" width="146" height="325" alt="Blender’s navigation gizmo shows the X, Y, and Z axes with viewport controls beneath." loading="lazy" decoding="async">
+    <span class="app-shot-action">View full size</span>
+  </a>
+  <figcaption>Look for the <strong>axis gizmo</strong> in the top right of the 3D Viewport.</figcaption>
+</figure>
+<p><a href="dma30-foundations.html#coordinates">Practice reading and moving along XYZ</a>.</p>
+</details>
+<details id="graph-editor">
+<summary>My move stops too abruptly</summary>
+<p>Check the keyframe positions in the Dope Sheet. In the Graph Editor, compare Linear interpolation with an eased Bézier curve while keeping the same endpoints. A flatter curve near the stop means the value changes less between frames.</p>
+<p><a href="dma30-easing.html#easing-lab">See how each easing curve moves a Blender shape</a> · <a href="timing.html#motion-comparison">Compare an abrupt and gradual stop</a></p>
+<p><a href="dma30-arm.html#technical">Repeat the comparison in Blender with the tool arm</a></p>
+</details>
+</section>
+
+<details class="lesson-history" id="history">
+<summary>History · When drawing became direct computer input</summary>
+<p>Ivan Sutherland’s 1963 Sketchpad let people draw and edit lines on a screen with a light pen. A line became a stored object you could work on again. In Blender’s drawing-in-space example, the stroke also has a place in the scene. Orbit the drawing and observe what changes when you move the view while leaving the stroke where it is. <a href="https://www.computerhistory.org/tdih/january/7/">Computer History Museum · Sketchpad</a></p>
+<p><a href="#drawing-in-space">Orbit the drawing</a></p>
+</details>
+
+<section class="lesson-section" id="drawing-in-space" aria-labelledby="drawing-title">
+<h2 id="drawing-title">See where a Grease Pencil stroke lives</h2>
+<p class="analog-note"><strong>Analog.</strong> Sketch a cube from the front and side. Mark where a drawing on the front would appear in each view.</p>
+<div class="tier-controls" role="group" aria-label="Lesson tier">
+<button type="button" data-tier="understand" aria-controls="understand" aria-pressed="true">Understand</button>
+<button type="button" data-tier="explore" aria-controls="explore" aria-pressed="false">Explore</button>
+<button type="button" data-tier="technical" aria-controls="technical" aria-pressed="false">Technical</button>
+</div>
+<section class="tier-copy" id="understand">
+<h3>Orbit the view</h3>
+<p>The drawing and the box stay in place. Change the viewpoint to see why a flat drawing can look narrow from the side.</p>
+</section>
+<section class="tier-copy" id="explore" hidden>
+<h3>Compare front and side</h3>
+<p>Move the view toward 90°. Then move back a little. Find the angle where the face starts to read again.</p>
+</section>
+<section class="tier-copy" id="technical" hidden>
+<h3>Place new strokes in Blender</h3>
+<p>Select a Grease Pencil object and enter Draw Mode. Try <strong>Stroke Placement → Surface</strong> to draw over a mesh. A small positive surface offset can help if the strokes flicker through it. Surface placement sets where each new stroke goes. Use a parent or rig when you need the drawing to follow a moving model.</p>
+<p class="tool-reference"><a href="tool-visuals.html#blender">Find this tool · Blender controls</a></p>
+</section>
+<div class="control-panel blender-orbit">
+<canvas id="orbit-viewport" width="640" height="330" aria-hidden="true"></canvas>
+<label for="orbit-angle">View angle <span id="orbit-value" aria-hidden="true">30°</span></label>
+<input id="orbit-angle" type="range" min="0" max="90" value="30">
+<div class="transport"><button type="button" class="secondary" data-view="0">Front view</button><button type="button" class="secondary" data-view="30">Angled view</button><button type="button" class="secondary" data-view="90">Side view</button></div>
+<p id="orbit-description" role="status">The face is visible on the front plane of the box.</p>
+</div>
+<ol class="project-flow" start="2">
+<li><strong>Rough.</strong> Put a simple mark on a Grease Pencil object. Check it from the front and from one other angle.</li>
+<li><strong>Finalize.</strong> Keep the placement that reads from your shot camera. Write which plane or surface you drew on.</li>
+</ol>
+</section>
+<p class="blender-source">Adapted from the DMA 30 Panic Button, viewport navigation, Grease Pencil, and Graph Editor lessons.</p>
+<nav class="lesson-end" aria-label="Continue learning">
+<a class="lesson-end-next" id="next-step" href="dma30-blockout.html"><span>Next step</span><strong>Try a draw-first Blender blockout</strong></a>
+<a href="index.html?q=Blender#results">Blender lessons by course</a>
+</nav>
+</main>
+<footer class="site-footer">
+<div class="wrap">
+<div class="footer-layout">
+<div>
+<p class="footer-motto"><span class="footer-nib" aria-hidden="true">✒️</span>Art is your right.</p>
+<p class="footer-credit-text">Built for the Community at <a href="https://lbcc.edu/" aria-label="LBCC, Long Beach City College">LBCC</a> by Professor T.</p>
+</div>
+<div>
+<p class="footer-label" id="footer-resources">Resources</p>
+<nav class="footer-links" aria-labelledby="footer-resources">
+<a href="https://lbcc.edu/digitalmedia">LBCC Digital Media Arts</a>
+<a href="https://lbcc.edu/disabled-student-services">Disabled Student Services</a>
+<a href="https://lbcc.edu/sthd">Student Tech Help Desk</a>
+<a href="accessibility.html">Rough Pass Accessibility</a>
+</nav>
+</div>
+<div>
+<p class="footer-label">Something broken?</p>
+<a class="footer-contact-link" href="mailto:dgarcia@lbcc.edu">Email Professor T</a>
+</div>
+</div>
+<div class="footer-meta">
+<p>Rough Pass · <time data-footer-year datetime="2026">2026</time></p>
+</div>
+</div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,67 @@
+.catch-up-guide {
+  max-inline-size: 62rem;
+  padding-block: clamp(1.5rem, 4vw, 3rem);
+}
+
+.catch-up-stage {
+  margin-block: .65rem;
+  border: 1px solid var(--line);
+  border-radius: .6rem;
+  background: var(--surface);
+}
+
+.catch-up-stage > summary {
+  padding-inline: clamp(.75rem, 3vw, 1rem);
+  border-radius: .55rem;
+  background: var(--mint-paper);
+  color: var(--ink);
+  font-size: 1.125rem;
+}
+
+.catch-up-stage-content {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 21rem), 1fr));
+  gap: 1rem clamp(1rem, 3vw, 1.5rem);
+  align-items: start;
+  padding: clamp(.75rem, 3vw, 1rem);
+}
+
+.catch-up-stage figure {
+  min-inline-size: 0;
+  margin: 0;
+}
+
+.catch-up-stage figure.catch-up-thumb { max-inline-size: 19rem; }
+
+.catch-up-stage figure img,
+.catch-up-stage video {
+  display: block;
+  inline-size: 100%;
+  border: 1px solid var(--soft-line);
+  border-radius: .3rem;
+}
+
+.catch-up-stage figcaption {
+  margin-block-start: .5rem;
+  color: var(--muted);
+}
+
+.catch-up-board {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: .5rem;
+  padding: 0;
+  margin: 0;
+  list-style-position: inside;
+}
+
+.catch-up-board li::marker { color: var(--teal); font-weight: 700; }
+.catch-up-board img { margin-block: .15rem; }
+.catch-up-board span { font-weight: 650; }
+
+.catch-up-extra { border-block-start: 1px solid var(--soft-line); }
+.catch-up-extra summary { padding-inline: .25rem; }
+.catch-up-stage figure + .catch-up-extra { margin-block-start: .5rem; }
+
+.catch-up-links { margin-block-start: 1rem; }
+.catch-up-links a { display: inline-flex; align-items: center; min-height: 2.75rem; }

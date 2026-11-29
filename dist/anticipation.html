@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en" class="has-lesson-route">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Anticipation and Follow-Through · DMA 20 · Rough Pass</title>
+<link rel="icon" type="image/png" href="assets/rough-pass-icon.png">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="timing.css">
+<link rel="stylesheet" href="anticipation.css">
+<script src="anticipation.js" defer></script>
+<script src="disclosure-links.js" defer></script>
+<script src="glossary-data.js" defer></script>
+<script src="glossary-preview.js" defer></script>
+<script src="site-footer.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<header class="site-header"><div class="wrap bar">
+<a class="brand" href="./"><span class="brand-mark" aria-hidden="true"></span>Rough Pass</a>
+<nav aria-label="Lesson navigation"><a href="index.html#search">Search Rough Pass</a><a href="#hit-practice">Compare a hit</a></nav>
+<span class="draft">Draft · For Review</span>
+</div></header>
+<main class="wrap lesson" id="main" tabindex="-1">
+<p class="eyebrow">DMA 20 · Pose-to-pose <a class="glossary-term" href="studio-reference.html?q=Timing">timing</a></p>
+<h1>Anticipation and Follow-Through</h1>
+<p class="lede">Use a sound cue as a timing mark. Show what leads into it and what keeps moving afterward.</p>
+<nav class="lesson-route" aria-label="Course and next step">
+<a href="index.html#dma20-paths">DMA 20 course guide</a><a href="#next-step">Next step</a>
+</nav>
+<p class="analog-note" id="analog-note"><strong>Analog.</strong> Mark one hit in a short sound. Thumbnail the preparation, the hit, and the settle. A simple shape or a stick figure works. <a href="index.html#dma20-thumbnails">Optional thumbnail templates</a></p>
+<div class="tier-controls" role="group" aria-label="Lesson tier">
+<button type="button" data-tier="understand" aria-controls="understand" aria-pressed="true">Understand</button>
+<button type="button" data-tier="explore" aria-controls="explore" aria-pressed="false">Explore</button>
+<button type="button" data-tier="technical" aria-controls="technical" aria-pressed="false">Technical</button>
+</div>
+<section class="tier-copy" id="understand">
+<h2>Give the hit a setup and a result</h2>
+<p><strong><a class="glossary-term" href="studio-reference.html?q=Anticipation">Anticipation</a></strong> is the visible preparation for an action. The hit marks the main change. <strong><a class="glossary-term" href="studio-reference.html?q=Follow-through">Follow-through</a></strong> is motion that continues after the hit, such as a loose part that keeps moving before it settles.</p>
+</section>
+<section class="tier-copy" id="explore" hidden>
+<h2>Change one timing choice</h2>
+<p>Start by adding a wind-up while keeping the same hit frame. Then compare a hit on the cue with one that comes three frames later. Turn off the settle and see where the action feels more abrupt.</p>
+</section>
+<section class="tier-copy" id="technical" hidden>
+<h2>Place the drawing that hits the cue first</h2>
+<p>At 24 fps, the cue in this study is at frame 13, half a second from frame 1. In the reference, preparation begins at frame 9, the hit lands at 13, and follow-through continues through frames 14–18.</p>
+<p>In your animation app, park the playhead on the cue and place the main pose. Add preparation before it and the settle after it. Keep the cue fixed while you compare the two versions.</p>
+<p class="tool-reference"><a href="tool-visuals.html#timelines">Find this tool · Timing and Flipbook</a></p>
+</section>
+<details class="lesson-history" id="history">
+<summary>History · Pose a live performer one frame at a time</summary>
+<p>In the Canadian short <cite>Neighbours</cite> (1952), Norman McLaren used pixilation, a technique that animates live performers one frame at a time. The method makes it possible to shape a performance through selected poses. In the cue study, keep the hit on the same frame and add a wind-up. Watch which version lets you predict the action. <a href="https://www.nfb.ca/film/neighbours_voisins/">National Film Board of Canada · Neighbours</a></p>
+<p><a href="#hit-practice">Try a wind-up before the cue</a></p>
+</details>
+
+<section class="lesson-section" aria-labelledby="hit-practice">
+<h2 id="hit-practice">Compare motion around the same cue</h2>
+<p>Both versions share one cue at frame 13. The click is optional. The frame readout shows the cue while muted.</p>
+<div class="control-panel">
+<label for="hit-frame">Frame <span class="visual-value" aria-hidden="true"><span id="hit-frame-label">1</span> of 24</span></label>
+<input id="hit-frame" type="range" min="1" max="24" value="1">
+<div class="transport"><button type="button" id="hit-play">Play both</button><button type="button" class="secondary" id="hit-jump">Jump to cue</button></div>
+<p id="hit-cue-status" role="status">Cue at frame 13. Your Try hits on the cue.</p>
+<fieldset class="hit-controls">
+<legend>Change Your Try</legend>
+<div><label for="hit-windup">Wind-up</label><select id="hit-windup"><option value="0">None</option><option value="4">4 frames</option><option value="6">6 frames</option></select></div>
+<div><label for="hit-offset">Hit timing</label><select id="hit-offset"><option value="0">On the cue</option><option value="3">3 frames after the cue</option></select></div>
+<label class="hit-check"><input type="checkbox" id="hit-settle" checked> Follow-through</label>
+<label class="hit-check"><input type="checkbox" id="hit-audio"> Play the cue click</label>
+</fieldset>
+<p id="hit-audio-status" role="status"></p>
+</div>
+<div class="comparison hit-pair">
+<section class="sample">
+<h3>Reference</h3>
+<div class="hit-stage" id="hit-reference" data-pose="ready" aria-hidden="true"><span class="hit-shape"></span><span class="hit-target"></span></div>
+<p id="hit-reference-readout">Ready</p>
+</section>
+<section class="sample">
+<h3>Your Try</h3>
+<div class="hit-stage" id="hit-try" data-pose="ready" aria-hidden="true"><span class="hit-shape"></span><span class="hit-target"></span></div>
+<p id="hit-try-readout">Ready</p>
+</section>
+</div>
+</section>
+<section class="lesson-section">
+<h2>Try it in your project</h2>
+<ol class="project-flow" start="2">
+<li><strong>Rough.</strong> Place the main pose on the cue. Compare a short wind-up or settle with your first version.</li>
+<li><strong>Finalize.</strong> Keep the timing that makes the hit clear. Mark the cue frame and the change you kept in your thumbnail notes.</li>
+</ol>
+</section>
+<nav class="lesson-end" aria-label="Continue learning">
+<a class="lesson-end-next" id="next-step" href="animatic.html#comparison-title"><span>Next step</span><strong>Time a cue in an animatic</strong></a>
+<a href="index.html#dma20-paths">DMA 20 course guide</a>
+</nav>
+</main>
+<footer class="site-footer">
+<div class="wrap">
+<div class="footer-layout">
+<div>
+<p class="footer-motto"><span class="footer-nib" aria-hidden="true">✒️</span>Art is your right.</p>
+<p class="footer-credit-text">Built for the Community at <a href="https://lbcc.edu/" aria-label="LBCC, Long Beach City College">LBCC</a> by Professor T.</p>
+</div>
+<div>
+<p class="footer-label" id="footer-resources">Resources</p>
+<nav class="footer-links" aria-labelledby="footer-resources">
+<a href="https://lbcc.edu/digitalmedia">LBCC Digital Media Arts</a>
+<a href="https://lbcc.edu/disabled-student-services">Disabled Student Services</a>
+<a href="https://lbcc.edu/sthd">Student Tech Help Desk</a>
+<a href="accessibility.html">Rough Pass Accessibility</a>
+</nav>
+</div>
+<div>
+<p class="footer-label">Something broken?</p>
+<a class="footer-contact-link" href="mailto:dgarcia@lbcc.edu">Email Professor T</a>
+</div>
+</div>
+<div class="footer-meta">
+<p>Rough Pass · <time data-footer-year datetime="2026">2026</time></p>
+</div>
+</div>
+</footer>
+</body>
+</html>

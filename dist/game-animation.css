@@ -1,0 +1,6 @@
+.game-pair { margin-top: .75rem; }
+.game-pair canvas { display: block; width: 100%; height: auto; margin-block: .5rem; border: 1px solid var(--line); border-radius: .35rem; }
+[aria-labelledby="game-practice"] > .control-panel > .transport { margin-bottom: .75rem; }
+#game-plan-control { margin-top: .5rem; }
+#game-plan { max-width: 100%; min-height: 2.85rem; padding: .35rem .5rem; color: var(--ink); background: white; border: 1px solid var(--line); border-radius: .4rem; font: inherit; }
+#game-history details { border-bottom: 1px solid var(--soft-line); }

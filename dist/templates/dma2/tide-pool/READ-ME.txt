@@ -1,0 +1,39 @@
+ROUGH PASS · DMA 2
+Tide Pool Signal
+
+Keep the files together. On a lab computer, open index.html in a browser
+and edit it in a text editor. The desktop starter needs no server or libraries.
+On iPad, play from the Rough Pass lesson. For edits, use a browser editor
+that can preview a folder with separate HTML, CSS, JavaScript, and images.
+
+1. Change a label in index.html. Save, reload, and test.
+2. Put your own exported image in assets. Change the img src and its alt text
+   in index.html. Keep your editable source alongside your project.
+3. Try a different solution in scene.js. Change both solution and clueText.
+4. Change one size or spacing rule in screen.css and test it at two distances.
+
+Before showing your change, complete four tries.
+- Choose a marker before revealing the clue.
+- Reveal the clue and choose a wrong marker.
+- Solve the puzzle and try a second tap.
+- Reset and confirm that a new player can start.
+
+REPAIR LAB
+Open repair.html. The scene has one wrong image filename on purpose.
+Open the assets folder. Compare the real name with the src in repair.html.
+Fix that line, then reload the page and play through the same rules.
+Keep the original index.html as a working reference.
+
+HANDOFF TO A DIFFERENT APP OR ENGINE
+Carry your image, editable art, motion frames at a known frame rate, original
+sound and state-map.txt together. Map each native button or player input to
+the same states and responses. Try one working rule before changing the scene.
+See the Play, revise, and reset lab in Rough Pass for official tool links.
+
+R&D
+Write one question. Use one reference to suggest a change. Keep two versions.
+Record what a visitor did, then write what you will keep and why.
+
+Credits
+Tide pool illustration from the Rough Pass DMA 1 practice zine.
+Add creator and source information for any artwork and sound you bring in.

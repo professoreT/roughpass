@@ -1,0 +1,27 @@
+TIDE POOL SIGNAL · STATE MAP
+
+Goal
+Find the marker that matches the clue.
+
+Ready
+Reveal clue makes the clue visible and moves to Clue.
+Any marker gives feedback to reveal the clue first.
+
+Clue
+The matching marker moves to Solved and shows the success message.
+Any other marker gives feedback and leaves the player in Clue.
+
+Solved
+The signal is visible. Another choice leaves the scene in Solved.
+
+Any state
+Reset returns to Ready and hides the clue.
+
+Handoff
+Scene image · assets/tide-pool.png
+Editable text and button labels · index.html
+States and rules · scene.js
+Layout and cue appearance · screen.css
+
+For a new project, decide what the audience sees for each state.
+Record the pixel size of exported art and the frame rate of any sequence.

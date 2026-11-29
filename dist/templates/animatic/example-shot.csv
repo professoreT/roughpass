@@ -1,0 +1,4 @@
+Sequence,Scene,Shot,Panel,Start frame,End frame,Hold frames,Image,Action,Camera,Dialogue,Ambience,Music,SFX,SFX frame,Production notes
+1,1,1,1,1,36,36,panels/01-notice.png,Character spots the cup on screen right.,"Medium-wide, locked.",None,Kitchen room tone,None,,,Establish the cup before the hand moves.
+1,1,1,2,37,84,48,panels/02-reach.png,Right hand reaches toward the cup.,"Medium-wide, locked.",None,Kitchen room tone,None,,,Keep a visible gap before contact.
+1,1,1,3,85,120,36,panels/03-arrive.png,Fingertips touch the cup. Hold on contact.,"Medium-wide, locked.",None,Kitchen room tone,None,ceramic-tap.wav,85,Keep the cup and hand on separate layers.

@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en" class="has-lesson-route">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Light the Shot · Rough Pass</title>
+<link rel="icon" type="image/png" href="assets/rough-pass-icon.png">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="timing.css">
+<link rel="stylesheet" href="dma30.css">
+<script src="dma30-lab.js" defer></script>
+<script src="dma30-robot.js" defer></script>
+<script src="dma30-lighting.js" defer></script>
+<script src="disclosure-links.js" defer></script>
+<link rel="stylesheet" href="live-models.css">
+<script type="importmap">{"imports":{"three":"./assets/three/build/three.module.min.js"}}</script>
+<script src="live-model-controls.js" defer></script>
+<script src="glossary-data.js" defer></script>
+<script src="glossary-preview.js" defer></script>
+<link rel="stylesheet" href="viewport-input.css">
+<script src="site-footer.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<header class="site-header"><div class="wrap bar">
+<a class="brand" href="./"><span class="brand-mark" aria-hidden="true"></span>Rough Pass</a>
+<nav aria-label="Lesson navigation"><a href="index.html#search">Search Rough Pass</a><a href="dma30-shaders.html">Simple shader nodes</a></nav>
+<span class="draft">Draft · For Review</span>
+</div></header>
+<main id="main" class="wrap lesson" tabindex="-1">
+<p class="eyebrow">DMA 30 · Lighting</p>
+<h1>Light the shot</h1>
+<p class="lede">Move one light and see whether the robot’s tool arm stands out.</p>
+<nav class="lesson-route" aria-label="Course and next step">
+<a href="dma30-course.html#lighting">DMA 30 course guide</a><a href="#next-step">Next step</a>
+</nav>
+<p class="analog-note"><strong>Analog.</strong> Thumbnail the shot twice. Mark the light direction with an arrow and shade where you expect the arm to fall into shadow. <a href="studio-start.html#warmup-light">Try the two-light-direction warm-up</a>.</p>
+<div class="tier-controls" role="group" aria-label="Lesson tier" hidden>
+<button type="button" data-tier="understand" aria-controls="understand" aria-pressed="true">Understand</button>
+<button type="button" data-tier="explore" aria-controls="explore" aria-pressed="false">Explore</button>
+<button type="button" data-tier="technical" aria-controls="technical" aria-pressed="false">Technical</button>
+</div>
+<section id="understand" class="tier-copy">
+<h2>Use contrast to guide the eye</h2>
+<p>A <strong><a class="glossary-term" href="studio-reference.html?q=Key%20light">key light</a></strong> is the main light in a shot. When two shapes meet, a difference in brightness helps viewers tell them apart. Compare the presets below and see what the eye goes to first.</p>
+</section>
+<section id="explore" class="tier-copy">
+<h2>Move the light around the subject</h2>
+<ol class="project-flow">
+<li>Switch between <strong>Arm in shadow</strong> and <strong>Light the arm</strong>. Compare the outer face of the tool with the side of the body.</li>
+<li>Move the light in smaller steps. Find the first angle where you can read the arm clearly. The camera, material, and light power stay fixed.</li>
+</ol>
+</section>
+<section id="technical" class="tier-copy">
+<h2>Repeat the test in Blender</h2>
+<ol class="project-flow">
+<li>Use <strong>View → Cameras → Active Camera</strong> in the 3D Viewport to check your framing.</li>
+<li>Use <strong>Add → Light → Area</strong>. Place the light above and to one side of the object and aim it toward the subject.</li>
+<li>Check the shot in <strong>Rendered</strong> <a class="glossary-term" href="studio-reference.html?q=Viewport%20shading">viewport shading</a>. Move the light around the subject at roughly the same height and distance, keeping its power and size fixed. Compare the same frame.</li>
+</ol>
+<p id="render-check"><strong>Render looks different from Material Preview?</strong> Material Preview can use its own studio environment. Turn on <strong>Scene Lights</strong> and <strong>Scene World</strong> in the shading popover, or switch to <strong>Rendered</strong> and check the active camera and frame.</p>
+<p id="dark-render"><strong>Render too dark?</strong> Start in <strong>Rendered</strong> view at the same camera and frame. Check that your key light is enabled for rendering and aimed at the subject. If it’s aimed correctly, raise the light’s power for one test and compare the same shot.</p>
+<p class="tool-reference"><a href="tool-visuals.html#lighting-controls">Find this tool · Light properties</a></p>
+</section>
+
+<details class="lesson-history" id="history">
+<summary>History · Loïe Fuller and electric stage light</summary>
+<p>In late nineteenth-century Paris, dancer Loïe Fuller used shifting colored electric light on flowing fabric as part of her performance. The light helped the audience read the moving fabric as a shape. In the robot study, change the light angle while leaving the model fixed, then look at where the arm separates from the body. <a href="https://www.moma.org/collection/works/80952">MoMA · Loïe Fuller’s stage lighting</a></p>
+<p><a href="#lighting-lab">Compare the two light angles</a></p>
+</details>
+
+<section class="lesson-section" id="lighting-lab" aria-labelledby="lab-title">
+<h2 id="lab-title">Compare two light angles</h2>
+<div class="control-panel dma30-lab" data-model-source hidden>
+<div>
+<div data-model-fallback>
+<canvas id="lighting-view" class="dma30-viewport" width="560" height="280" aria-hidden="true"></canvas>
+<p class="preview-caption">Illustrated preview with a fixed camera and teal material</p>
+</div>
+<div class="live-model" id="live-lighting" data-live-model="lighting">
+<button type="button" class="secondary" data-model-open aria-controls="live-lighting-stage" aria-expanded="false" hidden>Open live 3D</button>
+<p data-model-status role="status"></p>
+<div id="live-lighting-stage" data-model-stage hidden>
+<p id="live-lighting-input-help" class="viewport-help">Use the light presets or the angle slider to move the light while the camera stays fixed. Both controls work by touch or keyboard.</p>
+<div data-model-viewport aria-hidden="true" aria-describedby="live-lighting-input-help"></div>
+</div>
+</div>
+</div>
+<div class="lab-controls">
+<div class="transport" role="group" aria-label="Light presets">
+<button type="button" class="secondary" data-model-sync data-light-angle="-65" aria-pressed="true">Arm in shadow</button>
+<button type="button" class="secondary" data-model-sync data-light-angle="60" aria-pressed="false">Light the arm</button>
+</div>
+<label for="light-angle">Light angle <span id="light-angle-value" class="lab-value" aria-hidden="true">65° left</span></label>
+<input data-model-sync id="light-angle" type="range" min="-70" max="70" value="-65" aria-valuetext="65 degrees left">
+<p id="lighting-status" class="lab-status" role="status"></p>
+</div>
+</div>
+<details class="lesson-history" id="lighting-text">
+<summary>Read the two light placements</summary>
+<p>In Arm in shadow, the light favors the body and the arm blends into its darker edge. In Light the arm, the arm brightens and separates from the body. The robot and camera stay fixed in both versions.</p>
+</details>
+</section>
+<p><strong>Rough.</strong> Try two light placements on the same frame. <strong>Finalize.</strong> Keep the one that draws attention to the part doing the action.</p>
+<p><a href="dma30-blockout.html">Review the robot’s silhouette</a> or <a href="dma30-shaders.html">test how the material responds to light</a>.</p>
+<nav class="lesson-end" aria-label="Continue learning">
+<a class="lesson-end-next" id="next-step" href="dma30-arm.html"><span>Next step</span><strong>Animate the tool arm</strong></a>
+<a href="dma30-course.html#lighting">DMA 30 course guide</a>
+</nav>
+</main>
+<footer class="site-footer">
+<div class="wrap">
+<div class="footer-layout">
+<div>
+<p class="footer-motto"><span class="footer-nib" aria-hidden="true">✒️</span>Art is your right.</p>
+<p class="footer-credit-text">Built for the Community at <a href="https://lbcc.edu/" aria-label="LBCC, Long Beach City College">LBCC</a> by Professor T.</p>
+</div>
+<div>
+<p class="footer-label" id="footer-resources">Resources</p>
+<nav class="footer-links" aria-labelledby="footer-resources">
+<a href="https://lbcc.edu/digitalmedia">LBCC Digital Media Arts</a>
+<a href="https://lbcc.edu/disabled-student-services">Disabled Student Services</a>
+<a href="https://lbcc.edu/sthd">Student Tech Help Desk</a>
+<a href="accessibility.html">Rough Pass Accessibility</a>
+</nav>
+</div>
+<div>
+<p class="footer-label">Something broken?</p>
+<a class="footer-contact-link" href="mailto:dgarcia@lbcc.edu">Email Professor T</a>
+</div>
+</div>
+<div class="footer-meta">
+<p>Rough Pass · <time data-footer-year datetime="2026">2026</time></p>
+</div>
+</div>
+</footer>
+</body>
+</html>

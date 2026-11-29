@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en" class="has-lesson-route">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Storyboard Cinematography · Rough Pass</title>
+<link rel="icon" type="image/png" href="assets/rough-pass-icon.png">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="timing.css">
+<link rel="stylesheet" href="cinematography.css">
+<script src="cinematography.js" defer></script>
+<script src="disclosure-links.js" defer></script>
+<script src="glossary-data.js" defer></script>
+<script src="glossary-preview.js" defer></script>
+<script src="site-footer.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<header class="site-header"><div class="wrap bar">
+<a class="brand" href="./"><span class="brand-mark" aria-hidden="true"></span>Rough Pass</a>
+<nav aria-label="Lesson navigation"><a href="index.html#search">Search Rough Pass</a><a href="staging.html">Storyboard to Layout</a><a href="#guides">App guides</a></nav>
+<span class="draft">Draft · For Review</span>
+</div></header>
+<main class="wrap lesson" id="main" tabindex="-1">
+<p class="eyebrow">DMA 20 · Storyboards and layout</p>
+<h1>Show the viewer where to look</h1>
+<p class="lede">A glance, a cut, and a cup. How few marks do you need to tell that story?</p>
+<nav class="lesson-route" aria-label="Course and next step">
+<a href="index.html#dma20-paths">DMA 20 course guide</a><a href="#next-step">Next step</a>
+</nav>
+<p class="analog-note" id="analog-note"><strong>Analog.</strong> Thumbnail two shots on paper. Use arrows to mark where the subject looks or moves in each frame. <a href="./#dma20-thumbnails">Optional thumbnail templates</a></p>
+
+<div class="tier-controls" role="group" aria-label="Lesson tier">
+<button type="button" data-tier="understand" aria-pressed="true" aria-controls="understand">Understand</button>
+<button type="button" data-tier="explore" aria-pressed="false" aria-controls="explore">Explore</button>
+<button type="button" data-tier="technical" aria-pressed="false" aria-controls="technical">Technical</button>
+</div>
+<section id="understand" class="tier-copy">
+<h2>Draw what the viewer needs</h2>
+<p>Sketch the head, the direction of the eyes, and the object the character sees. Use a strong silhouette and a few clear marks before adding detail. In <strong>Your Try</strong>, switch on the busy background. Does it help you read the glance?</p>
+<label class="check"><input type="checkbox" id="busy"> Add busy background to Your Try</label>
+<p>Read the shots in order. The wide shows where we are, the medium shows the glance, the insert reveals the object, and the reaction tells us what it means to the character.</p>
+  <p>Compare <a class="glossary-term" href="studio-reference.html?q=Shot%20size">shot size</a> and <a class="glossary-term" href="studio-reference.html?q=Continuity">continuity</a> when you cut between views.</p>
+</section>
+<section id="explore" class="tier-copy" hidden>
+<h2>Change the cut and read it again</h2>
+<p>Start on <strong>Medium</strong>. Change what the character looks at, then select <strong>Next shot</strong>. Does the insert show the object you expected? After that, try the <a class="glossary-term" href="studio-reference.html?q=Action%20line">camera line</a> or <a class="glossary-term" href="studio-reference.html?q=Framing">framing</a> guides.</p>
+</section>
+<section id="technical" class="tier-copy" hidden>
+<h2>Take the framing into your own board</h2>
+<p>Start your class document at <strong>1920 × 1080 pixels, 16:9</strong>. The pixel dimensions set the canvas resolution. The <a class="glossary-term" href="studio-reference.html?q=Aspect%20ratio">aspect ratio</a> controls the shape of the frame. A 1280 × 720 canvas has the same shape with fewer pixels. Changing to 4:3 changes what fits, so check the composition again.</p>
+<p><strong>Action safe</strong> keeps essential gestures and props away from the edges. <strong><a class="glossary-term" href="studio-reference.html?q=Action%20safe%20and%20title%20safe">Title safe</a></strong> gives text a more generous margin. This lab uses 5% action and 10% title margins on each edge as a class guide. Follow the delivery requirements for your project.</p>
+<p>Label each shot with its framing, <a class="glossary-term" href="studio-reference.html?q=Eyeline">eyeline</a>, screen direction, and any camera move. If you need to cross the line of action, try an on-axis shot or show the camera traveling across the line so the viewer can follow the change.</p>
+<button type="button" id="copy-board">Copy shot notes</button>
+<p id="copy-result" role="status"></p>
+<label for="board-notes" id="board-notes-label" hidden>Shot notes</label>
+<textarea id="board-notes" readonly hidden></textarea>
+<p class="tool-reference"><a href="tool-visuals.html#story-panels">Find this tool · Story and Draw</a></p>
+</section>
+
+<details class="lesson-history" id="history">
+<summary>History · Ozu and the eyeline</summary>
+<p>Japanese director Yasujirō Ozu used low camera positions and often cut between speakers without matching their eyelines in the usual Hollywood manner. The placement and framing of the actors helped organize the scene. In the cup exercise, compare a matching and a mismatching glance, then ask what information a wide shot or a repeated prop could give the viewer. <a href="https://www.bfi.org.uk/sight-and-sound/features/ozu-yasujiro-tofu-maker">BFI · Ozu’s framing and eyelines</a></p>
+<p><a href="#sequence">Compare the cup shots</a></p>
+</details>
+
+<section class="lesson-section" aria-labelledby="sequence">
+<h2 id="sequence">Read the cup sequence</h2>
+<div class="shot-picker" role="group" aria-label="Storyboard shots">
+<button type="button" data-shot="wide" class="secondary" aria-pressed="true">Wide</button>
+<button type="button" data-shot="medium" class="secondary" aria-pressed="false">Medium</button>
+<button type="button" data-shot="insert" class="secondary" aria-pressed="false">Insert</button>
+<button type="button" data-shot="reaction" class="secondary" aria-pressed="false">Reaction</button>
+</div>
+<div class="comparison board-comparison">
+<div class="sample"><h3>Reference</h3><canvas id="reference-board" width="960" height="540" aria-hidden="true"></canvas><p id="reference-note"></p></div>
+<div class="sample"><h3>Your Try</h3><canvas id="practice-board" width="960" height="540" aria-hidden="true"></canvas><p id="practice-note"></p></div>
+</div>
+<div class="transport shot-stepper">
+<button type="button" id="previous-shot" class="secondary">Previous shot</button>
+<button type="button" id="next-shot">Next shot</button>
+</div>
+
+<div id="explore-controls" hidden>
+<div class="control-panel">
+<h3 id="stage-cut">Stage the cut</h3>
+<div class="lab-controls">
+<div><label for="look">The character looks at</label><select id="look"><option value="cup">Cup</option><option value="clock">Clock</option></select></div>
+<div><label for="cut">The insert reveals</label><select id="cut"><option value="cup">Cup</option><option value="clock">Clock</option></select></div>
+<div><label for="camera-side">Camera after the wide shot</label><select id="camera-side"><option value="same">Same side of the line</option><option value="opposite">Across the line</option></select></div>
+</div>
+<figure class="axis-map">
+<canvas id="axis" width="960" height="240" aria-hidden="true"></canvas>
+<figcaption id="axis-note"></figcaption>
+</figure>
+<p id="cut-result" role="status"></p>
+</div>
+<div class="control-panel">
+<h3 id="frame-guides">Check the frame edges</h3>
+<div class="guide-controls">
+<label class="check"><input type="checkbox" id="thirds"> Thirds grid</label>
+<label class="check"><input type="checkbox" id="action-safe"> Action safe</label>
+<label class="check"><input type="checkbox" id="title-safe"> Title safe</label>
+</div>
+<div class="lab-controls">
+<div><label for="placement">Subject placement</label><select id="placement"><option value="balanced">Staged with looking room</option><option value="center">Centered</option><option value="edge">Near the frame edge</option></select></div>
+<label class="check"><input type="checkbox" id="edge-title"> Place title near the edge</label>
+</div>
+<p>The action-safe outline has long dashes. The title-safe outline has short dashes. The thirds grid divides the frame into nine parts.</p>
+<p>Use thirds as a guide. Compare a centered framing with a composition that leaves space in the direction the character looks.</p>
+<p id="safe-result" role="status"></p>
+<button type="button" id="reset-cinematography" class="secondary">Reset Your Try</button>
+</div>
+</div>
+</section>
+
+<section id="guides" class="lesson-section">
+<h2>App quick guides</h2>
+<p>Draw your panels on paper or set up a 16:9 canvas in the app you already use.</p>
+<details><summary>2Dope</summary><p>In Story, sketch four panels and label each shot. Mark the glance on the medium panel and put the object insert next. Add temporary frame guides on a separate layer if your workspace supports it. Check the cut when you move to Timing.</p></details>
+<details><summary>Procreate and Procreate Dreams</summary><p>In Procreate, create a 1920 × 1080 canvas and put any guides on their own layer. Sketch the panels loosely. Hide the guides when exporting, then bring the panels into a widescreen Dreams project to check the sequence as an animatic.</p></details>
+<details><summary>Blender Grease Pencil</summary><p>Set the output to 1920 × 1080 and frame your drawings through the camera. Keep the character and cup on a simple layout, then position the next camera on the same side of their line to test a matching cut. Enable the camera composition guides when you want to check thirds or safe areas.</p></details>
+<details><summary>Optional downloads</summary><ul>
+<li><a href="templates/storyboard-guides-1920x1080.png" download>1920 × 1080 transparent framing guide (PNG)</a></li>
+<li><a href="animatic.html#starter">Storyboard and animatic starter files</a></li>
+</ul><p>Place the PNG on its own layer and hide it before exporting. You can also draw your own guide on paper or in the app.</p></details>
+<p><a href="storyboarding.html">Review Storyboarding Fundamentals</a></p>
+</section>
+<section class="lesson-section" aria-labelledby="project-test-title">
+<h2 id="project-test-title">Try it in your project</h2>
+<ol class="project-flow" start="2">
+<li><strong>Rough.</strong> Show two versions of a cut. Ask a viewer where the subject seems to look or move after each cut.</li>
+<li><strong>Finalize.</strong> Keep the cut that gives the viewer the orientation you intend. Mark the look or travel direction on the board.</li>
+</ol>
+<p><a href="#analog-note">Back to the thumbnail note</a></p>
+</section>
+<nav class="lesson-end" aria-label="Continue learning">
+<a class="lesson-end-next" id="next-step" href="animatic.html"><span>Next step</span><strong>Try the cut in an animatic</strong></a>
+<a href="index.html#dma20-paths">DMA 20 course guide</a>
+</nav>
+</main>
+<footer class="site-footer">
+<div class="wrap">
+<div class="footer-layout">
+<div>
+<p class="footer-motto"><span class="footer-nib" aria-hidden="true">✒️</span>Art is your right.</p>
+<p class="footer-credit-text">Built for the Community at <a href="https://lbcc.edu/" aria-label="LBCC, Long Beach City College">LBCC</a> by Professor T.</p>
+</div>
+<div>
+<p class="footer-label" id="footer-resources">Resources</p>
+<nav class="footer-links" aria-labelledby="footer-resources">
+<a href="https://lbcc.edu/digitalmedia">LBCC Digital Media Arts</a>
+<a href="https://lbcc.edu/disabled-student-services">Disabled Student Services</a>
+<a href="https://lbcc.edu/sthd">Student Tech Help Desk</a>
+<a href="accessibility.html">Rough Pass Accessibility</a>
+</nav>
+</div>
+<div>
+<p class="footer-label">Something broken?</p>
+<a class="footer-contact-link" href="mailto:dgarcia@lbcc.edu">Email Professor T</a>
+</div>
+</div>
+<div class="footer-meta">
+<p>Rough Pass · <time data-footer-year datetime="2026">2026</time></p>
+<p>Use Canvas for current assignments and submissions.</p>
+</div>
+</div>
+</footer>
+</body>
+</html>

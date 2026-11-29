@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en" class="has-lesson-route">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Storyboard to Animatic · Rough Pass</title>
+<link rel="icon" type="image/png" href="assets/rough-pass-icon.png">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="timing.css">
+<link rel="stylesheet" href="animatic.css">
+<script src="animatic.js" defer></script>
+<script src="disclosure-links.js" defer></script>
+<script src="glossary-data.js" defer></script>
+<script src="glossary-preview.js" defer></script>
+<script src="site-footer.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<header class="site-header"><div class="wrap bar">
+<a class="brand" href="./"><span class="brand-mark" aria-hidden="true"></span>Rough Pass</a>
+<nav aria-label="Lesson navigation"><a href="index.html#search">Search Rough Pass</a><a href="#rough-shot-handoff">Rough-shot handoff</a><a href="#starter">Optional templates</a><a href="#vowel-map">Vowel shape map</a></nav>
+<span class="draft">Draft · For Review</span>
+</div></header>
+<main class="wrap lesson" id="main" tabindex="-1">
+<p class="eyebrow">DMA 20 · Short-film production</p>
+<h1>Storyboard to Animatic</h1>
+<p class="lede">Test whether the panel <a class="glossary-term" href="studio-reference.html?q=Timing">timing</a> and sound tell the same story.</p>
+<nav class="lesson-route" aria-label="Course and next step">
+<a href="index.html#dma20-paths">DMA 20 course guide</a><a href="#next-step">Next step</a>
+</nav>
+<p class="analog-note" id="analog-note"><strong>Analog.</strong> Mark a <a class="glossary-term" href="studio-reference.html?q=Beat">beat</a> on your paper thumbnails. Put a tick under the panel where the audience should see or hear the change. <a href="studio-start.html#warmup-beats">Sketch three to five sound beats first</a>. <a href="./#dma20-thumbnails">Optional thumbnail templates</a></p>
+<div class="tier-controls" role="group" aria-label="Lesson tier">
+<button type="button" data-panel="understand" aria-controls="understand" aria-pressed="true">Understand</button>
+<button type="button" data-panel="explore" aria-controls="explore" aria-pressed="false">Explore</button>
+<button type="button" data-panel="technical" aria-controls="technical" aria-pressed="false">Technical</button>
+</div>
+<section id="understand" class="tier-copy">
+<h2>When should you hear the cup?</h2>
+<p>In an <a class="glossary-term" href="studio-reference.html?q=Animatic">animatic</a>, you put <a class="glossary-term" href="studio-reference.html?q=Storyboard">storyboard</a> panels on a timeline and add rough sound. Try the same action with a tap at contact and a tap that comes early. What could a viewer think happened if the tap plays before the hand touches the cup?</p>
+</section>
+<section id="explore" class="tier-copy" hidden>
+<h2>Give the reach the time it needs</h2>
+<p>Change how long the first two panels hold. The shot stays five seconds, so the last panel takes up the remaining frames. Watch when contact moves, then move the tap so it happens on that frame.</p>
+</section>
+<section id="technical" class="tier-copy" hidden>
+<h2>Take your timing into production</h2>
+<p>Copy your frame ranges and cue frame. Use the starter panels and tap to rebuild the shot in your animation app, then replace the example with your own boards.</p>
+<button type="button" id="copy-timing">Copy timing chart</button>
+<a id="download-timing" class="lesson-link" download="your-animatic-timing.csv">Download your timing chart</a>
+<p id="copy-status" role="status"></p>
+<label for="timing-text" id="timing-label" hidden>Timing chart text</label>
+<textarea id="timing-text" readonly hidden></textarea>
+<p class="tool-reference"><a href="#2dope-story">Set up the shot in 2Dope</a> · <a href="#explore">Return to timing practice</a> · <a href="tool-visuals.html#story-panels">Find this tool · Story and Draw</a></p>
+</section>
+
+<details class="lesson-history" id="history">
+<summary>History · Planning the image around sound</summary>
+<p>For the Canadian short <cite>Begone Dull Care</cite> (1949), the Oscar Peterson Trio recorded the music first. Evelyn Lambart and Norman McLaren painted and scratched marks directly onto film to follow the rhythm. A recorded sound can give you a frame to build the action around. <a href="https://www.nfb.ca/film/begone_dull_care/">National Film Board of Canada · Begone Dull Care</a> · <a href="https://www3.nfb.ca/sg/100122.pdf">McLaren’s technical notes (PDF)</a></p>
+<p><a href="#comparison-title">Compare the tap and the action</a></p>
+</details>
+
+<section class="lesson-section" aria-labelledby="comparison-title">
+<h2 id="comparison-title">Compare the animatics</h2>
+<div class="control-panel">
+<label for="animatic-frame">Compare frame <span class="visual-value" aria-hidden="true"><span id="animatic-frame-label">1</span> of 120 · 24 fps</span></label>
+<input id="animatic-frame" type="range" min="1" max="120" value="1">
+<div class="transport">
+<button type="button" class="secondary" id="previous-frame">Previous frame</button>
+<button type="button" class="secondary" id="next-frame">Next frame</button>
+<button type="button" id="play-animatic">Play both</button>
+</div>
+<div class="sound-control">
+<label for="listen">Sound during playback</label>
+<select id="listen"><option value="mute">Muted</option><option value="reference">Reference tap</option><option value="practice">Your Try tap</option></select>
+<p id="audio-status" role="status"></p>
+</div>
+<fieldset class="bounce-controls" id="animatic-edits" hidden>
+<legend>Adjust Your Try</legend>
+<div><label for="notice-hold">Notice hold (frames)</label><input id="notice-hold" type="number" min="12" max="60" value="36" step="1"></div>
+<div><label for="reach-hold">Reach hold (frames)</label><input id="reach-hold" type="number" min="12" max="48" value="48" step="1"></div>
+<div><label for="tap-at">Tap frame</label><input id="tap-at" type="number" min="1" max="120" value="73" step="1"></div>
+<div class="transport"><button type="button" class="secondary" id="sync-tap">Put tap on contact</button><button type="button" class="secondary" id="reset-animatic">Reset Your Try</button></div>
+</fieldset>
+</div>
+<div class="comparison animatic-comparison">
+  <section class="sample"><h3>Reference</h3><img id="reference-image" src="templates/animatic/panels/01-notice.png" width="1200" height="675" alt="The character looks toward the cup."><p id="reference-state">Notice · frames 1–36</p><p id="reference-cue">Tap on frame 85 · At contact</p></section>
+  <section class="sample"><h3>Your Try</h3><img id="practice-image" src="templates/animatic/panels/01-notice.png" width="1200" height="675" alt="The character looks toward the cup."><p id="practice-state">Notice · frames 1–36</p><p id="practice-cue">Tap on frame 73 · 12 frames early</p></section>
+</div>
+</section>
+
+<section class="lesson-section" aria-labelledby="project-test-title">
+<h2 id="project-test-title">Try it in your project</h2>
+<ol class="project-flow" start="2">
+<li><strong>Rough.</strong> Compare two timings for a visual or <a class="glossary-term" href="studio-reference.html?q=Sound%20cue">sound cue</a>. Play both versions and see which makes the change clearer.</li>
+<li><strong>Finalize.</strong> Mark the chosen cue frame in the animatic and note what happens there.</li>
+</ol>
+<p><a href="#analog-note">Back to the thumbnail note</a></p>
+<details class="rough-handoff">
+<summary id="rough-shot-handoff">From animatic to rough shot</summary>
+<ol>
+<li><strong>Make.</strong> Pick one shot from your team’s animatic. Block its start, change, and result with simple shapes at the planned frames.</li>
+<li><strong>Share.</strong> Send a playable clip at the team’s frame size and rate, along with the shot ID, duration, and frame of the key change. Use the same shot ID in the working filename.</li>
+<li><strong>Check.</strong> Have a teammate open the clip, place it in the cut, and check that the duration and key change match the animatic. Ask what they noticed at speed, then test one revision.</li>
+</ol>
+<p><strong>Sample <a class="glossary-term" href="studio-reference.html?q=Handoff">handoff</a> note.</strong> SH02 v02 · 1920 × 1080 · 24 fps · 3 seconds · switch clicks on frame 49.</p>
+<h3>Lamp rough shot</h3>
+<p>The <a href="templates/thumbnail-notes/lamp-thumbnail-example.png">lamp thumbnails</a> call for eight extra frames on the final hold so the viewer has time to see the change.</p>
+<video controls playsinline preload="none" width="1920" height="1080" poster="assets/lamp-rough-poster.png" aria-label="Lamp rough shot, three seconds">
+<source src="assets/SH02_Lamp_Rough_v02.mp4" type="video/mp4">
+<track kind="captions" src="assets/lamp-rough-captions.vtt" srclang="en" label="English" default>
+<a href="assets/SH02_Lamp_Rough_v02.mp4">Open the lamp rough shot (MP4)</a>
+</video>
+<details id="lamp-transcript">
+<summary>Read the lamp shot transcript</summary>
+<ol>
+<li><strong>Frames 1–24.</strong> The lamp is off.</li>
+<li><strong>Frames 25–48.</strong> A hand reaches toward the switch.</li>
+<li><strong>Frame 49 at 2 seconds.</strong> The switch clicks and the light comes on.</li>
+<li><strong>Frames 50–72.</strong> The lit lamp holds through the end of the shot.</li>
+</ol>
+<p>The shot plays at 24 frames per second. The switch click is the sound cue.</p>
+</details>
+<p><a href="assets/SH02_Lamp_Rough_v02.mp4" download>Download the sample rough shot (1080p MP4)</a></p>
+</details>
+</section>
+
+<details class="lesson-section">
+<summary>Mark a vocal or music cue</summary>
+<p>Listen to a short line or a few seconds of music. Mark a few moments you can hear clearly, such as a consonant, pause, or beat. Thumbnail what changes at each one. Keep the audio fixed while you test a wind-up or settle around one cue.</p>
+<p><a href="anticipation.html#hit-practice">Compare motion around a fixed cue</a></p>
+</details>
+
+<details class="lesson-section" id="starter">
+<summary>Optional storyboard and animatic templates</summary>
+<p>Sketch on paper or import the blank board into your preferred drawing app. The worked example includes three PNG panels, a timing chart, and a short WAV for the cup tap.</p>
+<a class="download" href="templates/devkit-storyboard-animatic-starter.zip" download="rough-pass-storyboard-animatic-starter.zip">Download the starter pack (ZIP)</a>
+<ul>
+<li><a href="templates/animatic/storyboard-worksheet.pdf">Print the storyboard worksheet (PDF)</a></li>
+<li><a href="templates/animatic/storyboard-worksheet.txt" download>Use the storyboard worksheet as plain text</a></li>
+<li><a href="templates/animatic/blank-board.png" download>Import the blank board (PNG)</a></li>
+<li><a href="templates/animatic/blank-shot.csv" download>Fill in the blank shot chart (CSV)</a></li>
+</ul>
+<details id="2dope-story"><summary>Build it in 2Dope</summary>
+<p>Open <strong class="step-label"><img class="step-icon" src="assets/tool-visuals/2dope-board.svg" width="26" height="26" loading="lazy" decoding="async" alt=""><span>Story</span></strong> and set up Notice, Reach, and Arrive with the panel art as a reference. If image import is available, bring in the individual PNGs. Use <strong class="step-label"><img class="step-icon" src="assets/tool-visuals/2dope-time.svg" width="26" height="26" loading="lazy" decoding="async" alt=""><span>Timing</span></strong> to check the holds against the chart.</p>
+<p class="tool-reference"><a href="#copy-timing">Open your timing chart</a> · <a href="#explore">Return to timing practice</a></p>
+<p><a href="https://2dope.xyz/" target="_blank" rel="noopener">Open 2Dope in a new tab</a> · <a href="app-manuals.html#2dope">Find the 2Dope manual</a></p>
+</details>
+<details><summary>Use the starter in another app</summary>
+<p>Extract the ZIP. Import the individual PNGs as images or reference layers where supported. Set your timeline to 24 fps and place the drawings at frames 1, 37, and 85. If your app starts at frame 0, use 0, 36, and 84. Place the WAV at contact in apps that support audio. The CSV gives you the timing and production notes to reference as you work.</p>
+</details>
+</details>
+<details class="lesson-section vowel-reference" id="vowel-map">
+<summary>Vowel shape map · Optional lip-sync reference</summary>
+<p>Act the thought first. Say the line naturally, listen for the stressed vowel, and use a few clear mouth shapes to carry the phrase. A <strong><a class="glossary-term" href="studio-reference.html?q=Viseme">viseme</a></strong> is a shape that can represent several sounds that look similar on screen.</p>
+<img src="assets/devkit-vowel-shape-map.png" width="840" height="1200" loading="lazy" alt="Four vowel shape families and a closed-lip consonant example. A text version follows.">
+<p><a href="assets/devkit-vowel-shape-map.png" download="rough-pass-vowel-shape-map.png">Save the vowel shape map (PNG)</a></p>
+<details>
+<summary>Read the map as text</summary>
+<dl>
+<dt><strong>Open · map, ah</strong></dt><dd>Drop the jaw for a clear, open shape.</dd>
+<dt><strong>Spread · see, keep</strong></dt><dd>Draw the corners wider for a narrower opening.</dd>
+<dt><strong>Rounded · food, moon</strong></dt><dd>Bring the lips forward into a round opening.</dd>
+<dt><strong>Relaxed · first vowel in about</strong></dt><dd>Use a small opening for a soft, unstressed sound.</dd>
+</dl>
+<p><strong>Try “My map!”</strong> Start with a glance or shift in weight. Let <em>my</em> move from open to narrower. Give the vowel in <em>map</em> the stress. Close the lips for the M sounds and final P.</p>
+<p><strong>Consonant cue</strong> M, B, and P share a visible closed-lip shape. Match your shapes to the speaker, accent, and character.</p>
+</details>
+<p>Reading: Richard Williams, <cite>The Animator’s Survival Kit</cite>, pp. 304–308 and 314, on mouth shapes, phrasing, and attitude.</p>
+</details>
+
+<nav class="lesson-end" aria-label="Continue learning">
+<a class="lesson-end-next" id="next-step" href="rough-shot.html"><span>Next step</span><strong>Check a rough shot before cleanup</strong></a>
+<a href="index.html#dma20-paths">DMA 20 course guide</a>
+</nav>
+</main>
+<footer class="site-footer">
+<div class="wrap">
+<div class="footer-layout">
+<div>
+<p class="footer-motto"><span class="footer-nib" aria-hidden="true">✒️</span>Art is your right.</p>
+<p class="footer-credit-text">Built for the Community at <a href="https://lbcc.edu/" aria-label="LBCC, Long Beach City College">LBCC</a> by Professor T.</p>
+</div>
+<div>
+<p class="footer-label" id="footer-resources">Resources</p>
+<nav class="footer-links" aria-labelledby="footer-resources">
+<a href="https://lbcc.edu/digitalmedia">LBCC Digital Media Arts</a>
+<a href="https://lbcc.edu/disabled-student-services">Disabled Student Services</a>
+<a href="https://lbcc.edu/sthd">Student Tech Help Desk</a>
+<a href="accessibility.html">Rough Pass Accessibility</a>
+</nav>
+</div>
+<div>
+<p class="footer-label">Something broken?</p>
+<a class="footer-contact-link" href="mailto:dgarcia@lbcc.edu">Email Professor T</a>
+</div>
+</div>
+<div class="footer-meta">
+<p>Rough Pass · <time data-footer-year datetime="2026">2026</time></p>
+<p>Use Canvas for current assignments and submissions.</p>
+</div>
+</div>
+</footer>
+</body>
+</html>

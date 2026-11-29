@@ -1,0 +1,15 @@
+.animatic-comparison { margin-top: .8rem; }
+.animatic-comparison img { display: block; width: 100%; height: auto; border-radius: .3rem; margin-block: .55rem; }
+.sound-control { margin-top: .75rem; }
+.sound-control select { font: inherit; min-height: 2.85rem; padding: .4rem; color: var(--ink); background: white; border: 1px solid var(--line); border-radius: .4rem; }
+#audio-status:empty, #copy-status:empty { margin: 0; }
+#animatic-edits > .transport { align-self: end; }
+.download { display: inline-block; padding: .55rem .75rem; background: var(--teal); color: white; border-radius: .4rem; font-weight: 700; }
+.download:focus-visible { outline-offset: 4px; }
+.rough-handoff { border-block: 1px solid var(--soft-line); }
+.rough-handoff video { display: block; width: min(100%, 38rem); height: auto; border: 1px solid var(--soft-line); border-radius: .4rem; margin-block: .65rem; }
+.rough-handoff ol { margin-block: 0 .85rem; padding-inline-start: 1.5rem; }
+.rough-handoff li + li { margin-block-start: .45rem; }
+.rough-handoff h3 { margin-block: 1.2rem .55rem; }
+.vowel-reference > img { display: block; width: min(100%, 32rem); height: auto; border: 1px solid var(--soft-line); border-radius: .4rem; }
+.vowel-reference dd { margin: 0 0 .55rem; }

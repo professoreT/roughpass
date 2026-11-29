@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en" class="has-lesson-route">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How Still Images Become Motion · Rough Pass</title>
+<link rel="icon" type="image/png" href="assets/rough-pass-icon.png">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="timing.css">
+<link rel="stylesheet" href="foundations.css">
+<script src="foundations.js" defer></script>
+<script src="frame-rates.js" defer></script>
+<script src="disclosure-links.js" defer></script>
+<script src="glossary-data.js" defer></script>
+<script src="glossary-preview.js" defer></script>
+<script src="site-footer.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<header class="site-header"><div class="wrap bar">
+<a class="brand" href="./"><span class="brand-mark" aria-hidden="true"></span>Rough Pass</a>
+<nav aria-label="Lesson navigation"><a href="index.html#search">Search Rough Pass</a><a href="#guides">App guides</a></nav>
+<span class="draft">Draft · For Review</span>
+</div></header>
+<main id="main" class="wrap lesson" tabindex="-1">
+<p class="eyebrow">DMA 20 · Animation Foundations</p>
+<h1>How Still Images Become Motion</h1>
+<p class="lede">Read a timeline, plan the drawings, and decide where to spend drawing time.</p>
+<nav class="lesson-route" aria-label="Course and next step">
+<a href="index.html#dma20-paths">DMA 20 course guide</a><a href="#next-step">Next step</a>
+</nav>
+<p><a href="./#dma20-paths">See the three phases of making a short film</a></p>
+<p class="analog-note" id="analog-note"><strong>Analog.</strong> Thumbnail a short action on paper in three boxes. Number the boxes with frame numbers and circle the drawing you’d hold. <a href="./#dma20-thumbnails">Optional thumbnail templates</a></p>
+<div class="tier-controls" role="group" aria-label="Lesson tier">
+<button type="button" data-panel="understand" aria-controls="understand" aria-pressed="true">Understand</button>
+<button type="button" data-panel="explore" aria-controls="explore" aria-pressed="false">Explore</button>
+<button type="button" data-panel="technical" aria-controls="technical" aria-pressed="false">Technical</button>
+</div>
+
+<section id="understand" class="tier-copy">
+<h2>From still images to perceived motion</h2>
+<p>Start on paper. Draw two numbered boxes with a dot on the left in the first and on the right in the second. What do you expect to see when the images take turns?</p>
+<p>The eyes receive separate images. At suitable intervals and distances, the visual system can perceive the changes as one object moving. This is <strong><a class="glossary-term" href="studio-reference.html?q=Apparent%20motion">apparent motion</a></strong>. Try two speeds. What you see can depend on the separation, timing, and display.</p>
+<div class="control-panel">
+<div id="perception-stage" aria-hidden="true"><span></span></div>
+<p id="image-label">Still A · left</p>
+<p id="still-announcement" class="visually-hidden" role="status"></p>
+<div class="transport">
+<button type="button" id="still" class="secondary">Next still</button>
+<button type="button" id="slow" class="secondary">Play slowly</button>
+<button type="button" id="fast" class="secondary">Play faster</button>
+<button type="button" id="perception-stop" class="secondary">Stop</button>
+</div>
+<p>Playback runs once per click. Play faster switches the two stills rapidly. Use <strong>Next still</strong> to step through at your own pace.</p>
+</div>
+<details class="lesson-history" id="stills-text">
+<summary>Read the two stills</summary>
+<ol>
+<li>Still A shows a dot toward the left edge.</li>
+<li>Still B shows the same dot toward the right edge. There are no drawings in between.</li>
+</ol>
+<p>When the images alternate slowly, you have time to notice each position. When they alternate faster, you may perceive a single dot moving between the two positions.</p>
+</details>
+</section>
+
+<details class="lesson-history" id="history">
+<summary>History · Animation across countries</summary>
+<ul>
+<li><strong>Japan · Utsushi-e.</strong> Performers used hand-held lanterns to move projected images. Notice how a pause or an entrance can direct attention. <a href="https://jpsearch.go.jp/item/tokyomuseumcolection-topmuseumjbD60100021">Japan Search · Utsushi-e collection record</a></li>
+<li><strong>Argentina · <cite>El Apóstol</cite> (1917).</strong> Quirino Cristiani used cutouts in this early animated feature. The film is lost. Try the principle by moving a paper silhouette against a fixed background. <a href="https://www.argentina.gob.ar/noticias/dia-nacional-de-la-animacion-argentina">Argentina’s National Animation Day and Cristiani</a></li>
+<li><strong>China · <cite>Little Tadpoles Look for Mama</cite> (1960).</strong> The Shanghai Animation Film Studio brought ink-wash painting into animation. Follow the tadpoles’ changes in spacing. <a href="layout-design.html#history">Explore the film’s use of shape and open space</a></li>
+<li><strong>Japan · <cite>Astro Boy</cite> (1963).</strong> Watch a scene for held poses, moving mouths, reused actions, and camera moves across artwork. Ask what each change adds. <a href="https://tezukaosamu.net/en/anime/30.html">Tezuka Productions · Astro Boy</a></li>
+</ul>
+</details>
+
+<section id="explore" class="tier-copy" hidden>
+<h2>Spend drawings where the action needs them</h2>
+<p>Start with one change: set the windup to ones, then play both versions. Compare how the motion and drawing count change. Both versions still use 24 frames.</p>
+<div class="control-panel">
+<label for="timeline">Compare frame <span class="visual-value" aria-hidden="true"><span id="frame-count">1</span> of 24</span></label>
+<input id="timeline" type="range" min="1" max="24" value="1">
+<div class="transport"><button type="button" id="previous" class="secondary">Previous frame</button><button type="button" id="next" class="secondary">Next frame</button><button type="button" id="play-toss">Play both</button></div>
+<fieldset class="bounce-controls">
+<legend>Your Try exposures</legend>
+<div><label for="windup">Windup · 1–6</label><select id="windup" class="exposure"><option value="1">Ones</option><option value="2">Twos</option><option value="3" selected>Threes</option></select></div>
+<div><label for="release">Release · 7–12</label><select id="release" class="exposure"><option value="1" selected>Ones</option><option value="2">Twos</option><option value="3">Threes</option></select></div>
+<div><label for="settle">Settle · 13–24</label><select id="settle" class="exposure"><option value="1">Ones</option><option value="2" selected>Twos</option><option value="3">Threes</option></select></div>
+</fieldset>
+<button type="button" id="reset-exposure" class="secondary">Reset Your Try</button>
+<p id="drawing-count" role="status">Reference: 24 drawings · Your Try: 14 drawings · 1 second each at 24 fps.</p>
+<p id="toss-announcement" class="visually-hidden" role="status"></p>
+</div>
+<div class="comparison">
+<section class="sample"><h3>Reference</h3><p>Ones throughout</p><div class="toss-stage" aria-hidden="true" id="reference-toss"><span></span></div><p id="reference-drawing"></p></section>
+<section class="sample"><h3>Your Try</h3><p>Choose exposure by beat</p><div class="toss-stage" aria-hidden="true" id="practice-toss"><span></span></div><p id="practice-drawing"></p></section>
+</div>
+<p>Try holding a readable pose, animating just the eyes or hand on a separate layer, reusing a cycle, or moving the camera across a background. Each extra drawing can add roughing, cleanup, color, and review. The drawing count estimates workload. It does not measure how long each drawing takes.</p>
+</section>
+
+<section id="technical" class="tier-copy" hidden>
+<h2>From the X-sheet to the timeline</h2>
+<p>On a traditional <a class="glossary-term" href="studio-reference.html?q=Exposure%20sheet">exposure sheet</a> (or <strong>X-sheet</strong>), each row was a frame. Columns tracked the drawings on each cel layer, plus dialogue, action, and camera notes. Richard Williams shows the format in <cite>The Animator’s Survival Kit</cite> (pp. 70–73).</p>
+<p>On the X-sheet below, frames <strong>1–3</strong> can share one drawing. On a timeline, that same exposure is a three-frame bar. At 24 fps it lasts 0.125 seconds. If your timeline starts at frame 0, the drawing covers frames 0–2 instead.</p>
+<details>
+<summary>See the same holds on a timeline</summary>
+<p>Each bar is one drawing. Its width shows how many frames it holds. The outlined bar is the drawing at the frame you selected in Explore.</p>
+<div class="exposure-graphic" aria-hidden="true">
+<div class="exposure-scale"><span>Frame 1</span><span>Frame 24</span></div>
+<div id="exposure-timeline"></div>
+</div>
+<p id="exposure-current"></p>
+</details>
+<p id="chart-summary"></p>
+<button type="button" id="copy-exposure">Copy exposure chart</button>
+<p id="exposure-status" role="status"></p>
+<label for="exposure-text" id="exposure-label" hidden>Exposure chart text</label><textarea id="exposure-text" readonly hidden></textarea>
+<table><caption>Your Try · Simplified X-sheet</caption><thead><tr><th scope="col">Frames</th><th scope="col">Drawing</th><th scope="col">Hold (frames)</th><th scope="col">Beat</th></tr></thead><tbody id="exposure-rows"></tbody></table>
+<p>This chart groups consecutive frames that show the same drawing. For the jobs of keys and breakdowns, see <a href="breakdowns.html">Same Keys, Different Breakdown</a>.</p>
+<p class="tool-reference"><a href="tool-visuals.html#timelines">Find this tool · Timing and the Dope Sheet</a></p>
+</section>
+<section class="lesson-section" id="theory">
+<h2>Frame rate, exposure, and spacing</h2>
+<p><a class="glossary-term" href="studio-reference.html?q=Frame%20rate">Frame rate</a> sets the playback clock. <a class="glossary-term" href="studio-reference.html?q=Exposure%20or%20drawing%20hold">Exposure</a> sets how long each drawing stays on screen. Each row below covers the same six frames.</p>
+<figure class="hold-sampler">
+<figcaption>One block per drawing</figcaption>
+<div><span><a class="glossary-term" href="studio-reference.html?q=Ones%2C%20twos%2C%20and%20threes">Ones</a> · 6 drawings</span><span class="hold-sample hold-ones" aria-hidden="true"></span></div>
+<div><span>Twos · 3 drawings</span><span class="hold-sample hold-twos" aria-hidden="true"></span></div>
+<div><span>Threes · 2 drawings</span><span class="hold-sample hold-threes" aria-hidden="true"></span></div>
+</figure>
+<p>At 24 fps, those steady patterns use 24, 12, or 8 drawings per second. <a class="glossary-term" href="studio-reference.html?q=Spacing">Spacing</a> is the distance between drawn positions.</p>
+<details id="rate-comparison">
+<summary>Compare playback frame rates</summary>
+<p>Start at 12 fps and play both. Then switch what stays fixed. Does the motion change in duration, in how often the drawing changes, or both?</p>
+<div class="control-panel">
+<div class="bounce-controls rate-controls">
+<div><label for="try-rate">Your Try frame rate</label><select id="try-rate"><option value="12" selected>12 fps</option><option value="24">24 fps</option><option value="25">25 fps</option><option value="30">30 fps</option><option value="50">50 fps</option><option value="60">60 fps</option></select></div>
+<div><label for="rate-lock">Keep fixed</label><select id="rate-lock"><option value="duration">Duration (1 second)</option><option value="drawings">Drawing count (24)</option></select></div>
+</div>
+<div class="comparison rate-comparison">
+<section class="sample"><h3>Reference · 24 fps</h3><div class="toss-stage" id="rate-reference" aria-hidden="true"><span></span></div><p id="rate-reference-stats"></p></section>
+<section class="sample"><h3>Your Try · <span id="rate-value">12</span> fps</h3><div class="toss-stage" id="rate-practice" aria-hidden="true"><span></span></div><p id="rate-practice-stats"></p></section>
+</div>
+<label for="rate-time">Elapsed time <span class="visual-value" aria-hidden="true"><span id="rate-time-label">0.00 seconds</span></span></label>
+<input id="rate-time" type="range" min="0" max="1000" step="10" value="0">
+<div class="transport"><button type="button" id="rate-play">Play both rates</button><button type="button" id="rate-reset" class="secondary">Reset comparison</button></div>
+<p id="rate-result" role="status"></p>
+</div>
+<p id="rate-context"></p>
+<p>Choose your delivery rate first. Then decide whether to draw on ones, twos, or threes to get the rhythm you want. A 24 fps film can use 12 drawings per second by holding each drawing for two frames.</p>
+</details>
+<details>
+<summary>Why frame rates vary</summary>
+<p>Silent films ran at a range of speeds. In the late 1920s, synchronized sound made a steady projection speed important, and 24 fps became a common film standard. Many television workflows in 50 Hz regions use 25 or 50 fps. 29.97 and 59.94 fps descend from color broadcast standards used in places including North America and Japan. <a href="https://www.bfi.org.uk/features/how-do-you-solve-problem-potemkin">BFI · Silent-film and sound-film speeds</a> · <a href="https://tech.ebu.ch/news/2023/03/can-we-compare-frame-rates-fairly">European Broadcasting Union · Comparing production frame rates</a></p>
+<p>Broadcast history, the screen or delivery spec, and flicker from local lighting when filming reference can all affect the choice. For class, start at 24 fps and check the assignment before export. For web publishing, match the intended output. <a href="https://support.google.com/youtube/answer/1722171?hl=en">YouTube’s frame-rate guidance</a></p>
+</details>
+<details>
+<summary>How drawings make the math visible</summary>
+<p>Étienne-Jules Marey’s motion studies recorded successive positions at regular intervals. Try plotting an idealized fall at equal time steps. Draw positions at 0, 1, 4, 9, and 16 units from the start. Subtract neighboring values to see the gaps grow. <a href="https://www.cinematheque.fr/henri/film/113597-films-chrono-photographiques-etienne-jules-marey-1889-1904/">Cinémathèque française · Marey’s motion studies</a> · <a href="timing.html#history">Galileo’s model in the bounce lesson</a></p>
+</details>
+</section>
+<section class="lesson-section" id="guides">
+<h2>App quick guides</h2>
+<p><a href="app-manuals.html">App manuals for further research</a></p>
+<details><summary>2Dope · Check a hold in Timing</summary><p>Open a short sequence in Draw, then compare it with the chart in Timing. For a hold on threes, look for the drawing to change on the fourth frame of playback. Check the hold length if the app numbers its first frame differently. <a href="https://2dope.xyz/">Open 2Dope</a></p></details>
+<details><summary>Procreate and Procreate Dreams</summary><p>Sketch <a class="glossary-term" href="studio-reference.html?q=Key%20pose%20and%20keyframe">key poses</a> or prepare artwork in Procreate. In Dreams, set a 24 fps project, lay out the key drawings on a track, and step through their holds.</p></details>
+<details><summary>Blender Grease Pencil</summary><p>Set a 24 fps scene and a 1–24 playback range. Place Grease Pencil drawings at the start of each exposure and check how long each drawing holds in the Dope Sheet. Later, try the same action against a simple 3D background.</p></details>
+<p><a href="blender-help.html#drawing-in-space">See what happens to a flat drawing when you orbit a 3D scene</a></p>
+<p>Further reading: <cite>Timing for Animation</cite> by Harold Whitaker and John Halas, and <cite>Character Animation Crash Course!</cite> by Eric Goldberg.</p>
+<p><a href="game-animation.html">Try these timing choices in a game action</a></p>
+</section>
+<section class="lesson-section" aria-labelledby="project-test-title">
+<h2 id="project-test-title">Try it in your project</h2>
+<ol class="project-flow" start="2">
+<li><strong>Rough.</strong> Keep the frame rate fixed and compare a short and a long hold on one drawing.</li>
+<li><strong>Finalize.</strong> Mark the drawing ID and the chosen number of frames on your exposure chart or timeline.</li>
+</ol>
+<p><a href="#analog-note">Back to the thumbnail note</a></p>
+</section>
+<nav class="lesson-end" aria-label="Continue learning">
+<a class="lesson-end-next" id="next-step" href="timing.html#bounce"><span>Next step</span><strong>Test timing with the bouncing ball</strong></a>
+<a href="dma20-easing.html">Compare easing and drawing holds in 2D</a>
+<a href="index.html#dma20-paths">DMA 20 course guide</a>
+</nav>
+</main>
+<footer class="site-footer">
+<div class="wrap">
+<div class="footer-layout">
+<div>
+<p class="footer-motto"><span class="footer-nib" aria-hidden="true">✒️</span>Art is your right.</p>
+<p class="footer-credit-text">Built for the Community at <a href="https://lbcc.edu/" aria-label="LBCC, Long Beach City College">LBCC</a> by Professor T.</p>
+</div>
+<div>
+<p class="footer-label" id="footer-resources">Resources</p>
+<nav class="footer-links" aria-labelledby="footer-resources">
+<a href="https://lbcc.edu/digitalmedia">LBCC Digital Media Arts</a>
+<a href="https://lbcc.edu/disabled-student-services">Disabled Student Services</a>
+<a href="https://lbcc.edu/sthd">Student Tech Help Desk</a>
+<a href="accessibility.html">Rough Pass Accessibility</a>
+</nav>
+</div>
+<div>
+<p class="footer-label">Something broken?</p>
+<a class="footer-contact-link" href="mailto:dgarcia@lbcc.edu">Email Professor T</a>
+</div>
+</div>
+<div class="footer-meta">
+<p>Rough Pass · <time data-footer-year datetime="2026">2026</time></p>
+<p>Use Canvas for current assignments and submissions.</p>
+</div>
+</div>
+</footer>
+</body>
+</html>

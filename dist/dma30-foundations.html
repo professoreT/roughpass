@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3D Foundations · Rough Pass</title>
+<meta name="description" content="A short history of 3D, interactive mesh and polygon examples, and a guide to coordinate systems in Blender and other apps.">
+<link rel="icon" type="image/png" href="assets/rough-pass-icon.png">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="timing.css">
+<link rel="stylesheet" href="dma30-foundations.css">
+<script src="dma30-lab.js" defer></script>
+<script src="dma30-foundations.js" defer></script>
+<script src="disclosure-links.js" defer></script>
+<script src="glossary-data.js" defer></script>
+<script src="glossary-preview.js" defer></script>
+<link rel="stylesheet" href="live-models.css">
+<script type="importmap">{"imports":{"three":"./assets/three/build/three.module.min.js"}}</script>
+<script src="live-model-controls.js" defer></script>
+<link rel="stylesheet" href="viewport-input.css">
+<script src="site-footer.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<header class="site-header"><div class="wrap bar">
+<a class="brand" href="./"><span class="brand-mark" aria-hidden="true"></span>Rough Pass</a>
+<nav aria-label="Site navigation"><a href="dma30-course.html#setup">DMA 30 course guide</a><a href="index.html#search">Search Rough Pass</a></nav>
+<span class="draft">Draft · For Review</span>
+</div></header>
+<main id="main" class="wrap lesson" tabindex="-1">
+<p class="eyebrow">DMA 30 · Start here</p>
+<h1>3D Foundations</h1>
+<p class="lede">Read a mesh, choose how to divide a surface, and move with purpose in 3D space.</p>
+<nav class="section-nav" aria-label="On this page">
+<a href="#mesh">Mesh</a><a href="#polygons">Polygons</a><a href="#coordinates">XYZ</a><a href="#technical">Blender steps</a><a href="#history">History</a>
+</nav>
+<div class="tier-controls" role="group" aria-label="Lesson tier" hidden>
+<button type="button" data-tier="understand" aria-controls="understand" aria-pressed="true">Understand</button>
+<button type="button" data-tier="explore" aria-controls="explore" aria-pressed="false">Explore</button>
+<button type="button" data-tier="technical" aria-controls="technical" aria-pressed="false">Technical</button>
+</div>
+
+<section class="tier-copy" id="understand" aria-labelledby="understand-title">
+<h2 id="understand-title">Read a mesh by sight</h2>
+<p>A <a class="glossary-term" href="studio-reference.html?q=Mesh">mesh</a> describes the shape. Follow the labels on this cuff.</p>
+<div data-model-source>
+<figure class="foundation-anatomy">
+<img src="assets/dma30/mesh-anatomy.png" width="990" height="368" data-model-fallback alt="Cuff mesh. Callout 1 points to a corner, 2 traces the line between two corners, and 3 points inside a four-sided patch.">
+<figcaption><span>1 <a class="glossary-term" href="studio-reference.html?q=Vertex">Vertex</a></span><span>2 <a class="glossary-term" href="studio-reference.html?q=Edge">Edge</a></span><span>3 <a class="glossary-term" href="studio-reference.html?q=Face">Face</a></span></figcaption>
+</figure>
+<div class="live-model" id="live-cuff" data-live-model="cuff">
+<button type="button" class="secondary" data-model-open aria-controls="live-cuff-stage" aria-expanded="false" hidden>Open live 3D</button>
+<p data-model-status role="status"></p>
+<div id="live-cuff-stage" data-model-stage hidden>
+<p id="live-cuff-input-help" class="viewport-help">Click or tap the model to enter, then drag to orbit. Press Escape or tap Exit 3D controls to leave. The turn and mesh-edge controls also work by touch or keyboard.</p>
+<div data-model-viewport aria-hidden="true" aria-describedby="live-cuff-input-help"></div>
+<div class="transport" role="group" aria-label="3D camera">
+<button type="button" class="secondary" data-model-orbit="left">Turn left</button>
+<button type="button" class="secondary" data-model-orbit="right">Turn right</button>
+<button type="button" class="secondary" data-model-orbit="above">View from above</button>
+<button type="button" class="secondary" data-model-orbit="reset">Reset view</button>
+</div>
+<label class="lab-choice"><input type="checkbox" data-model-edges checked> Show mesh edges</label>
+</div>
+</div>
+</div>
+<p><a href="#mesh">Try highlighting a vertex, edge, or face</a></p>
+
+<h3>Count the corners</h3>
+<dl class="foundation-shapes">
+<div><dt><span class="foundation-shape shape-tri" aria-hidden="true"></span><a class="glossary-term" href="studio-reference.html?q=Triangle">Tri</a></dt><dd>3 corners</dd></div>
+<div><dt><span class="foundation-shape shape-quad" aria-hidden="true"></span><a class="glossary-term" href="studio-reference.html?q=Quad">Quad</a></dt><dd>4 corners</dd></div>
+<div><dt><span class="foundation-shape shape-ngon" aria-hidden="true"></span><a class="glossary-term" href="studio-reference.html?q=N-gon">N-gon</a></dt><dd>5+ corners</dd></div>
+</dl>
+<p><a href="#polygons">See how all three layouts turn into triangles</a></p>
+<p class="analog-note"><strong>Analog.</strong> Sketch a cuff. Circle one corner, trace an edge, and shade one face.</p>
+
+<details class="lesson-history" id="mesh-vocabulary">
+<summary>Mesh anatomy and edge flow</summary>
+<p>A 3D scene holds objects, lights, and cameras. A cube or cylinder is a starting mesh called a <strong><a class="glossary-term" href="studio-reference.html?q=Primitive">primitive</a></strong>. Curves describe paths. Volumes store values such as density throughout a region of space.</p>
+<dl class="foundation-terms">
+<div><dt>Vertex</dt><dd>A point with an XYZ position. The plural is <em>vertices</em>.</dd></div>
+<div><dt>Edge</dt><dd>A connection between two vertices. An edge can exist without a face.</dd></div>
+<div><dt><a class="glossary-term" href="studio-reference.html?q=Triangle%2C%20quad%2C%20and%20n-gon">Face or polygon</a></dt><dd>A patch bounded by edges. Count its corners to identify a tri, quad, or n-gon.</dd></div>
+<div><dt><a class="glossary-term" href="studio-reference.html?q=Topology">Topology and edge flow</a></dt><dd>Topology is how the pieces connect. Edge flow is how those connections run around a form or across a joint.</dd></div>
+<div><dt><a class="glossary-term" href="studio-reference.html?q=Edge%20loop%20and%20edge%20ring">Edge loop</a></dt><dd>A chain of connected edges that follows the mesh’s edge flow. It can circle a cuff or stay open where the pattern changes.</dd></div>
+<div><dt><a class="glossary-term" href="studio-reference.html?q=Edge%20loop%20and%20edge%20ring">Edge ring</a></dt><dd>A series of opposite edges across neighboring quads. The rungs of a ladder form a ring. Either side rail follows a loop.</dd></div>
+<div><dt>Pole</dt><dd>A vertex where the edge pattern changes. Four edges meet at a regular interior vertex on a quad grid. A pole with three or five can stop or redirect the edge flow.</dd></div>
+<div><dt>Normal</dt><dd>A <a class="glossary-term" href="studio-reference.html?q=Face%20normal">face normal</a> points straight out from the front of a face. On a closed solid, the normals usually point away from its interior. Reversed faces can cause shading or visibility problems.</dd></div>
+</dl>
+<p>Use loops to control where a form changes or bends. A well-placed band around an elbow gives the mesh room to deform. A support loop placed near an edge helps that edge stay sharper under subdivision. Move or add only what the silhouette, shading, or deformation needs.</p>
+</details>
+
+<details class="lesson-history" id="modeling-terms">
+<summary>More mesh and modeling terms</summary>
+<dl class="foundation-terms">
+<div><dt><a class="glossary-term" href="studio-reference.html?q=Extrude">Extrude</a></dt><dd>Extend a selection and build connected geometry. Extruding a face adds side faces between its old boundary and the new one.</dd></div>
+<div><dt><a class="glossary-term" href="studio-reference.html?q=Inset">Inset</a> and <a class="glossary-term" href="studio-reference.html?q=Bevel">bevel</a></dt><dd>Inset makes a smaller face inside a chosen face. Bevel replaces a sharp corner or edge with one or more faces.</dd></div>
+<div><dt>Subdivision</dt><dd>Adds more faces. A <a class="glossary-term" href="studio-reference.html?q=Subdivision%20surface">Subdivision Surface</a> modifier can also smooth the outline. Shade Smooth changes how light reads across faces while the silhouette keeps its shape.</dd></div>
+<div><dt>Boundary and non-manifold edges</dt><dd>A boundary edge belongs to one face. It can be intentional on an open cuff. A closed shell normally has two faces per edge. Check for unintended gaps or edges shared by three or more faces.</dd></div>
+<div><dt>UV map and seam</dt><dd>UVs give the surface a flat layout for images. A seam marks where the layout can split, like the cut that lets a paper sleeve lie flat. <a href="dma30-course.html#uv">Compare UV stretching</a></dd></div>
+<div><dt>Silhouette</dt><dd>The outer shape seen from a chosen angle. Check it from two views before adding small surface details. <a href="dma30-blockout.html#silhouette-lab">Practice reading a silhouette</a></dd></div>
+</dl>
+</details>
+
+<details class="lesson-history" id="face-types">
+<summary>When to use tris, quads, and n-gons</summary>
+<dl class="foundation-terms foundation-polygon-terms">
+<div><dt>Tri · 3 corners</dt><dd>A triangle lies on one plane. Use intentional tris for low-poly silhouettes or to control an important diagonal before export. A tri in a quad strip can change how a loop cut travels.</dd></div>
+<div><dt>Quad · 4 corners</dt><dd>Quads make edge flow easier to follow. They’re common in meshes intended for subdivision or joint deformation. Check how a bent quad gets split for rendering.</dd></div>
+<div><dt>N-gon · 5 or more corners</dt><dd>A flat, rigid cap can be quick to edit as an n-gon. Check the triangulation on a concave face, a face that bends, or a face with corners out of plane.</dd></div>
+</dl>
+<p><a class="glossary-term" href="studio-reference.html?q=Triangulation">Triangulation</a> divides faces into triangles. Three corners that aren’t in a line always define one flat plane. A four-corner face can twist, so the renderer splits it along a diagonal. A game mesh can be built in quads for easy editing and exported as triangles. Check the split where it affects shading, silhouette, or a bend.</p>
+</details>
+
+<details class="lesson-history" id="transform-reference">
+<summary>XYZ, pivots, and view types</summary>
+<p>The <strong>world origin</strong> is <strong>(0, 0, 0)</strong>. A position such as <strong>(2, −1, 1)</strong> is two units in positive X, one in negative Y, and one in positive Z. In Blender that last unit is up. The ground grid lies in the <strong>XY plane</strong> at Z = 0.</p>
+<p><strong>Move</strong> changes location, <strong>rotate</strong> turns around an axis, and <strong>scale</strong> changes size. <strong>Global</strong> axes stay aligned to the scene. <strong>Local</strong> axes turn with the object. An object’s <strong>origin</strong> travels with it and can act as its pivot. The chosen pivot setting decides the center used for a rotation or scale.</p>
+<p>An <strong><a class="glossary-term" href="studio-reference.html?q=Orthographic%20and%20perspective">orthographic view</a></strong> keeps parallel lines parallel and helps you compare dimensions from the front, side, or top. In <strong>perspective</strong>, things farther from the camera appear smaller. Orbiting the viewport changes the view while the model stays in place.</p>
+<p><a href="blender-help.html#transform-practice">Practice moving, rotating, and scaling with G, R, and S</a> · <a href="#coordinates">Move a marker with XYZ</a> · <a href="#axis-reference">Compare coordinate systems across apps</a></p>
+</details>
+</section>
+
+<section class="tier-copy" id="explore" aria-labelledby="explore-title">
+<h2 id="explore-title">Practice reading 3D</h2>
+
+<section class="lesson-section" id="mesh" aria-labelledby="mesh-title">
+<h3 id="mesh-title">Inspect a cuff mesh</h3>
+<p>Trace a loop around the cuff, then select Edge ring and see which edges cross between two loops. Dashed highlights mark edges on the far side.</p>
+<div class="control-panel foundation-lab" id="mesh-controls" hidden>
+<div class="transport" role="group" aria-label="Mesh feature">
+<button type="button" class="secondary" data-mesh="vertex" aria-pressed="true">Vertex</button>
+<button type="button" class="secondary" data-mesh="edge" aria-pressed="false">Edge</button>
+<button type="button" class="secondary" data-mesh="face" aria-pressed="false">Face</button>
+<button type="button" class="secondary" data-mesh="loop" aria-pressed="false">Edge loop</button>
+<button type="button" class="secondary" data-mesh="ring" aria-pressed="false">Edge ring</button>
+</div>
+<canvas id="mesh-diagram" width="540" height="254" aria-hidden="true"></canvas>
+<p id="mesh-readout" class="readout" role="status"></p>
+</div>
+<details class="lesson-history" id="mesh-text"><summary>Read the mesh diagram in words</summary><p>The cuff is a tube made of four bands with eight quad faces per band. The highlighted vertex is a corner of one quad. The edge joins two corners. The face fills the four-sided patch. The edge loop traces eight connected edges around one cross-section. The edge ring selects eight separate edges bridging two cross-sections.</p></details>
+</section>
+
+<section class="lesson-section" id="polygons" aria-labelledby="polygon-title">
+<h3 id="polygon-title">Divide the same surface three ways</h3>
+<p>Switch layouts and compare how many faces you can edit. Lift one corner and show the hidden diagonals. Watch which facets tilt.</p>
+<div class="control-panel foundation-lab" id="polygon-controls" hidden>
+<div class="transport" role="group" aria-label="Plate topology">
+<button type="button" class="secondary" data-poly="tris" aria-pressed="false">Tris</button>
+<button type="button" class="secondary" data-poly="quads" aria-pressed="false">Quads</button>
+<button type="button" class="secondary" data-poly="ngon" aria-pressed="true">N-gon</button>
+</div>
+<div class="foundation-options">
+<label><input id="polygon-triangulate" type="checkbox"> Show hidden diagonals</label>
+<label><input id="polygon-lift" type="checkbox"> Lift one corner</label>
+</div>
+<canvas id="polygon-diagram" width="540" height="254" aria-hidden="true"></canvas>
+<p id="polygon-readout" class="readout" role="status"></p>
+</div>
+<details class="lesson-history" id="polygon-text"><summary>Read the polygon comparison in words</summary><p>The same eight-corner plate can use six tris, three quads, or one eight-sided n-gon. All three layouts in this example render as six triangles. On a flat surface, the internal diagonals can be hard to see. Lifting a corner changes the tilt of triangles attached to it. A different split can change where a diagonal crease or shading break appears.</p></details>
+<details class="lesson-history" id="game-mesh-budget">
+<summary>Game development · How many triangles does the shot need?</summary>
+<p><strong>Count what ships.</strong> A quad becomes two triangles. A simple flat n-gon with no holes or extra points becomes two fewer triangles than it has corners. That’s why the plate above renders as six triangles in all three layouts. Quads help artists route edge loops around an elbow. Intentional tris can hold a silhouette or pin a diagonal before export.</p>
+<div class="control-panel foundation-lab" id="budget-controls" hidden>
+<p>Choose how many sides to give a closed cylinder. Compare its outline looking straight down the end, close up and at a smaller size.</p>
+<div class="transport" role="group" aria-label="Cylinder sides">
+<button type="button" class="secondary" data-budget-sides="8" aria-pressed="true">8 sides</button>
+<button type="button" class="secondary" data-budget-sides="12" aria-pressed="false">12 sides</button>
+<button type="button" class="secondary" data-budget-sides="24" aria-pressed="false">24 sides</button>
+</div>
+<figure class="budget-figure">
+<canvas id="budget-diagram" width="420" height="150" aria-hidden="true"></canvas>
+<figcaption class="budget-caption"><span>Close-up</span><span>Gameplay distance</span></figcaption>
+</figure>
+<p id="budget-readout" class="readout" role="status"></p>
+</div>
+<p id="budget-text"><strong>Read the comparison.</strong> With a quad wall and two simple caps, 8 sides produce 28 triangles, 12 sides produce 44, and 24 sides produce 92. Extra sides round the outline. The difference is easiest to see close up.</p>
+<p><strong>Spend geometry where it shows.</strong> Keep enough for a readable outline and a clean bend at a joint. Use a texture or <a class="glossary-term" href="studio-reference.html?q=Normal%20map">normal map</a> for shallow details like engraved grooves that leave the outline alone. A game can use a simpler <a class="glossary-term" href="studio-reference.html?q=Level%20of%20detail%20%28LOD%29">level of detail (LOD)</a> when an object gets small on screen.</p>
+<p><strong>Check what’s slowing the frame.</strong> Extra geometry asks the hardware to process more vertices or triangles and can increase memory use. That cost can add up across a busy scene. If shadows, materials, or layers of transparent effects are the bottleneck, reducing triangles may change little. Check the finished scene on the device you’re targeting before setting a <a class="glossary-term" href="studio-reference.html?q=Triangle%20budget">triangle budget</a>.</p>
+<p><strong>Why 256, 512, and 1024 come up.</strong> These are <a class="glossary-term" href="studio-reference.html?q=Powers%20of%20two">powers of two</a>. They’re common <em>texture dimensions</em> because they halve cleanly through the smaller versions used at a distance, called <a class="glossary-term" href="studio-reference.html?q=Mipmaps">mipmaps</a>. Import and compression rules vary by platform. Choose mesh counts by the shape and what the camera sees. A 12-sided cylinder is fine.</p>
+<p><a href="https://registry.khronos.org/glTF/specs/2.0/glTF-2.0.html#meshes">Khronos · glTF mesh primitives</a> · <a href="https://docs.godotengine.org/en/stable/tutorials/3d/mesh_lod.html">Godot · Mesh LOD</a> · <a href="https://docs.godotengine.org/en/stable/tutorials/performance/optimizing_3d_performance.html">Godot · Find rendering bottlenecks</a> · <a href="https://docs.unity3d.com/6000.0/Documentation/Manual/texture-type-default.html">Unity · Texture import settings</a></p>
+</details>
+</section>
+
+<section class="lesson-section" id="coordinates" aria-labelledby="coords-title">
+<h3 id="coords-title">Move the same marker in different apps</h3>
+<p>Try +2 on Z in Blender, then switch to Unity. Where do the same numbers put the marker? Select Move up 2 units to find the coordinates for the same upward move.</p>
+<div class="control-panel foundation-lab" id="axes-controls" hidden>
+<div class="axes-settings">
+<label for="axes-app">Coordinate system</label>
+<select id="axes-app" aria-describedby="axes-comparison-note"><option value="blender">Blender</option><option value="unity">Unity</option><option value="unreal">Unreal Engine</option><option value="godot">Godot</option></select>
+</div>
+<p class="axes-note" id="axes-comparison-note">Switching apps keeps the XYZ numbers and the diagram’s viewpoint. The axes show how each app interprets those numbers.</p>
+<div class="transport" role="group" aria-label="Try a coordinate">
+<button type="button" class="secondary" id="axes-try-z">Try +2 on Z</button>
+<button type="button" class="secondary" id="axes-move-up">Move up 2 units</button>
+<button type="button" class="secondary" id="axes-reset">Reset to origin</button>
+</div>
+<div class="axis-inputs">
+<div><label for="axes-x">X <span id="axes-x-value" aria-hidden="true">0</span></label><input id="axes-x" type="range" min="-3" max="3" step="1" value="0"></div>
+<div><label for="axes-y">Y <span id="axes-y-value" aria-hidden="true">0</span></label><input id="axes-y" type="range" min="-3" max="3" step="1" value="0"></div>
+<div><label for="axes-z">Z <span id="axes-z-value" aria-hidden="true">2</span></label><input id="axes-z" type="range" min="-3" max="3" step="1" value="2"></div>
+</div>
+<canvas id="axes-diagram" width="420" height="290" aria-hidden="true"></canvas>
+<p id="axes-readout" class="readout" role="status"></p>
+</div>
+<details class="lesson-history" id="axes-text"><summary>Read the coordinate comparison in words</summary><p>From an origin of (0, 0, 0), the point (0, 0, 2) is two units up in Blender and Unreal. In Unity it is two units along forward. In Godot it is two units opposite a default camera’s forward direction. The same two-unit rise uses (0, 0, 2) in Blender and Unreal and (0, 2, 0) in Unity and Godot.</p></details>
+<p><a href="#axis-reference">Check axes and orientation before exporting a model</a>.</p>
+<p><strong>Rough to final.</strong> Return to your thumbnail. Identify one useful edge band, one place you would check triangulation, and the axis that raises the form off the floor.</p>
+</section>
+</section>
+
+<section class="tier-copy" id="technical" aria-labelledby="technical-title">
+<h2 id="technical-title">Try it in Blender</h2>
+<h3>Move the default cube</h3>
+<ol class="project-flow">
+<li><strong>Read the axes.</strong> Open a fresh scene. Select the cube in Object Mode and choose <strong>Global</strong> from the Transform Orientation menu. Use <kbd>G</kbd> → <kbd>Z</kbd> → <kbd>2</kbd> → <kbd>Enter</kbd> to move it up two units. Open the <strong>Item</strong> sidebar with <kbd>N</kbd> and check the Location values. Use <strong>View → Viewpoint</strong> to compare Front, Right, and Top.</li>
+<li><strong>Compare world and local.</strong> Undo that move. Rotate the cube 45° around global Z with <kbd>R</kbd> → <kbd>Z</kbd> → <kbd>4</kbd> → <kbd>5</kbd> → <kbd>Enter</kbd>. Stay in Object Mode and compare the Move gizmo in Global and Local orientation. Move a little on X in each orientation, undoing the first move before you try the second.</li>
+</ol>
+<h3>Edit a practice cylinder</h3>
+<ol class="project-flow">
+<li><strong>Find the components.</strong> Add a Cylinder in Object Mode, then press <kbd>Tab</kbd> to enter Edit Mode. Choose Vertex, Edge, or Face select in the viewport header. The number-row <kbd>1</kbd>, <kbd>2</kbd>, and <kbd>3</kbd> keys also work in the default keymap.</li>
+<li><strong>Follow the edge flow.</strong> Choose <strong>Edge → Loop Cut and Slide</strong> (<kbd>Ctrl</kbd> + <kbd>R</kbd>). Hover over a vertical side edge. The preview follows the quad band around the cylinder.</li>
+<li><strong>Check the surface.</strong> Look at the cylinder’s flat cap and curved wall. On a duplicate, compare a flat cap with an explicitly triangulated copy using <strong>Face → Triangulate Faces</strong>. Try the <strong>Face Orientation</strong> overlay to inspect front and back. On a closed solid, use <strong>Mesh → Normals → Recalculate Outside</strong> if faces are flipped. Select the whole shell before recalculating.</li>
+</ol>
+<p><strong>Check the triangle count.</strong> Turn on <strong>Statistics</strong> in Viewport Overlays and read <strong>Tris</strong>. Compare simple and detailed versions from the intended camera distance. Keep your editable source and check the imported mesh in the game engine if you export. <a href="https://docs.blender.org/manual/en/latest/editors/3dview/display/overlays.html">Blender Manual · Viewport overlays</a></p>
+<p class="tool-reference"><a href="https://docs.blender.org/manual/en/5.2/modeling/meshes/structure.html">Blender Manual · Mesh structure and normals</a> · <a href="https://docs.blender.org/manual/en/5.2/modeling/meshes/selecting/loops.html">Select loops and rings</a> · <a href="https://docs.blender.org/manual/en/5.2/modeling/meshes/editing/edge/loopcut_slide.html">Loop Cut and Slide</a> · <a href="https://docs.blender.org/manual/en/5.2/modeling/modifiers/generate/triangulate.html">Triangulate modifier</a> · <a href="https://docs.blender.org/manual/en/5.2/editors/3dview/controls/orientation.html">Transform orientation</a></p>
+
+<section class="lesson-section" id="axis-reference" aria-labelledby="axis-reference-title">
+<h3 id="axis-reference-title">Coordinate systems across apps</h3>
+<p>Two apps can share an up axis and still arrange the other axes differently. That arrangement determines handedness. Check what each app means by forward. A camera’s forward direction and the front of an asset can point different ways.</p>
+<dl class="foundation-terms foundation-apps">
+<div><dt>Blender · Z up</dt><dd>Right-handed. Ground is XY. The standard Front view looks along +Y. <a href="https://docs.blender.org/manual/en/5.2/files/import_export/fbx_legacy.html">Blender Manual · Axis conversion</a></dd></div>
+<div><dt>Unreal Engine · Z up</dt><dd>Left-handed. Ground is XY, +X is forward, and +Y is right. <a href="https://dev.epicgames.com/documentation/en-us/unreal-engine/coordinate-system-and-spaces-in-unreal-engine">Epic · Coordinate systems</a></dd></div>
+<div><dt>Unity · Y up</dt><dd>Left-handed. Ground is XZ, +Z is forward, and +X is right. <a href="https://docs.unity.com/en-us/engine/6000.0/manual/working-with-gameobjects/gameobject-fundamentals/rotation-orientation/quaternion-and-euler-rotations-in-unity">Unity · Rotation and orientation</a></dd></div>
+<div><dt>Godot · Y up</dt><dd>Right-handed. Ground is XZ. A camera faces local −Z by default. Godot’s oriented asset convention uses +Z for the model’s front. <a href="https://docs.godotengine.org/en/stable/tutorials/assets_pipeline/importing_3d_scenes/model_export_considerations.html">Godot · Model export considerations</a></dd></div>
+<div><dt>Three.js and glTF · Y up</dt><dd>Three.js defaults to +Y up and a camera looking down local −Z. The glTF format uses right-handed coordinates and defines an asset’s front as +Z. Blender’s glTF exporter can convert Z up to +Y up. <a href="https://threejs.org/docs/pages/Camera.html">Three.js · Camera</a> · <a href="https://threejs.org/docs/pages/Object3D.html">Three.js · Object3D</a> · <a href="https://docs.blender.org/manual/en/5.2/addons/scene_gltf2.html">Blender Manual · glTF</a></dd></div>
+</dl>
+<p><strong>Handoff test.</strong> Export a small practice model with an obvious top and front. Import it with the intended settings and check its orientation, scale, and pivot in the target tool. Use a known length as a scale check before moving the whole scene. Keep the editable Blender file with its original topology.</p>
+</section>
+</section>
+
+<details class="lesson-history" id="history">
+<summary>A brief history of 3D · Design, science, and art</summary>
+<ul class="project-flow">
+<li><strong>Late 1950s and early 1960s · Designing curves in France.</strong> Paul de Casteljau at Citroën and Pierre Bézier at Renault independently developed mathematical methods for describing curves used in car design. Designers could shape smooth lines with a few control points, like moving curve handles in Blender. <a href="https://www-sop.inria.fr/members/Laurent.Buse/GM/CAGD-Course-2026.pdf">Inria · Computer-aided geometric design</a></li>
+<li><strong>1963 · Editing drawings directly.</strong> Ivan Sutherland’s Sketchpad let a person draw on a display with a light pen and apply constraints such as equal lengths. Those constraints kept lines related as designers moved them. <a href="https://www.cl.cam.ac.uk/techreports/UCAM-CL-TR-574.html">University of Cambridge · Sketchpad dissertation</a></li>
+<li><strong>Early 1970s · Reconstructing hidden form.</strong> Computed tomography reconstructs cross-sections from X-ray measurements taken at different angles. A series of slices describes a volume. Allan Cormack and Godfrey Hounsfield shared the 1979 Nobel Prize for developing computer-assisted tomography. Each sample in that volume represents a small region of space. <a href="https://www.nobelprize.org/prizes/medicine/1979/summary/">Nobel Prize · Computed tomography</a></li>
+<li><strong>1970s · Testing how surfaces look.</strong> At the University of Utah, Henri Gouraud and Bui Tuong Phong developed influential approaches to smooth shading. Martin Newell built a digital teapot that gave researchers a shared model for comparing renders. <a href="https://www.price.utah.edu/2023/08/27/utah-the-place-for-computer-graphics">University of Utah · Computer graphics research</a> · <a href="https://graphics.cs.utah.edu/teapot/">University of Utah · Teapot</a></li>
+<li><strong>1986 · Designing depth for an audience.</strong> The National Film Board of Canada used stereoscopic computer animation in <cite>Transitions</cite> for Expo ’86 in Vancouver. It used two slightly different views to create depth. <a href="https://www.canada.ca/en/national-film-board/corporate/archives-and-history/history.html">National Film Board of Canada · Exhibition history</a></li>
+<li><strong>1990s · Real-time play and rendered films.</strong> Japan’s Namco used real-time 3D in <cite>Ridge Racer</cite> (1993), where the view had to respond as the player steered. Pixar’s <cite>Toy Story</cite> (1995) used 3D to produce a fixed sequence of shots. Today, formats such as glTF help move models into engines and browsers. <a href="https://www.bandainamco.co.jp/en/about/history/service.html">Bandai Namco · Arcade history</a> · <a href="https://www.pixar.com/our-story">Pixar · Studio history</a> · <a href="https://registry.khronos.org/glTF/specs/2.0/glTF-2.0.html">Khronos · glTF specification</a></li>
+</ul>
+</details>
+
+<nav class="lesson-end" aria-label="Continue learning">
+<a class="lesson-end-next" id="next-step" href="dma30-blockout.html"><span>Next step</span><strong>Apply these ideas in the draw-first blockout</strong></a>
+<a href="blender-help.html#look-and-frame">Review Blender navigation</a>
+</nav>
+</main>
+<footer class="site-footer">
+<div class="wrap">
+<div class="footer-layout">
+<div>
+<p class="footer-motto"><span class="footer-nib" aria-hidden="true">✒️</span>Art is your right.</p>
+<p class="footer-credit-text">Built for the Community at <a href="https://lbcc.edu/" aria-label="LBCC, Long Beach City College">LBCC</a> by Professor T.</p>
+</div>
+<div>
+<p class="footer-label" id="footer-resources">Resources</p>
+<nav class="footer-links" aria-labelledby="footer-resources">
+<a href="https://lbcc.edu/digitalmedia">LBCC Digital Media Arts</a>
+<a href="https://lbcc.edu/disabled-student-services">Disabled Student Services</a>
+<a href="https://lbcc.edu/sthd">Student Tech Help Desk</a>
+<a href="accessibility.html">Rough Pass Accessibility</a>
+</nav>
+</div>
+<div>
+<p class="footer-label">Something broken?</p>
+<a class="footer-contact-link" href="mailto:dgarcia@lbcc.edu">Email Professor T</a>
+</div>
+</div>
+<div class="footer-meta">
+<p>Rough Pass · <time data-footer-year datetime="2026">2026</time></p>
+</div>
+</div>
+</footer>
+</body>
+</html>

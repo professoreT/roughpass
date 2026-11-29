@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en" class="has-lesson-route">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Game Animation and Economy of Motion · Rough Pass</title>
+<link rel="icon" type="image/png" href="assets/rough-pass-icon.png">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="timing.css">
+<link rel="stylesheet" href="game-animation.css">
+<script src="game-animation.js" defer></script>
+<script src="disclosure-links.js" defer></script>
+<script src="glossary-data.js" defer></script>
+<script src="glossary-preview.js" defer></script>
+<script src="site-footer.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<header class="site-header"><div class="wrap bar">
+<a class="brand" href="./"><span class="brand-mark" aria-hidden="true"></span>Rough Pass</a>
+<nav aria-label="Lesson navigation"><a href="index.html#search">Search Rough Pass</a><a href="#game-history">Game examples</a></nav>
+<span class="draft">Draft · For Review</span>
+</div></header>
+<main class="wrap lesson" id="main" tabindex="-1">
+<p class="eyebrow">DMA 20 · Optional game-animation practice</p>
+<h1>Game Animation and Economy of Motion</h1>
+<p class="lede">Which drawings help the player see that their action worked?</p>
+<nav class="lesson-route" aria-label="Course and next step">
+<a href="index.html#dma20-paths">DMA 20 course guide</a><a href="#next-step">Next step</a>
+</nav>
+<p class="analog-note" id="analog-note"><strong>Analog.</strong> Thumbnail three beats on paper: input, contact, and ready again. Put a star by the cue the player needs to notice. <a href="./#dma20-thumbnails">Optional thumbnail templates</a></p>
+
+<div class="tier-controls" role="group" aria-label="Lesson tier">
+<button type="button" data-tier="understand" aria-pressed="true" aria-controls="understand">Understand</button>
+<button type="button" data-tier="explore" aria-pressed="false" aria-controls="explore">Explore</button>
+<button type="button" data-tier="technical" aria-pressed="false" aria-controls="technical">Technical</button>
+</div>
+<section class="tier-copy" id="understand">
+<h2>Spend drawings on the action that matters</h2>
+<p>In a game, the animation can tell the player their input registered, show when an action takes effect, and signal when they can act again. Try the switch below. Watch the windup, the press, and the recovery.</p>
+<p><a class="glossary-term" href="studio-reference.html?q=Economy%20of%20motion">Economy of motion</a> means choosing where a new drawing helps. Hold a clear pose, repeat a cycle, or animate just the moving part. Extra drawings can make contact clearer. Each one can add drawing, cleanup, and testing time.</p>
+</section>
+<section class="tier-copy" id="explore" hidden>
+<h2>Try a smaller drawing budget</h2>
+<p>Trigger both versions. Switch to <strong>Sparse throughout</strong> and replay. Which plan makes the press easiest to read? Go to contact and compare what’s visible when the switch turns on.</p>
+</section>
+<section class="tier-copy" id="technical" hidden>
+<h2>Keep the switch timing consistent</h2>
+<p>This example uses <strong>60 game ticks per second</strong>. A tick is one step of the game’s update clock. At tick 12, the switch turns on. A drawing can hold for several ticks. Your drawing plan changes what the player sees between events while the game keeps those events on the same ticks.</p>
+<p>Display refresh is another clock. A 60 Hz screen can refresh repeatedly while one pose holds. Use the same idea as an X-sheet: decide which drawing is visible and for how long.</p>
+<table><caption>Drawing budget for one action</caption><thead><tr><th scope="col">Phase</th><th scope="col">Ticks</th><th scope="col">Reference</th><th scope="col">Your Try</th></tr></thead><tbody>
+<tr><th scope="row">Windup</th><td>0–11</td><td>12</td><td id="budget-windup">4</td></tr>
+<tr><th scope="row">Press</th><td>12–23</td><td>12</td><td id="budget-press">12</td></tr>
+<tr><th scope="row">Recovery</th><td>24–59</td><td>36</td><td id="budget-recovery">6</td></tr>
+<tr><th scope="row">Total</th><td>60</td><td>60 drawings</td><td id="budget-total">22 drawings</td></tr>
+</tbody></table>
+<details><summary>Carry it into a sprite workflow</summary><p>Draw the <a class="glossary-term" href="studio-reference.html?q=Key%20pose%20and%20keyframe">key poses</a> and label the input, contact, and recovery. On your exposure chart, give each pose a duration. If you use Godot, <code>AnimatedSprite2D</code> uses <code>SpriteFrames</code> to store drawings and frame durations. Test the animation with the actual game input and event timing. <a href="https://docs.godotengine.org/en/stable/classes/class_spriteframes.html">Godot SpriteFrames documentation</a></p></details>
+<p class="tool-reference"><a href="tool-visuals.html#timelines">Find this tool · Timing and Flipbook</a></p>
+</section>
+
+<section class="lesson-section" aria-labelledby="game-practice">
+<h2 id="game-practice">Press the switch</h2>
+<div class="control-panel">
+<div class="transport">
+<button type="button" id="trigger-game">Trigger action</button>
+<button type="button" class="secondary" id="game-contact">Go to contact</button>
+<button type="button" class="secondary" id="game-reset">Reset Your Try</button>
+</div>
+<label for="game-tick">Compare tick <span class="visual-value" aria-hidden="true"><span id="game-tick-label">0</span> of 60</span></label>
+<input id="game-tick" type="range" min="0" max="60" step="1" value="0">
+<div id="game-plan-control" hidden>
+<label for="game-plan">Drawing plan</label>
+<select id="game-plan"><option value="press" selected>Spend drawings on the press</option><option value="sparse">Sparse throughout</option></select>
+</div>
+<p id="game-feedback">Both actions take one second. The switch turns on at tick 12.</p>
+</div>
+<div class="comparison game-pair">
+<section class="sample"><h3>Reference</h3><p>One new drawing per tick</p><canvas id="reference-game" width="640" height="360" aria-hidden="true"></canvas><p id="reference-game-caption"></p></section>
+<section class="sample"><h3>Your Try</h3><p id="game-plan-label">Spend drawings on the press</p><canvas id="practice-game" width="640" height="360" aria-hidden="true"></canvas><p id="practice-game-caption"></p></section>
+</div>
+</section>
+
+<section id="game-history" class="lesson-section">
+<h2>Three historical approaches</h2>
+<details><summary>Pac-Man (Japan, 1980) · Repeat a readable action</summary>
+<p>Toru Iwatani designed the game around eating. Watch how the repeated opening and closing of the mouth communicates that action in a small arcade <a class="glossary-term" href="studio-reference.html?q=Sprite%20and%20sprite%20sheet">sprite</a>. Ask which changes you need to see to recognize the action. <a href="https://www.gamedeveloper.com/audio/postmortem-i-pac-man-i-iwatani-s-rhapsody-in-yellow">Iwatani’s postmortem</a> · <a href="https://pacman.com/en/history/">Bandai Namco’s history</a></p>
+</details>
+<details><summary>Prince of Persia (United States, 1989) · Study a real movement</summary>
+<p>Jordan Mechner used video of his brother as the basis for the game’s rotoscoped motion. Watch the takeoff and landing in the reference footage. Which poses would you preserve if you had to simplify the action? <a href="https://www.jordanmechner.com/en/library/">Mechner’s original reference footage</a></p>
+</details>
+<details><summary>Another World (France, 1991) · Use bold forms and rhythm</summary>
+<p>Éric Chahi built a system for animating polygon shapes and used staging and rhythm to create tension. Watch how a clear silhouette and a well-timed shift can communicate an event with simple forms. <a href="https://www.gdcvault.com/play/1014630/classic-game-postmortem-out-of">Chahi’s GDC postmortem</a></p>
+</details>
+<details><summary>Try the theory with other game actions</summary>
+<ul>
+<li><strong>Holds and repetition:</strong> Reuse an idle or walk loop. Change the loop or hold when attention needs to shift.</li>
+<li><strong>Foot contact:</strong> Compare the walk loop with how far the character moves across the ground. A speed mismatch can make a planted foot slide.</li>
+<li><strong><a class="glossary-term" href="studio-reference.html?q=Anticipation">Anticipation</a> and recovery:</strong> Give players a readable cue before an action takes effect and a cue when it is ready again.</li>
+</ul></details>
+<p><a href="foundations.html">Review exposure and drawing holds</a> · <a href="weight.html">Review weight and foot contact</a></p>
+</section>
+<section class="lesson-section" aria-labelledby="project-test-title">
+<h2 id="project-test-title">Try it in your project</h2>
+<ol class="project-flow" start="2">
+<li><strong>Rough.</strong> Keep input and contact on the same frames. Change a drawing hold in the windup or recovery and ask which version makes the cue easier to see.</li>
+<li><strong>Finalize.</strong> Record the cue frame and which drawings you’ll hold. Save extra drawings for changes the player needs to read.</li>
+</ol>
+<p><a href="#analog-note">Back to the thumbnail note</a></p>
+</section>
+<nav class="lesson-end" aria-label="Continue learning">
+<a class="lesson-end-next" id="next-step" href="dma2.html#feedback"><span>Next step</span><strong>Apply timing to interactive feedback</strong></a>
+<a href="index.html#dma20-paths">DMA 20 course guide</a>
+</nav>
+</main>
+<footer class="site-footer">
+<div class="wrap">
+<div class="footer-layout">
+<div>
+<p class="footer-motto"><span class="footer-nib" aria-hidden="true">✒️</span>Art is your right.</p>
+<p class="footer-credit-text">Built for the Community at <a href="https://lbcc.edu/" aria-label="LBCC, Long Beach City College">LBCC</a> by Professor T.</p>
+</div>
+<div>
+<p class="footer-label" id="footer-resources">Resources</p>
+<nav class="footer-links" aria-labelledby="footer-resources">
+<a href="https://lbcc.edu/digitalmedia">LBCC Digital Media Arts</a>
+<a href="https://lbcc.edu/disabled-student-services">Disabled Student Services</a>
+<a href="https://lbcc.edu/sthd">Student Tech Help Desk</a>
+<a href="accessibility.html">Rough Pass Accessibility</a>
+</nav>
+</div>
+<div>
+<p class="footer-label">Something broken?</p>
+<a class="footer-contact-link" href="mailto:dgarcia@lbcc.edu">Email Professor T</a>
+</div>
+</div>
+<div class="footer-meta">
+<p>Rough Pass · <time data-footer-year datetime="2026">2026</time></p>
+<p>Use Canvas for current assignments and submissions.</p>
+</div>
+</div>
+</footer>
+</body>
+</html>

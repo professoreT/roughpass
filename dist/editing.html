@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en" class="has-lesson-route">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Editing and Pacing · Rough Pass</title>
+<link rel="icon" type="image/png" href="assets/rough-pass-icon.png">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="timing.css">
+<link rel="stylesheet" href="editing.css">
+<script src="editing.js" defer></script>
+<script src="disclosure-links.js" defer></script>
+<script src="glossary-data.js" defer></script>
+<script src="glossary-preview.js" defer></script>
+<script src="site-footer.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<header class="site-header"><div class="wrap bar">
+<a class="brand" href="./"><span class="brand-mark" aria-hidden="true"></span>Rough Pass</a>
+<nav aria-label="Lesson navigation"><a href="index.html#search">Search Rough Pass</a><a href="animatic.html">Animatic</a></nav>
+<span class="draft">Draft · For Review</span>
+</div></header>
+<main class="wrap lesson" id="main" tabindex="-1">
+<p class="eyebrow">DMA 20 · Short-film production</p>
+<h1>Editing and Pacing</h1>
+<p class="lede">How long does the audience need to see what changed?</p>
+<nav class="lesson-route" aria-label="Course and next step">
+<a href="index.html#dma20-paths">DMA 20 course guide</a><a href="#next-step">Next step</a>
+</nav>
+<p class="analog-note" id="analog-note"><strong>Analog.</strong> On your thumbnail sheet, circle a cut and jot how long you think the audience needs to read the shot before it. <a href="./#dma20-thumbnails">Optional thumbnail templates</a></p>
+
+<div class="tier-controls" role="group" aria-label="Lesson tier">
+<button type="button" data-tier="understand" aria-pressed="true" aria-controls="understand">Understand</button>
+<button type="button" data-tier="explore" aria-pressed="false" aria-controls="explore">Explore</button>
+<button type="button" data-tier="technical" aria-pressed="false" aria-controls="technical">Technical</button>
+</div>
+<section id="understand" class="tier-copy">
+<h2>Give each shot a job</h2>
+<p>The setup shows what matters. The action changes something. The final shot lets the audience register the reaction or result. Play both cuts and watch how long each one gives you to notice the change.</p>
+</section>
+<section id="explore" class="tier-copy" hidden>
+<h2>Give the last shot more time</h2>
+<p>Move the <strong>Final shot hold</strong> slider. Both cuts stay five seconds long, so adding frames to the last shot takes the same number from the setup. The action keeps its 48 frames. How does the rhythm change?</p>
+</section>
+<section id="technical" class="tier-copy" hidden>
+<h2>Check what each cut reveals</h2>
+<p>A cut controls when the audience learns something. A hold gives them time to read it. Check the cut by playing at speed, then step around the boundary to see which frame starts the next shot.</p>
+<table><caption>Your Try · 24 fps</caption><thead><tr><th scope="col">Shot</th><th scope="col">Frame range</th><th scope="col">Length</th></tr></thead><tbody>
+<tr><th scope="row">Setup</th><td id="edit-range-0">1–48</td><td id="edit-length-0">48 frames</td></tr>
+<tr><th scope="row">Action</th><td id="edit-range-1">49–96</td><td id="edit-length-1">48 frames</td></tr>
+<tr><th scope="row">Reaction or result</th><td id="edit-range-2">97–120</td><td id="edit-length-2">24 frames</td></tr>
+</tbody></table>
+<p><a href="app-manuals.html#resolve">DaVinci Resolve editing and export references</a> · <a href="studio-files.html#compress-video">Export a smaller video for review</a></p>
+<div class="app-shot-grid">
+<figure class="app-shot">
+  <a href="assets/tool-visuals/resolve-media-pool.jpg" aria-label="View full size. DaVinci Resolve Media Pool label above the imported clips.">
+    <img src="assets/tool-visuals/resolve-media-pool.jpg" width="728" height="605" alt="DaVinci Resolve Media Pool label above the imported clips." loading="lazy" decoding="async">
+    <span class="app-shot-action">View full size</span>
+  </a>
+  <figcaption>Find imported clips in the <strong>Media Pool</strong>.</figcaption>
+</figure>
+<figure class="app-shot">
+  <a href="assets/tool-visuals/resolve-delivery.jpg" aria-label="View full size. DaVinci Resolve Quick Export dialog showing H.264 and export settings.">
+    <img src="assets/tool-visuals/resolve-delivery.jpg" width="1000" height="467" alt="DaVinci Resolve Quick Export dialog showing H.264 and export settings." loading="lazy" decoding="async">
+    <span class="app-shot-action">View full size</span>
+  </a>
+  <figcaption>Check the format and settings in <strong>Quick Export</strong>.</figcaption>
+</figure>
+</div>
+<p class="tool-reference"><a href="tool-visuals.html#resolve-editing">Find this tool · Media Pool and Quick Export</a></p>
+</section>
+
+<details class="lesson-history" id="history">
+<summary>History · How cuts create a rhythm</summary>
+<p>In the Soviet film <cite>Man with a Movie Camera</cite> (1929), editor Yelizaveta Svilova and director Dziga Vertov built rhythms from images of everyday life. The cut’s effect depends on which shot follows and how long it stays on screen. In the lamp lab, keep the total runtime fixed and adjust the last hold. Notice how that changes the emphasis. <a href="https://www.bfi.org.uk/film/cacbb2df-be18-5e59-b5c3-f0eb9ea3a90d/man-with-a-movie-camera">BFI · Man with a Movie Camera</a></p>
+<p><a href="#edit-practice">Compare the two cuts</a></p>
+</details>
+
+<section class="lesson-section" aria-labelledby="edit-practice">
+<h2 id="edit-practice">Compare two cuts</h2>
+<div class="control-panel">
+<label for="edit-study">Study</label>
+<select id="edit-study"><option value="character">Character · A light comes on</option><option value="abstract">Abstract · A pattern breaks</option></select>
+</div>
+<div class="comparison edit-pair">
+<section class="sample"><h3>Reference</h3><canvas id="reference-edit" width="640" height="360" aria-hidden="true"></canvas><p id="reference-edit-caption"></p><div id="reference-edit-strip" class="edit-strip" aria-hidden="true"></div><p id="reference-edit-lengths"></p></section>
+<section class="sample"><h3>Your Try</h3><canvas id="practice-edit" width="640" height="360" aria-hidden="true"></canvas><p id="practice-edit-caption"></p><div id="practice-edit-strip" class="edit-strip" aria-hidden="true"></div><p id="practice-edit-lengths"></p></section>
+</div>
+<div class="control-panel">
+<label for="edit-frame">Compare frame <span class="visual-value" aria-hidden="true"><span id="edit-frame-label">1</span> of 120</span></label>
+<input id="edit-frame" type="range" min="1" max="120" step="1" value="1">
+<div class="transport">
+<button type="button" id="play-edit">Play both cuts</button>
+<button type="button" class="secondary" id="edit-previous">Previous frame</button>
+<button type="button" class="secondary" id="edit-next">Next frame</button>
+<button type="button" class="secondary" id="edit-final">Go to Your Try’s final shot</button>
+</div>
+<div id="edit-adjustments" hidden>
+<label for="final-hold">Final shot hold<span class="visually-hidden"> in frames</span> <span class="visual-value" aria-hidden="true"><span id="final-hold-label">24</span> frames</span></label>
+<input id="final-hold" type="range" min="12" max="60" step="1" value="24">
+<button type="button" class="secondary" id="reset-edit">Reset Your Try</button>
+</div>
+<p id="edit-feedback"></p>
+</div>
+</section>
+
+
+<section class="lesson-section" aria-labelledby="test-cut">
+<h2 id="test-cut">Try it in your project</h2>
+<ol class="project-flow" start="2">
+<li><strong>Rough.</strong> Screen the <a class="glossary-term" href="studio-reference.html?q=Rough%20cut">rough cut</a> for a classmate. Ask them what changed and when they noticed it. Try one revision to a hold or cut.</li>
+<li><strong>Finalize.</strong> Screen the revision again. Keep the cut that gives the audience the time you intended, and record the choice before cleanup.</li>
+</ol>
+<p>After cleanup, play the exported film in a separate player and check the picture and any sound. Use Canvas for delivery instructions.</p>
+<p><a href="#analog-note">Back to the thumbnail note</a></p>
+<p><a href="rough-shot.html">Check the rough shot before cleanup</a></p>
+</section>
+
+<nav class="lesson-end" aria-label="Continue learning">
+<a class="lesson-end-next" id="next-step" href="index.html#dma20-final"><span>Next step</span><strong>Check the final short-film plan</strong></a>
+<a href="index.html#dma20-paths">DMA 20 course guide</a>
+</nav>
+</main>
+<footer class="site-footer">
+<div class="wrap">
+<div class="footer-layout">
+<div>
+<p class="footer-motto"><span class="footer-nib" aria-hidden="true">✒️</span>Art is your right.</p>
+<p class="footer-credit-text">Built for the Community at <a href="https://lbcc.edu/" aria-label="LBCC, Long Beach City College">LBCC</a> by Professor T.</p>
+</div>
+<div>
+<p class="footer-label" id="footer-resources">Resources</p>
+<nav class="footer-links" aria-labelledby="footer-resources">
+<a href="https://lbcc.edu/digitalmedia">LBCC Digital Media Arts</a>
+<a href="https://lbcc.edu/disabled-student-services">Disabled Student Services</a>
+<a href="https://lbcc.edu/sthd">Student Tech Help Desk</a>
+<a href="accessibility.html">Rough Pass Accessibility</a>
+</nav>
+</div>
+<div>
+<p class="footer-label">Something broken?</p>
+<a class="footer-contact-link" href="mailto:dgarcia@lbcc.edu">Email Professor T</a>
+</div>
+</div>
+<div class="footer-meta">
+<p>Rough Pass · <time data-footer-year datetime="2026">2026</time></p>
+<p>Use Canvas for current assignments and submissions.</p>
+</div>
+</div>
+</footer>
+</body>
+</html>

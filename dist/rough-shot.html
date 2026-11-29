@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en" class="has-lesson-route">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Check a Rough Shot Before Cleanup · Rough Pass</title>
+<link rel="icon" type="image/png" href="assets/rough-pass-icon.png">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="timing.css">
+<link rel="stylesheet" href="rough-shot.css">
+<script src="rough-shot.js" defer></script>
+<script src="disclosure-links.js" defer></script>
+<script src="glossary-data.js" defer></script>
+<script src="glossary-preview.js" defer></script>
+<script src="site-footer.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<header class="site-header"><div class="wrap bar">
+<a class="brand" href="./"><span class="brand-mark" aria-hidden="true"></span>Rough Pass</a>
+<nav aria-label="Lesson navigation"><a href="index.html#search">Search Rough Pass</a><a href="animatic.html">Animatic</a><a href="#guides">App guides</a></nav>
+<span class="draft">Draft · For Review</span>
+</div></header>
+<main class="wrap lesson" id="main" tabindex="-1">
+<p class="eyebrow">DMA 20 · Short-film production</p>
+<h1>Check a Rough Shot Before Cleanup</h1>
+<p class="lede">Can you tell when the fingertips touch the cup?</p>
+<nav class="lesson-route" aria-label="Course and next step">
+<a href="index.html#dma20-paths">DMA 20 course guide</a><a href="#next-step">Next step</a>
+</nav>
+<p class="analog-note" id="analog-note"><strong>Analog.</strong> Thumbnail the moment that’s hard to read on paper. Circle what gets lost and sketch one change beside it. <a href="./#dma20-thumbnails">Optional thumbnail templates</a></p>
+<div class="tier-controls" role="group" aria-label="Lesson tier">
+<button type="button" data-tier="understand" aria-controls="understand" aria-pressed="true">Understand</button>
+<button type="button" data-tier="explore" aria-controls="explore" aria-pressed="false">Explore</button>
+<button type="button" data-tier="technical" aria-controls="technical" aria-pressed="false">Technical</button>
+</div>
+<section class="tier-copy" id="understand">
+<h2>Read the pose at contact</h2>
+<p>A rough shot lets you test whether an action reads before cleanup. Look for three things: a clear hand <a class="glossary-term" href="studio-reference.html?q=Silhouette">silhouette</a>, fingertips that actually meet the cup, and a sound cue on the frame where they touch.</p>
+<p>Both examples are paused at frame 85, where the <a class="glossary-term" href="studio-reference.html?q=Animatic">animatic</a> places the tap. Find one difference between them before opening Explore.</p>
+</section>
+<section class="tier-copy" id="explore" hidden>
+<h2>Try one fix at a time</h2>
+<p>Start by removing the busy background from Your Try. Then adjust the table height and move the character until the fingertips touch the cup on the cue frame. Step back one frame and check that they are still apart.</p>
+</section>
+<section class="tier-copy" id="technical" hidden>
+<h2>Before cleanup</h2>
+<ol id="rough-checklist">
+<li>Check whether the hand and prop read at normal playback size.</li>
+<li>Find the first frame where the fingertips touch the prop.</li>
+<li>Check that the sound cue falls on that frame.</li>
+<li>Play the rough pass once and explain one change you would keep.</li>
+</ol>
+<button type="button" id="copy-checklist">Copy checklist</button>
+<p id="copy-status" role="status"></p>
+<label for="checklist-text" id="checklist-label" hidden>Cleanup checklist text</label>
+<textarea id="checklist-text" readonly hidden></textarea>
+<p class="tool-reference"><a href="tool-visuals.html#timelines">Find this tool · Timing and Flipbook</a></p>
+</section>
+<details class="lesson-history" id="history">
+<summary>History · A pencil test before cleanup</summary>
+<p>The Academy Film Archive keeps pencil tests from the early work of Sally Cruikshank, who made <cite>Quasi at the Quackadero</cite> (1975). A pencil test plays rough drawings in order so you can fix movement before cleanup. <a href="https://www.oscars.org/film-archive/collections/sally-cruikshank-and-jon-davison-collection">Academy Film Archive · Sally Cruikshank collection</a></p>
+<p><a href="#compare-rough">Check the rough contact pose</a></p>
+</details>
+
+<section class="lesson-section" aria-labelledby="compare-rough">
+<h2 id="compare-rough">Compare the rough passes</h2>
+<div class="control-panel">
+<label for="rough-frame">Compare frame <span class="visual-value" aria-hidden="true"><span id="rough-frame-label">85</span> of 120</span></label>
+<input id="rough-frame" type="range" min="1" max="120" value="85" aria-describedby="rough-cue">
+<div class="transport">
+<button type="button" class="secondary" id="back-frame">Previous frame</button>
+<button type="button" class="secondary" id="forward-frame">Next frame</button>
+<button type="button" class="secondary" id="cue-frame">Go to tap cue</button>
+<button type="button" id="play-rough">Play from start</button>
+</div>
+<p id="rough-cue">Tap cue · Frame 85</p>
+</div>
+<div class="comparison rough-comparison">
+<section class="sample"><h3>Reference</h3><canvas id="reference-shot" width="960" height="540" aria-hidden="true"></canvas><p id="reference-readout"></p></section>
+<section class="sample"><h3>Your Try</h3><canvas id="practice-shot" width="960" height="540" aria-hidden="true"></canvas><p id="practice-readout"></p></section>
+</div>
+<fieldset class="bounce-controls" id="rough-adjustments" hidden>
+<legend>Adjust Your Try</legend>
+<div><label for="rough-background">Background</label><select id="rough-background"><option value="busy">Busy</option><option value="simple">Simple</option></select></div>
+<div><label for="table-height">Table height</label><select id="table-height"><option value="-42" selected>Low</option><option value="0">Middle</option><option value="56">High</option></select></div>
+<div><label for="character-position">Character position (%) <span class="visual-value" aria-hidden="true"><span id="position-value">42</span></span></label><input id="character-position" type="range" min="38" max="52" value="42" step="1"><p>Move toward the cup by increasing the position.</p></div>
+<div class="transport"><button type="button" id="check-rough">Check the fix</button><button type="button" class="secondary" id="reset-rough">Reset Your Try</button></div>
+<p id="rough-feedback" role="status"></p>
+</fieldset>
+</section>
+<section class="lesson-section" id="guides">
+<h2>App quick guides</h2>
+<details><summary>2Dope</summary><p>Keep the storyboard nearby in <strong class="step-label"><img class="step-icon" src="assets/tool-visuals/2dope-board.svg" width="26" height="26" loading="lazy" decoding="async" alt=""><span>Story</span></strong> and use <strong class="step-label"><img class="step-icon" src="assets/tool-visuals/2dope-draw.svg" width="26" height="26" loading="lazy" decoding="async" alt=""><span>Draw</span></strong> or <strong class="step-label"><img class="step-icon" src="assets/tool-visuals/2dope-time.svg" width="26" height="26" loading="lazy" decoding="async" alt=""><span>Timing</span></strong> to step through the rough reach. Check whether the hand reads at the <a class="glossary-term" href="studio-reference.html?q=Contact%20pose">contact frame</a>.</p></details>
+<details><summary>Procreate Dreams</summary><p>Keep the rough action and background on separate tracks where practical. Hide the background to check the silhouette, then compare the contact frame to the sound cue.</p>
+<figure class="app-shot">
+  <a href="assets/tool-visuals/dreams-timeline.webp" aria-label="View full size. Procreate Dreams Stage with a Timeline and tracks beneath it.">
+    <img src="assets/tool-visuals/dreams-timeline.webp" width="1040" height="780" alt="Procreate Dreams Stage with a Timeline and tracks beneath it." loading="lazy" decoding="async">
+    <span class="app-shot-action">View full size</span>
+  </a>
+  <figcaption>Find the <strong>Timeline</strong> below the Stage. Track rows keep the rough action and background easy to compare.</figcaption>
+</figure>
+</details>
+<details><summary>Blender Grease Pencil</summary><p>Check the rough reach through the camera. Temporarily hide the background to check the silhouette, then use the timeline to compare the contact frame with the cue.</p></details>
+<p><a href="animatic.html">Review the timing and listen to the tap in the animatic</a></p>
+</section>
+<section class="lesson-section" aria-labelledby="project-test-title">
+<h2 id="project-test-title">Try it in your project</h2>
+<ol class="project-flow" start="2">
+<li><strong>Rough.</strong> Compare the current rough with one change to the pose or background. Play both at speed and check whether the action reads.</li>
+<li><strong>Finalize.</strong> Carry the clearer version into cleanup. Note the pose or background change you’re keeping.</li>
+</ol>
+<p><a href="#analog-note">Back to the thumbnail note</a></p>
+</section>
+<nav class="lesson-end" aria-label="Continue learning">
+<a class="lesson-end-next" id="next-step" href="editing.html"><span>Next step</span><strong>Screen the rough cut</strong></a>
+<a href="index.html#dma20-paths">DMA 20 course guide</a>
+</nav>
+</main>
+<footer class="site-footer">
+<div class="wrap">
+<div class="footer-layout">
+<div>
+<p class="footer-motto"><span class="footer-nib" aria-hidden="true">✒️</span>Art is your right.</p>
+<p class="footer-credit-text">Built for the Community at <a href="https://lbcc.edu/" aria-label="LBCC, Long Beach City College">LBCC</a> by Professor T.</p>
+</div>
+<div>
+<p class="footer-label" id="footer-resources">Resources</p>
+<nav class="footer-links" aria-labelledby="footer-resources">
+<a href="https://lbcc.edu/digitalmedia">LBCC Digital Media Arts</a>
+<a href="https://lbcc.edu/disabled-student-services">Disabled Student Services</a>
+<a href="https://lbcc.edu/sthd">Student Tech Help Desk</a>
+<a href="accessibility.html">Rough Pass Accessibility</a>
+</nav>
+</div>
+<div>
+<p class="footer-label">Something broken?</p>
+<a class="footer-contact-link" href="mailto:dgarcia@lbcc.edu">Email Professor T</a>
+</div>
+</div>
+<div class="footer-meta">
+<p>Rough Pass · <time data-footer-year datetime="2026">2026</time></p>
+<p>Use Canvas for current assignments and submissions.</p>
+</div>
+</div>
+</footer>
+</body>
+</html>

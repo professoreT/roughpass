@@ -1,0 +1,33 @@
+.viewport-input { position: relative; }
+.viewport-help { max-width: 64ch; }
+.viewport-input[data-viewport-active="true"] { border-color: var(--teal); }
+.viewport-input[data-viewport-active="true"] canvas { cursor: grab; }
+.viewport-input[data-viewport-active="true"] canvas:active { cursor: grabbing; }
+.viewport-enter {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  width: 100%;
+  padding: .65rem;
+  border: 0;
+  background: transparent;
+  touch-action: pan-y pinch-zoom;
+}
+.viewport-enter span,
+.viewport-exit {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding: .35rem .65rem;
+  border: 1px solid var(--line);
+  border-radius: .4rem;
+  color: var(--ink);
+  background: var(--surface);
+  box-shadow: 0 .15rem .4rem #18233830;
+}
+.viewport-exit { position: absolute; z-index: 2; inset: auto .65rem .65rem auto; touch-action: manipulation; }
+.viewport-enter:focus-visible,
+.viewport-exit:focus-visible { outline-offset: -4px; }

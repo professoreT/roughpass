@@ -1,0 +1,1030 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rough Pass · Digital Media Arts</title>
+<meta name="description" content="Interactive lessons and quick references for Digital Media Arts at Long Beach City College.">
+<link rel="icon" type="image/png" href="assets/rough-pass-icon.png">
+<link rel="stylesheet" href="style.css">
+<script src="workspace-query.js" defer></script>
+<script src="home.js" defer></script>
+<script src="disclosure-links.js" defer></script>
+<script src="site-footer.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="brand" href="./"><span class="brand-mark" aria-hidden="true"></span>Rough Pass</a>
+    <nav aria-label="Main"><a href="index.html#courses">Classes</a><a href="studio-files.html">Files &amp; OneDrive</a><a href="studio-reference.html">Glossary &amp; shortcuts</a><a href="app-manuals.html">App manuals</a></nav>
+    <span class="draft">Draft · For Review</span>
+  </div>
+</header>
+<main class="wrap" id="main" tabindex="-1">
+  <section class="hero" aria-labelledby="title">
+    <div>
+      <p class="eyebrow">Digital Media Arts · Long Beach City College</p>
+      <h1 id="title">Rough Pass</h1>
+      <p class="lede">Try a concept, catch up after class, or look up a fix while you work.</p>
+      <a class="hero-start" href="#start-here">Start here</a>
+      <p><a href="interface-help.html">Missing a panel? Fix your workspace</a></p>
+      <form id="search" role="search" action="index.html#results" method="get">
+        <label for="query">Search keywords or questions</label>
+        <div class="search-row"><input type="search" id="query" name="q" enterkeyhint="search" aria-controls="live-search" placeholder="Try “fill spill” or “missing image”"><button type="submit">Search</button></div>
+        <label class="search-live-option" id="search-live-option" hidden><input type="checkbox" id="search-live" aria-controls="live-search" checked> Live results as you type</label>
+        <p id="live-search-status" class="visually-hidden" role="status"></p>
+        <section class="live-search" id="live-search" aria-labelledby="live-search-title" hidden>
+          <p id="live-search-title">Jump to a result</p>
+          <ul id="live-search-list"></ul>
+          <p id="live-search-hint" hidden></p>
+        </section>
+        <details class="keyword-browser">
+          <summary>Browse keywords</summary>
+          <p id="timing-keywords">Timing and motion</p>
+          <div class="keyword-list" role="group" aria-labelledby="timing-keywords">
+            <button type="button" data-keyword>Timing</button>
+            <button type="button" data-keyword>Spacing</button>
+            <button type="button" data-keyword>FPS</button>
+            <button type="button" data-keyword>Exposure</button>
+            <button type="button" data-keyword>Threes</button>
+            <button type="button" data-keyword>X-sheet</button>
+            <button type="button" data-keyword>Keyframe</button>
+            <button type="button" data-keyword>Breakdown</button>
+          </div>
+          <p id="film-keywords">Shots and production</p>
+          <div class="keyword-list" role="group" aria-labelledby="film-keywords">
+            <button type="button" data-keyword>Storyboard</button>
+            <button type="button" data-keyword>Eyeline</button>
+            <button type="button" data-keyword>Staging</button>
+            <button type="button" data-keyword>Animatic</button>
+            <button type="button" data-keyword>Title safe</button>
+            <button type="button" data-keyword>Thumbnail</button>
+            <button type="button" data-keyword>Handoff</button>
+          </div>
+          <p id="tool-keywords">Apps and course topics</p>
+          <div class="keyword-list" role="group" aria-labelledby="tool-keywords">
+            <button type="button" data-keyword>2Dope</button>
+            <button type="button" data-keyword>Inkflo</button>
+            <button type="button" data-keyword>Grease Pencil</button>
+            <button type="button" data-keyword>Procreate Dreams</button>
+            <button type="button" data-keyword>Zine layout</button>
+            <button type="button" data-keyword>Ink cleanup</button>
+            <button type="button" data-keyword>Fill spill</button>
+            <button type="button" data-keyword>Vector logo</button>
+            <button type="button" data-keyword>Layer stack</button>
+            <button type="button" data-keyword>Pathfinder</button>
+            <button type="button" data-keyword>PDF handoff</button>
+            <button type="button" data-keyword>App manuals</button>
+          </div>
+          <p id="fix-keywords">Fixes and keyboard controls</p>
+          <div class="keyword-list" role="group" aria-labelledby="fix-keywords">
+            <button type="button" data-keyword>Mac function keys</button>
+            <button type="button" data-keyword>Windows Fn Lock</button>
+            <button type="button" data-keyword>Blender F3</button>
+            <button type="button" data-keyword>Window off-screen</button>
+            <button type="button" data-keyword>Keyboard shortcuts</button>
+            <button type="button" data-keyword>Quick read</button>
+          </div>
+          <p id="interaction-keywords">Interactive media and games</p>
+          <div class="keyword-list" role="group" aria-labelledby="interaction-keywords">
+            <button type="button" data-keyword>Interaction state</button>
+            <button type="button" data-keyword>Make a door open</button>
+            <button type="button" data-keyword>Missing image</button>
+            <button type="button" data-keyword>Projection mapping</button>
+          </div>
+          <p id="three-d-keywords">Blender and 3D</p>
+          <div class="keyword-list" role="group" aria-labelledby="three-d-keywords">
+            <button type="button" data-keyword>Blender interface</button>
+            <button type="button" data-keyword>Blender transforms</button>
+            <button type="button" data-keyword>Blender add-ons</button>
+            <button type="button" data-keyword>Mio3 UV</button>
+            <button type="button" data-keyword>Blockout</button>
+            <button type="button" data-keyword>Shader nodes</button>
+            <button type="button" data-keyword>Roughness</button>
+            <button type="button" data-keyword>Key light</button>
+            <button type="button" data-keyword>F-curves</button>
+            <button type="button" data-keyword>UV mapping</button>
+            <button type="button" data-keyword>Missing textures</button>
+            <button type="button" data-keyword>Dark render</button>
+          </div>
+        </details>
+      </form>
+    </div>
+    <nav class="course-jump" id="course-jump" aria-labelledby="course-jump-title">
+      <h2 id="course-jump-title">Jump to your class</h2>
+      <div class="course-jump-links">
+        <a href="dma1-course.html#first-pass"><img src="assets/course-previews/dma1.webp" width="640" height="336" alt=""><strong>DMA 1</strong><span>Computer graphics</span></a>
+        <a href="index.html#dma20-first-pass"><img src="assets/course-previews/dma20.webp" width="640" height="336" alt=""><strong>DMA 20</strong><span>2D animation</span></a>
+        <a href="dma2.html#first-pass"><img src="assets/course-previews/dma2.webp" width="640" height="336" alt=""><strong>DMA 2</strong><span>Interactive media</span></a>
+        <a href="dma30-course.html#first-pass"><img src="assets/course-previews/dma30.webp" width="640" height="336" alt=""><strong>DMA 30</strong><span>3D animation</span></a>
+      </div>
+    </nav>
+  </section>
+
+  <section id="start-here" aria-labelledby="start-here-title">
+    <div class="section-heading">
+      <h2 id="start-here-title">Start here</h2>
+      <p>Use Rough Pass to practice a skill or find a quick reference while you work. Choose what you need today.</p>
+    </div>
+    <nav class="start-paths" aria-label="Choose where to start">
+      <div class="start-path"><a href="#course-jump">Choose your class</a></div>
+      <div class="start-path"><a href="#query">Search for a fix</a></div>
+      <div class="start-path"><a href="index.html?q=I+missed+class#results">Catch up</a></div>
+    </nav>
+
+    <section class="start-mindset" id="studio-mindset" aria-labelledby="studio-mindset-title">
+      <h3 id="studio-mindset-title">The truth about learning this work</h3>
+      <p><strong>Get comfortable making crap.</strong> First tries can be messy. Read calmly and carefully, try one step, and see what changed. Speed comes with practice. Your final project is where you get to shine.</p>
+      <details id="practice-habits">
+        <summary>See the practice habits and fish example</summary>
+        <div class="mindset-layout">
+      <div class="mindset-copy">
+        <p>Apps change and menus move. I’ve picked a way to get started. Other ways can work too. Look things up, check the app version, and bring a useful fix back to class.</p>
+        <ul class="studio-habits">
+          <li><strong class="step-label"><img class="step-icon" src="assets/practice-cues/note.png" width="26" height="26" loading="lazy" decoding="async" alt=""><span>Take notes.</span></strong> Save the shortcut or describe the fix in your own words. A screenshot with a short note works.</li>
+          <li><strong class="step-label"><img class="step-icon" src="assets/practice-cues/versions.png" width="26" height="26" loading="lazy" decoding="async" alt=""><span>Save versions.</span></strong> Keep <code>v01</code> and save your next try as <code>v02</code>. <a href="studio-files.html#file-naming">See how to name your files</a>.</li>
+          <li><strong class="step-label"><img class="step-icon" src="assets/practice-cues/ask.png" width="26" height="26" loading="lazy" decoding="async" alt=""><span>Ask early.</span></strong> Show me the step where you got stuck and what you tried.</li>
+        </ul>
+      </div>
+      <div class="mindset-example">
+        <figure>
+          <img src="assets/dma1/ink-spill.png" width="640" height="360" loading="lazy" alt="Color covers the background around an unfilled fish. There is a small opening along the fish’s lower outline.">
+          <figcaption><strong>First try.</strong> The fill spreads into the background. Look for where the outline opens up.</figcaption>
+        </figure>
+        <details id="one-small-change">
+          <summary>See what one small fix changes</summary>
+          <div class="mindset-passes">
+            <figure>
+              <img src="assets/dma1/ink-repaired.png" width="640" height="360" loading="lazy" alt="The fish’s lower outline is now a continuous line.">
+              <figcaption><strong>One change.</strong> Close the gap along the belly and try the fill again.</figcaption>
+            </figure>
+            <figure>
+              <img src="assets/dma1/ink-finished.png" width="640" height="360" loading="lazy" alt="The fill stays inside the fish’s outline, with a shadow along its belly.">
+              <figcaption><strong>Later pass.</strong> The fill stays inside. Now there’s room to try shading.</figcaption>
+            </figure>
+          </div>
+          <a href="analog-to-screen.html#ink-cleanup">Try the fill comparison</a>
+        </details>
+      </div>
+        </div>
+      </details>
+    </section>
+
+    <details class="start-learning" id="how-learning-works">
+      <summary>How practice changes your brain</summary>
+      <div class="learning-intro">
+        <div>
+          <p>Think of practice like training a muscle. You build skill a little at a time. Connections between brain cells can get stronger or weaker as you practice. Your brain’s ability to change as you learn is called <strong>neuroplasticity</strong>.</p>
+          <p>Slow down enough to see what needs fixing. Come back later and try the step again. When it feels steadier, make it a little harder or try it faster.</p>
+        </div>
+        <figure class="learning-figure">
+          <div class="learning-connections">
+            <div>
+              <p>Earlier</p>
+              <img src="assets/learning-connections-before.png" width="360" height="180" loading="lazy" alt="In a group of connected cells, the upper left lines are thin and the lower left lines are thick.">
+            </div>
+            <div>
+              <p>Later</p>
+              <img src="assets/learning-connections-after.png" width="360" height="180" loading="lazy" alt="The same cells have thicker upper left lines and thinner lower left lines. The lines on the right stay the same.">
+            </div>
+          </div>
+          <figcaption>One way connections can change. Thicker lines mean stronger connections.</figcaption>
+        </figure>
+      </div>
+      <details id="practice-across-sessions">
+        <summary>Try a practice plan</summary>
+        <ol class="learning-steps">
+          <li><strong class="step-label"><img class="step-icon" src="assets/practice-cues/repair.png" width="26" height="26" loading="lazy" decoding="async" alt=""><span>First try.</span></strong> Close one gap and test the fill.</li>
+          <li><strong class="step-label"><img class="step-icon" src="assets/practice-cues/repeat.png" width="26" height="26" loading="lazy" decoding="async" alt=""><span>Next time.</span></strong> Try it from memory. Check your notes if you need them.</li>
+          <li><strong class="step-label"><img class="step-icon" src="assets/practice-cues/build.png" width="26" height="26" loading="lazy" decoding="async" alt=""><span>When you’re ready.</span></strong> Try a shape with two gaps.</li>
+        </ol>
+        <a href="analog-to-screen.html#ink-cleanup">Use the fish fill example</a>
+      </details>
+      <details id="learning-research">
+        <summary>Read the research behind this</summary>
+        <ul class="learning-sources">
+          <li>Adults who practiced a pattern of finger movements got faster and made fewer mistakes. Brain scans also showed changes. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC33809/">Read the finger-movement study</a>.</li>
+          <li>Signals between brain cells can get stronger or weaker. <a href="https://www.ncbi.nlm.nih.gov/books/NBK11136/">Read about how brain cells connect</a>.</li>
+          <li>Studying across more than one session often helps you remember later. Spreading practice across days helped people learn some movement tasks, too. <a href="https://pubmed.ncbi.nlm.nih.gov/16719566/">Read the study-spacing review</a> · <a href="https://doi.org/10.1016/S0167-9457(00)00021-X">Read the movement timing experiments</a>.</li>
+          <li>Strength training can build strength and endurance over time. The comparison is about returning to practice regularly. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12965823/">Read the strength-training review</a>.</li>
+        </ul>
+      </details>
+    </details>
+
+    <details class="start-lesson" id="how">
+      <summary>How to use the three lesson tiers</summary>
+      <div class="how-layout">
+        <div>
+          <ol class="tiers">
+            <li><h3>Understand</h3><p>See what the concept means in an example. Dotted links give quick definitions.</p></li>
+            <li><h3>Explore</h3><p>Change one control and compare what happens.</p></li>
+            <li><h3>Technical</h3><p>Find practical details, app steps, or a checklist you can copy into your notes.</p></li>
+          </ol>
+          <p>Start with the tier you need. Keep the example beside your work in your app.</p>
+        </div>
+        <aside class="example" aria-label="Example of timing and spacing">
+          <p class="eyebrow">DMA 20 · Timing and Spacing</p>
+          <h3>Where does it slow down?</h3>
+          <div class="motion-board">
+            <div class="rail-label"><strong>Even spacing</strong><span>5 frames</span></div>
+            <div class="rail" aria-hidden="true"><i style="--x:0%"></i><i style="--x:25%"></i><i style="--x:50%"></i><i style="--x:75%"></i><i style="--x:100%"></i></div>
+            <div class="rail-label"><strong>Gradual stop</strong><span>5 frames</span></div>
+            <div class="rail ease" aria-hidden="true"><i style="--x:0%"></i><i style="--x:40%"></i><i style="--x:70%"></i><i style="--x:90%"></i><i style="--x:100%"></i></div>
+          </div>
+          <p>Each dot marks a position. Smaller gaps between frames make the motion slow down.</p>
+          <a class="example-link" href="timing.html#bounce">Try the bouncing ball</a>
+        </aside>
+      </div>
+    </details>
+
+    <nav class="start-resources" aria-label="Getting started resources">
+      <a href="studio-start.html">Week 1 warm-up</a>
+      <a href="accessibility.html">Accessibility and help</a>
+    </nav>
+    <p class="start-note">Check Canvas for current assignments, due dates, and submissions.</p>
+  </section>
+
+  <section id="courses" aria-labelledby="course-title">
+    <div class="section-heading"><h2 id="course-title">Find your class</h2></div>
+    <p id="results" role="status" tabindex="-1"></p>
+    <div class="search-share" id="search-share" hidden>
+      <div class="search-actions">
+        <button type="button" id="clear-search">Clear search</button>
+        <button type="button" id="copy-search-link">Copy search link</button>
+      </div>
+      <p id="search-share-status" role="status"></p>
+      <div id="share-link-fallback" hidden>
+        <label for="share-link">Search link</label>
+        <input type="text" id="share-link" readonly>
+      </div>
+    </div>
+    <article class="quick-answer" data-course="dma1 dma20 dma2 dma30" data-answer="Start here|How do I use Rough Pass?|How do I use this website?|Website orientation|Where do I start on Rough Pass?" data-answer-keys="website orientation|rough pass orientation|how use rough pass|how use website|lesson tiers" aria-labelledby="answer-start-here" hidden>
+      <h3 id="answer-start-here">Get started with Rough Pass</h3>
+      <p>Find your class, look up a topic, or see how the three lesson tiers work.</p>
+      <a href="#start-here">Open Start here</a>
+    </article>
+    <article class="quick-answer" data-course="dma1 dma20 dma2 dma30" data-answer="Studio mindset|Rough work|Get comfortable making crap|How do I get comfortable with rough work?|The truth about this work|The truth about learning this work|The truth about learning 3D" data-answer-keys="studio mindset|studio culture|making crap|learning pace|truth learning" aria-labelledby="answer-studio-mindset" hidden>
+      <h3 id="answer-studio-mindset">Get comfortable with rough work</h3>
+      <p>Work at your own pace, save what you tried, and see how one small change can improve a first pass.</p>
+      <a href="#studio-mindset">Read the studio mindset</a>
+    </article>
+    <article class="quick-answer" data-course="dma1 dma20 dma2 dma30" data-answer="Neuroplasticity|How does learning work in the brain?|How does practice change the brain?|Why does spaced practice help?" data-answer-keys="neuroplasticity|brain plasticity|neural pathways|neuro pathways|spaced practice|distributed practice|practice endurance|learning brain" aria-labelledby="answer-learning" hidden>
+      <h3 id="answer-learning">How practice changes your brain</h3>
+      <p>Read about neuroplasticity, then try one skill across several practice sessions.</p>
+      <a href="#how-learning-works">Open the learning and practice guide</a>
+    </article>
+    <article class="quick-answer" data-course="dma1 dma20 dma2 dma30" data-answer="Accessibility|Keyboard access|Reduced motion|Screen reader|Captions|Alternate format" data-answer-keys="accessibility|ada accessibility|screen reader|keyboard navigation|keyboard controls|voiceover|reduced motion|no playback|text alternatives|alternate format|caption transcript" aria-labelledby="answer-accessibility" hidden>
+      <h3 id="answer-accessibility">Use keyboard controls or read an example</h3>
+      <p>Find frame controls, text versions, and help if a lesson creates a barrier.</p>
+      <a href="accessibility.html">Open Accessibility and Help</a>
+    </article>
+    <article class="quick-answer" data-interface-answer data-course="dma1 dma20 dma2 dma30" data-answer="Interface help|Fix your workspace|A panel is missing|Reset workspace layout|Window off-screen|Only seeing the preview|Controls stuck|Interface too small|Restore missing toolbar|How do I move an off-screen window back?" data-answer-keys="interface help|workspace help|missing panel|panel missing|reset workspace|restore layout|window offscreen|preview fills screen|missing sidebar|toolbar gone|window stuck|interface too small|mac window moved off screen|pc window stuck other monitor|restore app window" aria-labelledby="answer-workspace" hidden>
+      <h3 id="answer-workspace">Bring back your editing tools</h3>
+      <p>Find fixes for hidden tools, a preview that fills the screen, a locked control, or a window on another display.</p>
+      <a href="interface-help.html">Open workspace fixes</a>
+    </article>
+    <article class="quick-answer" data-manual-answer data-course="dma1 dma20 dma2 dma30" data-answer="App manuals|Official documentation|App manual|Manuals|Handbook" data-answer-keys="manual|manuals|documentation|docs|handbook|user guide|app guides" aria-labelledby="answer-app-manuals" hidden>
+      <h3 id="answer-app-manuals">Look up an app’s tools and features</h3>
+      <p>Find official app manuals and topic pages, including Blender’s Graph Editor and Inkflo’s panel layout.</p>
+      <a href="app-manuals.html">See matching manuals</a>
+    </article>
+    <article class="quick-answer" data-course="dma1 dma20 dma2 dma30" data-answer="Tool visuals|Tool icons|App screenshots|Find a tool by sight" data-answer-keys="tool visuals|tool icons|app screenshots|tool screenshots|visual tool guide|visual app guide" aria-labelledby="answer-tool-visuals" hidden>
+      <h3 id="answer-tool-visuals">Find a tool by sight</h3>
+      <p>Match an app icon or screenshot to the control you need.</p>
+      <a href="tool-visuals.html">Open the visual tool guide</a>
+    </article>
+    <article class="quick-answer" data-course="dma1 dma20 dma2 dma30" data-answer="Week 1|First week|First day|First class|What is the Week 1 warm-up?|How do I photograph my first drawing?" data-answer-keys="week 1|week1|week one|first week|first day|day one|pen warm up|pen warmup|speed lines spiral|meet me drawing|first drawing photo" aria-labelledby="answer-week-one" hidden>
+      <h3 id="answer-week-one">Start with the Week 1 drawings</h3>
+      <p>Draw both sheets, photograph them, and save the originals in your LBCC OneDrive.</p>
+      <a href="studio-start.html">Open the shared Week 1 guide</a>
+    </article>
+    <article class="quick-answer" data-course="dma1 dma20 dma2 dma30" data-answer="ZIP on iPad|Unzip on iPad" data-answer-keys="ipad zip|ipad unzip|ipad compress folder|ipad compressed folder|iphone zip|iphone unzip|iphone compress folder" aria-labelledby="answer-zip-ipad" hidden>
+      <h3 id="answer-zip-ipad">Make or open a ZIP on iPad or iPhone</h3>
+      <p>In Files, touch and hold the folder and tap Compress. Tap the ZIP to extract it.</p>
+      <a href="studio-files.html#zip-ipad">Go to the iPad and iPhone steps</a>
+    </article>
+    <article class="quick-answer" data-course="dma1 dma20 dma2 dma30" data-answer="ZIP on Windows|Unzip on Windows|How do I extract a ZIP on PC?" data-answer-keys="windows zip|windows unzip|windows compress folder|file explorer zip|file explorer extract all|windows extract archive|pc zip|pc unzip|pc extract all" aria-labelledby="answer-zip-windows" hidden>
+      <h3 id="answer-zip-windows">Make or extract a ZIP in Windows</h3>
+      <p>Use the folder’s right-click menu to compress it. Choose Extract All on the ZIP when you want to open the files.</p>
+      <a href="studio-files.html#zip-windows">Go to the Windows steps</a>
+    </article>
+    <article class="quick-answer" data-course="dma1 dma20 dma2 dma30" data-answer="ZIP on Mac|Unzip on Mac|How do I compress a folder in Finder?" data-answer-keys="mac zip|mac unzip|macos zip|macos unzip|mac compress folder|macos compress folder|finder zip|finder unzip|finder compress|mac compressed folder" aria-labelledby="answer-zip-mac" hidden>
+      <h3 id="answer-zip-mac">Make or open a ZIP on Mac</h3>
+      <p>Control-click the folder in Finder and choose Compress. Double-click the ZIP to extract it.</p>
+      <a href="studio-files.html#zip-mac">Go to the Mac steps</a>
+    </article>
+    <article class="quick-answer" data-course="dma1 dma20 dma2 dma30" data-answer="Compress PDF|PDF too large|Smaller PDF" data-answer-keys="pdf compress|pdf compression|pdf too large|pdf too big|pdf file size|pdf smaller|pdf size limit" aria-labelledby="answer-smaller-pdf" hidden>
+      <h3 id="answer-smaller-pdf">Export a smaller PDF</h3>
+      <p>Try a digital PDF preset for screen review. Reopen the copy and check that all pages and small text are readable.</p>
+      <a href="studio-files.html#compress-pdf">Go to the PDF export steps</a>
+    </article>
+    <article class="quick-answer" data-course="dma1 dma20 dma2 dma30" data-answer="Compress image|Smaller image|Photo too large" data-answer-keys="image compress|image compression|image too large|image too big|image file size|image smaller|photo compress|photo compression|photo too large|photo too big|jpeg too large|png too large" aria-labelledby="answer-smaller-image" hidden>
+      <h3 id="answer-smaller-image">Export a smaller image</h3>
+      <p>Keep the original and reduce the pixel dimensions of a copy if the brief allows. Check that fine marks remain readable.</p>
+      <a href="studio-files.html#compress-image">Go to the image export steps</a>
+    </article>
+    <article class="quick-answer" data-course="dma1 dma20 dma2 dma30" data-answer="Compress video|Smaller video|Video too large|Lower bitrate" data-answer-keys="video compress|video compression|video too large|video too big|video file size|video smaller|mp4 too large|mp4 too big|lower bitrate|reduce bitrate" aria-labelledby="answer-smaller-video" hidden>
+      <h3 id="answer-smaller-video">Export a smaller video</h3>
+      <p>Try an H.264 review copy if the brief allows. Play it through to check the picture, motion, and sound.</p>
+      <a href="studio-files.html#compress-video">Go to the video export steps</a>
+    </article>
+    <article class="quick-answer" data-course="dma1 dma20 dma2 dma30" data-answer="OneDrive|File organization|File naming|Folder structure|How do I upload to OneDrive?|Where did my uploaded drawing go?|How do I name each version?" data-answer-keys="onedrive|one drive|file organization|file organisation|organize files|organise files|folder structure|course folders|file naming|file names|filename|filenames|name files|version files|version number|cloud backup|sync files|upload files|upload stuck|find file onedrive|school onedrive folder|save versions v01 v02" aria-labelledby="answer-studio-files" hidden>
+      <h3 id="answer-studio-files">Find your course folder and verify the upload</h3>
+      <p>Find your course layout, upload to LBCC OneDrive, and reopen the files to check them.</p>
+      <a href="studio-files.html">Open the file and OneDrive guide</a>
+    </article>
+    <article class="quick-answer" data-course="dma1 dma20 dma2 dma30" data-answer="Compress files|How do I zip a folder?|How do I unzip a file?|My file is too large" data-answer-keys="compress|compression|zip|unzip|extract zip|zipped folder|file too large|upload too large|file too big|reduce file size|smaller file|smaller video|smaller pdf|smaller image|lower bitrate|file size limit" aria-labelledby="answer-file-compression" hidden>
+      <h3 id="answer-file-compression">Make a ZIP or a smaller export</h3>
+      <p>A ZIP bundles the project files. If the upload is too large, make a smaller review copy and keep your original.</p>
+      <a href="studio-files.html#compression">See ZIP and export steps</a>
+    </article>
+    <article class="quick-answer" data-course="dma2" data-answer="What is an interaction state?|Why does my button do nothing?" data-answer-keys="interaction state|button does nothing|state machine|button show clue|button reveal clue" aria-labelledby="answer-dma2-state" hidden>
+      <h3 id="answer-dma2-state">Check what the button changes</h3>
+      <p>Write down what is true before the tap, what should change, and what tells the visitor it worked. In the starter, compare a confirmation with a response that actually reveals the clue.</p>
+      <a href="dma2.html#input">Test the button rule</a>
+    </article>
+    <article class="quick-answer" data-course="dma2" data-answer="Make a door open|How do I make a door open?|How do I make an object move when I click?|Trigger|Event|Condition" data-answer-keys="door open|door opens|object move click|button movement rule|trigger condition response" aria-labelledby="answer-dma2-trigger" hidden>
+      <h3 id="answer-dma2-trigger">Make an input trigger a response</h3>
+      <p>Tap Open. Check whether the door is unlocked. Then change the door to Open and play the movement.</p>
+      <a href="dma2.html#quick-read-interaction">Read the door example and try the same rule</a>
+    </article>
+    <article class="quick-answer" data-course="dma2" data-answer="Why is my image missing in my browser game?|Why is my image broken?" data-answer-keys="missing image|image missing browser|broken image|relative asset path" aria-labelledby="answer-dma2-image" hidden>
+      <h3 id="answer-dma2-image">Match the image path to the file</h3>
+      <p>Compare the folder, filename, extension, and capitalization in the image’s <code>src</code> with the actual file. In the repair copy, the filename is missing a hyphen.</p>
+      <a href="dma2.html#handoff">Try the missing image lab</a>
+    </article>
+    <article class="quick-answer" data-course="dma1 dma20 dma2 dma30" data-answer="Resolve relink media|Media Offline in Resolve|How do I relink clips in Resolve?" data-answer-keys="resolve relink|resolve media offline|resolve missing media" aria-labelledby="answer-resolve-relink" hidden>
+      <h3 id="answer-resolve-relink">Find your source clips in Resolve</h3>
+      <p>Check where the original media lives, then look up relinking clips in the reference manual for your installed version.</p>
+      <a href="app-manuals.html#resolve">Find the Resolve reference manual</a>
+    </article>
+    <article class="quick-answer" data-course="dma2" data-answer="How do I run a projector test?|Why is my interface hard to read from the back of the room?" data-answer-keys="projector test|back of the room|projection mapping" aria-labelledby="answer-dma2-projection" hidden>
+      <h3 id="answer-dma2-projection">Check the cue from across the room</h3>
+      <p>Play the same cue on the tablet and on the wall. Ask someone at the back what changed. Increase the text size or contrast and repeat the test from the same spot.</p>
+      <a href="dma2.html#projection">Compare the two display layouts</a>
+    </article>
+    <article class="quick-answer" data-course="dma2" data-answer="How do I make an Inkflo motion comic in 2Dope?|How do I move an Inkflo export into a game project?|How do I export panels from Inkflo for my game?" data-answer-keys="inkflo motion comic|inkflo game engine|inkflo export game|inkflo panels game|inkflo export motion comic" aria-labelledby="answer-dma2-handoff" hidden>
+      <h3 id="answer-dma2-handoff">Choose the export for your next app</h3>
+      <p>Use Inkflo’s Motion comic export to bring the panels into 2Dope. Choose the game engine package when you need page art and panel positions for a prototype.</p>
+      <a href="dma2.html#export-formats">Compare the export options</a>
+    </article>
+    <article class="quick-answer" data-course="dma1 dma20 dma30" data-answer="Blender Panic Button|Where did my Blender object go?|Blender object vanished|Blender object disappeared" data-answer-keys="blender object vanished|blender object disappeared|blender missing object|blender cannot see object" aria-labelledby="answer-blender-missing" hidden>
+      <h3 id="answer-blender-missing">Find a missing object in Blender</h3>
+      <p>Reveal hidden objects, check whether Local View is on, and select the object in the Outliner. Try Frame Selected to bring it back into view.</p>
+      <a href="blender-help.html#object-missing">Open the missing-object check</a>
+    </article>
+    <article class="quick-answer" data-course="dma1 dma2 dma20 dma30" data-answer="Blender interface|Blender UI|Blender Properties|Blender inspector|Blender Outliner|Where is the inspector in Blender?" data-answer-keys="blender interface|blender ui|blender inspector|blender properties editor|blender outliner|blender editor layout|navigate blender|n panel|blender sidebar" aria-labelledby="answer-blender-start" hidden>
+      <h3 id="answer-blender-start">Find the editor for the task</h3>
+      <p>The viewport shows the work, the Outliner lists its objects, and the Properties editor holds their settings. The Timeline lets you change frames.</p>
+      <a href="blender-help.html#blender-start">Open the Blender interface map</a>
+    </article>
+    <article class="quick-answer" data-course="dma1 dma2 dma20 dma30" data-answer="Blender transforms|Move rotate scale|G R S|How do I move an object along an axis in Blender?|Object Mode vs Edit Mode|How do I switch to Edit Mode in Blender?" data-answer-keys="blender transforms|blender transform|transform practice|g r s|move rotate scale|blender move axis|move along axis|rotate around axis|scale along axis|axis constraint|uniform scale|blender grab|blender object mode|blender edit mode|switch to edit mode|switch to object mode|toggle edit mode|switch modes in blender" aria-labelledby="answer-blender-transforms" hidden>
+      <h3 id="answer-blender-transforms">Practice moving, rotating, and scaling</h3>
+      <p>Use G, R, or S on the whole object in Object Mode or on selected mesh parts in Edit Mode. With a mesh selected, press Tab in the viewport to switch.</p>
+      <a href="blender-help.html#transform-practice">Open the transform practice</a>
+    </article>
+    <article class="quick-answer" data-course="dma1 dma2 dma20 dma30" data-answer="X-Ray|Blender X-Ray|Blender viewport modes|Blender Wireframe|How do I select through a mesh?" data-answer-keys="blender wireframe|viewport shading|viewport modes|blender xray|xray mode|xray select|select through|see through mesh|material preview rendered|solid wireframe" aria-labelledby="answer-blender-views" hidden>
+      <h3 id="answer-blender-views">Choose how much of the mesh to see</h3>
+      <p>Solid shows the shape and Wireframe reveals edges behind it. In Solid Edit Mode, use X-Ray when a box selection needs to reach hidden vertices.</p>
+      <a href="blender-help.html#viewport-modes">Try viewport shading and X-Ray</a>
+    </article>
+    <article class="quick-answer" data-course="dma1 dma2 dma20 dma30" data-answer="New scene in Blender|Blender scenes|View Layers|Blender collections|How do I make a new scene in Blender?" data-answer-keys="blender new scene|create scene blender|blender scenes|blender collections|scene layers|view layer|view layers|full copy scene|link copy scene" aria-labelledby="answer-blender-scenes" hidden>
+      <h3 id="answer-blender-scenes">Make a new setup or organize the current one</h3>
+      <p>A scene is a setup inside the file. Collections group objects, and View Layers choose which collections to include.</p>
+      <a href="blender-help.html#blender-scenes">Find the scene and View Layer controls</a>
+    </article>
+    <article class="quick-answer" data-course="dma1 dma2 dma20 dma30" data-answer="Blender add-ons|Blender plugins|Free Blender plugins|How do I install a Blender add-on?|How do I find my installed Blender plugin?" data-answer-keys="blender addon|blender plugin|blender plugins|blender extensions|get extensions|addon install|addon enabled|install plugin|install plugins|install from disk|free addon|node wrangler|looptools" aria-labelledby="answer-blender-addons" hidden>
+      <h3 id="answer-blender-addons">Find free add-ons and where they open</h3>
+      <p>Find a compatible tool in Blender Extensions, install it from Preferences, then open the editor and mode listed by its developer.</p>
+      <a href="blender-help.html#blender-addons">Open the add-on guide</a>
+    </article>
+    <article class="quick-answer" data-course="dma1 dma20 dma30" data-answer="Grease Pencil in 3D|Grease Pencil surface placement|Why does my drawing disappear when I orbit?" data-answer-keys="grease pencil surface|drawing disappears orbit|grease pencil plane|grease pencil 3d" aria-labelledby="answer-blender-plane" hidden>
+      <h3 id="answer-blender-plane">Check the drawing plane in 3D</h3>
+      <p>Grease Pencil strokes occupy space. A flat drawing can look narrow from the side. Orbit the view to check where the marks sit.</p>
+      <a href="blender-help.html#drawing-in-space">Orbit a sample drawing</a>
+    </article>
+    <article class="quick-answer" data-course="dma30" data-answer="Blockout|Why is my blockout silhouette hard to read?|Draw-first blockout" data-answer-keys="blockout|silhouette blender|skin modifier" aria-labelledby="answer-dma30-blockout" hidden>
+      <h3 id="answer-dma30-blockout">Check the silhouette from two views</h3>
+      <p>Switch to a side view and check what overlaps. Move one part, then return to the shot view to see if the outline reads more clearly.</p>
+      <a href="dma30-blockout.html#silhouette-lab">Compare two blockouts</a>
+    </article>
+    <article class="quick-answer" data-course="dma30" data-answer="Shader nodes|Roughness|What is roughness in Blender?" data-answer-keys="shader nodes|roughness|glossy matte|noise texture roughness|principled bsdf" aria-labelledby="answer-dma30-shader" hidden>
+      <h3 id="answer-dma30-shader">See what roughness does to a highlight</h3>
+      <p>Try low and high roughness under the same light. Then connect Noise Texture to vary roughness across the surface.</p>
+      <a href="dma30-shaders.html#shader-lab">Open the shader-node lab</a>
+    </article>
+    <article class="quick-answer" data-course="dma30" data-answer="Why is my material missing?|Why isn’t my shader showing?" data-answer-keys="material missing|material not showing|shader showing|material output surface|blender material preview" aria-labelledby="answer-dma30-material" hidden>
+      <h3 id="answer-dma30-material">Trace the wire to Material Output</h3>
+      <p>Check that the Principled BSDF output connects to Surface. Confirm the object has the right material slot and switch to Material Preview.</p>
+      <a href="dma30-shaders.html#technical">Check the Blender steps</a>
+    </article>
+    <article class="quick-answer" data-course="dma30" data-answer="Key light|Light the shot|Lighting|How do I make my subject stand out with light?|How do I make the tool arm stand out?" data-answer-keys="key light|lighting contrast|lighting shot|lighting demo|light angle|tool arm stand out" aria-labelledby="answer-dma30-light" hidden>
+      <h3 id="answer-dma30-light">Use light to separate overlapping shapes</h3>
+      <p>Hold the camera and material fixed. Move the key light and compare the brightness of the tool’s outer face and the side of the body.</p>
+      <a href="dma30-lighting.html#lighting-lab">Compare two light angles</a>
+    </article>
+    <article class="quick-answer" data-course="dma20" data-answer="2D easing|Easing in 2D|2D drawing holds|Easing on twos" data-answer-keys="2d easing|drawing holds easing|spacing and exposure|easing on twos|easing on threes|onion skin spacing|2dope easing|grease pencil easing|dma20 ease in|dma20 ease out" aria-labelledby="answer-dma20-easing" hidden>
+      <h3 id="answer-dma20-easing">Compare 2D easing and drawing holds</h3>
+      <p>Change where each drawing lands and how long it stays on screen. Step through a ball slide, a kite arc, or a swinging sign.</p>
+      <a href="dma20-easing.html#drawing-easing-lab">Open the 2D motion lab</a>
+    </article>
+    <article class="quick-answer" data-course="dma1 dma2 dma20 dma30" data-reference-view="glossary" data-answer="Glossary|Course glossary|Definitions" data-answer-keys="glossary|definition|define" aria-labelledby="answer-glossary" hidden>
+      <h3 id="answer-glossary">Look up a term from class</h3>
+      <p>Read a short definition and open the lesson that uses it.</p>
+      <a href="studio-reference.html">Search the glossary</a>
+    </article>
+    <article class="quick-answer" data-course="dma1 dma2 dma20 dma30" data-reference-view="shortcuts" data-answer="Keyboard shortcuts|Hotkeys|App shortcuts" data-answer-keys="shortcuts|shortcut|hotkeys|hotkey|keybinds|keybinding" aria-labelledby="answer-shortcuts" hidden>
+      <h3 id="answer-shortcuts">Find the control for your app and version</h3>
+      <p>Check keyboard shortcuts, touch gestures, and menus by release and platform.</p>
+      <a href="studio-reference.html?view=shortcuts">Look up a shortcut</a>
+    </article>
+    <article class="quick-answer" data-function-key-answer data-course="dma1 dma20 dma2 dma30" data-answer="Function keys|F keys|Fn Lock|Why does F3 change brightness?|How do I use standard function keys on Mac?|Why are my function keys not working?" data-answer-keys="fn globe|top row|standard function keys|f1 f12|media keys volume|brightness keys|mission control f3|windows fn lock|mac function keys|keyboard function key settings|f lock" aria-labelledby="answer-function-keys" hidden>
+      <h3 id="answer-function-keys">Make the top row send F1–F12</h3>
+      <p>Check the Mac Fn or Globe key, the macOS Function Keys setting, or Fn Lock on a Windows keyboard.</p>
+      <a href="interface-help.html#function-keys">Fix the function keys</a>
+    </article>
+    <article class="quick-answer" data-course="dma30" data-answer="Mesh basics|Edge loop|Edge ring|Mesh topology|What is a mesh?|What is a vertex?|Vertex edge face" data-answer-keys="mesh basics|mesh anatomy|edge loop|edge loops|edge ring|edge rings|mesh topology|vertex|vertices edges faces|edge flow|mesh pole|face normal|mesh normals|non manifold" aria-labelledby="answer-dma30-mesh" hidden>
+      <h3 id="answer-dma30-mesh">See how a mesh connects</h3>
+      <p>Highlight a vertex, edge, face, edge loop, or edge ring on the same cuff.</p>
+      <a href="dma30-foundations.html#mesh">Inspect the cuff mesh</a>
+    </article>
+    <article class="quick-answer" data-course="dma30" data-answer="Tris|Quads|N-gons|Triangulation|What is an n-gon?" data-answer-keys="tris|triangle quad|tri quad|quads|ngon|ngons|n gon|n gons|triangulation|triangulate|triangulating|polygon types|twisted quad" aria-labelledby="answer-dma30-polygons" hidden>
+      <h3 id="answer-dma30-polygons">Choose a polygon for the job</h3>
+      <p>Compare tris, quads, and an n-gon on an eight-corner plate. Lift one corner and check the triangle edges.</p>
+      <a href="dma30-foundations.html#polygons">Compare polygon types</a>
+    </article>
+    <article class="quick-answer" data-course="dma30" data-answer="Game mesh budget|Triangle count|Poly count|Why do games use triangles?|How many polygons does my game model need?|Power of two textures|Level of detail" data-answer-keys="game geometry|triangles for games|quads in games|why triangles|gpu triangles|triangle budget|triangle count|polygon budget|poly budget|polycount|polygon count|reduce triangles|mesh optimization|game mesh performance|too many polygons|too many triangles|low poly game|level of detail|lod|mipmaps|powers of two|power of two textures" aria-labelledby="answer-dma30-mesh-budget" hidden>
+      <h3 id="answer-dma30-mesh-budget">Choose a triangle count for a game asset</h3>
+      <p>Compare cylinder outlines near and far. See what extra triangles buy you and why texture dimensions follow different rules.</p>
+      <a href="dma30-foundations.html#game-mesh-budget">Try the game mesh comparison</a>
+    </article>
+    <article class="quick-answer" data-course="dma30" data-answer="XYZ axes|Coordinate systems|Blender Z up|Which axis is up in Blender?|Global vs local axes|Why did my model import sideways?" data-answer-keys="xyz|coordinate system|coordinate systems|blender z up|y up|up axis|x y z|handedness|global local axes|model import sideways|axis conversion|right handed|left handed" aria-labelledby="answer-dma30-axes" hidden>
+      <h3 id="answer-dma30-axes">Find up and forward in each app</h3>
+      <p>Try the same XYZ position in Blender, Unreal, Unity, and Godot. Check the app’s axes before exporting.</p>
+      <a href="dma30-foundations.html#coordinates">Move a marker along XYZ</a>
+    </article>
+    <article class="quick-answer" data-course="dma30" data-answer="3D history|History of 3D art|History of computer graphics" data-answer-keys="3d history|history 3d art|history computer graphics|utah teapot|computed tomography|ridge racer|history sketchpad" aria-labelledby="answer-dma30-history" hidden>
+      <h3 id="answer-dma30-history">How 3D grew across art, design, and science</h3>
+      <p>Trace a short history from design curves and medical reconstruction to shading, real-time games, and film.</p>
+      <a href="dma30-foundations.html#history">Read the short history of 3D</a>
+    </article>
+    <article class="quick-answer" data-course="dma30" data-answer="Blender easing|Blender Graph Editor|Graph Editor|F-curves|Ease In|Ease Out|Ease In Out" data-answer-keys="blender graph editor|graph editor|blender easing|fcurve|ease in|ease out|ease in out|quadratic easing|circle path|offset factor|3d easing|orbit easing|easing camera|animation starts suddenly|animation start sudden|animation move too fast at start" aria-labelledby="answer-dma30-easing" hidden>
+      <h3 id="answer-dma30-easing">Watch the shape follow the easing curve</h3>
+      <p>Compare the same two keys with Linear, Ease In, Ease Out, and Ease In Out. Follow the graph and the moving shape at the same frame.</p>
+      <a href="dma30-easing.html#easing-lab">Open the Graph Editor lab</a>
+    </article>
+    <article class="quick-answer" data-course="dma30" data-answer="Animate the tool arm|Bézier handles|My animation stops too abruptly" data-answer-keys="dma30 stops abruptly|dma30 abrupt stop|bezier handles|auto clamped|tool arm animate|tool arm animation" aria-labelledby="answer-dma30-arm" hidden>
+      <h3 id="answer-dma30-arm">Check the spacing near the stop</h3>
+      <p>Keep the two keys and the duration fixed. Flatten the curve near the stop and compare how far the arm travels in the last few frames.</p>
+      <a href="dma30-arm.html#arm-comparison">Compare Linear and Ease In/Out</a>
+    </article>
+    <article class="quick-answer" data-course="dma30" data-answer="Why does my render look different from Material Preview?|Render looks different from Material Preview" data-answer-keys="render material preview|render looks different|scene lights scene world" aria-labelledby="answer-dma30-render" hidden>
+      <h3 id="answer-dma30-render">Compare the preview with the actual scene lights</h3>
+      <p>Try Rendered shading in the active camera view, or turn on Scene Lights and Scene World in Material Preview.</p>
+      <a href="dma30-lighting.html#render-check">Open the render check</a>
+    </article>
+    <article class="quick-answer" data-course="dma30" data-answer="Why is my render too dark?|Black render|Dark render|Why does my viewport look fine but my render is dark?" data-answer-keys="render dark|render black|render dim|render underexposed|lighting dark|light missing render|light not showing render|viewport fine render dark|blender render black viewport" aria-labelledby="answer-dma30-dark-render" hidden>
+      <h3 id="answer-dma30-dark-render">Check the light in Rendered view</h3>
+      <p>Use the same camera and frame. Check whether the light is enabled for rendering and aimed at the subject before changing its power.</p>
+      <a href="dma30-lighting.html#dark-render">Open the dark-render checks</a>
+    </article>
+    <article class="quick-answer" data-course="dma1 dma20 dma2 dma30" data-answer="Missing textures|Pink textures|Why did my textures disappear when my teammate opened the file?" data-answer-keys="texture missing|textures missing|texture disappeared|textures disappeared|textures disappear|pink textures|pink texture|texture turned pink|pink material|magenta texture|magenta material|texture path lost|find missing files" aria-labelledby="answer-dma30-textures" hidden>
+      <h3 id="answer-dma30-textures">Recover missing image textures</h3>
+      <p>Point Blender to the original images, pack the resources, then ask your teammate to reopen the saved file.</p>
+      <a href="dma30-course.html#missing-textures">Open the texture recovery steps</a>
+    </article>
+    <article class="quick-answer" data-course="dma30" data-answer="Why does my checker look stretched?|Stretched checker texture|UV checker|UV mapping|What is a UV map?|UV island|Why does my texture look stretched?|Texture stretching|Why does my texture look stretched on my model?" data-answer-keys="checker stretched|checker stretching|checker distortion|checker warped|uv stretched|uv distortion|uv grid|checker grid|unwrap distortion|uv mapping|uv map|uv island|uv seam|uv unwrap|uv stretch|uv stretching|texture stretching|texture stretched|texture stretches|squished checker|texture distortion|texture looks stretched|checker squares stretched|texture stretch model" aria-labelledby="answer-dma30-uv" hidden>
+      <h3 id="answer-dma30-uv">Use the checker to spot UV stretching</h3>
+      <p>Think of a flat label wrapped around a can. Change the side island and see where the checks turn into rectangles on the same cylinder.</p>
+      <a href="dma30-course.html#uv">Open the UV checker lab</a>
+    </article>
+    <article class="quick-answer" data-course="dma30" data-answer="UV flattening|Which UV unwrap should I use?|Smart UV Project|Project from View|Cylinder Projection" data-answer-keys="uv flattening|unwrap method|uv unwrap method|uv unwrap methods|uv projection|smart uv|project from view|cylinder projection|mark seams" aria-labelledby="answer-uv-flattening" hidden>
+      <h3 id="answer-uv-flattening">Choose an unwrap for the shape</h3>
+      <p>Try seams for a continuous label, a front projection for a flat sign, or a cylindrical projection for a pipe wall.</p>
+      <a href="dma30-course.html#uv-flattening">Compare flattening methods</a>
+    </article>
+    <article class="quick-answer" data-course="dma30" data-answer="UV placement|Pack Islands|Texel density|Average Island Scale" data-answer-keys="uv placement|uv packing|pack islands|texel density|average island scale|uv padding|uv margin|uv overlap|uv island overlap|uv island packing|uv island padding|uv pack islands|texture bleeding|island scale" aria-labelledby="answer-uv-placement" hidden>
+      <h3 id="answer-uv-placement">Place and scale the islands for the image</h3>
+      <p>Decide what image area each part reads, how much detail it gets, and how much space it needs between neighboring islands.</p>
+      <a href="dma30-course.html#uv-placement">Open the UV placement steps</a>
+    </article>
+    <article class="quick-answer" data-course="dma30" data-answer="Mio3 UV|MioUV|Where is the Mio3 UV panel?" data-answer-keys="mio3 uv|mio3io|mio3 blender|mio3 straight unwrap|uv straighten align" aria-labelledby="answer-uv-mio3" hidden>
+      <h3 id="answer-uv-mio3">Find Mio3 UV in the UV Editor</h3>
+      <p>Open the UV Editor’s Sidebar and look for Mio3. Try Straight or Align on a practice island, then check the result on the model.</p>
+      <a href="dma30-course.html#uv-mio3">Open the Mio3 UV walkthrough</a>
+    </article>
+    <article class="quick-answer" data-course="dma30" data-answer="DMA 30 I missed class|DMA 30 catch up|DMA 30 How do I catch up?" data-answer-keys="dma30 missed class|dma30 catch up|dma30 absent|dma30 missed demo|dma30 missed lesson|dma30 missed lecture" data-absence-answer aria-labelledby="answer-dma30-catch-up" hidden>
+      <h3 id="answer-dma30-catch-up">Pick up where you left off in DMA 30</h3>
+      <p>Match what you missed to early Blender practice, the group micro-project, or Open Studio. Then choose one step you can repeat or troubleshoot.</p>
+      <a href="dma30-course.html#catch-up">Open the DMA 30 catch-up guide</a>
+    </article>
+    <article class="quick-answer" data-course="dma30" data-answer="Blender Python|Python|How do I run a script in Blender?" data-answer-keys="blender python|python|bpy|run script|load py|load python|blender scripting|script recipes" aria-labelledby="answer-dma30-python-recipes" hidden>
+      <h3 id="answer-dma30-python-recipes">Open a script in Blender’s Text Editor</h3>
+      <p>Download or copy a recipe, edit its settings, and check your result in a practice copy of the scene.</p>
+      <a href="dma30-python.html#run-script">Open Blender Python recipes</a>
+    </article>
+    <article class="quick-answer" data-course="dma30" data-answer="HDRI|HDRI setup|How do I light my scene with an HDRI?" data-answer-keys="hdri|hdri world|environment texture|hdr world|exr environment" aria-labelledby="answer-dma30-hdri" hidden>
+      <h3 id="answer-dma30-hdri">Light the scene with an HDRI environment</h3>
+      <p>Choose a local .hdr or .exr file, then compare world strength in Rendered view.</p>
+      <a href="dma30-python.html#hdri">Open the HDRI world recipe</a>
+    </article>
+    <article class="quick-answer" data-course="dma30" data-answer="360 camera|Panoramic camera|How do I render a 360 panorama in Blender?" data-answer-keys="360 camera|360 panorama|panorama camera|panoramic camera|equirectangular|spherical camera" aria-labelledby="answer-dma30-panorama" hidden>
+      <h3 id="answer-dma30-panorama">Set up an equirectangular 360° camera</h3>
+      <p>Use a Cycles panorama and render a 2:1 test image before rendering a sequence.</p>
+      <a href="dma30-python.html#camera-360">Open the 360° camera recipe</a>
+    </article>
+    <article class="quick-answer" data-course="dma30" data-answer="Roughness Python|How do I change roughness with Python?" data-answer-keys="python roughness|bpy roughness" aria-labelledby="answer-dma30-python" hidden>
+      <h3 id="answer-dma30-python">Set roughness with Blender Python</h3>
+      <p>Run the small script in Blender’s Scripting workspace on a material with an unwired Roughness input.</p>
+      <a href="dma30-shaders.html#python-roughness">Open the code and steps</a>
+    </article>
+    <article class="quick-answer" data-course="dma1" data-answer="analog to screen|skewed photo|perspective warp|straighten scan|How do I straighten a photo of my sketch?|Why is my paper photo tilted?" data-answer-keys="sketch photo tilted|paper photo tilted|straighten paper photo|crop sketch photo|perspective warp|perspective correction|straighten scan|skewed scan" aria-labelledby="answer-dma1-capture" hidden>
+      <h3 id="answer-dma1-capture">Make a paper sketch readable</h3>
+      <p>Light the paper evenly and keep the camera parallel. Straighten a copy if needed, then check that all four corners and the smallest notes are readable.</p>
+      <a href="analog-to-screen.html#capture-title">Compare angle and lighting</a>
+    </article>
+    <article class="quick-answer" data-course="dma1" data-answer="zine layout|four page zine|zine sprint|How do I lay out a four-page zine?" data-answer-keys="zine layout|four page zine|zine cover inside back|zine feedback revision" aria-labelledby="answer-dma1-zine" hidden>
+      <h3 id="answer-dma1-zine">Give each zine page a job</h3>
+      <p>Use a cover, two inside pages, and an intentional back with credit. Test one change after asking a reader what they see first.</p>
+      <a href="zine-layout.html#zine-comparison">Compare the zine pages</a>
+    </article>
+    <article class="quick-answer" data-course="dma1" data-answer="raster vs vector|pixel vs vector|vector vs pixel|raster and vector|What is the difference between raster and vector?" data-answer-keys="raster vector|pixel vector|vector pixel" aria-labelledby="answer-dma1-media" hidden>
+      <h3 id="answer-dma1-media">Choose raster or vector for the job</h3>
+      <p>Use raster for pixel-based photos and texture. Use vector for editable paths and shapes such as a logo. Assemble both in your page layout.</p>
+      <a href="analog-to-screen.html#media-compare">Compare the same curve at two sizes</a>
+    </article>
+    <article class="quick-answer" data-course="dma1" data-answer="Ink cleanup|Levels|Black and White|scanned ink|How do I clean up my scan?|How do I remove shadows from a photo of my ink drawing?" data-answer-keys="ink cleanup|clean up scan|scanned ink|scan ink|black white adjustment|ink levels|levels adjustment|white paper scan|scan ink color|clean up photo drawing|remove shadows ink photo|clean phone photo ink" aria-labelledby="answer-dma1-ink" hidden>
+      <h3 id="answer-dma1-ink">Clean up a scan before adding color</h3>
+      <p>Square the capture, use Black &amp; White and Levels on a copy, and repair gaps on the working ink.</p>
+      <a href="analog-to-screen.html#ink-cleanup">Step through the ink example</a>
+    </article>
+    <article class="quick-answer" data-course="dma1" data-answer="Fill spill|Flood Fill|ColorDrop|reference layer|close gaps|Why does my fill leak out of the lines?|Why is my fill spilling?|Why is my color spilling outside the shape?|What does the Flood Select icon look like?|Where is the ColorDrop Threshold bar?|Where is Check gaps in Inkflo?|What does Bucket fill look like in 2Dope?" data-answer-keys="fill spill|fill leak|fill leaking|fill floods|flood fill|flood select|paint bucket|bucket fill|reference layer|colordrop|color drop|close gaps|bucket leak|color flat|flat color layer|color under ink|color spilling|fill reference card|side by side reference card" aria-labelledby="answer-dma1-fill" hidden>
+      <h3 id="answer-dma1-fill">Close gaps and fill on a separate layer</h3>
+      <p>Use clean ink as the boundary and a separate flats layer as the target. If color escapes, close the outline and test again.</p>
+      <a href="fill-spill-card.html">Open the fill-spill card</a>
+    </article>
+    <article class="quick-answer" data-course="dma1" data-answer="Vector logo|Vector Logo Lab|Vector Design Lab|Vector Bézier curves|DMA 1 Bézier handles|Pen Tool handles" data-answer-keys="vector logo|vector design lab|vector bezier|pen tool|node tool|anchor points|dma1 bezier handles|pen node handles" aria-labelledby="answer-dma1-vector" hidden>
+      <h3 id="answer-dma1-vector">Shape a curve with nodes and handles</h3>
+      <p>Move a node to change where the path passes through. Adjust a handle to change the direction or strength of the bend.</p>
+      <a href="vector-logo.html#bezier">Try the Bézier curve controls</a>
+    </article>
+    <article class="quick-answer" data-course="dma1" data-answer="Layer stack|Layer hierarchy|Vector hierarchy|Container layers|Open fills|Why does my shadow spill outside the face?|Why is my artwork hiding another layer?|How do I put the smoke behind the face?" data-answer-keys="layer stack|layer hierarchy|vector hierarchy|stacking layers|label layers|labelling layers|labeling layers|rename layers|layer naming|container layer|container layers|open fill|open fills|clipping mask|clip shadow|shadow spill|smoky face|smokey face|group layers|front back layers|hide behind layer|smoke behind face|vector overlap depth" aria-labelledby="answer-dma1-layer-depth" hidden>
+      <h3 id="answer-dma1-layer-depth">Name and stack layers to create depth</h3>
+      <p>Put back smoke below the face and front smoke above it. Nest the shadow inside the base shape to clip it at the edge.</p>
+      <a href="vector-logo.html#hierarchy">Try the smoky-face layer stack</a>
+    </article>
+    <article class="quick-answer" data-course="dma1" data-answer="Pathfinder|Booleans|Boolean shapes|Boolean operations|Why did Subtract cut the wrong shape?" data-answer-keys="pathfinder|booleans|boolean shapes|boolean operations|geometry operations|subtract shapes|subtract layer order|cut wrong shape|minus front|unite shapes|intersect shapes|shape stacking" aria-labelledby="answer-dma1-booleans" hidden>
+      <h3 id="answer-dma1-booleans">Check the front shape before you subtract</h3>
+      <p>Subtract cuts the front shape out of the back shape. Swap the two layers to see how the cut changes.</p>
+      <a href="vector-logo.html#booleans">Try Add, Subtract, and Intersect</a>
+    </article>
+    <article class="quick-answer" data-course="dma1" data-answer="PDF handoff|zine page order|Why are my zine pages out of order?|Why is my linked image missing?" data-answer-keys="zine page order|zine pages order|pdf pages out order|pdf handoff|linked image missing|pdf cover back order" aria-labelledby="answer-dma1-export" hidden>
+      <h3 id="answer-dma1-export">Check the PDF and editable source</h3>
+      <p>Open the PDF in a separate viewer. Check four pages with the cover first, then open the native file and verify its linked assets.</p>
+      <a href="zine-export.html#preflight-title">Try the handoff check</a>
+    </article>
+    <article class="quick-answer" data-course="dma1" data-answer="open studio|Open Studio progress note|What goes in my Open Studio report?" data-answer-keys="open studio progress|open studio note|open studio report" aria-labelledby="answer-dma1-open-studio" hidden>
+      <h3 id="answer-dma1-open-studio">Write an Open Studio progress note</h3>
+      <p>Include what changed, current work evidence, your next step, and a blocker or question. Keep an individual update even when you work in a team.</p>
+      <a href="dma1-course.html#open-studio">Open the progress note</a>
+    </article>
+    <article class="quick-answer" data-course="dma1" data-answer="How do I catch up on DMA 1?|I missed class in DMA 1|Where should I start in DMA 1?" data-answer-keys="dma1 missed class|dma1 catch up|dma1 absent|dma1 missed demo|dma1 missed lesson|dma1 missed lecture" data-absence-answer aria-labelledby="answer-dma1-catchup" hidden>
+      <h3 id="answer-dma1-catchup">Catch up on DMA 1</h3>
+      <p>Find your current stage. Open its example, try one change on a rough version, and write what you’ll carry forward.</p>
+      <a href="dma1-course.html#catch-up">Open the DMA 1 catch-up steps</a>
+    </article>
+    <article class="quick-answer" data-course="dma1" data-answer="Multiply ink|HSL adjustment|Affinity masks|How do I remove the white from my ink drawing?" data-answer-keys="multiply ink|hsl adjustment|affinity masks|ink white paper" aria-labelledby="answer-dma1-affinity" hidden>
+      <h3 id="answer-dma1-affinity">Keep the original and work in layers</h3>
+      <p>Multiply lets white paper blend into color underneath while keeping the dark ink visible. For a photo, mask or crop a copy and attach HSL as needed.</p>
+      <a href="zine-layout.html#affinity-page-pass">Open the Affinity steps for each page</a>
+    </article>
+    <article class="quick-answer" data-course="dma1" data-answer="DMA 1 Grease Pencil|Grease Pencil loop|three pose loop|BG Main Accent" data-answer-keys="grease pencil loop|grease pencil bg main|three pose loop|grease pencil 1 6 12" aria-labelledby="answer-dma1-grease" hidden>
+      <h3 id="answer-dma1-grease">Check three poses and three layers</h3>
+      <p>Hold the background. Change the Main drawing at frames 1, 6, and 12. Put any extra accent on its own layer.</p>
+      <a href="blender-practice.html#layered-loop">Step through the loop</a>
+    </article>
+    <article class="quick-answer" data-course="dma1" data-answer="Resolve PNG sequence|Show Individual Frames|Why does Resolve show each PNG separately?" data-answer-keys="resolve png sequence|show individual frames|resolve png separately" aria-labelledby="answer-dma1-resolve" hidden>
+      <h3 id="answer-dma1-resolve">Import numbered frames as one clip</h3>
+      <p>Check that the whole numbered sequence is in one folder. In Resolve’s Media Storage, turn off Show Individual Frames, then import the sequence.</p>
+      <a href="dma1-course.html#resolve-sequence">Open the Resolve handoff</a>
+    </article>
+    <article class="quick-answer" data-answer="How do I hand off a rough shot?|rough shot handoff|rough shot hand off|handoff a rough shot|How do I send a rough shot?|handoff" data-answer-keys="rough shot handoff|rough clip teammate|send rough shot" aria-labelledby="answer-handoff" hidden>
+      <h3 id="answer-handoff">Hand off a rough shot</h3>
+      <p>Share a playable clip, its shot ID and duration, and the frame where the key change happens. Have a teammate open it and check it in the cut.</p>
+      <a href="animatic.html#rough-shot-handoff">Open the handoff guide and sample note</a>
+    </article>
+    <article class="quick-answer" data-answer="Why does my ball float?|Why does my ball seem to float?|Why does my bouncing ball float?|floating bounce|bouncing ball" data-answer-keys="ball float|ball floats|ball floating|bounce floaty|bouncing ball|squash stretch" aria-labelledby="answer-bounce" hidden>
+      <h3 id="answer-bounce">A bounce that feels like it floats</h3>
+      <p>Keep the contact frame fixed. Try larger gaps between drawings as the ball falls toward the floor and smaller gaps near the top of the rebound.</p>
+      <a href="timing.html#bounce">Compare both bounces</a>
+    </article>
+    <article class="quick-answer" data-answer="Why are my character’s feet sliding?|Why does my character look like they are skating?|Why are my feet sliding?|How do I fix foot sliding?|sliding feet|foot sliding" data-answer-keys="feet sliding|foot sliding|foot slides|foot slid|foot slipping|feet slip|foot drift|planted foot|character skating" aria-labelledby="answer-feet" hidden>
+      <h3 id="answer-feet">A planted foot that slides</h3>
+      <p>Mark the foot’s contact point. Step through the frames where that foot carries the body’s weight and check whether it drifts from the mark.</p>
+      <a href="weight.html#step-title">Compare one step</a>
+    </article>
+    <article class="quick-answer" data-answer="Why does the sound happen before the action?|How do I line up a sound cue?|Why is my sound early?|sound cue too early|sound sync" data-answer-keys="sound before action|sound early|audio early|tap early|sound sync|sound contact frame|audio out sync" aria-labelledby="answer-sound" hidden>
+      <h3 id="answer-sound">A sound cue that comes early</h3>
+      <p>Find the frame where the action causes the sound. Put the cue there, play the shot at speed, and compare it with the early version.</p>
+      <a href="animatic.html#comparison-title">Compare a tap before and at contact</a>
+    </article>
+    <article class="quick-answer" data-answer="anticipation|follow through|followthrough|wind-up|windup|pose to pose|What is anticipation?|What is follow-through?" data-answer-keys="anticipation cue|anticipation hit|wind up hit|follow through|pose to pose|animation wind up" aria-labelledby="answer-anticipation" hidden>
+      <h3 id="answer-anticipation">Prepare the hit and let it settle</h3>
+      <p>Place the main pose on the cue. Anticipation prepares the viewer before it. Follow-through shows what keeps moving after it.</p>
+      <a href="anticipation.html#hit-practice">Compare the timing around a hit</a>
+    </article>
+    <article class="quick-answer" data-answer="walk cycle|walk poses|What are the four poses of a walk cycle?" data-answer-keys="walk cycle poses|walk contact passing|walk down up" aria-labelledby="answer-walk-cycle" hidden>
+      <h3 id="answer-walk-cycle">Plan a walk around four poses</h3>
+      <p>Sketch contact, down, passing, and up. Mark where each foot plants and watch the hip shift before the other foot takes the weight.</p>
+      <a href="weight.html#walk-cycle">Read the walk-cycle pose map</a>
+    </article>
+    <article class="quick-answer" data-answer="How do I fix a jumpy stop?|Why does my animation stop so suddenly?|spacing near a stop|How do I make my animation slow at the end?" data-answer-keys="jumpy stop|jerky stop|abrupt stop|stop suddenly|slowdown spacing|slow end animation|slow at end|gentle stop animation" aria-labelledby="answer-stop" hidden>
+      <h3 id="answer-stop">An abrupt stop</h3>
+      <p>Keep the same start, finish, and duration. Move the last few positions closer together so the action travels a shorter distance on each frame as it slows.</p>
+      <a href="timing.html#motion-comparison">Compare a gradual and abrupt stop</a>
+    </article>
+    <article class="quick-answer" data-answer="timing|spacing|timing and spacing|What is spacing in animation?" data-answer-keys="timing spacing|animation spacing" aria-labelledby="answer-spacing" hidden>
+      <h3 id="answer-spacing">Timing and spacing</h3>
+      <p>Timing is when a drawing appears and how long the action takes. Spacing is the distance between drawn positions. With the same duration, smaller gaps near the end make a move slow down.</p>
+      <a href="timing.html#motion-comparison">Compare timing and spacing</a>
+    </article>
+    <article class="quick-answer" data-answer="What does it mean to animate on twos?|What are ones twos and threes?|How many drawings per second at 24 fps?|ones twos threes|24 fps|fps|frame rate|framerate|exposure|drawing hold|drawing holds|ones|twos|threes|What happens if I hold a drawing for three frames?" data-answer-keys="animate twos|animate threes|ones twos|twos threes|24 fps drawings|24 fps twos|24 fps threes|frame rate exposure|hold drawing three frames|draw every three frames|hold drawing longer" aria-labelledby="answer-holds" hidden>
+      <h3 id="answer-holds">Frame rate and drawing holds</h3>
+      <p>Frame rate is the number of playback frames per second. Exposure is how many frames show one drawing. At 24 fps, holding for two frames gives 12 drawings per second. Holding for three gives eight.</p>
+      <a href="foundations.html#explore">Try ones, twos, and threes</a>
+    </article>
+    <article class="quick-answer" data-answer="Why does my animation play too fast?|Why did my export speed up?|Why is my animation too fast?|fps export" data-answer-keys="animation plays fast|animation play fast|export sped up|export speed up|fps export|playback faster" aria-labelledby="answer-rate" hidden>
+      <h3 id="answer-rate">Check the frame rate when a clip speeds up</h3>
+      <p>Check whether the app importing your drawings uses the same frame rate as your timeline. The same 24 frames take one second at 24 fps and half a second at 48 fps.</p>
+      <a href="foundations.html#theory">Review playback and exposure</a>
+    </article>
+    <article class="quick-answer" data-answer="What is an exposure sheet?|How do I read an X-sheet?|Where can I copy the exposure chart?|exposure sheet|exposure chart" data-answer-keys="exposure sheet|exposure chart|drawing number hold" aria-labelledby="answer-xsheet" hidden>
+      <h3 id="answer-xsheet">Read an exposure sheet</h3>
+      <p>Each row marks a frame. Repeating one drawing number across three rows means that drawing holds for three frames. On a timeline, the same hold is one bar spanning three frames.</p>
+      <a href="foundations.html#technical">Open the X-sheet and copyable chart</a>
+    </article>
+    <article class="quick-answer" data-answer="keyframe|keyframes|key frame|key frames|key pose|key poses|What is a keyframe?" data-answer-keys="keyframe pose|key poses timing" aria-labelledby="answer-keyframe" hidden>
+      <h3 id="answer-keyframe">Keyframe</h3>
+      <p>A keyframe marks a value at a specific frame, such as a drawing, position, or pose. When you plan a move on paper, sketch its key poses first and mark when each one should appear.</p>
+      <a href="breakdowns.html#compare-reaches">Compare reaches with the same start and finish</a>
+    </article>
+    <article class="quick-answer" data-answer="What is a breakdown drawing?|How do breakdowns change an arc?|breakdown drawing|breakdown|breakdowns" data-answer-keys="breakdown drawing|breakdown pose|reach arc|motion arc" aria-labelledby="answer-breakdown" hidden>
+      <h3 id="answer-breakdown">A breakdown shapes the move</h3>
+      <p>A breakdown is a drawing between key poses that describes how the action moves. Change the middle pose to compare a direct reach with a wrist that arcs above the cup.</p>
+      <a href="breakdowns.html#compare-reaches">Compare two reaches</a>
+    </article>
+    <article class="quick-answer" data-answer="In-between|What are in-betweens?" data-answer-keys="inbetween" aria-labelledby="answer-inbetween" hidden>
+      <h3 id="answer-inbetween">In-betweens carry the action along the path</h3>
+      <p>These drawings fill in the steps between the main poses. Step forward one frame at a time and follow the wrist to see where the drawings bunch together and where the gaps get wider.</p>
+      <a href="breakdowns.html#compare-reaches">Step through a reach</a>
+    </article>
+    <article class="quick-answer" data-answer="storyboard|storyboarding|storyboards|What is a storyboard?" data-answer-keys="storyboard panels|storyboard sequence" aria-labelledby="answer-board" hidden>
+      <h3 id="answer-board">Storyboard</h3>
+      <p>A storyboard is a sequence of drawings that plans what the viewer sees. Sketch just enough to show what changes and where the viewer should look next.</p>
+      <a href="storyboarding.html#practice-title">Read the board</a>
+    </article>
+    <article class="quick-answer" data-answer="Storyboard panel notes|Storyboard text comparison" data-answer-keys="storyboard panel notes|storyboard text comparison|storyboard transcript|read storyboard without playback" aria-labelledby="answer-board-notes" hidden>
+      <h3 id="answer-board-notes">Compare the storyboard in words</h3>
+      <p>Step through both boards to read the shot size, action, focal point, sound cue, and what each cut reveals.</p>
+      <a href="storyboarding.html#board-text">Read the panel notes</a>
+    </article>
+    <article class="quick-answer" data-answer="What do SC and SEQ mean on a storyboard?|Where do I write sound and camera notes?|Scene sequence labels" data-answer-keys="storyboard sc seq|scene sequence labels|storyboard camera notes|storyboard sound notes|storyboard cue frame|board id" aria-labelledby="answer-board-production" hidden>
+      <h3 id="answer-board-production">Label the board and its cues</h3>
+      <p>Use SEQ for sequence, SC for scene, SH for shot, and P for panel. Write the camera move and sound cue beside the panel where they belong.</p>
+      <a href="storyboarding.html#board-production-notes">Read the storyboard labels and note examples</a>
+    </article>
+    <article class="quick-answer" data-answer="Which shot should I use here?|How do I choose a shot size?|What is an insert shot?|shot sizes" data-answer-keys="shot size|shot sizes|insert shot|wide close up|establishing shot" aria-labelledby="answer-shot-size" hidden>
+      <h3 id="answer-shot-size">Choose a shot by what it reveals</h3>
+      <p>Use a wide shot to show where things are. Move closer when a glance, object, or reaction matters. Ask what the viewer learns from the new framing.</p>
+      <a href="storyboarding.html#practice-title">Open the board and choose Shot size and framing</a>
+    </article>
+    <article class="quick-answer" data-answer="Why does the direction flip?|Why does my character look like they are turning around?|What is the 180 degree rule?|What is an eyeline?|screen direction|eyeline|eyelines|eyeline match" data-answer-keys="direction flip|direction flipped|screen direction|reverse direction|reverse directions|180 degree|180 rule|crossed line|eyeline match" aria-labelledby="answer-direction" hidden>
+      <h3 id="answer-direction">Keep direction clear across a cut</h3>
+      <p>An eyeline is the direction a character looks. When you cut to an object, check that the glance points toward it. Keeping the camera on one side of the action line helps preserve screen direction.</p>
+      <a href="cinematography.html#stage-cut">Try changing the camera side</a>
+    </article>
+    <article class="quick-answer" data-answer="What is title safe?|What is action safe?|What size should my storyboard be?|1920x1080|title safe" data-answer-keys="title safe|action safe|1920 1080|thirds grid" aria-labelledby="answer-safe" hidden>
+      <h3 id="answer-safe">Check framing and safe areas</h3>
+      <p>For a widescreen exercise, start at 1920 × 1080. Use title safe to keep words inside the frame edges, and action safe to check gestures or objects the viewer needs to see.</p>
+      <a href="cinematography.html#frame-guides">Toggle the frame guides</a>
+    </article>
+    <article class="quick-answer" data-answer="Why is my action hard to see?|How do I make the subject stand out?|How do I fix a cluttered background?|staging|silhouette|focal point" data-answer-keys="action hard see|subject stand out|cluttered background|busy background|focal point|clear silhouette" aria-labelledby="answer-focus" hidden>
+      <h3 id="answer-focus">Give the action a clear place to read</h3>
+      <p>Staging arranges the action so the viewer knows where to look. Check the subject’s outline against the background. Try moving an overlap or changing how light or dark it is.</p>
+      <a href="layout-design.html#layout-practice">Compare two layouts</a>
+    </article>
+    <article class="quick-answer" data-answer="What is value contrast?|Why does my character blend into the background?|grayscale composition|light and dark values" data-answer-keys="value contrast|light dark contrast|light dark values|tonal contrast|grayscale composition|greyscale composition|blend into background|blends into background" aria-labelledby="answer-layout-value" hidden>
+      <h3 id="answer-layout-value">Separate the action with light and dark</h3>
+      <p>A pose and background can have different colors and still look equally light. Keep the pose fixed and change the wall value, then check both panels in grayscale.</p>
+      <a href="layout-design.html#layout-value">Open the value study</a>
+    </article>
+    <article class="quick-answer" data-course="dma20" data-answer="Parallax|Multiplane camera|Foreground and background motion|Why does the foreground move faster?" data-answer-keys="multiplane|parallax|camera moves sideways|foreground moves faster|near far layers|foreground subject background" aria-labelledby="answer-parallax" hidden>
+      <h3 id="answer-parallax">Compare the movement of near and far layers</h3>
+      <p>Slide the camera sideways and see how much the foreground post, subject, and background hill shift.</p>
+      <a href="layout-design.html#parallax-study">Try the parallax study</a>
+    </article>
+    <article class="quick-answer" data-answer="animatic|animatics|What is an animatic?|What is the difference between a storyboard and an animatic?" data-answer-keys="animatic definition|animatic timing|storyboard animatic difference" aria-labelledby="answer-animatic" hidden>
+      <h3 id="answer-animatic">Animatic</h3>
+      <p>An animatic puts the storyboard panels on a timeline with rough timing and, where it helps, sound. Play it to see which moments need more time before you build the shots.</p>
+      <a href="animatic.html#comparison-title">Compare two animatics</a>
+    </article>
+    <article class="quick-answer" data-answer="Do I draw every mouth shape?|Do I need to animate every syllable?|What is a viseme?|Where is the vowel map?|lip sync|vowel map" data-answer-keys="lip sync|mouth shapes|vowel map|every syllable|viseme" aria-labelledby="answer-lipsync" hidden>
+      <h3 id="answer-lipsync">Start lip sync with the performance</h3>
+      <p>A viseme is a mouth shape that can represent several speech sounds. Say the line naturally, find the stressed vowel, and pick a few shapes that carry the phrase and performance.</p>
+      <a href="animatic.html#vowel-map">Open the vowel shape map</a>
+    </article>
+    <article class="quick-answer" data-answer="Why does my short feel rushed?|How long should I hold the reaction?|My edit is too fast" data-answer-keys="short rushed|cut rushed|edit rushed|edit too fast|hold reaction|pacing rushed" aria-labelledby="answer-rushed" hidden>
+      <h3 id="answer-rushed">Give the viewer time to notice the change</h3>
+      <p>Watch the cut at speed. Hold the reaction or result a few frames longer and compare what the viewer notices in each version.</p>
+      <a href="editing.html#edit-practice">Compare two cuts</a>
+    </article>
+    <article class="quick-answer" data-answer="How do I storyboard in 2Dope?|How do I go from 2Dope Story to Timing?|2Dope storyboard|2Dope animatic|2Dope" data-answer-keys="2dope storyboard panels|2dope storyboard sequence|2dope storyboard|2dope story timing|2dope timing|2dope animatic|2dope panels|2dope rough story" aria-labelledby="answer-2dope" hidden>
+      <h3 id="answer-2dope">Take a board from 2Dope Story into Timing</h3>
+      <p>Use Story to set up the panels and name what happens in each. Then check how long the panels hold and when the cue lands in Timing.</p>
+      <a href="animatic.html#2dope-story">Open the 2Dope walkthrough</a>
+    </article>
+    <article class="quick-answer" data-answer="How do drawing holds work in Grease Pencil?|How do I set up Blender Grease Pencil for 2D?|Blender Grease Pencil holds|Grease Pencil|Blender Grease Pencil" data-answer-keys="grease pencil holds|grease pencil setup|grease pencil frame rate|grease pencil 2d|blender dope sheet" aria-labelledby="answer-grease-pencil" hidden>
+      <h3 id="answer-grease-pencil">Check a drawing hold in Grease Pencil</h3>
+      <p>Set your scene’s playback rate. Place each drawing where its hold begins, then step through the Dope Sheet to see which frames keep that drawing visible.</p>
+      <a href="foundations.html#guides">Open the app quick guides</a>
+    </article>
+    <article class="quick-answer" data-answer="Where can I find thumbnail templates?|How do I take thumbnail notes?|thumbnail templates|storyboard template|thumbnail|thumbnails|thumbnailing" data-answer-keys="thumbnail template|thumbnail templates|thumbnail notes|storyboard template|storyboard worksheet" aria-labelledby="answer-thumbnails" hidden>
+      <h3 id="answer-thumbnails">Make thumbnail notes on paper or on a device</h3>
+      <p>Sketch a start, a change, and a result. Add a frame number, arrow, or sound cue where it helps. After a rough test, mark what you’ll keep.</p>
+      <a href="#dma20-thumbnails">Open the templates and filled-in lamp example</a>
+    </article>
+    <article class="quick-answer" data-course="dma2" data-answer="How do I catch up in DMA 2?|I missed class in DMA 2" data-answer-keys="dma2 catch up|dma2 missed class|dma2 absent|dma2 missed demo|dma2 missed lesson|dma2 missed lecture" data-absence-answer aria-labelledby="answer-dma2-catch-up" hidden>
+      <h3 id="answer-dma2-catch-up">Catch up in DMA 2</h3>
+      <p>Open the lab you missed and repeat one short comparison. Bring a sketch or screenshot and one thing you still need to test.</p>
+      <a href="dma2.html#catch-up">Open the DMA 2 catch-up steps</a>
+    </article>
+    <article class="quick-answer" data-course="dma20" data-answer="How do I catch up in DMA 20?|I missed class in DMA 20" data-answer-keys="dma20 catch up|dma20 missed class|dma20 absent|dma20 missed demo|dma20 missed lesson|dma20 missed lecture" data-absence-answer aria-labelledby="answer-dma20-catch-up" hidden>
+      <h3 id="answer-dma20-catch-up">Catch up in DMA 20</h3>
+      <p>Start with what you have: thumbnails, a storyboard, or an animatic. Follow one lamp shot and try a quick check.</p>
+      <a href="#dma20-catch-up">Open the DMA 20 catch-up steps</a>
+    </article>
+    <article class="quick-answer" data-answer="How do I catch up on the group midterm?|What are the three production phases?|What happens in each production phase?" data-answer-keys="group midterm|group work|missed group work|production phases|pre production post production" aria-labelledby="answer-catch-up" hidden>
+      <h3 id="answer-catch-up">Find your place in the group short</h3>
+      <p>Ask your team what they can share now. A board and animatic point to planning, playable rough shots point to production, and a cut ready to screen points to post-production. Use the matching handoff check.</p>
+      <a href="#dma20-midterm">Open the three midterm handoff checks</a>
+    </article>
+    <article class="quick-answer" data-course="dma1 dma20 dma2 dma30" data-answer="I missed class|How do I catch up?|I was absent" data-answer-keys="missed class|absent class|catch up|missed demo|missed lesson|missed lecture|absent" data-absence-answer aria-labelledby="answer-all-catch-up" hidden>
+      <h3 id="answer-all-catch-up">Catch up after an absence</h3>
+      <p>Find what your class practiced, what to try, and what to check.</p>
+      <nav aria-label="Catch up by course">
+        <a href="dma1-course.html#catch-up">DMA 1</a><a href="index.html#dma20-catch-up">DMA 20</a><a href="dma2.html#catch-up">DMA 2</a><a href="dma30-course.html#catch-up">DMA 30</a>
+      </nav>
+    </article>
+    <article class="quick-answer" data-answer="What is economy of motion in games?|How can I use fewer drawings for a game animation?|game animation economy" data-answer-keys="game animation economy|game fewer drawings|game input contact" aria-labelledby="answer-game-economy" hidden>
+      <h3 id="answer-game-economy">Spend drawings on the game action that matters</h3>
+      <p>Keep the player’s input and contact cue easy to see. Try holding or reusing drawings on the buildup or recovery, then check whether the response still reads.</p>
+      <a href="game-animation.html#game-practice">Compare the switch response</a>
+    </article>
+    <div class="columns">
+      <article class="course" id="dma1">
+        <p class="course-label">DMA 1</p><h3>Introduction to Computer Graphics</h3>
+<p class="course-first-link"><a href="dma1-course.html#first-pass">Start with one example</a></p>
+        <div class="course-links" data-topic-group>
+          <p data-search="dma 1 syllabus course guide overview sequence history desktop publishing pagemaker laserwriter macintosh"><a href="dma1-course.html">Course guide</a></p>
+          <p data-search="dma1 catch up missed class absent absence missed demo"><a href="dma1-course.html#catch-up">Catch up</a></p>
+          <p data-search="dma 1 ipad tablet safari files bookmark apple pencil side by side windows split screen app choice choose drawing apps procreate affinity 2dope inkflo" data-questions="How do I use Rough Pass on iPad?|How do I use DevKit on iPad?"><a href="dma1-course.html#ipad">iPad setup</a></p>
+          <p data-search="random prompt practice prompts generate generator warm up own idea project ideas subject ink cleanup zine vector" data-questions="Can I use my own idea?|Can I generate a random prompt?"><a href="practice-prompts.html?course=dma1">Practice prompts</a></p>
+        </div>
+        <section class="course-path" aria-labelledby="dma1-path-title" data-topic-group>
+          <h4 id="dma1-path-title">Make a four-page zine</h4>
+          <p><strong>Analog → Rough → Finalize.</strong> Start on paper, test one revision, and share a readable PDF with the editable source.</p>
+          <ol>
+            <li value="1" data-search="paper sketch drawing thumbnail analog photo photograph phone ipad scan scanner ink inked cleanup clean straighten perspective warp crop camera jpg jpeg png import affinity inkflo 2dope procreate vector pixel raster image bitmap black white levels adjustments flood fill reference colordrop paint brush pixel brush repair gap gaps flats close stack layers multiply history early digital image russell kirsch nist japanese woodblock printing ukiyo e registration" data-questions="How do I straighten a photo of my sketch?|Why is my paper photo tilted?|How do I clean up my scan?|Why does my fill leak out of the lines?"><a class="lesson-link" href="analog-to-screen.html">Analog to Screen</a><p>Compare pixels with vector paths. Straighten a capture, repair the ink, and test a fill before placing the art.</p></li>
+            <li value="2" data-search="zine layout page pages order panels cover spread reading order typography inkflo affinity margin margins bleed print printing booklet comic story script raster vector pixel editable paths logo feedback revision sprint multiply ink levels hsl adjustment mask masks collage crop pen node artboards history zine photocopy photocopier punk london sniffin glue mark perry moma layout studio" data-questions="How do I lay out a four-page zine?|What is the difference between raster and vector?"><a class="lesson-link" href="zine-layout.html">Four-Page Zine</a><p>Compare layout choices and test one piece of feedback.</p></li>
+            <li value="3" data-search="vector design logo mark pen tool node tool anchor points bezier curves handles corner smooth layer hierarchy stacking order group parent child container clipping mask layer naming labels smoky smokey face smoke depth open fills boolean booleans add subtract intersect pathfinder geometry affinity illustrator back cover history pierre bezier paul de casteljau car design citroen renault cad quick read tl dr tldr"><a class="lesson-link" href="vector-logo.html">Vector Design Lab</a><p>Practice curves, named layers, and shape operations.</p></li>
+            <li value="4" data-search="raster pixel pixels vector affinity af assets editable source pdf export file print resolution linked images illustration package zip handoff page order cover back preflight missing relink history pdf origin adobe portable document format 1993" data-questions="Why are my zine pages out of order?|Why is my linked image missing?"><a class="lesson-link" href="zine-export.html">PDF and Source Handoff</a><p>Verify reading order and open the working files.</p></li>
+          </ol>
+        </section>
+        <details class="course-reference" data-topic-group>
+          <summary>After the zine</summary>
+          <ul>
+            <li data-search="blender box modeling skin modifier low poly form grease pencil layered 2d drawing animation motion prop silhouette blockout extrude inset bevel loop cut main bg accent keyframes png frames history earl hurd cel layers transparent animation patent"><a class="lesson-link" href="blender-practice.html">Blender blockout and Grease Pencil</a></li>
+            <li data-search="blender help panic button x ray xray see through object vanished disappeared missing hidden local view frame selected navigation orbit grease pencil 3d plane surface placement graph editor easing history ivan sutherland sketchpad light pen gizmo viewport"><a class="lesson-link" href="blender-help.html">Blender Help</a></li>
+            <li data-search="group production microproject micro project team roles first pass critique rough handoff resolve media pool media storage import export video sound revision feedback animation png sequence image sequence numbered frames show individual frames timeline"><a class="lesson-link" href="dma1-course.html#group-production">Group production and Resolve</a></li>
+            <li data-search="final concept storyboard mockup open studio progress report note notes individual evidence blocker work screenshot"><a class="lesson-link" href="dma1-course.html#open-studio">Final plan and Open Studio</a></li>
+            <li data-search="final project delivery export mp4 pdf source zine working files credit media packaged asset"><a class="lesson-link" href="dma1-course.html#final-delivery">Final delivery</a></li>
+          </ul>
+        </details>
+      </article>
+      <article class="course" id="dma20">
+        <p class="course-label">DMA 20</p><h3>Digital Animation: 2D</h3>
+<section class="first-pass" id="dma20-first-pass" aria-labelledby="dma20-first-pass-title">
+  <h4 id="dma20-first-pass-title">Start with one move</h4>
+  <p><strong>See it.</strong> Look at the footprint drawings. The steps get shorter near the end.</p>
+  <p><strong>Try it.</strong> In Explore, move frame 5 to 70%.</p>
+  <p><strong>Check it.</strong> Step through frames 5–7. The gaps should get smaller as the ball stops.</p>
+  <nav aria-label="First practice links"><a href="timing.html#quick-read-spacing">See the footprint example</a><a href="timing.html#guides">App steps for 2Dope and Dreams</a></nav>
+</section>
+
+        <details class="course-reference" data-search="dma20 catch up catchup missed class absent absence missed demo repeat recap current shot first pass" data-questions="How do I catch up in DMA 20?">
+          <summary id="dma20-catch-up">Missed class? Catch up in DMA 20</summary>
+          <p>Pick what you have. If you’re starting from scratch, choose thumbnails.</p>
+          <ul class="catch-up-steps catch-up-choices">
+            <li><a href="dma20-catch-up.html#thumbnails">Thumbnails</a></li>
+            <li><a href="dma20-catch-up.html#storyboard">Storyboard</a></li>
+            <li><a href="dma20-catch-up.html#animatic">Animatic</a></li>
+          </ul>
+        </details>
+        <div class="course-links" data-topic-group>
+          <p data-search="random prompt practice prompts generate generator warm up own idea project ideas subject storyboard shot timing animation" data-questions="Can I use my own idea?|Can I generate a random prompt?"><a href="practice-prompts.html?course=dma20">Practice prompts</a></p>
+        </div>
+        <section id="dma20-paths" class="course-path" aria-labelledby="film-path-title" data-topic-group>
+          <h4 id="film-path-title">Make a short film</h4>
+          <p><strong>Pre-production</strong> plans the film. <strong>Production</strong> makes the shots. <strong>Post-production</strong> edits, screens, and delivers the film.</p>
+          <p><strong>Analog → Rough → Finalize.</strong> Sketch one idea, test one change, and mark what you’ll keep.</p>
+          <ol>
+            <li value="1" data-questions="How do I fix a jumpy stop?|Why does my ball seem to float?" data-search="jerky jump jumps choppy slowdown slow stop stops speed motion frame chart bouncing ball bounce squash stretch gravity 2dope procreate dreams timing and spacing ease easing out gradual abrupt arc contact playback history galileo inclined plane law falling bodies acceleration square time quick read tl dr tldr"><a class="lesson-link" href="timing.html">Time the motion</a><p>Compare how the same move starts and stops. <a href="dma20-easing.html">Practice 2D easing and drawing holds</a>.</p></li>
+            <li value="2" data-questions="Which shot should I use here?|How do I choose a shot size?" data-search="storyboarding storyboard fundamentals vocabulary film grammar shot types shot size wide medium close closeup extreme close-up over the shoulder ots point of view pov headroom look room camera angles sequence scene shot panel beat focal point silhouette staging continuity eyeline screen direction cut match on action reaction insert hold prompt shot ideas thumbnail thumbnails sketch storyboarding fundamentals cinematography visual storytelling framing notes comic beats sfx history hayao miyazaki studio ghibli imageboards history storyboards cels"><a class="lesson-link" href="storyboarding.html">Storyboard a beat</a><p>Sketch what the viewer learns in each panel.</p></li>
+            <li value="3" data-questions="Why is my action hard to see?|How do I make the subject stand out?" data-search="layout staging stage direction design character design silhouette shape UPA united productions of america gerald mcboing-boing tell-tale heart simple composition negative space flat color experimental abstract collage cutout type motion graphics blocking background foreground overlap visual focus layout staging and design busy cluttered gesture emphasis rough shot clear readable subject value contrast grayscale greyscale light dark tonal contrast history little tadpoles look for mama chinese ink wash painting shanghai animation duan xiaoxuan"><a class="lesson-link" href="layout-design.html">Lay out the shot</a><p>Place the action and mark where to look. <a href="layout-design.html#layout-value">Compare light and dark values</a>.</p></li>
+            <li value="4" data-questions="Why does the sound happen before the action?|How do I line up a sound cue?|How do I hand off a rough shot?" data-search="animatic storyboard sound tap sync cue template templates audio timing import 2dope lip sync mouth shapes vowels vowel map viseme dialogue acting phrasing storyboard to animatic rough shot handoff storyboards story panels mode lipsync cut effect sfx export id synchronization procreate dreams history begone dull care evelyn lambart norman mclaren oscar peterson jazz sound"><a class="lesson-link" href="animatic.html">Time the animatic</a><p>Time the panels, then use the plan to make a rough shot.</p></li>
+            <li value="5" data-questions="Why does my short feel rushed?|How long should I hold the reaction?" data-search="edit editing pacing cut cuts setup timing reaction hold short film rhythm trim rushed rough cut screening feedback editing and pacing rush fast viewer frames assembly screen revision runtime duration history man with movie camera dziga vertov yelizaveta elizaveta svilova montage"><a class="lesson-link" href="editing.html">Screen the rough cut</a><p>Assemble the rough shots, watch them with someone, and revise one hold or cut.</p></li>
+          </ol>
+        </section>
+        <details class="course-reference" data-search="thumbnail thumbnailing sketch drawing notes template worksheet print printable pdf png motion storyboard panel paper pen ipad markup text notes" data-questions="How do I take thumbnail notes?|Where can I find thumbnail templates?">
+          <summary id="dma20-thumbnails">Thumbnail templates and directions</summary>
+          <p>Use a sheet or draw three boxes on paper. Use the prompts that help explain your choice.</p>
+          <p><a href="templates/thumbnail-notes/motion-thumbnail-notes.png" download>Motion thumbnail sheet (PNG)</a><br>Sketch the start, change, and end. Add an arrow or frame number where it helps.</p>
+          <p><a href="templates/thumbnail-notes/shot-thumbnail-notes.png" download>Shot or sequence sheet (PNG)</a><br>Show what the viewer needs to see or hear.</p>
+          <p><a href="templates/thumbnail-notes/thumbnail-notes.pdf">Print either sheet (PDF)</a> · <a href="templates/thumbnail-notes/thumbnail-notes.txt" download>Use the plain-text version (TXT)</a></p>
+          <p><strong>On a device.</strong> Mark up the PNG on iPad or sketch on a layer above it in your drawing app. Use the notes to set up scenes or panels in 2Dope Story or Inkflo.</p>
+          <details class="thumbnail-example">
+            <summary>See a filled-in example</summary>
+            <p><strong>Analog.</strong> Sketch the lamp off, a hand at the switch, and the lamp on. Mark a click as the hand reaches the switch.</p>
+            <p><strong>Rough.</strong> Add eight frames to the lamp-on panel and compare it with the first cut.</p>
+            <p><strong>Finalize.</strong> Keep the longer hold so the viewer has time to see the change.</p>
+            <figure>
+              <img src="templates/thumbnail-notes/lamp-thumbnail-example.png" width="1359" height="1759" loading="lazy" alt="Filled-in shot sheet with three line drawings of a lamp turning on.">
+              <figcaption><a href="templates/thumbnail-notes/lamp-thumbnail-example.png">Open the full-size lamp notes (PNG)</a></figcaption>
+            </figure>
+          </details>
+        </details>
+        <details id="dma20-midterm" class="course-reference" data-search="group midterm three 3 production phases pipeline preproduction postproduction teamwork roles handoff hand-off checklist research development history karel zeman invention for destruction" data-questions="What are the three production phases?|What happens in each production phase?">
+          <summary>Group midterm · Practice the three phases</summary>
+          <p>Try the full pipeline on one small idea, such as a lamp coming on. Carry the same three phases into a character-driven or experimental final short.</p>
+          <h4>Pre-production · Make a plan others can follow</h4>
+          <p>Share thumbnail notes, limit the number of shots, and name who owns each task. Agree on frame size and frame rate. A quick <a href="animatic.html">animatic</a> can show when the light comes on and how long the result holds.</p>
+          <p><strong>Handoff check.</strong> Can a teammate find their shot, tell what it needs to show, and see where it fits in the cut?</p>
+          <h4>Production · Make and share the shots</h4>
+          <p>Build the backgrounds and assets, block the motion, and <a href="animatic.html#rough-shot-handoff">hand off a playable rough shot</a>. For the lamp, compare a sudden switch with a gradual change. Use the same shot ID on the rough export and its working file.</p>
+          <p><strong>Handoff check.</strong> Can the teammate assembling the rough cut open the current shot, place it in the timeline, and tell which source file goes with it?</p>
+          <h4>Post-production · Screen, revise, and deliver</h4>
+          <p>Assemble the shots, add sound where it helps, and <a href="editing.html">screen the rough cut</a>. Ask when the viewer noticed the change. Try one revision to the cut, hold, or sound cue and watch it again.</p>
+          <p><strong>Handoff check.</strong> Can someone play the final export on another device and see and hear what the team intended? Check credits and use Canvas for delivery instructions.</p>
+          <details class="lesson-history" id="dma20-midterm-history">
+            <summary>History · Combining different kinds of artwork</summary>
+            <p>For <cite>Invention for Destruction</cite> (1958), Czechoslovak director Karel Zeman used animation, live action, and sets in the style of illustrations from Jules Verne’s books. The finished frame gives these elements a shared look. Before your team splits up the work, agree on how the background, action, and effects should look together in one rough frame. <a href="https://player.bfi.org.uk/subscription/film/watch-invention-for-destruction-1958-online">BFI · Invention for Destruction</a></p>
+          </details>
+        </details>
+        <details class="course-reference" id="dma20-final" data-search="dma20 final project short film schedule six eight weeks preproduction layout backgrounds character animation experimental abstract production edit sound credits rough cut" data-questions="What do I need to finish my short film?|What does the DMA 20 final look like?">
+          <summary>Final short · Plan, animate, screen</summary>
+          <p>Plan for a short film over the last six to eight weeks. A character performance, an abstract piece, or an experimental approach can all carry a clear idea. Check your section’s current class schedule for milestones and what to submit.</p>
+          <ol class="film-milestones">
+            <li><strong>Plan the film.</strong> Thumbnail the beats, time an <a href="animatic.html">animatic</a>, and rough in the <a href="layout-design.html">layouts and backgrounds</a>. Shorten or combine shots early if the idea still reads.</li>
+            <li><strong>Make the shots.</strong> Test one uncertain technique. Save the first pass and use a <a href="rough-shot.html">rough-shot check</a> before cleanup.</li>
+            <li><strong>Screen and deliver.</strong> Show the <a href="editing.html">rough cut</a> to someone. Revise one cut, hold, or sound cue, check the export and credits, and follow the class brief for delivery. <a href="studio-files.html#compress-video">Export a smaller review video if needed</a>.</li>
+          </ol>
+        </details>
+        <details class="course-reference" data-topic-group>
+          <summary>Fix a shot or explore more</summary>
+          <ul>
+            <li data-questions="Why does my animation play too fast?|How many frames should I hold a drawing?" data-search="fps framerate frame rate playback speed 12fps 24fps 25fps 30fps 50fps 60fps history apparent motion timeline exposure chart exposure sheet x-sheet xsheet dope sheet 2dope drawing holds ones twos threes 3s keys keyframes breakdowns inbetweens grease pencil drawing economy how still images become motion drawings frames 1s 2s 29.97fps 59.94fps 50hz procreate dreams timing for animation utsushi e lanterns quirino cristiani el apostol little tadpoles astro boy flipbook timeline"><a class="lesson-link" href="foundations.html">Frame rates, drawing holds, and exposure charts</a></li>
+            <li data-search="pose poses arcs motion path animation key keys breakdown inbetween extreme richard williams reach same keys different breakdown in-between in between inbetweens onion skinning blender grease pencil timing 2dope procreate dreams history winsor mccay split system gertie dinosaur"><a class="lesson-link" href="breakdowns.html">Keys, breakdowns, and arcs</a></li>
+            <li data-questions="What is anticipation?|What is follow-through?" data-search="anticipation wind up windup follow through followthrough settle hit impact pose to pose sound click cue timing motion before after preparation history neighbours norman mclaren pixilation"><a class="lesson-link" href="anticipation.html">Anticipation and follow-through</a></li>
+            <li data-search="blender help panic button x ray xray see through object vanished disappeared missing hidden local view frame selected navigation orbit grease pencil 3d plane surface placement graph editor easing history ivan sutherland sketchpad light pen gizmo viewport"><a class="lesson-link" href="blender-help.html">Blender Help</a></li>
+            <li data-questions="Why does my character look like they are skating?|Why are my character’s feet sliding?" data-search="weight foot feet shoes slide sliding floating stuck planted ground ground contact body walk passing position lift balance weight and foot contact slides slipping shift plant shoe drift 2dope procreate dreams grease pencil history eadweard muybridge animal locomotion photographs walking"><a class="lesson-link" href="weight.html">Weight and sliding feet</a></li>
+            <li data-search="game games video games arcade sprite sprites economy drawing budget input responsive contact ticks game animation idle loop poses pacman prince persia another world game animation and economy of motion gamedev dev sheet repeated cycles hold reuse retro loops limited game history toru iwatani jordan mechner eric chahi rotoscope rotoscoping"><a class="lesson-link" href="game-animation.html">Drawing economy in games</a></li>
+            <li data-search="storyboard animatic layout backgrounds short film production scene scenes sequence sequences shot panel action camera direction dialogue sound sfx notes 2dope procreate dreams staging framing cropped cut off camera grease pencil storyboard to layout pan panels layer layers paper note setup annotation foot angle handoff history lotte reiniger adventures prince achmed silhouettes glass cut paper"><a class="lesson-link" href="staging.html">Shot framing and board notes</a></li>
+            <li data-questions="Why does my character look like it turns around?|Why does the direction flip?|Why does my character look like it is turning around?" data-search="storyboard cinematography 1920 1080 titles title safe action safe thirds axis 180 rule screen direction camera angles shot size wide medium insert reaction glance gaze eyes eyeline looking composition framing screen-direction continuity crossing cross line degree of area areas 16 9 widescreen 1920x1080 history yasujiro ozu eyelines low camera japanese cinema"><a class="lesson-link" href="cinematography.html">Eyelines and screen direction</a></li>
+            <li data-search="rough shot cleanup silhouette contact fingertips floating background tap cue check a rough shot before cleanup block blocking working timing alt fallback opacity layers grease pencil procreate dreams history sally cruikshank pencil test quasi quackadero"><a class="lesson-link" href="rough-shot.html">Check a shot before cleanup</a></li>
+          </ul>
+        </details>
+      </article>
+      <article class="course" id="dma2">
+        <p class="course-label">DMA 2</p><h3>Introduction to Digital Media Arts</h3>
+<p class="course-first-link"><a href="dma2.html#first-pass">Start with one example</a></p>
+        <p>Take a sketch through motion, interface design, and a playable scene.</p>
+        <div class="course-links" data-topic-group>
+          <p data-search="dma2 studio path course map syllabus overview analog to digital paper sketch motion comic motion graphics ux ui app scaffold"><a href="dma2.html">Course guide</a></p>
+          <p data-search="dma2 catch up catchup missed class absent absence missed demo repeat recap"><a href="dma2.html#catch-up">Catch up</a></p>
+          <p data-search="random prompt practice prompts generate generator warm up own idea project ideas subject interaction game prototype" data-questions="Can I use my own idea?|Can I generate a random prompt?"><a href="practice-prompts.html?course=dma2">Practice prompts</a></p>
+        </div>
+        <section class="course-path" aria-labelledby="dma2-path-title" data-topic-group>
+          <h4 id="dma2-path-title">Practice interaction and game prototyping</h4>
+          <ol>
+            <li data-search="paper analog warm up warmup warmups draw drawing drawings pen sketch speed lines spiral taper thumbnail first class prompt dice grid paper prototype" data-questions="What is the DMA 2 drawing warm-up?|How do I start DMA 2 on paper?"><a class="lesson-link" href="dma2.html#paper-warmup">Paper warm-up · Show a change</a></li>
+            <li data-search="trigger click tap button keyboard listener events response code html css javascript js interaction input output state states state machine UX UI user interface history scott snibbe boundary functions 1998 quick read tl dr tldr" data-questions="What is an interaction state?|Why does my button do nothing?">
+              <a class="lesson-link" href="dma2.html#input">Input, state, and response</a>
+              <details class="lesson-history" id="dma2-events-history"><summary>History · A room that responds to people</summary>
+                <p>In Scott Snibbe’s <cite>Boundary Functions</cite> (1998), the floor shows a dividing line when a second person enters. The line updates as people move. Write three states for a small interaction of your own and decide what input changes each one. <a href="https://www.snibbe.com/projections/boundaryfunctions">Scott Snibbe · Boundary Functions</a></p>
+              </details>
+            </li>
+            <li data-search="motion comic graphics feedback animation reveal sound audio cue timing r&amp;d 2dope storyboard inkflo animated transition history begone dull care evelyn lambart norman mclaren" data-questions="How do I make an Inkflo motion comic in 2Dope?|How can a player tell that a button worked?"><a class="lesson-link" href="dma2.html#feedback">Motion and sound as feedback</a></li>
+            <li data-search="ipad projector projection mapping map screen mirroring airplay audio sound cue corners calibration alignment align wall physical surface light mask masking video screening history laterna magika expo 58 brussels radok svoboda" data-questions="How do I run a projector test?|Why is my interface hard to read from the back of the room?">
+              <details>
+                <summary>Projection and sound</summary>
+                <p>Try the same cue on the tablet and at room scale. <a class="lesson-link" href="dma2.html#projection">Open the projection lab</a></p>
+                <details class="lesson-history" id="dma2-projection-history"><summary>History · Film projection on a live stage</summary>
+                  <p>At Expo 58 in Brussels, director Alfréd Radok and set designer Josef Svoboda combined projected film with live performance for Czechoslovakia’s <cite>Laterna magika</cite>. Sketch where the projected image should land and what live action or sound should cue a change. <a href="https://www.narodni-divadlo.cz/en/ensembles/laterna-magika/about-us">Czech National Theatre · Laterna magika</a></p>
+                </details>
+              </details>
+            </li>
+            <li data-search="handoff export import image missing broken asset path relative file filename 2dope png sequence inkflo game engine package zip repair html" data-questions="Why is my image missing in my browser game?|How do I move an Inkflo export into a game project?"><a class="lesson-link" href="dma2.html#handoff">Hand off and repair an asset</a></li>
+            <li data-search="3d games game playable worlds scene scenes unity unreal engine godot blender model models move camera player room space history spacewar pdp 1 1962 prototype game loop reset tide pool stripe puzzle">
+              <a class="lesson-link" href="dma2.html#playable-loop">Play, revise, and reset</a>
+              <details class="lesson-history" id="dma2-scenes-history"><summary>History · Spacewar! and player control</summary>
+                <p>In <cite>Spacewar!</cite> on the PDP-1 in 1962, two players could steer their ships while the game applied gravity near a star. Sketch what a player controls in your scene and one thing the scene does on its own. <a href="https://www.computerhistory.org/pdp-1/spacewar/">Computer History Museum · Spacewar!</a></p>
+              </details>
+            </li>
+          </ol>
+        </section>
+        <details class="course-reference" data-topic-group>
+          <summary>Starter files, research, and projects</summary>
+          <ul>
+            <li data-search="starter template download example source code html css js javascript state map repair zip files tide pool"><a class="lesson-link" href="dma2.html#starter">Browser starter and repair copy</a></li>
+            <li data-search="research r&amp;d research and development observation A/B compare reference testing evidence copy note playtest usability"><a class="lesson-link" href="dma2.html#research">Research and testing notes</a></li>
+            <li data-search="midterm group team project production pre-production post-production roles handoff test revise"><a class="lesson-link" href="dma2.html#midterm">Group midterm brief</a></li>
+            <li data-search="final project interactive comic game projection installation explainer delivery editable files credits prototype"><a class="lesson-link" href="dma2.html#final">Final project brief</a></li>
+            <li data-search="web game tool manuals unity godot unreal MDN research references"><a class="lesson-link" href="app-manuals.html#interactive">Web and game tool manuals</a></li>
+          </ul>
+        </details>
+      </article>
+      <article class="course" id="dma30">
+        <p class="course-label">DMA 30</p><h3>Digital Animation: 3D</h3>
+<p class="course-first-link"><a href="dma30-course.html#first-pass">Start with one example</a></p>
+        <div class="course-links" data-topic-group>
+          <p data-search="dma30 syllabus course guide course map overview sequence history tron computer animation feature film"><a href="dma30-course.html">Course guide</a></p>
+          <p data-search="dma30 catch up missed class absence absent missed demo repeat recap"><a href="dma30-course.html#catch-up">Catch up</a></p>
+          <p data-search="random prompt practice prompts generate generator warm up own idea project ideas subject 3d blockout materials lighting" data-questions="Can I use my own idea?|Can I generate a random prompt?"><a href="practice-prompts.html?course=dma30">Practice prompts</a></p>
+        </div>
+        <section class="course-path" aria-labelledby="dma30-path-title" data-topic-group>
+          <h4 id="dma30-path-title">Build, light, and animate a 3D shot</h4>
+          <ol>
+            <li data-search="blender interface setup beginner ui layout workspace editor inspector properties outliner toolbar sidebar n panel timeline object mode edit mode xray wireframe viewport scenes view layers collections transform move rotate scale axis hotkeys g r s"><a class="lesson-link" href="dma30-course.html#setup">Blender setup and interface practice</a><p>Find the editors, practice selection and transforms, and save a test scene.</p></li>
+            <li data-search="3d foundations beginner basics vertex vertices edge face polygons tris quads ngons n-gon topology edge flow loop ring normal xyz z up axes coordinate system global local origin orientation history 3d art sketchpad utah teapot shading tomography cad"><a class="lesson-link" href="dma30-foundations.html">3D Foundations</a><p>Read a mesh, compare polygon types, and move along XYZ.</p></li>
+            <li data-search="draw first box modeling blender blockout low poly silhouette orbit robot skin modifier extrude inset loop cut bevel overlap history ed catmull computer animated hand polygons"><a class="lesson-link" href="dma30-blockout.html">Draw-first blockout</a><p>Rotate a simple form and see which parts overlap.</p></li>
+            <li data-search="uv uvs practice lab mapping seams seam unwrap unwrapping islands checker grid texture stretched stretching distortion rectangle texel cylinder can label placement packing evidence quick read tl dr tldr"><a class="lesson-link" href="dma30-course.html#uv">UV checker lab and practice</a><p>Choose an unwrap, place an island, and compare the checker before building a final material.</p></li>
+            <li data-search="blender shader shaders shading node nodes shader editor material materials material preview missing showing principled bsdf material output surface socket sockets roughness glossy matte reflection reflections noise texture fac wire base color history cook torrance reflectance microfacet"><a class="lesson-link" href="dma30-shaders.html">Simple shader nodes</a><p>Wire a material and compare glossy and matte highlights.</p></li>
+            <li data-search="light lighting key area lamp scene lights world contrast shadow shadows exposure render preview material rendered viewport camera direction separation readability history loie fuller electric stage light fabric"><a class="lesson-link" href="dma30-lighting.html">Light the shot</a><p>Move one light to separate the arm from the body.</p></li>
+            <li data-search="blender graph editor easing fcurve linear ease in ease out ease in out quadratic interpolation keyframe location cube uv sphere cone curve circle path follow path offset factor"><a class="lesson-link" href="dma30-easing.html#easing-lab">Easing and the Graph Editor</a><p>Move the same shape along a line or circle and watch its curve.</p></li>
+            <li data-search="animate tool arm motion blender graph editor fcurve bezier handles auto clamped linear ease easing interpolation keyframe keyframes dope sheet frame stepping spacing abrupt stop orbit three js glb 3d camera history peter foldes hunger computer inbetweens interpolation"><a class="lesson-link" href="dma30-arm.html">Animate the tool arm</a><p>Apply easing to a rotating joint.</p></li>
+          </ol>
+        </section>
+        <details class="course-reference" data-topic-group>
+          <summary>Blender and production references</summary>
+          <ul>
+            <li data-search="blender help panic button navigation frame selected object missing hidden disappeared xray mode orbit grease pencil 3d plane surface placement history ivan sutherland sketchpad light pen gizmo viewport"><a class="lesson-link" href="blender-help.html">Blender Help</a></li>
+            <li data-search="blender xray x ray x-ray see through wireframe solid material preview rendered viewport shading box selection hidden vertices"><a class="lesson-link" href="blender-help.html#viewport-modes">Viewport modes and X-Ray</a></li>
+            <li data-search="blender scene scenes view layers new scene collection collections outliner full copy link copy copy settings visibility active camera"><a class="lesson-link" href="blender-help.html#blender-scenes">Scenes, collections, and View Layers</a></li>
+            <li data-search="blender plugin plugins free add-ons addons extension extensions get extensions install from disk zip preferences looptools node wrangler"><a class="lesson-link" href="blender-help.html#blender-addons">Optional Blender add-ons</a></li>
+            <li data-search="timing keyframe keyframes animated loop dope sheet timeline graph editor easing"><a class="lesson-link" href="dma30-course.html#timing">Timing and loops</a></li>
+            <li data-search="rig rigs rigging armature armatures bones pose posing joint joints mesh bends elbow forearm weight paint vertex group" data-questions="Why does my mesh bend wrong at the elbow?|My mesh bends wrong at the elbow"><a class="lesson-link" href="dma30-course.html#rigging">Posing and rigging</a></li>
+            <li data-search="uv flattening unwrap methods mark seams cylinder projection project from view smart uv hard surface"><a class="lesson-link" href="dma30-course.html#uv-flattening">UV flattening methods</a></li>
+            <li data-search="uv placement pack islands space margin texture bleeding padding texel density average island scale uv overlap 0 1 tile"><a class="lesson-link" href="dma30-course.html#uv-placement">UV island placement and packing</a></li>
+            <li data-search="uv mio3 miouv mio3uv plugin addon uv editor sidebar straighten align unwrap blender version 4 5 install"><a class="lesson-link" href="dma30-course.html#uv-mio3">Mio3 UV walkthrough</a></li>
+            <li data-search="uv animation uv scrolling animated texture scrolling japanese game development japan platinumgames astral chain hologram mask toylogic foamstars shockwave intentional distortion"><a class="lesson-link" href="dma30-course.html#uv-games">UV techniques in Japanese games</a></li>
+            <li data-search="blender python bpy scripting code run script text editor download py optional recipes render scene setup mesh topology report timeline beat markers area key lighting hdri hdr exr environment texture panoramic 360 camera equirectangular roughness active camera handoff image report"><a class="lesson-link" href="dma30-python.html">Blender Python recipes</a></li>
+            <li data-search="group midterm microproject micro project handoff team roles modeling texturing lighting animation render post production production phases"><a class="lesson-link" href="dma30-course.html#group-project">Group micro-project</a></li>
+            <li data-search="final project concept storyboard preproduction 2dope inkflo"><a class="lesson-link" href="dma30-course.html#final">Final storyboard</a></li>
+            <li data-search="open studio progress report reports update evidence research experiment blocker submit canvas" data-questions="Where do I submit my progress report?"><a class="lesson-link" href="dma30-course.html#open-studio">Open Studio progress reports</a></li>
+            <li data-search="final project delivery checklist pack packed resources texture missing blend export mp4"><a class="lesson-link" href="dma30-course.html#delivery">Final delivery</a></li>
+          </ul>
+        </details>
+      </article>
+    </div>
+  </section>
+
+</main>
+<footer class="site-footer">
+<div class="wrap">
+<div class="footer-layout">
+<div>
+<p class="footer-motto"><span class="footer-nib" aria-hidden="true">✒️</span>Art is your right.</p>
+<p class="footer-credit-text">Built for the Community at <a href="https://lbcc.edu/" aria-label="LBCC, Long Beach City College">LBCC</a> by Professor T.</p>
+</div>
+<div>
+<p class="footer-label" id="footer-resources">Resources</p>
+<nav class="footer-links" aria-labelledby="footer-resources">
+<a href="https://lbcc.edu/digitalmedia">LBCC Digital Media Arts</a>
+<a href="https://lbcc.edu/disabled-student-services">Disabled Student Services</a>
+<a href="https://lbcc.edu/sthd">Student Tech Help Desk</a>
+<a href="accessibility.html">Rough Pass Accessibility</a>
+</nav>
+</div>
+<div>
+<p class="footer-label">Something broken?</p>
+<a class="footer-contact-link" href="mailto:dgarcia@lbcc.edu">Email Professor T</a>
+</div>
+</div>
+<div class="footer-meta">
+<p>Rough Pass · <time data-footer-year datetime="2026">2026</time></p>
+</div>
+</div>
+</footer>
+</body>
+</html>

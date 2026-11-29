@@ -1,0 +1,14 @@
+.shot-picker, .lab-controls, .guide-controls { display: flex; flex-wrap: wrap; gap: .65rem 1rem; }
+.shot-picker, .shot-stepper, .guide-controls { margin-block: .75rem; }
+.shot-picker [aria-pressed="true"] { background: var(--lime); border-color: var(--ink); text-decoration: underline; }
+.board-comparison canvas, .axis-map canvas { display: block; width: 100%; height: auto; }
+.board-comparison canvas { margin-block: .55rem; border: 1px solid var(--line); border-radius: .35rem; }
+.lab-controls { margin-block: .65rem; align-items: end; }
+.lab-controls select { max-width: 100%; min-height: 2.85rem; padding: .35rem .5rem; font: inherit; color: var(--ink); background: white; border: 1px solid var(--line); border-radius: .4rem; }
+.check { display: inline-flex; align-items: center; gap: .5rem; min-height: 2.75rem; }
+.check input { width: 1.2rem; min-height: 1.2rem; height: 1.2rem; accent-color: var(--teal); }
+.axis-map { max-width: 30rem; margin: .75rem 0; }
+.axis-map figcaption { margin-top: .4rem; }
+button:disabled { opacity: .65; cursor: default; }
+#copy-result:empty { margin: 0; }
+#board-notes { min-height: 17rem; }

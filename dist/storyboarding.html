@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="en" class="has-lesson-route">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Storyboarding Fundamentals · Rough Pass</title>
+<link rel="icon" type="image/png" href="assets/rough-pass-icon.png">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="timing.css">
+<link rel="stylesheet" href="storyboarding.css">
+<script src="storyboarding.js" defer></script>
+<script src="disclosure-links.js" defer></script>
+<script src="glossary-data.js" defer></script>
+<script src="glossary-preview.js" defer></script>
+<script src="site-footer.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<header class="site-header"><div class="wrap bar">
+<a class="brand" href="./"><span class="brand-mark" aria-hidden="true"></span>Rough Pass</a>
+<nav aria-label="Lesson navigation"><a href="index.html#search">Search Rough Pass</a><a href="#board-language">Storyboard resources</a></nav>
+<span class="draft">Draft · For Review</span>
+</div></header>
+<main class="wrap lesson" id="main" tabindex="-1">
+<p class="eyebrow">DMA 20 · Story and pre-production</p>
+<h1>Storyboarding Fundamentals</h1>
+<p class="lede">What does the audience need to see, and when do they need to see it?</p>
+<nav class="lesson-route" aria-label="Course and next step">
+<a href="index.html#dma20-paths">DMA 20 course guide</a><a href="#next-step">Next step</a>
+</nav>
+<p class="analog-note" id="analog-note"><strong>Analog.</strong> <a class="glossary-term" href="studio-reference.html?q=Thumbnail">Thumbnail</a> a setup, reveal, and reaction on paper. Under each panel, jot the action and any camera or sound cue that helps the viewer follow it. <a href="./#dma20-thumbnails">Optional thumbnail templates</a></p>
+
+<div class="tier-controls" role="group" aria-label="Lesson tier">
+<button type="button" data-tier="understand" aria-pressed="true" aria-controls="understand">Understand</button>
+<button type="button" data-tier="explore" aria-pressed="false" aria-controls="explore">Explore</button>
+<button type="button" data-tier="technical" aria-pressed="false" aria-controls="technical">Technical</button>
+</div>
+<section id="understand" class="tier-copy">
+<h2>Give each panel one job</h2>
+<div class="story-beat-strip" role="group" aria-label="Three storyboard beats">
+<figure><img src="templates/animatic/panels/01-notice.png" width="1200" height="675" alt="The character notices a cup across the table."><figcaption>Notice</figcaption></figure>
+<figure><img src="templates/animatic/panels/02-reach.png" width="1200" height="675" alt="The character reaches toward the cup."><figcaption>Reach</figcaption></figure>
+<figure><img src="templates/animatic/panels/03-arrive.png" width="1200" height="675" alt="The character's hand reaches the cup."><figcaption>Contact</figcaption></figure>
+</div>
+<p>Start wide to show where things are, then move closer when a glance or detail matters. Across a cut, follow the same action or <a class="glossary-term" href="studio-reference.html?q=Eyeline">line of sight</a> so the viewer can tell what connects. Step through both boards and notice when the lamp makes sense.</p>
+</section>
+<section id="explore" class="tier-copy" hidden>
+<h2>Change one decision</h2>
+<p>Change when the lamp appears. Step through both versions or play them together. Try another comparison to test framing, direction, focus, or timing.</p>
+</section>
+<section id="technical" class="tier-copy" hidden>
+<h2>Three checks before the animatic</h2>
+<ul id="review-list">
+<li>Can someone tell where to look and what changed?</li>
+<li>Do the action, eyeline, and <a class="glossary-term" href="studio-reference.html?q=Screen%20direction">screen direction</a> read across the cut?</li>
+<li>Are the shot labels, camera moves, holds, and <a class="glossary-term" href="studio-reference.html?q=Sound%20cue">sound cues</a> clear?</li>
+</ul>
+<button type="button" id="copy-review">Copy board checklist</button>
+<p id="copy-status" role="status"></p>
+<label for="copy-text" id="copy-label" hidden>Text to copy</label>
+<textarea id="copy-text" readonly hidden></textarea>
+<p class="tool-reference"><a href="tool-visuals.html#story-panels">Find this tool · Story and Draw</a></p>
+</section>
+
+<details class="lesson-history" id="history">
+<summary>History · Miyazaki’s shot plans</summary>
+<p>The Academy Museum’s Hayao Miyazaki exhibition paired storyboards with finished animation cels. A board lets the team plan what each shot reveals while they can still change the order with a few sketches. <a href="https://www.academymuseum.org/exhibitions/hayao-miyazaki">Academy Museum · Hayao Miyazaki exhibition</a></p>
+<p><a href="#practice-title">Check when each board reveals the lamp</a></p>
+</details>
+
+<section class="lesson-section" aria-labelledby="practice-title">
+<h2 id="practice-title">Read the board</h2>
+<div id="variant-control" class="control-panel board-controls" hidden><div><label for="variant" id="variant-label">Change the board</label><select id="variant"></select></div></div>
+<p id="board-question"></p>
+<div class="transport board-buttons" id="board-panel-controls" role="group" aria-label="Panel controls" tabindex="-1">
+<button type="button" class="secondary" id="previous-panel">Previous panel</button>
+<button type="button" class="secondary" id="next-panel">Next panel</button>
+<button type="button" id="play-board">Play both</button>
+<button type="button" class="secondary" id="reset-board">Reset Your Try</button>
+</div>
+<p id="board-announcement" class="visually-hidden" role="status"></p>
+<details id="board-text" class="board-notes" hidden>
+<summary>Read the panel notes</summary>
+<p><a href="#board-panel-controls">Go to the panel controls</a> to step through both boards. Sound notes are for planning. The example plays silently.</p>
+<div class="comparison">
+<section class="sample" aria-labelledby="reference-notes-title">
+<h3 id="reference-notes-title">Reference notes</h3>
+<p id="reference-notes-panel"></p>
+<dl id="reference-notes" class="panel-notes">
+<dt>Shot size</dt><dd id="reference-framing"></dd>
+<dt>Action</dt><dd id="reference-action"></dd>
+<dt>Where to look</dt><dd id="reference-focus"></dd>
+<dt>Sound cue</dt><dd id="reference-sound"></dd>
+<dt>What the cut reveals</dt><dd id="reference-reveal"></dd>
+</dl>
+</section>
+<section class="sample" aria-labelledby="practice-notes-title">
+<h3 id="practice-notes-title">Your Try notes</h3>
+<p id="practice-notes-panel"></p>
+<dl id="practice-notes" class="panel-notes">
+<dt>Shot size</dt><dd id="practice-framing"></dd>
+<dt>Action</dt><dd id="practice-action"></dd>
+<dt>Where to look</dt><dd id="practice-focus"></dd>
+<dt>Sound cue</dt><dd id="practice-sound"></dd>
+<dt>What the cut reveals</dt><dd id="practice-reveal"></dd>
+</dl>
+</section>
+</div>
+<button type="button" class="secondary" id="copy-panel-notes">Copy this panel comparison</button>
+<p id="panel-copy-status" role="status"></p>
+<label for="panel-copy-text" id="panel-copy-label" hidden>Panel comparison to copy</label>
+<textarea id="panel-copy-text" rows="8" readonly hidden></textarea>
+</details>
+<div class="comparison board-pair">
+<section class="sample"><h3>Reference</h3><canvas width="640" height="360" id="reference-board" aria-hidden="true"></canvas><p id="reference-caption"></p></section>
+<section class="sample"><h3>Your Try</h3><canvas width="640" height="360" id="practice-board" aria-hidden="true"></canvas><p id="practice-caption"></p></section>
+</div>
+<p id="board-result"></p>
+<details>
+<summary>Try another comparison</summary>
+<div class="board-controls"><div><label for="board-case">Practice example</label><select id="board-case">
+<option value="reveal">Reveal order</option>
+<option value="shot-size">Shot size and framing</option>
+<option value="continuity">Screen direction</option>
+<option value="focus">Visual focus</option>
+<option value="reaction">Reaction timing</option>
+</select></div></div>
+</details>
+</section>
+
+<section class="lesson-section" aria-labelledby="project-test-title">
+<h2 id="project-test-title">Try it in your project</h2>
+<ol class="project-flow" start="2">
+<li><strong>Rough.</strong> Move the reveal earlier or later. Ask a viewer which panel gave them enough information to follow the action.</li>
+<li><strong>Finalize.</strong> Keep the panel order that reveals the information when you intend it. Note the action or sound cue that carries the reveal.</li>
+</ol>
+<p><a href="#analog-note">Back to the thumbnail note</a></p>
+</section>
+
+<section class="lesson-section" id="board-language">
+<details class="board-resource">
+<summary>Vocabulary and follow-up labs</summary>
+<details>
+<summary>Story and composition</summary>
+<dl class="board-terms">
+<dt>Panel, shot, scene, <a class="glossary-term" href="studio-reference.html?q=Shot%2C%20scene%2C%20and%20sequence">sequence</a></dt><dd>A panel is one drawing. A shot is one continuous camera view and may use several <a class="glossary-term" href="studio-reference.html?q=Panel">panels</a>. A scene takes place at a particular time and place. A sequence groups related action around a larger story goal and can span scenes.</dd>
+<dt>Thumbnail</dt><dd>A small, rough drawing used to test an idea quickly. Check the silhouette and the largest light and dark shapes before adding detail.</dd>
+<dt><a class="glossary-term" href="studio-reference.html?q=Beat">Beat</a></dt><dd>A change in action, attention, or emotion. A character hears a noise, finds where it came from, and decides what to do.</dd>
+<dt>Staging and framing</dt><dd>Staging arranges the character and action in the space. Framing decides what the viewer sees and what is outside the shot.</dd>
+<dt>Focal point, silhouette, and value</dt><dd>The focal point is where the eye goes first. An outline that reads clearly and a difference in lightness or darkness help the important action stand out.</dd>
+<dt>Establishing shot, insert, and reaction</dt><dd>An establishing shot shows where things are. An insert shows a detail that matters. A reaction shows what an event means to a character.</dd>
+</dl>
+</details>
+<details>
+<summary>Shot sizes, angles, and point of view</summary>
+<p>Choose the framing for what the viewer needs to learn. Shot size describes how much the frame shows. Camera angle describes where we look from. A close-up can be eye-level, high, or low.</p>
+<dl class="board-terms">
+<dt>Wide shot</dt><dd>Show the environment and where people or objects are in relation to each other. Can do the work of an establishing shot.</dd>
+<dt>Medium shot</dt><dd>Often frames a character from around the waist up. Lets us read a gesture and an expression together.</dd>
+<dt>Close-up</dt><dd>Fills more of the frame with a face or object. Use it when a reaction or detail needs attention.</dd>
+<dt>Extreme close-up</dt><dd>Isolates a small detail, such as a pupil shifting or a finger about to press a switch. The surrounding shots can give the viewer the missing context.</dd>
+<dt>Over-the-shoulder (OTS)</dt><dd>Looks past a nearby character toward another subject. The foreground shoulder helps place us in the scene.</dd>
+<dt>Point of view (POV)</dt><dd>Shows the scene from a character’s viewpoint. A cut from the character looking to their view helps the audience connect them.</dd>
+<dt>Headroom and look room</dt><dd>Headroom is space above the head. Look room is space in front of the gaze. Adjust either to guide attention or create a deliberate sense of pressure.</dd>
+</dl>
+</details>
+<details>
+<summary>Continuity across a cut</summary>
+<dl class="board-terms">
+<dt>Cut</dt><dd>The change from one shot to the next. Compare the last pose before the cut with the first pose after it.</dd>
+<dt><a class="glossary-term" href="studio-reference.html?q=Continuity">Continuity</a></dt><dd>Keep space, time, and action understandable from shot to shot. Check which hand holds a prop, where the prop sits, and whether a movement picks up where the last shot left it.</dd>
+<dt>Screen direction</dt><dd>The direction a character travels or looks in the frame. A sudden left-to-right reversal can look like a turn, even if the character keeps moving the same way.</dd>
+<dt>Eyeline match</dt><dd>A cut from a look to what the person appears to see. Check that the object makes sense in the direction the eyes point.</dd>
+<dt>180-degree rule</dt><dd>Keep cameras on one side of the line between subjects or along the direction of travel to preserve screen direction. If you cross it, an on-axis view or a visible camera move can help the audience follow the change.</dd>
+<dt>Match on action</dt><dd>Cut during a movement and pick up the same phase in the next shot. Watch for a motion that restarts, skips its contact, or repeats part of the gesture.</dd>
+</dl>
+<p>Try the <a href="cinematography.html">camera-line and eyeline lab</a> to see these changes in the cup sequence.</p>
+</details>
+<details id="board-production-notes">
+<summary>Timing and handoff</summary>
+<dl class="board-terms">
+<dt>Hold</dt><dd>Time spent on a panel before the next change. Give the viewer enough time to find a detail or register a reaction.</dd>
+<dt>Board ID</dt><dd>Label the sequence, scene, shot, and panel so others can find the drawing, for example SEQ 01 · SC 01 · SH 02 · P 01.</dd>
+<dt>Camera and action notes</dt><dd>Write what moves, in which direction, and why. Label separate arrows for the subject and the camera.</dd>
+<dt>Sound cue</dt><dd>Mark when dialogue, ambience, music, or an effect starts or changes. For an impact, name the contact frame or action that triggers it.</dd>
+<dt>Animatic</dt><dd><a class="glossary-term" href="studio-reference.html?q=Storyboard">Storyboard</a> panels arranged on a timeline with rough timing and optional sound so you can test the cut.</dd>
+</dl>
+<p>See <a href="staging.html">a worked example of numbered panels and production notes</a> and <a href="animatic.html">try the notes in an animatic</a>.</p>
+</details>
+<details>
+<summary>Reading and viewing</summary>
+<ul>
+<li>Marcos Mateu-Mestre, <a href="https://titanbooks.com/5227-framed-ink/"><cite>Framed Ink: Drawing and Composition for Visual Storytellers</cite></a></li>
+<li><a href="layout-design.html#upa">UPA studies in simple composition</a></li>
+<li>Pixar in a Box, <a href="https://www.khanacademy.org/computing/pixar/storytelling/film-grammar/v/storyboarding-scene">Storyboarding</a> and <a href="https://www.khanacademy.org/partner-content/hass-storytelling/storytelling-pixar-in-a-box/ah-piab-film-grammar/v/basic-shot-type">Basic shot types</a></li>
+</ul>
+</details>
+</details>
+</section>
+
+<section class="lesson-section" aria-labelledby="prompt-title">
+<details class="board-resource">
+<summary id="prompt-title">Optional shot idea</summary>
+<p>Start with your own subject or try the shot idea below. Choose what the viewer sees first and what they find out next. <a href="practice-prompts.html?course=dma20">Use your idea in a short practice brief</a></p>
+<p id="story-prompt" class="prompt-text" role="status"></p>
+<div class="transport"><button type="button" class="secondary" id="new-prompt">Give me another idea</button><button type="button" class="secondary" id="copy-prompt">Copy idea</button></div>
+<p id="prompt-status" role="status"></p>
+<label for="prompt-text" id="prompt-label" hidden>Shot idea text</label>
+<textarea id="prompt-text" readonly hidden></textarea>
+</details>
+</section>
+
+<nav class="lesson-end" aria-label="Continue learning">
+<a class="lesson-end-next" id="next-step" href="layout-design.html"><span>Next step</span><strong>Lay out the shot</strong></a>
+<a href="index.html#dma20-paths">DMA 20 course guide</a>
+</nav>
+</main>
+<footer class="site-footer">
+<div class="wrap">
+<div class="footer-layout">
+<div>
+<p class="footer-motto"><span class="footer-nib" aria-hidden="true">✒️</span>Art is your right.</p>
+<p class="footer-credit-text">Built for the Community at <a href="https://lbcc.edu/" aria-label="LBCC, Long Beach City College">LBCC</a> by Professor T.</p>
+</div>
+<div>
+<p class="footer-label" id="footer-resources">Resources</p>
+<nav class="footer-links" aria-labelledby="footer-resources">
+<a href="https://lbcc.edu/digitalmedia">LBCC Digital Media Arts</a>
+<a href="https://lbcc.edu/disabled-student-services">Disabled Student Services</a>
+<a href="https://lbcc.edu/sthd">Student Tech Help Desk</a>
+<a href="accessibility.html">Rough Pass Accessibility</a>
+</nav>
+</div>
+<div>
+<p class="footer-label">Something broken?</p>
+<a class="footer-contact-link" href="mailto:dgarcia@lbcc.edu">Email Professor T</a>
+</div>
+</div>
+<div class="footer-meta">
+<p>Rough Pass · <time data-footer-year datetime="2026">2026</time></p>
+<p>Use Canvas for current assignments and submissions.</p>
+</div>
+</div>
+</footer>
+</body>
+</html>

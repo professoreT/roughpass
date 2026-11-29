@@ -1,0 +1,335 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fix Your Workspace · Rough Pass</title>
+<meta name="description" content="Find missing panels, restore a workspace, or recover a window that moved off-screen in the apps you use for Digital Media Arts.">
+<link rel="icon" type="image/png" href="assets/rough-pass-icon.png">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="timing.css">
+<link rel="stylesheet" href="interface-help.css">
+<script src="workspace-query.js" defer></script>
+<script src="interface-help.js" defer></script>
+<script src="disclosure-links.js" defer></script>
+<script src="glossary-data.js" defer></script>
+<script src="glossary-preview.js" defer></script>
+<script src="site-footer.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<header class="site-header"><div class="wrap bar">
+<a class="brand" href="./"><span class="brand-mark" aria-hidden="true"></span>Rough Pass</a>
+<nav aria-label="Main"><a href="index.html#search">Search Rough Pass</a><a href="studio-reference.html?view=shortcuts">App shortcuts</a><a href="app-manuals.html">App manuals</a></nav>
+<span class="draft">Draft · For Review</span>
+</div></header>
+<main id="main" class="wrap lesson" tabindex="-1">
+<p class="eyebrow">DMA 1 · DMA 2 · DMA 20 · DMA 30</p>
+<h1>Fix your workspace</h1>
+<p class="lede">Bring back a panel, return to your editing view, or recover a window that moved off-screen.</p>
+<p class="analog-note"><strong>Start here.</strong> Save your work. Check the current page, mode, or studio. Reopen the panel you need. If several panels moved, save any custom layout as a preset before restoring the default.</p>
+
+<form id="workspace-search" role="search" aria-label="Find an interface fix" hidden>
+<label for="workspace-query">Describe what you see</label>
+<div class="search-row">
+<input id="workspace-query" name="q" type="search" enterkeyhint="search" placeholder="Try “Blender Outliner missing”">
+<button type="reset" class="secondary">Clear</button>
+</div>
+<div class="workspace-filters">
+<div class="workspace-filter"><label for="workspace-app">App or device</label>
+<select id="workspace-app" name="app"><option value="">All apps and devices</option></select></div>
+<div class="workspace-filter"><label for="workspace-platform">Show desktop steps for</label>
+<select id="workspace-platform" name="platform">
+<option value="">All platforms</option><option value="mac">Mac</option><option value="windows">Windows (PC)</option>
+</select></div>
+</div>
+<div class="keyword-list" role="group" aria-label="Common interface issues">
+<button type="button" data-workspace-example="missing panel">Missing panel</button>
+<button type="button" data-workspace-example="fullscreen">Full-screen view</button>
+<button type="button" data-workspace-example="timeline missing">Timeline missing</button>
+<button type="button" data-workspace-example="offscreen">Window off-screen</button>
+<button type="button" data-workspace-example="fullscreen preview">Preview only</button>
+<button type="button" data-workspace-example="locked">Controls stuck</button>
+<button type="button" data-workspace-example="tiny">Interface too small</button>
+<button type="button" data-workspace-example="function keys">Function keys</button>
+</div>
+<div class="workspace-feedback">
+<span id="workspace-status" role="status"></span><a href="#workspace-results" id="workspace-results-link" hidden>View results</a>
+</div>
+</form>
+
+<div class="workspace-guides" id="workspace-results" tabindex="-1">
+<section class="lesson-section workspace-app" id="keyboard" aria-labelledby="workspace-keyboard" data-workspace-app="keyboard" data-device-guide data-app-aliases="function keys|fn lock|keyboard top row">
+<h2 id="workspace-keyboard">Keyboard and function keys</h2>
+<details class="workspace-fix" id="function-keys" data-workspace-fix="function keys f keys f1 f2 f3 f4 f5 f6 f7 f8 f9 f10 f11 f12 fn fn lock f lock globe top row hardware shortcut keyboard media brightness volume mission control standard function keys mac windows">
+<summary>The top row changes volume or brightness instead of running a shortcut</summary>
+<p>Test one key in the app. For example, move the pointer over a Blender editor and try <kbd>F3</kbd> for command search with its default keymap.</p>
+<p data-platform-copy="mac"><strong>Mac · One press.</strong> Hold <kbd>Fn</kbd> or <kbd>Globe</kbd> while you press the F key. This is useful on a shared computer. <a href="https://support.apple.com/en-sg/102439">Apple · Use the function keys on your Mac</a>.</p>
+<p data-platform-copy="mac"><strong>Mac · Make F1–F12 the default.</strong> Open <strong>System Settings → Keyboard → Keyboard Shortcuts → Function Keys</strong>. Turn on <strong>Use F1, F2, etc. keys as standard function keys</strong>. Hold <kbd>Fn</kbd> or <kbd>Globe</kbd> when you want the volume or brightness action after changing this setting. If the setting is missing on an external keyboard, check its manufacturer’s instructions. <a href="https://support.apple.com/en-in/guide/mac-help/-mchlp2596/mac">Apple · Function key settings</a>.</p>
+<p data-platform-copy="windows"><strong>Windows.</strong> Try <kbd>Fn</kbd> with the F key if the top row normally controls media or brightness. If your keyboard has <strong>Fn Lock</strong> or <strong>F Lock</strong>, use its documented toggle and test the F key again. The toggle varies by keyboard. <a href="https://support.microsoft.com/en-us/surface/accessories/mouse-keyboard/how-do-i-use-the-fn-key-f-lock-key-alternate-command-keys">Microsoft · Fn and F Lock</a>.</p>
+<p>If the app still doesn’t respond, check the app’s active keymap and any system shortcut assigned to the same key. You can use the app’s menu command while you troubleshoot. <a href="studio-reference.html?view=shortcuts">Find the binding in App shortcuts</a>.</p>
+</details>
+</section>
+<section class="lesson-section workspace-app" id="blender" aria-labelledby="workspace-blender" data-workspace-app="blender" data-app-aliases="blender">
+<h2 id="workspace-blender">Blender</h2>
+<details class="workspace-fix" id="blender-single-editor" data-workspace-fix="fullscreen single one editor area maximized maximize pane layout view only entire big huge expands maximizes fills screen no others ctrl space area viewports" data-workspace-phrases="one big editor|only the viewport|one view fills the screen">
+<summary>One editor fills the Blender window</summary>
+<p>Point inside the large editor and press <kbd>Ctrl</kbd> + <kbd>Space</kbd>. In the 3D <a class="glossary-term" href="studio-reference.html?q=Viewport">Viewport</a>, use <strong>View → Area → Toggle Maximize Area</strong>. If you entered the full-screen area mode, look for the arrow at the upper right of the area to return to the layout.</p>
+<p><a href="https://docs.blender.org/manual/en/5.2/interface/window_system/areas.html">Blender Manual · Areas</a></p>
+</details>
+<details class="workspace-fix" id="blender-panels" data-workspace-fix="missing panel sidebar toolbar timeline outliner properties editor layout window restore tabs disappeared controls top menu sidebar key shortcut t n panel controls no property app editor type add dope sheet sculpt" data-workspace-phrases="blender outliner disappeared|lost my toolbar|no toolbar|timeline is missing">
+<summary>The Toolbar, Sidebar, Outliner, or Timeline is missing</summary>
+<p>In the 3D Viewport, use <kbd>T</kbd> for the Toolbar or <kbd>N</kbd> for the Sidebar. If an entire editor changed, use its <strong>Editor Type</strong> icon at the start of the header to choose <strong><a class="glossary-term" href="studio-reference.html?q=Outliner">Outliner</a></strong>, <strong>Properties</strong>, or <strong>Timeline</strong>. The <strong>Layout</strong> workspace tab can also help you get your bearings.</p>
+<p><a href="https://docs.blender.org/manual/en/5.2/interface/window_system/areas.html">Blender Manual · Areas and editor controls</a></p>
+</details>
+<details class="workspace-fix" id="blender-object-view" data-workspace-fix="object mesh model missing disappears cannot select view local xray wrong mode edit controls not visible">
+<summary>The panels are visible, but the object or selection is missing</summary>
+<p>Check whether you’re in Local View or the wrong mode. Start with the matching check in the <a href="blender-help.html#panic-button">Blender Panic Button</a>.</p>
+</details>
+<details class="workspace-fix" id="blender-render-view" data-workspace-fix="render result window fills fullscreen preview only render image f11 open return viewport separate render editor f12 stuck closed main" data-workspace-phrases="only seeing render preview|render window will not go away|blender stuck in render result|render window fills screen">
+<summary>Render Result is covering the Blender workspace</summary>
+<p>If <strong>Blender Render</strong> opened in its own window, close that window or switch back to the main Blender window. If an area in the main window became an Image Editor, use its <strong>Editor Type</strong> selector to return to the editor you need. Open the last render again from <strong>Render → View Render</strong>.</p>
+<p><a href="https://docs.blender.org/manual/en/5.2/interface/window_system/topbar.html">Blender Manual · View Render</a></p>
+</details>
+</section>
+
+<section class="lesson-section workspace-app" id="affinity" aria-labelledby="workspace-affinity" data-workspace-app="affinity" data-app-aliases="affinity|affinity designer|affinity photo|affinity publisher">
+<h2 id="workspace-affinity">Affinity</h2>
+<details class="workspace-fix" id="affinity-panels" data-workspace-fix="missing panel layers color colour tools toolbar studio mac windows desktop hidden disappeared layer stack panel studio panel hidden no palettes mac desktop pc unhiding names brush tools" data-workspace-phrases="layers disappeared|lost my layers|missing layers panel">
+<summary>Layers or other panels disappeared on desktop</summary>
+<p>Choose the Studio for the task first. In unified Affinity, use <strong>Window → General → Layers</strong> for Layers. If all panels were hidden together, toggle them with the desktop shortcut.</p>
+<p data-platform-copy="mac"><strong>Mac.</strong> Press <kbd>Command</kbd> + <kbd>Shift</kbd> + <kbd>H</kbd>.</p>
+<p data-platform-copy="windows"><strong>Windows.</strong> Press <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>H</kbd>.</p>
+<p><a href="https://www.affinity.studio/help/panels-layers-panel/">Affinity Help · Layers</a> · <a href="https://www.affinity.studio/help/workspace-shortcuts-workspace/">Affinity Help · Workspace shortcuts</a></p>
+</details>
+<details class="workspace-fix" id="affinity-reset" data-workspace-fix="reset restore default layout workspace studio missing tools toolbar moved arrangement factory restore studio preset reorganize wrong arranged rearranged dock default reset desktop arrangement messed up" data-workspace-phrases="reset studio layout|custom studio scrambled">
+<summary>One Studio’s layout was rearranged</summary>
+<p>On desktop, right-click that Studio’s icon and choose <strong>Reset [Studio name] to Master</strong>. Affinity restores the Studio to its master arrangement. Check whether you’ve saved the custom layout you want to keep.</p>
+<p><a href="https://www.affinity.studio/help/workspace-customizing-studios/">Affinity Help · Customize and restore Studios</a></p>
+</details>
+<details class="workspace-fix" id="affinity-ipad" data-workspace-fix="ipad iphone touch missing tools panels layers switch studio vector pixel layout narrow toolbar sidebar">
+<summary>The tool or Layers panel is missing on iPad</summary>
+<p>Choose the Studio that matches the task, such as <strong>Vector</strong> to edit a path, <strong>Pixel</strong> to clean ink, or <strong>Layout</strong> to work on pages. Tap the <strong>Layers</strong> icon in the available panels to show the stack. If the app is in a small window, <a href="?app=ipad#ipad-window">give it more room</a>.</p>
+<p><a href="https://www.affinity.studio/help/panels-layers-panel/">Affinity Help · Layers on iPad</a></p>
+</details>
+<details class="workspace-fix" id="affinity-toolbar" data-workspace-fix="top toolbar studio switcher buttons icons invisible gone missing window toolbars context options all hidden disabled shortcut command option t ctrl alt t" data-workspace-phrases="top toolbar missing|studio buttons gone|hide toolbar by accident|studio switcher disappeared">
+<summary>The top Toolbar or Studio buttons disappeared</summary>
+<p data-platform-copy="mac"><strong>Mac.</strong> In unified Affinity, show the Toolbar with <kbd>Command</kbd> + <kbd>Option</kbd> + <kbd>T</kbd>.</p>
+<p data-platform-copy="windows"><strong>Windows.</strong> In unified Affinity, show the Toolbar with <kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>T</kbd>.</p>
+<p>If a tool is missing after the Toolbar returns, check which Studio is active.</p>
+<p><a href="https://www.affinity.studio/help/workspace-shortcuts-workspace/">Affinity Help · Workspace shortcuts</a></p>
+</details>
+</section>
+
+<section class="lesson-section workspace-app" id="resolve" aria-labelledby="workspace-resolve" data-workspace-app="resolve" data-app-aliases="davinci resolve|resolve|blackmagic">
+<h2 id="workspace-resolve">DaVinci Resolve</h2>
+<details class="workspace-fix" id="resolve-panels" data-workspace-fix="missing media pool inspector panel timeline edit page controls desktop sidebar disappeared edit sequence timeline lost clips editor inspector video effects bin left side panel media tab" data-workspace-phrases="missing media pool|missing inspector|timeline missing">
+<summary>The Media Pool, Inspector, or timeline is missing</summary>
+<p>Choose <strong>Edit</strong> in the bottom page bar. Use the named <strong>Media Pool</strong> or <strong>Inspector</strong> button to reopen that panel. If the timeline is empty, open your timeline from the Media Pool.</p>
+<p><a href="tool-visuals.html#resolve-editing">See the Media Pool in Rough Pass</a> · <a href="https://www.blackmagicdesign.com/products/davinciresolve/edit">Blackmagic Design · Edit page</a></p>
+</details>
+<details class="workspace-fix" id="resolve-reset" data-workspace-fix="reset restore default ui layout workspace window secondary monitor screen offscreen dual full desktop stuck second monitor disconnected wrong display double screens moved main screen output window position" data-workspace-phrases="layout reset|window stuck on second monitor|dual screen layout reset">
+<summary>The layout looks wrong after using a second display</summary>
+<p>On desktop, check <strong>Workspace → Dual Screen</strong> and turn it off if you’re back on one display. If the layout still needs restoring, choose <strong>Workspace → Reset UI Layout</strong>. This restores the screen arrangement. Save a layout preset first if you want to reuse a custom arrangement.</p>
+<p><a href="https://documents.blackmagicdesign.com/UserManuals/DaVinciResolveReferenceManual.pdf">Blackmagic Design · Reference Manual (PDF)</a></p>
+</details>
+<details class="workspace-fix" id="resolve-ipad" data-workspace-fix="ipad touch missing edit page cut color toolbar panel timeline">
+<summary>The iPad app looks different from the class demo</summary>
+<p>Use the <strong>Cut</strong> page for assembling clips and the <strong>Color</strong> page for grading on iPad. Check Blackmagic’s iPad feature list when a desktop lesson names another page or panel.</p>
+<p><a href="https://documents.blackmagicdesign.com/SupportNotes/DaVinci_Resolve_Studio_20_Features.pdf">Blackmagic Design · Resolve 20 desktop and iPad features (PDF)</a></p>
+</details>
+<details class="workspace-fix" id="resolve-viewer" data-workspace-fix="cinema viewer full screen preview playback only large video picture no timeline hide editing ui exit mode source timeline monitor" data-workspace-phrases="only seeing the preview|cinema viewer stuck|resolve video full screen|cant exit cinema viewer">
+<summary>The Cinema Viewer fills the screen</summary>
+<p>On desktop, toggle <strong>Workspace → Viewer Mode → Cinema Viewer</strong> to return to editing. On Mac, <kbd>Command</kbd> + <kbd>F</kbd> toggles the same mode in the default layout.</p>
+<p><a href="https://documents.blackmagicdesign.com/UserManuals/DaVinciResolveReferenceManual.pdf">Blackmagic Design · Viewer modes in the Reference Manual (PDF)</a></p>
+</details>
+<details class="workspace-fix" id="resolve-pagebar" data-workspace-fix="bottom bar pagebar missing cut edit media fusion fairlight color deliver page tabs switch navigation toolbar deliver button" data-workspace-phrases="bottom tabs disappeared|edit and deliver tabs missing|page navigation hidden|cant switch pages">
+<summary>The Edit, Color, or Deliver page tabs are missing</summary>
+<p>On desktop, turn on <strong>Workspace → Show Page Navigation</strong>. If you only need to switch pages once, use <strong>Workspace → Switch to Page</strong> and pick the page.</p>
+<p><a href="https://documents.blackmagicdesign.com/UserManuals/DaVinciResolveReferenceManual.pdf">Blackmagic Design · Page navigation in the Reference Manual (PDF)</a></p>
+</details>
+</section>
+
+<section class="lesson-section workspace-app" id="procreate" aria-labelledby="workspace-procreate" data-workspace-app="procreate" data-app-aliases="procreate">
+<h2 id="workspace-procreate">Procreate</h2>
+<details class="workspace-fix" id="procreate-fullscreen" data-workspace-fix="ipad missing all tools toolbar brushes layers panel menu fullscreen interface hidden canvas zoom controls gone only drawing only artwork can see art no buttons black tool bars hide interface menu full screen clear screen" data-workspace-phrases="no tools visible|all tools gone|i only see the canvas">
+<summary>I can see the canvas, but the tools are gone</summary>
+<p>In Full Screen mode, tap the <strong>Full Screen</strong> indicator in the upper-left corner. With the default gesture enabled, a four-finger tap also brings the interface back.</p>
+<p><a href="https://help.procreate.com/procreate/handbook/5.4/interface-gestures/gestures">Procreate Handbook · Gestures</a></p>
+</details>
+<details class="workspace-fix" id="procreate-sidebar" data-workspace-fix="brush size opacity sidebar sliders right left handed wrong side moved interface preferences prefs touch actions adjustment" data-workspace-phrases="brush size slider disappeared|sidebar moved to other side|opacity slider missing|brush controls moved">
+<summary>The brush size and opacity sliders moved</summary>
+<p>Check the other side of the canvas. Choose <strong>Actions → Prefs → Right-hand interface</strong> to switch the sidebar to the side that works for you.</p>
+<p><a href="https://help.procreate.com/procreate/handbook/actions/actions-preferences">Procreate Handbook · Preferences</a></p>
+</details>
+<details class="workspace-fix" id="procreate-layers" data-workspace-fix="layers lost panel layers button missing opaque visibility checkbox hidden artwork one layer stack top menu toggle" data-workspace-phrases="procreate lost my layers|layer list gone|layers panel is missing|where did my layers go">
+<summary>I lost the Layers panel</summary>
+<p>Tap <strong>Layers</strong> in the top-right toolbar. If the toolbar itself is missing, <a href="?app=procreate#procreate-fullscreen">bring back the full interface</a>. If the Layers panel opens and a layer is still listed, check its visibility control.</p>
+<p><a href="https://help.procreate.com/procreate/handbook/layers/layers-interface">Procreate Handbook · Layers interface</a></p>
+</details>
+</section>
+
+<section class="lesson-section workspace-app" id="dreams" aria-labelledby="workspace-dreams" data-workspace-app="dreams" data-app-aliases="procreate dreams|dreams">
+<h2 id="workspace-dreams">Procreate Dreams</h2>
+<details class="workspace-fix" id="dreams-timeline" data-workspace-fix="ipad timeline missing hidden fullscreen stage canvas draw paint flipbook editor finish exit viewer too small animation clip drawing edit stage ratio vertical resize media lower section tiny shrink split flipbook done" data-workspace-phrases="timeline missing|stage too small|timeline too small|get out of flipbook">
+<summary>The timeline vanished or the Stage got too small</summary>
+<p>In Dreams 2.0, tap the <strong>Flipbook</strong> or <strong>Drawing</strong> title at the upper left and choose <strong>Finish Flipbook</strong> or <strong>Finish Drawing</strong> to return to the Timeline. When both the Stage and Timeline are visible, drag the divider just above the ruler up or down to give the area you need more space.</p>
+<p><a href="https://help.procreate.com/dreams/handbook/2.0/interface-and-gestures/stage">Dreams 2.0 Handbook · Stage and Canvas</a> · <a href="https://help.procreate.com/dreams/handbook/interface-and-gestures/timeline">Dreams Handbook · Timeline</a></p>
+</details>
+<details class="workspace-fix" id="dreams-preview" data-workspace-fix="only seeing playback fullscreen preview no editing tools stage viewer video playback mode controls exit four finger tap" data-workspace-phrases="only seeing the preview|no timeline during playback preview|stuck in full screen preview">
+<summary>Only the playback preview is visible</summary>
+<p>In Procreate Dreams, four-finger tap again to leave full-screen preview. If you’re in Flipbook or Drawing instead, use the <a href="?app=dreams#dreams-timeline">Timeline recovery steps</a>.</p>
+<p><a href="https://help.procreate.com/dreams/handbook/2.0/interface-and-gestures/gestures">Dreams 2.0 Handbook · Stage gestures</a></p>
+</details>
+</section>
+
+<section class="lesson-section workspace-app" id="2dope" aria-labelledby="workspace-2dope" data-workspace-app="2dope" data-app-aliases="2dope|2 dope">
+<h2 id="workspace-2dope">2Dope</h2>
+<details class="workspace-fix" id="2dope-tools" data-workspace-fix="ipad phone mobile narrow tiny missing tool toolbar layers export mode story draw timing more tools panel storyboard timeline labels icons mobile cramped options nav drawing tool more panel frames doc manual export storyboard" data-workspace-phrases="more tools|drawing tools missing on phone|small screen tool icons|lost my export button">
+<summary>I can’t find Story, Draw, Timing, or a tool on a small screen</summary>
+<p>Switch to <strong>Story</strong> for panels, <strong>Draw</strong> for artwork, or <strong>Timing</strong> for frame holds. On a narrow layout, look under <strong>More tools</strong> for grouped commands. Open <strong>Menu → Manual</strong> for the controls in your browser build.</p>
+<p><a href="animatic.html#2dope-story">Rough Pass · 2Dope Story</a> · <a href="app-manuals.html#2dope">Find the 2Dope manual</a></p>
+</details>
+</section>
+
+<section class="lesson-section workspace-app" id="inkflo" aria-labelledby="workspace-inkflo" data-workspace-app="inkflo" data-app-aliases="inkflo|ink flo">
+<h2 id="workspace-inkflo">Inkflo</h2>
+<details class="workspace-fix" id="inkflo-modes" data-workspace-fix="ipad browser phone missing panels tools mode layout script draw caption lettering layers toolbar comic lost lettering balloon dialogue script panel menu mode coloring layers art workspace toolbar button" data-workspace-phrases="lettering tools missing|where is draw mode|lost my captions">
+<summary>The drawing or lettering tools are missing</summary>
+<p>Check the active workspace. In <strong>Layout</strong>, choose the page or panel you need. Switch to <strong>Draw</strong> for ink or <strong>Caption</strong> for lettering. In Draw, check the selected panel and its layer.</p>
+<p><a href="app-manuals.html#inkflo">Find the Inkflo manual</a> · <a href="analog-to-screen.html#inkflo-ink">Rough Pass · Inkflo drawing controls</a></p>
+</details>
+</section>
+
+<section class="lesson-section workspace-app" id="godot" aria-labelledby="workspace-godot" data-workspace-app="godot" data-app-aliases="godot|godot engine">
+<h2 id="workspace-godot">Godot</h2>
+<details class="workspace-fix" id="godot-docks" data-workspace-fix="missing panel sidebar dock inspector scene tree filesystem fullscreen distraction free viewport maximized only one hidden script separate floating undocked redock popped panel node tree files left right restored" data-workspace-phrases="inspector gone|floating dock|redock script window">
+<summary>The Scene, FileSystem, or Inspector dock vanished</summary>
+<p>Check the <strong>Distraction Free Mode</strong> button at the far right of the editor’s top controls. Toggle it to bring back the side docks. For a different arrangement, use <strong>Editor → Editor Layouts</strong> and choose the default layout if it’s available. If a separate dock window is still visible, close that dock window to return it to the editor.</p>
+<p><a href="https://docs.godotengine.org/en/4.6/getting_started/introduction/first_look_at_the_editor.html">Godot 4.6 · Editor tour</a> · <a href="https://docs.godotengine.org/en/4.6/tutorials/editor/customizing_editor.html">Godot 4.6 · Editor layouts</a></p>
+</details>
+<details class="workspace-fix" id="godot-scale" data-workspace-fix="tiny hard to see unreadable small interface text icons scale editor dpi settings display clipped control zoom too big font menus" data-workspace-phrases="editor text too small|godot buttons are tiny|display scale help">
+<summary>Editor text or icons are too small</summary>
+<p>In Godot 4.6, go to <strong>Editor → Editor Settings → Interface → Editor → Display Scale</strong> and choose a scale you can read. Check the side docks after the interface resizes.</p>
+<p><a href="https://docs.godotengine.org/en/4.6/tutorials/editor/customizing_editor.html">Godot 4.6 · Editor settings</a></p>
+</details>
+</section>
+
+<section class="lesson-section workspace-app" id="unity" aria-labelledby="workspace-unity" data-workspace-app="unity" data-app-aliases="unity|unity editor">
+<h2 id="workspace-unity">Unity</h2>
+<details class="workspace-fix" id="unity-panels" data-workspace-fix="missing inspector hierarchy scene project panel window reset default layout unity tabs missing hierarchy project inspector lost scene view pane window layouts default editor general reset" data-workspace-phrases="scene tab missing|inspector missing|restore default layout">
+<summary>The Inspector, Hierarchy, or Scene tab is missing</summary>
+<p>Open the needed editor from <strong>Window → General</strong>. If several panels moved, use the <strong>Layout</strong> menu in the editor toolbar and choose the default layout. Then select a GameObject in the Hierarchy to confirm the Inspector has something to display.</p>
+<p><a href="https://docs.unity3d.com/6000.0/Documentation/Manual/UsingTheEditor.html">Unity 6 · Editor interface</a></p>
+</details>
+<details class="workspace-fix" id="unity-inspector-lock" data-workspace-fix="inspector empty locked blank pinned selection stale same object not updating select greyed gray scene changing tab focus" data-workspace-phrases="inspector stuck on one object|inspector not updating|unity inspector locked|inspector shows wrong object">
+<summary>The Inspector shows the previous object</summary>
+<p>Look for the Inspector’s lock. Unlock it, then select a different GameObject in the <strong>Hierarchy</strong> to check that the Inspector follows your selection. If you opened a Focused Inspector or closed the regular tab, open a regular Inspector from <strong>Window → General → Inspector</strong>.</p>
+<p><a href="https://docs.unity3d.com/6000.0/Documentation/Manual/InspectorOptions.html">Unity 6 · Manage the Inspector</a></p>
+</details>
+</section>
+
+<section class="lesson-section workspace-app" id="unreal" aria-labelledby="workspace-unreal" data-workspace-app="unreal" data-app-aliases="unreal engine|unreal|ue5|ue">
+<h2 id="workspace-unreal">Unreal Engine</h2>
+<details class="workspace-fix" id="unreal-panels" data-workspace-fix="missing outliner details content browser drawer panel reset default layout window dock actors details hierarchy actor components content drawer docked redock new window layout reset panel empty" data-workspace-phrases="details panel missing|outliner gone|default editor layout">
+<summary>The Outliner or Details panel is missing</summary>
+<p>Use the <strong>Window</strong> menu in the Level Editor to reopen the missing panel. Choose a level actor to populate <strong>Details</strong>. If several panels moved, use <strong>Window → Load Layout → Default Editor Layout</strong>.</p>
+<p><a href="https://dev.epicgames.com/documentation/en-us/unreal-engine/unreal-editor-interface">Epic Games · Unreal Editor interface</a></p>
+</details>
+<details class="workspace-fix" id="unreal-play-cursor" data-workspace-fix="mouse cursor disappeared missing captured trapped stuck locked input controls keyboard play mode game preview pie sim stop editor cannot move click viewport esc key" data-workspace-phrases="mouse stuck in game|lost cursor in play mode|unreal cursor missing|cant get cursor back">
+<summary>The game preview captured my mouse</summary>
+<p>During <strong>Play In Editor</strong> in a viewport, press <kbd>Shift</kbd> + <kbd>F1</kbd> to regain the mouse. Use the editor’s <strong>Stop</strong> control when you’re ready to leave the play session.</p>
+<p><a href="https://dev.epicgames.com/documentation/en-us/unreal-engine/ineditor-testing-play-and-simulate-in-unreal-engine">Epic Games · In-editor testing</a></p>
+</details>
+</section>
+
+<section class="lesson-section workspace-app" id="display" aria-labelledby="workspace-display" data-workspace-app="display" data-device-guide data-app-aliases="windows|windows 11|win11|win10|pc|mac|macos|mac os|os x|macbook|external display|second monitor">
+<h2 id="workspace-display">Desktop and external displays</h2>
+<details class="workspace-fix" id="window-offscreen" data-workspace-fix="window offscreen disappeared external monitor projector moved screen display missing mac windows stuck second monitor disconnected windows went away wrong screen window goes beyond macos win shift arrow" data-workspace-phrases="window offscreen|window stuck on second monitor|missing window after unplugging a display">
+<summary>A window is on the other monitor</summary>
+<p data-platform-copy="windows"><strong>Windows.</strong> Make the app window active and use <kbd>Windows</kbd> + <kbd>Shift</kbd> + <kbd>Left Arrow</kbd> or <kbd>Right Arrow</kbd> to move it between connected displays. On one display, try <kbd>Windows</kbd> + <kbd>Up Arrow</kbd> to maximize the active window.</p>
+<p data-platform-copy="mac"><strong>Mac.</strong> Open <strong>Mission Control</strong> to locate the window. With two displays connected, drag it over from the other display using its title bar when you can see it.</p>
+<p data-platform-copy="windows"><a href="https://support.microsoft.com/en-us/accessibility/windows/keyboard-shortcuts-in-windows">Microsoft · Windows shortcuts</a></p>
+<p data-platform-copy="mac"><a href="https://support.apple.com/guide/mac-help/view-open-windows-and-spaces-in-mission-control-mh35798/mac">Apple · View windows in Mission Control</a></p>
+</details>
+<details class="workspace-fix" id="window-half-screen" data-workspace-fix="window half screen tile snap tiny narrow squeezed placement size maximize fills windows mac macos wrong side split layout" data-workspace-phrases="window stuck on half the screen|how to unsnap a window|window occupies left half">
+<summary>The app is stuck in half the display</summary>
+<p data-platform-copy="windows"><strong>Windows.</strong> Focus the window and press <kbd>Windows</kbd> + <kbd>Up Arrow</kbd> to maximize it.</p>
+<p data-platform-copy="mac"><strong>Mac.</strong> On macOS versions with window tiling, select the app and choose <strong>Window → Move &amp; Resize → Fill</strong>.</p>
+<p data-platform-copy="windows"><a href="https://support.microsoft.com/en-us/windows/experience/how-to-multitask-in-windows">Microsoft · Snap windows</a></p>
+<p data-platform-copy="mac"><a href="https://support.apple.com/en-gb/guide/mac-help/mchl9674d0b0/26/mac/26">Apple · Mac window tiling</a></p>
+</details>
+</section>
+
+<section class="lesson-section workspace-app" id="ipad" aria-labelledby="workspace-ipad" data-workspace-app="ipad" data-device-guide data-app-aliases="ipados|stage manager">
+<h2 id="workspace-ipad">iPad windows</h2>
+<details class="workspace-fix" id="ipad-window" data-workspace-fix="ipad ipad os app tiny narrow cut off clipped small side by side stage manager slide over offscreen window fullscreen resize maximize expand missing toolbar split view narrow slide over tiny pinch external device tablet too cramped ipad app screen clipped controls zoom multitasking" data-workspace-phrases="small app window|window too small|slide over missing|app window only half screen">
+<summary>An iPad app window is too small to show all the controls</summary>
+<p>On iPadOS 26 or later in windowed mode, make the app active and tap the <strong>Zoom</strong> button in the upper-left window controls to make it full screen. If the controls are hidden, swipe down from the top to show the menu bar. Return to the app’s tool or panel after the window expands. If a Slide Over window moved off-screen, swipe inward from the edge where you left it.</p>
+<p><a href="https://support.apple.com/en-us/125309">Apple · Multitasking on iPad</a></p>
+</details>
+</section>
+
+<section class="lesson-section workspace-app" id="browser" aria-labelledby="workspace-browser" data-workspace-app="browser" data-device-guide data-app-aliases="browser|chrome|safari|devtools|chrome devtools|rough pass">
+<h2 id="workspace-browser">Browser and Rough Pass</h2>
+<details class="workspace-fix" id="browser-fullscreen" data-workspace-fix="f11 fullscreen browser chrome tabs address bar menu missing zoom too big toolbar windows linux mac controls website web zoom text huge menus toolbar disappeared tabs phone size resize zoom active edge full screen" data-workspace-phrases="chrome tabs missing|browser menu disappeared|page too big">
+<summary>Browser tabs disappeared or the page looks too big</summary>
+<p data-platform-copy="windows"><strong>Windows.</strong> In Chrome, press <kbd>F11</kbd> to leave full screen. This also works on Linux. <a href="#function-keys">Check the top-row keys</a> if the key adjusts volume or brightness.</p>
+<p data-platform-copy="mac"><strong>Mac.</strong> Move the pointer to the top edge and use the green window button to leave full screen.</p>
+<p>If you changed page zoom by accident, use Chrome’s <strong>Zoom</strong> menu to choose the size that works for you.</p>
+<p><a href="https://support.google.com/chrome/answer/96810">Google · Chrome zoom and full screen</a></p>
+</details>
+<details class="workspace-fix" id="browser-devtools" data-workspace-fix="chrome browser devtools developer tools inspect console panel covers view dock layout offscreen floating detached new detached separate docked debugger hides screen right inspect covers more tools" data-workspace-phrases="devtools covers page|dock devtools|detached devtools window">
+<summary>Chrome DevTools is covering the page</summary>
+<p>Use <strong>Close</strong> on the DevTools toolbar to return to the full page. If you need the tools while you work, open <strong>Customize and control DevTools → Dock side</strong> and choose where they sit.</p>
+<p><a href="https://developer.chrome.com/docs/devtools/customize/">Google · Customize DevTools</a></p>
+</details>
+<details class="workspace-fix" id="safari-toolbar" data-workspace-fix="safari ipad browser toolbar hidden search address bar missing reader page menu article only top restore browser tabs text no buttons apple" data-workspace-phrases="safari address bar vanished|safari toolbar is gone|safari only shows an article|safari reader view stuck">
+<summary>Safari’s toolbar is hidden on iPad</summary>
+<p>In Safari on iPad, tap the top of the window to bring back a hidden toolbar. If the page opened in Reader, tap <strong>Page Menu → Hide Reader</strong> to return to the full page.</p>
+<p><a href="https://support.apple.com/guide/ipad/customize-your-safari-settings-ipad54f3cde6/26/ipados/26">Apple · Safari settings on iPad</a></p>
+</details>
+<details class="workspace-fix" id="chrome-device-preview" data-workspace-fix="chrome browser devtools device toolbar mobile emulation page narrow phone tablet responsive tiny looks small screen resize device mode mock" data-workspace-phrases="chrome looks like a phone|mobile preview stuck|desktop page showing phone layout|devtools mobile view">
+<summary>The desktop page looks like a phone preview</summary>
+<p>In Chrome DevTools, turn off <strong>Toggle device toolbar</strong> to leave the simulated mobile view. Use the browser window’s size to check the page again.</p>
+<p><a href="https://developer.chrome.com/docs/devtools/device-mode">Google · Chrome Device Mode</a></p>
+</details>
+</section>
+</div>
+
+<section class="lesson-section" id="still-stuck" aria-labelledby="workspace-stuck">
+<h2 id="workspace-stuck">Still stuck?</h2>
+<p>Share the app name and version, your device, the panel you expected, and a screenshot of what you see. Say which step you tried so someone can help you pick up there.</p>
+</section>
+<nav class="lesson-end" aria-label="Continue learning">
+<a href="tool-visuals.html">Find a control by icon</a><a href="studio-reference.html?view=shortcuts">Check version-specific shortcuts</a>
+</nav>
+</main>
+<footer class="site-footer">
+<div class="wrap">
+<div class="footer-layout">
+<div>
+<p class="footer-motto"><span class="footer-nib" aria-hidden="true">✒️</span>Art is your right.</p>
+<p class="footer-credit-text">Built for the Community at <a href="https://lbcc.edu/" aria-label="LBCC, Long Beach City College">LBCC</a> by Professor T.</p>
+</div>
+<div>
+<p class="footer-label" id="footer-resources">Resources</p>
+<nav class="footer-links" aria-labelledby="footer-resources">
+<a href="https://lbcc.edu/digitalmedia">LBCC Digital Media Arts</a>
+<a href="https://lbcc.edu/disabled-student-services">Disabled Student Services</a>
+<a href="https://lbcc.edu/sthd">Student Tech Help Desk</a>
+<a href="accessibility.html">Rough Pass Accessibility</a>
+</nav>
+</div>
+<div>
+<p class="footer-label">Something broken?</p>
+<a class="footer-contact-link" href="mailto:dgarcia@lbcc.edu">Email Professor T</a>
+</div>
+</div>
+<div class="footer-meta">
+<p>Rough Pass · <time data-footer-year datetime="2026">2026</time></p>
+</div>
+</div>
+</footer>
+</body>
+</html>

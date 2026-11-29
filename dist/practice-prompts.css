@@ -1,0 +1,12 @@
+.practice-form, .practice-result, .practice-note { max-width: 48rem; }
+.practice-selects { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .85rem; margin-bottom: 1rem; }
+.practice-selects select { width: 100%; padding: .35rem .6rem; color: var(--ink); background: white; border: 1px solid var(--line); }
+#practice-subject-help { margin: .4rem 0 .85rem; color: var(--muted); }
+.practice-status { margin: .6rem 0 0; }
+.practice-status:empty { margin: 0; }
+.practice-result { padding: 1rem; border-inline-start: 3px solid var(--teal); background: var(--mint-paper); overflow-wrap: anywhere; }
+.practice-idea { margin-bottom: .35rem; }
+#practice-task { margin-top: 0; }
+#practice-copy-text { display: block; padding: .5rem; }
+#copy-practice-fallback { margin-top: .65rem; }
+@media (max-width: 35rem) { .practice-selects { grid-template-columns: 1fr; } }

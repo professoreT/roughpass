@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blender Python Recipes · Rough Pass</title>
+<meta name="description" content="Optional DMA 30 Blender scripts for setting up a shot, checking a mesh, marking beats, lighting with HDRI, rendering a 360-degree panorama, and checking a handoff.">
+<link rel="icon" type="image/png" href="assets/rough-pass-icon.png">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="timing.css">
+<link rel="stylesheet" href="dma30.css">
+<script src="dma30-python.js" defer></script>
+<script src="disclosure-links.js" defer></script>
+<script src="glossary-data.js" defer></script>
+<script src="glossary-preview.js" defer></script>
+<script src="site-footer.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<header class="site-header"><div class="wrap bar">
+<a class="brand" href="./"><span class="brand-mark" aria-hidden="true"></span>Rough Pass</a>
+<nav aria-label="Site navigation"><a href="dma30-course.html#practice">DMA 30 course guide</a><a href="index.html#search">Search Rough Pass</a></nav>
+<span class="draft">Draft · For Review</span>
+</div></header>
+<main id="main" class="wrap lesson" tabindex="-1">
+<p class="eyebrow">DMA 30 · Optional studio reference</p>
+<h1>Blender Python recipes</h1>
+<p class="lede">Load a small script to set up a tool or check your work. Keep your thumbnails nearby to guide choices about shape, motion, light, and camera.</p>
+<nav class="section-nav" aria-label="On this page">
+<a href="#run-script">Run a script</a><a href="#setup-recipes">Setup and motion</a><a href="#lighting-recipes">Lighting and 360°</a><a href="#handoff">Handoff</a>
+</nav>
+
+<section class="lesson-section" id="run-script" aria-labelledby="run-title">
+<h2 id="run-title">Run a script in Blender</h2>
+<ol class="project-flow">
+<li>In desktop Blender, use <strong>File → Save As</strong> to make a practice copy of your <code>.blend</code>. Read the recipe and check which scene is active.</li>
+<li>Download the <code>.py</code>. In the <strong>Scripting</strong> workspace, go to the <strong>Text Editor</strong> and choose <strong>Text → Open</strong>. You can also create a new text block and paste the code.</li>
+<li>Edit the settings near the top of the script. Choose <strong>Run Script</strong> (the play icon in the Text Editor). Check the result in the panel named by the recipe. For reports, use the Text Editor’s text-block dropdown.</li>
+<li>Change one creative setting. Compare your test with your thumbnail, then use your result to plan the next pass.</li>
+</ol>
+<p><strong>If a script stops.</strong> Read the error first. Check the selected object, active scene, or file path listed in the recipe. Open your practice copy again if you want to return to the starting scene.</p>
+<p><a href="https://docs.blender.org/manual/en/5.2/editors/text_editor.html">Blender Manual · Text Editor</a> · <a href="https://docs.blender.org/api/5.2/info_overview.html">Blender Python API · Overview</a></p>
+</section>
+
+<section class="lesson-section" id="setup-recipes" aria-labelledby="setup-title">
+<h2 id="setup-title">Setup, modeling, and movement</h2>
+<details class="lesson-history python-recipe" id="shot-setup" data-python-recipe>
+<summary>Setup · Set the shot format</summary>
+<p>Set the active scene to 1920 × 1080, square pixels, 24 fps, and frames 1–120. That range gives you five seconds of playback. Use the class brief to choose the image size, rate, and duration.</p>
+<p><strong>Check.</strong> Open Output Properties and the Timeline. Decide how much of the shot your action needs.</p>
+<div class="transport"><a data-python-file href="templates/dma30/python/shot-setup.py" download>Download shot-setup.py</a><button type="button" class="secondary" data-python-copy hidden>Copy Python</button></div>
+<label for="shot-code" data-python-label hidden>Shot setup source</label>
+<textarea id="shot-code" class="code-example" data-python-code rows="14" wrap="off" readonly spellcheck="false" hidden></textarea>
+<p data-python-status role="status"></p>
+</details>
+<details class="lesson-history python-recipe" id="mesh-check" data-python-recipe>
+<summary>Modeling and UV · Inspect a mesh</summary>
+<p>Select a mesh in <strong>Object Mode</strong>. The script counts vertices, edges, face types, and render triangles in the source mesh before modifiers. It lists boundary and loose edges and shows which UV maps exist.</p>
+<p><strong>Check.</strong> Open <strong>Rough Pass Mesh Report</strong> in the Text Editor. Decide whether a boundary is intentional, then inspect the surface from two views. Check UV stretching visually after unwrapping.</p>
+<div class="transport"><a data-python-file href="templates/dma30/python/mesh-check.py" download>Download mesh-check.py</a><button type="button" class="secondary" data-python-copy hidden>Copy Python</button></div>
+<label for="mesh-code" data-python-label hidden>Mesh check source</label>
+<textarea id="mesh-code" class="code-example" data-python-code rows="14" wrap="off" readonly spellcheck="false" hidden></textarea>
+<p data-python-status role="status"></p>
+</details>
+<details class="lesson-history python-recipe" id="beat-markers" data-python-recipe>
+<summary>Timing, Grease Pencil, and rigging · Mark three beats</summary>
+<p>Set <code>START</code>, <code>MIDDLE</code>, and <code>END</code> to frame numbers in the scene range. The script creates or updates three <strong>RP Beat</strong> markers. Markers label frames. Add your own keyframes, poses, or drawings where the action needs them.</p>
+<p><strong>Check.</strong> Look at the Timeline or Dope Sheet. Choose a middle beat that fits the action, then test whether it reads at playback speed.</p>
+<div class="transport"><a data-python-file href="templates/dma30/python/beat-markers.py" download>Download beat-markers.py</a><button type="button" class="secondary" data-python-copy hidden>Copy Python</button></div>
+<label for="markers-code" data-python-label hidden>Beat markers source</label>
+<textarea id="markers-code" class="code-example" data-python-code rows="14" wrap="off" readonly spellcheck="false" hidden></textarea>
+<p data-python-status role="status"></p>
+</details>
+</section>
+
+<section class="lesson-section" id="lighting-recipes" aria-labelledby="lighting-title">
+<h2 id="lighting-title">Materials, lighting, and 360° cameras</h2>
+<p>For the materials module, compare a matte pass with a glossy pass on the same model. <a href="dma30-shaders.html#python-roughness">Set Principled BSDF roughness with Python</a></p>
+<details class="lesson-history python-recipe" id="area-key" data-python-recipe>
+<summary>Lighting · Aim an area light</summary>
+<p>Enter the lamp’s XYZ <code>POSITION</code> and where it should point at <code>TARGET</code>. The script adds or updates <strong>RP Area Key</strong> for you to position and adjust.</p>
+<p><strong>Check.</strong> Inspect the shot in Rendered view. Move the light or change <code>SIZE</code> and compare the shadow edges. Aim for a silhouette that reads at the shot size.</p>
+<div class="transport"><a data-python-file href="templates/dma30/python/area-key.py" download>Download area-key.py</a><button type="button" class="secondary" data-python-copy hidden>Copy Python</button></div>
+<label for="key-code" data-python-label hidden>Area light source</label>
+<textarea id="key-code" class="code-example" data-python-code rows="14" wrap="off" readonly spellcheck="false" hidden></textarea>
+<p data-python-status role="status"></p>
+</details>
+<details class="lesson-history python-recipe" id="hdri" data-python-recipe>
+<summary>Lighting · Set up an HDRI world</summary>
+<p>Choose a local <a class="glossary-term" href="studio-reference.html?q=Equirectangular%20panorama">equirectangular</a> <code>.hdr</code> or <code>.exr</code> environment image you can use and credit. Edit <code>IMAGE_PATH</code>, for example <code>//assets/hdri/studio.exr</code> relative to a saved <code>.blend</code>. An absolute path also works.</p>
+<p>The script assigns an <strong>RP <a class="glossary-term" href="studio-reference.html?q=HDRI">HDRI</a> World</strong> to the active scene. It wires Environment Texture to Background and updates the image and strength when rerun on its own world. To keep your prior World in the file, turn on its <strong>Fake User</strong> shield before switching to the HDRI.</p>
+<p><strong>Check.</strong> Use Rendered view or render one frame. Open the Shader Editor in <strong>World</strong> mode to inspect the nodes. Compare two strengths under the same camera and choose the one that keeps the subject legible.</p>
+<div class="transport"><a data-python-file href="templates/dma30/python/hdri-world.py" download>Download hdri-world.py</a><button type="button" class="secondary" data-python-copy hidden>Copy Python</button></div>
+<label for="hdri-code" data-python-label hidden>HDRI world source</label>
+<textarea id="hdri-code" class="code-example" data-python-code rows="14" wrap="off" readonly spellcheck="false" hidden></textarea>
+<p data-python-status role="status"></p>
+<p><a href="https://docs.blender.org/manual/en/5.2/render/shader_nodes/textures/environment.html">Blender Manual · Environment Texture</a></p>
+</details>
+<details class="lesson-history python-recipe" id="camera-360" data-python-recipe>
+<summary>Camera and Open Studio · Set up a 360° panorama</summary>
+<p>Run this in a separate version of your scene. It activates <strong>RP Panorama</strong> and sets Cycles, one view, and a full-frame 2048 × 1024 output. The equirectangular camera captures 360° horizontally and 180° vertically from a single point.</p>
+<p><strong>Check.</strong> Change <code>CAMERA_LOCATION</code> for viewer height or move the camera in the scene. Change <code>HEADING_DEGREES</code> to test what appears in front. Render one frame before rendering a sequence. The flat 2:1 image stretches near the poles. View it in a 360° viewer and inspect the seam and viewer height.</p>
+<p>Choose this setup for a look-around scene or environment map. To show the outside of a model with a turntable shot, use a regular camera and animate an orbit.</p>
+<div class="transport"><a data-python-file href="templates/dma30/python/panorama-camera.py" download>Download panorama-camera.py</a><button type="button" class="secondary" data-python-copy hidden>Copy Python</button></div>
+<label for="panorama-code" data-python-label hidden>360° camera source</label>
+<textarea id="panorama-code" class="code-example" data-python-code rows="14" wrap="off" readonly spellcheck="false" hidden></textarea>
+<p data-python-status role="status"></p>
+<p><a href="https://docs.blender.org/manual/en/5.2/render/cycles/object_settings/cameras.html">Blender Manual · Panoramic cameras</a></p>
+</details>
+</section>
+
+<section class="lesson-section" aria-labelledby="delivery-title">
+<h2 id="delivery-title">Group handoff and final delivery</h2>
+<details class="lesson-history python-recipe" id="handoff" data-python-recipe>
+<summary>Delivery · Check the scene and linked images</summary>
+<p>The script reports the active camera, engine, render size, frame range, output path, and whether Blender can find unpacked still-image files. Read these results in a Text Editor report.</p>
+<p><strong>Check.</strong> Open <strong>Rough Pass Handoff Report</strong> in the Text Editor. Check audio, video, image sequences, tiled textures, and linked Blender files separately. Have a teammate reopen a copy and play the exported file.</p>
+<div class="transport"><a data-python-file href="templates/dma30/python/handoff-check.py" download>Download handoff-check.py</a><button type="button" class="secondary" data-python-copy hidden>Copy Python</button></div>
+<label for="handoff-code" data-python-label hidden>Handoff check source</label>
+<textarea id="handoff-code" class="code-example" data-python-code rows="14" wrap="off" readonly spellcheck="false" hidden></textarea>
+<p data-python-status role="status"></p>
+<p><a href="dma30-course.html#delivery">Review the final delivery checklist</a></p>
+</details>
+</section>
+
+<nav class="lesson-end" aria-label="Continue learning">
+<a class="lesson-end-next" href="dma30-course.html#open-studio"><span>Next step</span><strong>Use one recipe in an Open Studio test</strong></a>
+<a href="app-manuals.html#blender">Blender manuals</a>
+</nav>
+</main>
+<footer class="site-footer">
+<div class="wrap">
+<div class="footer-layout">
+<div>
+<p class="footer-motto"><span class="footer-nib" aria-hidden="true">✒️</span>Art is your right.</p>
+<p class="footer-credit-text">Built for the Community at <a href="https://lbcc.edu/" aria-label="LBCC, Long Beach City College">LBCC</a> by Professor T.</p>
+</div>
+<div>
+<p class="footer-label" id="footer-resources">Resources</p>
+<nav class="footer-links" aria-labelledby="footer-resources">
+<a href="https://lbcc.edu/digitalmedia">LBCC Digital Media Arts</a>
+<a href="https://lbcc.edu/disabled-student-services">Disabled Student Services</a>
+<a href="https://lbcc.edu/sthd">Student Tech Help Desk</a>
+<a href="accessibility.html">Rough Pass Accessibility</a>
+</nav>
+</div>
+<div>
+<p class="footer-label">Something broken?</p>
+<a class="footer-contact-link" href="mailto:dgarcia@lbcc.edu">Email Professor T</a>
+</div>
+</div>
+<div class="footer-meta">
+<p>Rough Pass · <time data-footer-year datetime="2026">2026</time></p>
+</div>
+</div>
+</footer>
+</body>
+</html>

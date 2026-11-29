@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Glossary and App Shortcuts · Rough Pass</title>
+<meta name="description" content="Look up Digital Media Arts terms, lesson examples, keyboard shortcuts, touch gestures, and version-specific app controls.">
+<link rel="icon" type="image/png" href="assets/rough-pass-icon.png">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="timing.css">
+<link rel="stylesheet" href="studio-reference.css">
+<script src="glossary-data.js" defer></script>
+<script src="shortcut-data.js" defer></script>
+<script src="studio-reference.js" defer></script>
+<script src="site-footer.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<header class="site-header"><div class="wrap bar">
+<a class="brand" href="./"><span class="brand-mark" aria-hidden="true"></span>Rough Pass</a>
+<nav aria-label="Main"><a href="index.html#courses">Classes</a><a href="index.html#search">Search Rough Pass</a><a href="app-manuals.html">App manuals</a></nav>
+<span class="draft">Draft · For Review</span>
+</div></header>
+<main id="main" class="wrap lesson" tabindex="-1">
+<p class="eyebrow">DMA 1 · DMA 2 · DMA 20 · DMA 30</p>
+<h1>Glossary and app shortcuts</h1>
+<p class="lede">Look up a word from class or find the keys, gestures, and menus for a tool you use.</p>
+<form id="reference-search" role="search" aria-label="Search the studio reference" hidden>
+<div class="tier-controls" role="group" aria-label="Reference type">
+<button type="button" data-reference-view="glossary" aria-controls="glossary" aria-pressed="true">Glossary</button>
+<button type="button" data-reference-view="shortcuts" aria-controls="shortcuts" aria-pressed="false">App shortcuts</button>
+</div>
+<label for="reference-query" id="reference-query-label">Search glossary terms</label>
+<div class="search-row">
+<input type="search" id="reference-query" enterkeyhint="search" placeholder="Try edge loop, Blender 4.5, or Ctrl + R">
+<button type="reset" class="secondary">Clear</button>
+</div>
+<div id="shortcut-filters" class="reference-filters" hidden>
+<div><label for="reference-app">App</label><select id="reference-app"><option value="">All apps</option></select></div>
+<div><label for="reference-platform">Platform</label><select id="reference-platform">
+<option value="">All platforms</option><option value="mac">Mac</option><option value="windows">Windows (PC)</option><option value="ipad">iPad</option><option value="linux">Linux</option>
+</select></div>
+<div id="reference-release-field" hidden><label for="reference-release">Release or guide</label><select id="reference-release"></select></div>
+<div><label for="reference-input">Input</label><select id="reference-input"><option value="">Any input</option><option value="keyboard">Keyboard</option><option value="touch">Touch</option><option value="menu">Menus and buttons</option><option value="pointer">Mouse</option></select></div>
+</div>
+<p id="reference-status" role="status"></p>
+</form>
+<noscript><p>For lookup without JavaScript, open the <a href="app-manuals.html">app manuals</a> or your <a href="index.html#courses">course guide</a>.</p></noscript>
+<section id="glossary" aria-labelledby="glossary-title" hidden>
+<h2 id="glossary-title">Course glossary</h2>
+<div id="glossary-results"></div>
+</section>
+<section id="shortcuts" aria-labelledby="shortcuts-title" hidden>
+<h2 id="shortcuts-title">App shortcuts and controls</h2>
+<p>Choose your platform and match your app’s release. An app may use a Command shortcut on Mac for a task assigned to an F key on Windows. Check the app’s shortcut settings for custom keymaps.</p>
+<p><a id="reference-function-key-help" href="interface-help.html#function-keys">Fix F keys that trigger volume, brightness, or another system action</a></p>
+<div id="shortcut-results"></div>
+<details class="lesson-history">
+<summary>How shortcut versions are tracked</summary>
+<p>Key sets are tied to the releases listed in this catalog, updated November 29, 2026. Web apps and libraries may point to a current guide or describe visible controls. Use <strong>Another release or custom keymap</strong> to find the publisher and your app’s own shortcut settings.</p>
+</details>
+</section>
+<nav class="lesson-end" aria-label="Continue learning"><a href="tool-visuals.html">Find tools by icon and location</a><a href="interface-help.html">Restore a missing panel or workspace</a><a href="app-manuals.html">Browse app manuals</a></nav>
+</main>
+<footer class="site-footer">
+<div class="wrap">
+<div class="footer-layout">
+<div>
+<p class="footer-motto"><span class="footer-nib" aria-hidden="true">✒️</span>Art is your right.</p>
+<p class="footer-credit-text">Built for the Community at <a href="https://lbcc.edu/" aria-label="LBCC, Long Beach City College">LBCC</a> by Professor T.</p>
+</div>
+<div>
+<p class="footer-label" id="footer-resources">Resources</p>
+<nav class="footer-links" aria-labelledby="footer-resources">
+<a href="https://lbcc.edu/digitalmedia">LBCC Digital Media Arts</a>
+<a href="https://lbcc.edu/disabled-student-services">Disabled Student Services</a>
+<a href="https://lbcc.edu/sthd">Student Tech Help Desk</a>
+<a href="accessibility.html">Rough Pass Accessibility</a>
+</nav>
+</div>
+<div>
+<p class="footer-label">Something broken?</p>
+<a class="footer-contact-link" href="mailto:dgarcia@lbcc.edu">Email Professor T</a>
+</div>
+</div>
+<div class="footer-meta">
+<p>Rough Pass · <time data-footer-year datetime="2026">2026</time></p>
+</div>
+</div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,53 @@
+.dma1-sample img { display: block; width: 100%; height: auto; margin-block: .65rem; border-radius: .3rem; }
+.dma1-sample h3 { margin-bottom: .65rem; }
+.dma1-controls { display: flex; flex-wrap: wrap; gap: .75rem 1rem; margin-block: .8rem; }
+.dma1-controls > div { flex: 1 1 13rem; min-width: 0; }
+.dma1-controls select, .dma1-sample select {
+  width: 100%; min-height: 2.85rem; padding: .4rem .55rem; color: var(--ink);
+  background: white; border: 1px solid var(--line); border-radius: .4rem; font: inherit;
+}
+.dma1-checklist { min-height: 0; padding: .5rem; color: var(--ink); border: 1px solid var(--line); border-radius: .4rem; }
+.zine-page { position: relative; padding: .8rem; border: 1px solid var(--soft-line); border-radius: .3rem; background: var(--paper); }
+.zine-page .zine-headline { width: fit-content; padding: .2rem .4rem; color: var(--ink); background: var(--paper); font-weight: 800; font-size: clamp(1rem, 3vw, 1.5rem); line-height: 1.25; }
+.zine-page img { margin: .6rem 0; }
+.zine-page .zine-copy { color: var(--ink); }
+.zine-page-strip { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 7.25rem), 1fr)); gap: .5rem; max-width: 42rem; }
+.zine-page-strip button { padding: .45rem; color: var(--ink); background: var(--surface); border-color: var(--line); }
+.zine-page-strip button[aria-pressed="true"] { background: var(--lime); text-decoration: underline; }
+.zine-page-strip img { display: block; width: 100%; height: auto; border-radius: .25rem; margin-block-end: .3rem; }
+.headline-over-art .zine-headline { position: absolute; inset: 1.1rem .85rem auto; border-radius: .2rem; }
+.dma1-page-order { padding-inline-start: 1.5rem; }
+.dma1-page-order li { padding: .25rem .4rem; }
+.dma1-page-order li + li { border-top: 1px solid var(--soft-line); }
+.dma1-lesson-links { gap: .35rem 1rem; }
+.dma1-lesson-links a,
+.dma1-ipad-lessons a,
+.dma1-ipad-tools a { display: inline-flex; align-items: center; min-height: 2.75rem; color: var(--violet); font-weight: 650; }
+.dma1-lesson-links a:first-child { padding-inline: .8rem; border-radius: .4rem; color: white; background: var(--teal); text-decoration: none; }
+.dma1-lesson-links a:first-child:hover { text-decoration: underline; }
+.dma1-ipad-lessons, .dma1-ipad-tools { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); gap: .55rem; padding: 0; list-style: none; }
+.dma1-ipad-lessons li, .dma1-ipad-tools li { min-width: 0; padding: .15rem .7rem; border: 1px solid var(--soft-line); border-radius: .4rem; background: white; }
+.dma1-ipad-tools li { padding-block-end: .55rem; }
+.dma1-ipad-tools span { display: block; color: var(--muted); }
+.dma1-zine-lesson .comparison > figure { min-width: 0; margin: 0; }
+.dma1-zine-lesson .dma1-controls select { max-width: 100%; }
+@media (max-width: 37rem) {
+  .dma1-zine-lesson .comparison { grid-template-columns: minmax(0, 1fr); }
+  .dma1-zine-lesson .sample, .dma1-zine-lesson .control-panel { padding: .7rem; }
+}
+.dma1-media-view { display: block; width: 100%; height: auto; margin-top: .6rem; background: #f2f8f6; border-radius: .35rem; }
+.dma1-guide { border-top: 1px solid var(--soft-line); }
+.dma1-guide summary { padding-block: .65rem; }
+.dma1-guide .project-flow li { margin-block: .6rem; }
+.dma1-course-stage { padding-block-start: 1.15rem; border-top: 1px solid var(--soft-line); }
+.dma1-course-stage h3 { margin-top: 1.25rem; }
+.dma1-source { margin-block-start: 2rem; color: var(--muted); }
+.grease-stage { position: relative; height: clamp(8rem, 27vw, 14rem); margin-top: .8rem; border: 1px solid var(--line); border-radius: .5rem; overflow: hidden; background: white; }
+.grease-bg { position: absolute; inset: 0; background: linear-gradient(#e9f4ef 65%, #97bdc2 65%); }
+.grease-main { position: absolute; top: 51%; left: 22%; width: 3.5rem; height: 2.4rem; border: 2px solid var(--ink); border-radius: .65rem; background: var(--lime); transform: translate(-50%, -50%) rotate(-10deg); }
+.grease-stage[data-pose="6"] .grease-main { top: 35%; left: 50%; transform: translate(-50%, -50%) rotate(8deg); }
+.grease-stage[data-pose="12"] .grease-main { top: 51%; left: 74%; transform: translate(-50%, -50%) rotate(-5deg); }
+.grease-accent { position: absolute; top: 24%; left: 81%; color: var(--teal); font-size: 1.5rem; font-weight: 800; }
+.grease-controls fieldset { display: flex; flex-wrap: wrap; gap: .4rem 1.15rem; border: 1px solid var(--soft-line); border-radius: .4rem; }
+.grease-controls fieldset label { display: inline-flex; align-items: center; gap: .35rem; margin: 0; min-height: 2.75rem; }
+.grease-controls input[type="checkbox"] { width: 1.1rem; min-height: auto; margin: 0; accent-color: var(--teal); }

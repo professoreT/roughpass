@@ -1,0 +1,9 @@
+.edit-pair { margin-block: .75rem; }
+.edit-pair canvas { display: block; width: 100%; height: auto; margin-block: .5rem; border: 1px solid var(--line); border-radius: .35rem; }
+#edit-study { max-width: 100%; min-height: 2.85rem; padding: .35rem .5rem; color: var(--ink); background: white; border: 1px solid var(--line); border-radius: .4rem; font: inherit; }
+#edit-adjustments { margin-top: 1rem; }
+.edit-strip { display: flex; gap: 2px; margin-block: .6rem; padding: 2px; border: 1px solid var(--line); border-radius: .25rem; }
+.edit-strip span { height: .8rem; min-width: 0; background: #d9dded; }
+.edit-strip span:nth-child(2) { background: #b9dcd4; }
+.edit-strip span:nth-child(3) { background: #eee7fc; }
+.edit-strip span[data-current] { outline: 2px solid var(--ink); background: var(--lime); }

@@ -1,0 +1,438 @@
+import {
+  AmbientLight, BoxGeometry, BufferGeometry, CylinderGeometry, DataTexture, DirectionalLight, DoubleSide,
+  Group, LineBasicMaterial, LineSegments, MathUtils, Mesh, MeshBasicMaterial, MeshStandardMaterial,
+  OrthographicCamera, PerspectiveCamera, Raycaster, Scene, SphereGeometry, SRGBColorSpace, TorusGeometry, Vector2, Vector3,
+  WebGLRenderer,
+} from 'three';
+import { OrbitControls } from './assets/three/examples/jsm/controls/OrbitControls.js';
+import { attachViewportInput } from './viewport-input.js';
+
+const ink = '#182338';
+const background = '#edf3f8';
+
+function mesh(geometry, color, parent) {
+  const object = new Mesh(geometry, new MeshStandardMaterial({color, roughness: .75}));
+  parent.add(object);
+  return object;
+}
+
+function cuff(root) {
+  const positions = [];
+  const triangles = [];
+  const edges = [];
+  const rings = [[-1.85, .75], [-1.02, .75], [-.24, .59], [.65, .59], [1.52, .73]];
+  for (const [x, radius] of rings) {
+    for (let side = 0; side < 8; side++) {
+      const angle = side * Math.PI / 4;
+      positions.push(new Vector3(x, Math.cos(angle) * radius, Math.sin(angle) * radius));
+    }
+  }
+  for (let ring = 0; ring < rings.length; ring++) {
+    for (let side = 0; side < 8; side++) {
+      const a = ring * 8 + side;
+      const b = ring * 8 + (side + 1) % 8;
+      edges.push(positions[a], positions[b]);
+      if (ring === rings.length - 1) continue;
+      const c = a + 8;
+      const d = b + 8;
+      edges.push(positions[a], positions[c]);
+      triangles.push(a, b, c, b, d, c);
+    }
+  }
+  const geometry = new BufferGeometry().setFromPoints(positions);
+  geometry.setIndex(triangles);
+  const surface = geometry.toNonIndexed();
+  geometry.dispose();
+  surface.computeVertexNormals();
+  mesh(surface, '#86c9ba', root).material.side = DoubleSide;
+  const topology = new LineSegments(new BufferGeometry().setFromPoints(edges), new LineBasicMaterial({color: '#245559'}));
+  root.add(topology);
+  return {
+    framing: [2.05, 1.3],
+    shot: [4, 2.2, 6],
+    update({showEdges}) { topology.visible = showEdges; },
+  };
+}
+
+function blockout(root, parts) {
+  const silhouetteMaterial = new MeshBasicMaterial({color: ink});
+  function build(group, pieces) {
+    return pieces.map(({bounds, color}) => {
+      const [left, right, bottom, top, back, front] = bounds;
+      const object = mesh(new BoxGeometry(right - left, top - bottom, front - back), color, group);
+      object.position.set((left + right) / 2, (bottom + top) / 2, (back + front) / 2);
+      return {object, material: object.material};
+    });
+  }
+  const tucked = new Group();
+  const extended = new Group();
+  root.add(tucked, extended);
+  const pieces = [...build(root, parts.body), ...build(tucked, parts.tucked), ...build(extended, parts.extended)];
+  return {
+    target: [0, 1.2, 0],
+    framing: [1.52, 1.4],
+    shot: [0, 0, 6],
+    update({extendedArm, silhouette}) {
+      tucked.visible = !extendedArm;
+      extended.visible = extendedArm;
+      for (const {object, material} of pieces) object.material = silhouette ? silhouetteMaterial : material;
+    },
+    materials: [silhouetteMaterial, ...pieces.map(piece => piece.material)],
+  };
+}
+
+function uv(root) {
+  const cylinder = new CylinderGeometry(.78, .78, 3 * Math.PI * .78 / 4, 64);
+  const size = 16;
+  const pixels = new Uint8Array(size * size * 4);
+  for (let row = 0; row < size; row++) {
+    for (let col = 0; col < size; col++) {
+      const color = (row + col) % 2 ? [212, 237, 233] : [34, 83, 79];
+      pixels.set([...color, 255], (row * size + col) * 4);
+    }
+  }
+  const checker = new DataTexture(pixels, size, size);
+  checker.colorSpace = SRGBColorSpace;
+  checker.needsUpdate = true;
+  const wall = new MeshBasicMaterial({map: checker});
+  const cap = new MeshStandardMaterial({color: '#c0d2e0', roughness: .4, metalness: .2});
+  const object = new Mesh(cylinder, [wall, cap, cap]);
+  root.add(object);
+  return {
+    framing: [1.25, 1.3],
+    shot: [2.3, 1.5, 7],
+    update({columns}) {
+      checker.offset.set((size - columns) / (2 * size), 6 / size);
+      checker.repeat.set(columns / size, 3 / size);
+    },
+    dispose() { checker.dispose(); },
+  };
+}
+
+function tidePool(root) {
+  const basin = mesh(new CylinderGeometry(2.1, 1.92, .28, 12), '#577c8a', root);
+  basin.position.y = -.26;
+  const water = mesh(new CylinderGeometry(1.76, 1.76, .045, 24), '#80c9bd', root);
+  water.position.y = -.1;
+  const rocks = [
+    [-1.58, -.88, .27], [-.65, -1.7, .22], [.24, -1.75, .16],
+    [1.35, -1.16, .3], [1.78, -.12, .2], [1.28, 1.24, .28],
+    [-.52, 1.67, .18], [-1.44, 1.04, .25],
+  ];
+  for (const [x, z, size] of rocks) {
+    const stone = mesh(new CylinderGeometry(size * .6, size, size * 1.2, 5), '#9f9ebb', root);
+    stone.position.set(x, .13, z);
+    stone.rotation.y = x;
+  }
+  const clickable = [];
+  const marks = [
+    {id: 'ring', x: -1.05, z: -.38, color: '#e7bf76'},
+    {id: 'stripe', x: .86, z: -.48, color: '#d1b4ee'},
+    {id: 'dot', x: .07, z: .94, color: '#a9cfdc'},
+  ];
+  const markerGroups = new Map();
+  for (const {id, x, z, color} of marks) {
+    const group = new Group();
+    group.position.set(x, .1, z);
+    root.add(group);
+    const marker = mesh(new CylinderGeometry(.36, .43, .29, 12), color, group);
+    marker.userData.marker = id;
+    clickable.push(marker);
+    markerGroups.set(id, group);
+    if (id === 'ring') {
+      const ring = mesh(new TorusGeometry(.178, .035, 8, 24), ink, group);
+      ring.rotation.x = Math.PI / 2;
+      ring.position.y = .168;
+    } else if (id === 'stripe') {
+      for (const offset of [-.115, 0, .115]) {
+        const stripe = mesh(new BoxGeometry(.36, .027, .05), ink, group);
+        stripe.position.set(0, .159, offset);
+      }
+    } else {
+      const dot = mesh(new CylinderGeometry(.085, .085, .02, 12), ink, group);
+      dot.position.y = .158;
+    }
+  }
+  const outline = mesh(new TorusGeometry(.45, .023, 8, 32), '#18334c', root);
+  outline.rotation.x = Math.PI / 2;
+  return {
+    framing: [2.25, 1.5],
+    shot: [1.5, 6.1, 6.3],
+    clickable,
+    update({selection}) {
+      outline.visible = Boolean(selection);
+      if (selection) {
+        outline.position.copy(markerGroups.get(selection).position);
+        outline.position.y = -.055;
+      }
+    },
+  };
+}
+
+function lighting(root, parts) {
+  for (const {bounds} of [...parts.body, ...parts.extended]) {
+    const [left, right, bottom, top, back, front] = bounds;
+    const part = mesh(new BoxGeometry(right - left, top - bottom, front - back), '#318c83', root);
+    part.position.set((left + right) / 2, (bottom + top) / 2, (back + front) / 2);
+    part.castShadow = true;
+    part.receiveShadow = true;
+  }
+  const floor = mesh(new BoxGeometry(8, .08, 7), '#c9d7e3', root);
+  floor.position.y = -.05;
+  floor.receiveShadow = true;
+  const key = new DirectionalLight('#ffffff', 3);
+  key.castShadow = true;
+  key.target.position.y = 1.1;
+  key.shadow.normalBias = .025;
+  key.shadow.camera.left = key.shadow.camera.bottom = -3;
+  key.shadow.camera.right = key.shadow.camera.top = 3;
+  key.shadow.mapSize.set(512, 512);
+  root.add(key, key.target);
+  return {
+    target: [0, 1.15, 0], framing: [1.55, 1.48], shot: [2.45, .8, 5.8], fill: .5, fixedCamera: true, shadows: true,
+    update({angle}) {
+      const radians = MathUtils.degToRad(angle);
+      key.position.set(Math.sin(radians) * 4, 3.1, Math.cos(radians) * 4);
+    },
+    dispose() { key.shadow.dispose(); },
+  };
+}
+
+function materialStudy(root) {
+  const palette = {teal: '#39b2a2', clay: '#cf7b5d', slate: '#798fb7'};
+  const sample = mesh(new SphereGeometry(.9, 40, 24), palette.teal, root);
+  const base = mesh(new CylinderGeometry(1.08, 1.15, .15, 40), '#b6c9db', root);
+  base.position.y = -.98;
+  const material = sample.material;
+  const inactive = new MeshBasicMaterial({color: '#35445a'});
+  const size = 48;
+  const pixels = new Uint8Array(size * size * 4);
+  for (let y = 0; y < size; y++) {
+    for (let x = 0; x < size; x++) {
+      const u = x * Math.PI * 2 / size;
+      const v = y * Math.PI * 2 / size;
+      const roughness = .55 + .31 * Math.sin(3 * u + 1.6 * Math.sin(2 * v)) * Math.cos(2 * v);
+      pixels.set([255, Math.round(roughness * 255), 255, 255], (y * size + x) * 4);
+    }
+  }
+  const variation = new DataTexture(pixels, size, size);
+  variation.needsUpdate = true;
+  return {
+    framing: [1.18, 1.22], shot: [0, 1.15, 6], fill: .7, fixedCamera: true,
+    materials: [material, inactive],
+    update({color, roughness, connected, noise}) {
+      sample.material = connected ? material : inactive;
+      material.color.set(palette[color]);
+      material.roughness = noise ? 1 : roughness;
+      if (Boolean(material.roughnessMap) !== noise) {
+        material.roughnessMap = noise ? variation : null;
+        material.needsUpdate = true;
+      }
+    },
+    dispose() { variation.dispose(); },
+  };
+}
+
+function projection(root) {
+  const wall = new Group();
+  const tablet = new Group();
+  wall.position.set(0, 1.1, -.8);
+  tablet.position.set(-1.55, -.65, 1.18);
+  root.add(wall, tablet);
+  function display(group, width, height, dark) {
+    function box(w, h, color, x, y, z) {
+      const item = new Mesh(new BoxGeometry(w, h, .035), new MeshBasicMaterial({color}));
+      item.position.set(x, y, z);
+      group.add(item);
+      return item;
+    }
+    box(width + .15, height + .15, '#34475a', 0, 0, -.03);
+    box(width, height, dark ? '#233452' : '#cde1eb', 0, 0, 0);
+    const label = box(width * .26, height * .08, dark ? '#f4f6fa' : '#214653', 0, -.17 * height, .04);
+    const square = box(height * .44, height * .44, '#d9f77a', 0, height * .12, .038);
+    const stripes = [-1, 0, 1].map(i => box(height * .25, height * .035, ink, 0, height * (.12 + i * .095), .06));
+    return {label, marker: [square, ...stripes]};
+  }
+  const displays = [display(wall, 4.15, 2.15, true), display(tablet, 1.2, .75, false)];
+  const floor = mesh(new BoxGeometry(7, .12, 6), '#afc5d3', root);
+  floor.position.y = -1.1;
+  const stand = mesh(new BoxGeometry(.26, .43, .32), '#455d72', root);
+  stand.position.set(-1.55, -.91, 1.1);
+  return {
+    target: [0, .35, 0], framing: [2.45, 1.85], shot: [2, 1.3, 7], fixedCamera: true,
+    cameraPose({mode}) {
+      if (mode === 'near') return {target: [-1.55, -.58, 1.15], offset: [.42, .56, 6], zoom: 2.35};
+      return {target: [.05, .3, 0], offset: [2.2, .95, 7], zoom: 1};
+    },
+    update({visible, design}) {
+      for (const {label, marker} of displays) {
+        label.visible = visible;
+        for (const part of marker) part.visible = visible && design === 'marker';
+      }
+    },
+  };
+}
+
+function parallax(root) {
+  const shapes = [
+    mesh(new BoxGeometry(.34, 2.15, .37), '#225850', root),
+    mesh(new SphereGeometry(.42, 24, 16), '#ad49a4', root),
+    mesh(new CylinderGeometry(0, 1.25, 2.4, 3), '#8091b1', root),
+  ];
+  shapes[0].position.set(-1.35, -.2, 2);
+  shapes[1].position.set(.13, -.2, .2);
+  shapes[2].position.set(1.55, -.25, -3.7);
+  const ground = mesh(new BoxGeometry(15, .12, 17), '#bbcfda', root);
+  ground.position.y = -1.34;
+  return {
+    shot: [0, .22, 9], perspective: true, fixedCamera: true,
+    cameraPose({offset}) { return {target: [offset, .05, 0], offset: [0, .22, 9], zoom: 1}; },
+  };
+}
+
+const studies = {cuff, blockout, uv, 'tide-pool': tidePool, lighting, material: materialStudy, projection, parallax};
+
+export function createLiveStudy(kind, parts) {
+  const root = new Group();
+  return {root, ...studies[kind](root, parts)};
+}
+
+export function createLiveViewer(host, {kind, parts, onPick, onLost}) {
+  const renderer = new WebGLRenderer({antialias: true, powerPreference: 'low-power'});
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
+  renderer.setClearColor(background);
+  const canvas = renderer.domElement;
+  host.append(canvas);
+  const study = createLiveStudy(kind, parts);
+  const scene = new Scene();
+  scene.add(study.root, new AmbientLight('#ffffff', study.fill ?? 1.55));
+  if (!study.shadows) {
+    const light = new DirectionalLight('#ffffff', 2.2);
+    light.position.set(4, 7, 5);
+    scene.add(light);
+  }
+  renderer.shadowMap.enabled = Boolean(study.shadows);
+
+  const camera = study.perspective ? new PerspectiveCamera(37, 1, .1, 40) : new OrthographicCamera(-2, 2, 1.5, -1.5, .1, 40);
+  const controls = new OrbitControls(camera, canvas);
+  controls.target.set(...(study.target || [0, 0, 0]));
+  controls.enableZoom = false;
+  controls.enablePan = false;
+  controls.enabled = false;
+  controls.minPolarAngle = .18;
+  controls.maxPolarAngle = Math.PI - .18;
+  canvas.style.touchAction = 'pan-y pinch-zoom';
+  const input = study.fixedCamera ? null : attachViewportInput(host, canvas, controls, 'Live 3D model');
+
+  function render() { renderer.render(scene, camera); }
+
+  function reset() {
+    camera.position.copy(controls.target).add(new Vector3(...study.shot));
+    controls.update();
+    render();
+  }
+
+  function resize() {
+    const {clientWidth: width, clientHeight: height} = host;
+    if (!width || !height) return;
+    const aspect = width / height;
+    if (study.perspective) {
+      camera.aspect = aspect;
+      camera.fov = MathUtils.radToDeg(2 * Math.atan(Math.tan(MathUtils.degToRad(18.5)) * Math.max(1, 1.45 / aspect)));
+    } else {
+      const [halfWidth, halfHeight] = study.framing;
+      camera.top = Math.max(halfHeight, halfWidth / aspect);
+      camera.bottom = -camera.top;
+      camera.right = camera.top * aspect;
+      camera.left = -camera.right;
+    }
+    camera.updateProjectionMatrix();
+    renderer.setSize(width, height, false);
+    render();
+  }
+
+  reset();
+  controls.addEventListener('change', render);
+  const observer = new ResizeObserver(resize);
+  observer.observe(host);
+  resize();
+
+  if (study.clickable) {
+    const raycaster = new Raycaster();
+    let start;
+    canvas.addEventListener('pointerdown', event => {
+      start = input.active && event.isPrimary && event.button === 0 ? [event.clientX, event.clientY] : null;
+    });
+    canvas.addEventListener('pointermove', event => {
+      if (start && Math.hypot(event.clientX - start[0], event.clientY - start[1]) > 7) start = null;
+    });
+    canvas.addEventListener('pointercancel', () => { start = null; });
+    canvas.addEventListener('pointerup', event => {
+      if (!input.active || !start || Math.hypot(event.clientX - start[0], event.clientY - start[1]) > 7) return;
+      start = null;
+      const rect = canvas.getBoundingClientRect();
+      const pointer = new Vector2(2 * (event.clientX - rect.left) / rect.width - 1, 1 - 2 * (event.clientY - rect.top) / rect.height);
+      raycaster.setFromCamera(pointer, camera);
+      const hit = raycaster.intersectObjects(study.clickable, false)[0];
+      if (hit) onPick(hit.object.userData.marker);
+    });
+  }
+
+  let disposed = false;
+  function lost() { onLost(); }
+  canvas.addEventListener('webglcontextlost', lost, {once: true});
+  return {
+    update(state) {
+      study.update?.(state);
+      if (study.cameraPose) {
+        const {target, offset, zoom} = study.cameraPose(state);
+        controls.target.set(...target);
+        camera.position.copy(controls.target).add(new Vector3(...offset));
+        camera.zoom = zoom;
+        camera.updateProjectionMatrix();
+        controls.update();
+      }
+      render();
+    },
+    view(direction) {
+      if (direction === 'reset') {
+        reset();
+        return;
+      }
+      const offset = camera.position.clone().sub(controls.target);
+      if (direction === 'above') {
+        const azimuth = Math.atan2(offset.x, offset.z);
+        offset.setFromSphericalCoords(offset.length(), Math.PI / 5, azimuth);
+      } else {
+        offset.applyAxisAngle(camera.up, (direction === 'left' ? -1 : 1) * Math.PI / 6);
+      }
+      camera.position.copy(controls.target).add(offset);
+      controls.update();
+    },
+    frontAngle(value) {
+      const angle = MathUtils.degToRad(value);
+      camera.position.copy(controls.target).add(new Vector3(-6 * Math.sin(angle), 0, 6 * Math.cos(angle)));
+      controls.update();
+    },
+    dispose() {
+      if (disposed) return;
+      disposed = true;
+      observer.disconnect();
+      input?.dispose();
+      controls.dispose();
+      canvas.removeEventListener('webglcontextlost', lost);
+      const materials = new Set(study.materials);
+      scene.traverse(object => {
+        object.geometry?.dispose();
+        if (object.material) {
+          for (const material of [object.material].flat()) materials.add(material);
+        }
+      });
+      for (const material of materials) material.dispose();
+      study.dispose?.();
+      renderer.dispose();
+      renderer.forceContextLoss();
+      canvas.remove();
+    },
+  };
+}

@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en" class="has-lesson-route">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Animate the Tool Arm · Rough Pass</title>
+<link rel="icon" type="image/png" href="assets/rough-pass-icon.png">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="timing.css">
+<link rel="stylesheet" href="dma30.css">
+<script type="importmap">
+{"imports":{"three":"./assets/three/build/three.module.min.js"}}
+</script>
+<script src="dma30-lab.js" defer></script>
+<script src="dma30-robot.js" defer></script>
+<script src="dma30-arm.js" defer></script>
+<script src="disclosure-links.js" defer></script>
+<script src="glossary-data.js" defer></script>
+<script src="glossary-preview.js" defer></script>
+<link rel="stylesheet" href="viewport-input.css">
+<script src="site-footer.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<header class="site-header"><div class="wrap bar">
+<a class="brand" href="./"><span class="brand-mark" aria-hidden="true"></span>Rough Pass</a>
+<nav aria-label="Lesson navigation"><a href="index.html#search">Search Rough Pass</a><a href="dma30-blockout.html">Draw-first blockout</a></nav>
+<span class="draft">Draft · For Review</span>
+</div></header>
+<main id="main" class="wrap lesson" tabindex="-1">
+<p class="eyebrow">DMA 30 · <a class="glossary-term" href="studio-reference.html?q=Key%20pose%20and%20keyframe">Keyframes</a> and spacing</p>
+<h1>Animate the tool arm</h1>
+<p class="lede">Two moves reach the same pose in one second. Compare how each comes to a stop.</p>
+<nav class="lesson-route" aria-label="Course and next step">
+<a href="dma30-course.html#timing">DMA 30 course guide</a><a href="#next-step">Next step</a>
+</nav>
+<p class="analog-note"><strong>Analog.</strong> Sketch the start and end poses. Put three ticks between them to show how the arm could slow near the stop. <a href="studio-start.html#warmup-joint">Trace the joint’s motion on paper</a>.</p>
+<div class="tier-controls" role="group" aria-label="Lesson tier" hidden>
+<button type="button" data-tier="understand" aria-controls="understand" aria-pressed="true">Understand</button>
+<button type="button" data-tier="explore" aria-controls="explore" aria-pressed="false">Explore</button>
+<button type="button" data-tier="technical" aria-controls="technical" aria-pressed="false">Technical</button>
+</div>
+<section id="understand" class="tier-copy">
+<h2>Keep the keys. Change the spacing.</h2>
+<p>A <strong>keyframe</strong> sets the arm’s rotation at a frame. <a class="glossary-term" href="studio-reference.html?q=Interpolation">Interpolation</a> controls the values between keys. Linear interpolation changes the rotation by the same amount each frame. Easing makes the gaps smaller near the start and stop.</p>
+</section>
+<section id="explore" class="tier-copy">
+<h2>Watch the last four frames</h2>
+<p>Play both moves, then go to frame <strong>21</strong> and step forward. Which arm travels farther before frame <strong>25</strong>? Pick the stop that fits the action you want.</p>
+</section>
+<section id="technical" class="tier-copy">
+<h2>Try the same move in Blender</h2>
+<ol class="project-flow">
+<li>In <strong>Object Mode</strong>, select the separate arm object with its origin at the shoulder. Set playback to <strong>24 fps</strong>. At frame <strong>1</strong>, set the starting rotation. Right-click the Rotation field and choose <strong>Insert Keyframe</strong>. Rotate the arm up at frame <strong>25</strong> and insert the second key.</li>
+<li>Find both keys in the <strong>Dope Sheet</strong>. In the <strong><a class="glossary-term" href="studio-reference.html?q=Graph%20Editor">Graph Editor</a></strong>, select the rotation <a class="glossary-term" href="studio-reference.html?q=F-curve">curve</a> for the axis you used and select its two keys.</li>
+<li>Press <kbd>T</kbd> and choose <strong>Linear</strong>. Play the move. Then choose <strong>Bézier</strong> and use <kbd>V</kbd> → <strong>Auto Clamped</strong>. Look for flatter slopes near the start and stop. Compare the same frames before you commit.</li>
+</ol>
+<p><strong>Stops too abruptly?</strong> Look at the slope just before the final key. A flatter curve there means less rotation per frame.</p>
+<p><a href="dma30-easing.html#easing-lab">Compare Ease In and Ease Out separately in the Graph Editor lab</a>.</p>
+<p><a href="https://docs.blender.org/manual/en/5.2/editors/graph_editor/introduction.html">Blender manual · Graph Editor</a></p>
+<p class="tool-reference"><a href="tool-visuals.html#animation-curves">Find this tool · Graph Editor</a></p>
+</section>
+
+<details class="lesson-history" id="history">
+<summary>History · Asking the computer for in-betweens</summary>
+<p>For Peter Foldes’s <cite>Hunger</cite> (1974), a system developed by Nestor Burtnyk and Marceli Wein generated in-between drawings from keys. Interpolation describes how the animation gets from one key to the next. Check the arm just before its final key to see how the two versions arrive. <a href="https://www.nfb.ca/distribution/film/hunger">National Film Board of Canada · Hunger</a> · <a href="https://ewh.ieee.org/reg/7/millennium/computer_animation/animation_honoured.html">IEEE · Burtnyk and Wein’s keyframe system</a></p>
+<p><a href="#arm-comparison">Step between the same keyframes</a></p>
+</details>
+
+<section class="lesson-section" id="arm-comparison" aria-labelledby="compare-title">
+<h2 id="compare-title">Compare the same two keyframes</h2>
+<div id="arm-lab" class="control-panel" hidden>
+<div class="arm-motion-shots">
+<figure>
+<figcaption>Linear</figcaption>
+<canvas id="arm-linear" class="dma30-viewport" width="320" height="268" aria-hidden="true"></canvas>
+</figure>
+<figure>
+<figcaption>Ease in/out</figcaption>
+<canvas id="arm-eased" class="dma30-viewport" width="320" height="268" aria-hidden="true"></canvas>
+</figure>
+</div>
+<div class="transport" role="group" aria-label="Playback controls">
+<button type="button" id="arm-play">Play both</button>
+<button type="button" data-arm-step="-1" class="secondary">Previous frame</button>
+<button type="button" data-arm-step="1" class="secondary">Next frame</button>
+</div>
+<label for="arm-frame">Frame <span id="arm-frame-value" class="lab-value" aria-hidden="true">1 of 25</span></label>
+<input id="arm-frame" type="range" min="1" max="25" value="1">
+<p class="lab-status" id="arm-readout"></p>
+<p id="arm-announcement" class="visually-hidden" role="status"></p>
+</div>
+<details class="lesson-history" id="arm-text">
+<summary>Compare the arm poses without 3D</summary>
+<p>Both versions start at frame 1 and reach the same pose at frame 25. The linear arm moves by the same angle each frame. The eased arm moves a smaller angle per frame near the end. At frame 21, it has almost reached the stop and has less distance left than the linear arm. Use the frame controls and readouts to compare the angles.</p>
+</details>
+</section>
+
+<section class="lesson-section" id="inspect-arm" aria-labelledby="inspect-title" hidden>
+<h2 id="inspect-title">Inspect in 3D</h2>
+<p>Pause near the stop and check how the same pose reads from the side. The view uses the same frame as the comparison above.</p>
+<button type="button" id="arm-open-3d" class="secondary" aria-controls="arm-3d-panel" aria-expanded="false">Open 3D view</button>
+<p id="arm-3d-status" role="status"></p>
+<div class="control-panel arm-inspect" id="arm-3d-panel" hidden>
+<div id="arm-3d-viewport" aria-hidden="true" aria-describedby="arm-input-help"></div>
+<div>
+<p id="arm-3d-frame">Frame 1 of 25</p>
+<div class="transport" role="group" aria-label="Inspect frame">
+<button type="button" class="secondary" data-arm-step="-1">Previous frame</button>
+<button type="button" class="secondary" data-arm-step="1">Next frame</button>
+</div>
+<fieldset class="lab-options">
+<legend>Motion to inspect</legend>
+<label class="lab-choice"><input type="radio" name="inspect-motion" value="eased" checked> Ease in/out</label>
+<label class="lab-choice"><input type="radio" name="inspect-motion" value="linear"> Linear</label>
+</fieldset>
+<div class="transport" role="group" aria-label="Inspect camera">
+<button type="button" class="secondary" data-arm-view="shot">Shot camera</button>
+<button type="button" class="secondary" data-arm-view="side">Side view</button>
+<button type="button" class="secondary" data-arm-view="left">Orbit left</button>
+<button type="button" class="secondary" data-arm-view="right">Orbit right</button>
+<button type="button" class="secondary" data-arm-view="closer">Zoom in</button>
+<button type="button" class="secondary" data-arm-view="farther">Zoom out</button>
+</div>
+<p id="arm-input-help" class="viewport-help">Click or tap the model to enter, then drag to orbit. Press Escape or tap Exit 3D controls to leave. The camera, zoom, and frame buttons also work by touch or keyboard.</p>
+<p><a href="app-manuals.html#three">Three.js documentation</a></p>
+</div>
+</div>
+</section>
+<p><strong>Rough.</strong> Key two poses on a prop or character. <strong>Finalize.</strong> Keep the curve that makes the stop fit the action.</p>
+<nav class="lesson-end" aria-label="Continue learning">
+<a class="lesson-end-next" id="next-step" href="dma30-course.html#group-project"><span>Next step</span><strong>Use the animation in a group shot</strong></a>
+<a href="dma30-course.html#timing">DMA 30 course guide</a>
+</nav>
+</main>
+<footer class="site-footer">
+<div class="wrap">
+<div class="footer-layout">
+<div>
+<p class="footer-motto"><span class="footer-nib" aria-hidden="true">✒️</span>Art is your right.</p>
+<p class="footer-credit-text">Built for the Community at <a href="https://lbcc.edu/" aria-label="LBCC, Long Beach City College">LBCC</a> by Professor T.</p>
+</div>
+<div>
+<p class="footer-label" id="footer-resources">Resources</p>
+<nav class="footer-links" aria-labelledby="footer-resources">
+<a href="https://lbcc.edu/digitalmedia">LBCC Digital Media Arts</a>
+<a href="https://lbcc.edu/disabled-student-services">Disabled Student Services</a>
+<a href="https://lbcc.edu/sthd">Student Tech Help Desk</a>
+<a href="accessibility.html">Rough Pass Accessibility</a>
+</nav>
+</div>
+<div>
+<p class="footer-label">Something broken?</p>
+<a class="footer-contact-link" href="mailto:dgarcia@lbcc.edu">Email Professor T</a>
+</div>
+</div>
+<div class="footer-meta">
+<p>Rough Pass · <time data-footer-year datetime="2026">2026</time></p>
+</div>
+</div>
+</footer>
+</body>
+</html>

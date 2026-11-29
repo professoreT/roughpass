@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en" class="has-lesson-route">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blender Blockout and Grease Pencil · DMA 1 · Rough Pass</title>
+<link rel="icon" type="image/png" href="assets/rough-pass-icon.png">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="timing.css">
+<link rel="stylesheet" href="dma1.css">
+<script src="dma1.js" defer></script>
+<script src="disclosure-links.js" defer></script>
+<script src="glossary-data.js" defer></script>
+<script src="glossary-preview.js" defer></script>
+<script src="site-footer.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<header class="site-header"><div class="wrap bar">
+<a class="brand" href="./"><span class="brand-mark" aria-hidden="true"></span>Rough Pass</a>
+<nav aria-label="Lesson navigation"><a href="index.html#search">Search Rough Pass</a><a href="#blockout">Blockout steps</a><a href="#layered-loop">Layered loop</a></nav>
+<span class="draft">Draft · For Review</span>
+</div></header>
+<main id="main" class="wrap lesson" tabindex="-1">
+<p class="eyebrow">DMA 1 · Introduction to Computer Graphics</p>
+<h1>Blender Blockout and Grease Pencil</h1>
+<p class="lede">Build a readable form, then test a short drawn move.</p>
+<nav class="lesson-route" aria-label="Course and next step">
+<a href="dma1-course.html#blender">DMA 1 course guide</a><a href="#next-step">Next step</a>
+</nav>
+<p class="tool-reference"><a href="blender-help.html#blender-start">Find your way around Blender</a></p>
+<p class="analog-note"><strong>Analog.</strong> Sketch the largest shape and one separate part. For the loop, draw three quick poses and mark frames 1, 6, and 12.</p>
+
+<div class="tier-controls" role="group" aria-label="Lesson tier">
+<button type="button" data-tier="understand" aria-controls="understand" aria-pressed="true">Understand</button>
+<button type="button" data-tier="explore" aria-controls="explore" aria-pressed="false">Explore</button>
+<button type="button" data-tier="technical" aria-controls="technical" aria-pressed="false">Technical</button>
+</div>
+<section id="understand" class="tier-copy">
+<h2>Check the biggest change first</h2>
+<p>Use <a class="glossary-term" href="studio-reference.html?q=Box%20modeling">box modeling</a> to establish the big shapes first.</p>
+<p>In 3D, a <a class="glossary-term" href="studio-reference.html?q=Blockout">blockout</a> makes the silhouette readable before detail. In a drawn loop, a few clear poses show what moves and what stays still.</p>
+</section>
+<section id="explore" class="tier-copy" hidden>
+<h2>Step through the holds</h2>
+<p>Move from frame 1 to 6, then to 12. Check what each layer contributes. Compare the change at frame 12 with the Accent layer visible and hidden.</p>
+</section>
+<section id="technical" class="tier-copy" hidden>
+<h2>Keep the editable file and numbered frames</h2>
+<p>Save the native Blender file and a preview. Set the render format to PNG and render the whole range into one folder. Check that every frame is present before bringing the sequence into Resolve.</p>
+<label for="sequence-checklist">Sequence check you can copy</label>
+<textarea id="sequence-checklist" class="dma1-checklist" rows="4" readonly>Three Main drawings visible at frames 1, 6, and 12.
+BG holds. Accent adds an optional change.
+Render folder has the complete numbered PNG sequence.
+Blender source and preview saved.</textarea>
+<p class="tool-reference"><a href="tool-visuals.html#blender">Find this tool · Modeling and Grease Pencil</a></p>
+</section>
+
+<details class="lesson-history" id="history">
+<summary>History · Layers before digital layers</summary>
+<p>Earl Hurd’s 1915 animation patent describes placing drawings on transparent sheets so they could be photographed over a separate background. Once the background was lined up, it could be reused while the drawing changed. Try the same division in the <a class="glossary-term" href="studio-reference.html?q=Grease%20Pencil">Grease Pencil</a> loop by keeping BG fixed, stepping Main through three poses, and toggling Accent. <a href="https://patents.google.com/patent/US1143542A/en">Earl Hurd’s moving-picture patent</a></p>
+<p><a href="#layered-loop">Step through the three drawing poses</a></p>
+</details>
+
+<section class="lesson-section dma1-course-stage" id="blockout" aria-labelledby="blockout-title">
+<h2 id="blockout-title">Draw-first modeled blockout</h2>
+<ol class="project-flow">
+<li><strong>Make the main structure.</strong> Start with one vertex, add the <a class="glossary-term" href="studio-reference.html?q=Skin%20modifier">Skin modifier</a>, and extrude the structure in Edit Mode. Adjust thickness with Skin Resize.</li>
+<li><strong>Box-model a separate part.</strong> Start with a cube. Use two operations such as extrude and bevel, or inset and loop cut.</li>
+<li><strong>Check and save.</strong> Inspect the silhouette from two views, name the objects, and keep the editable <code>.blend</code> file with your notes.</li>
+</ol>
+<p><a href="blender-help.html#panic-button">Open Blender Help if an object or view disappears</a></p>
+</section>
+
+<section class="lesson-section dma1-course-stage" id="layered-loop" aria-labelledby="loop-title">
+<h2 id="loop-title">Step through a three-pose layered loop</h2>
+<p><strong>BG</strong> holds the background. <strong>Main</strong> changes on the drawing keyframes. <strong>Accent</strong> contributes a small optional change.</p>
+<div data-dma1-example="grease">
+<div class="grease-stage" data-pose="1" aria-hidden="true">
+<div id="grease-bg" class="grease-bg"></div>
+<span class="grease-main"></span>
+<span id="grease-accent" class="grease-accent" hidden>✦</span>
+</div>
+<div class="control-panel grease-controls">
+<label for="grease-frame">Playback frame <span class="visual-value" aria-hidden="true"><span id="grease-frame-label">1</span> of 12</span></label>
+<input id="grease-frame" type="range" min="1" max="12" value="1">
+<fieldset>
+<legend>Layers to show</legend>
+<label><input id="grease-bg-toggle" type="checkbox" checked> BG</label>
+<label><input id="grease-accent-toggle" type="checkbox" checked> Accent</label>
+</fieldset>
+<p id="grease-result" role="status">Frame 1 holds the first drawing on Main, at the left. BG is visible. The accent appears at frame 12.</p>
+</div>
+</div>
+<p>In Blender, draw the first pose on Main. Move to frames 6 and 12 before inserting new blank drawing keyframes. Keep BG on one still drawing. Add an accent on its own layer if it helps the move read.</p>
+</section>
+
+<section class="lesson-section">
+<h2>Try it in your project</h2>
+<ol class="project-flow" start="2">
+<li><strong>Rough.</strong> Play the three poses. If the action is easy to miss, change one pose or its timing and compare.</li>
+<li><strong>Finalize.</strong> Keep the version that reads. Save the native file and the complete numbered sequence for the next handoff.</li>
+</ol>
+</section>
+<nav class="lesson-end" aria-label="Continue learning">
+<a class="lesson-end-next" id="next-step" href="dma1-course.html#resolve-sequence"><span>Next step</span><strong>Bring the numbered frames into Resolve</strong></a>
+<a href="dma1-course.html#blender">DMA 1 course guide</a>
+</nav>
+</main>
+<footer class="site-footer">
+<div class="wrap">
+<div class="footer-layout">
+<div>
+<p class="footer-motto"><span class="footer-nib" aria-hidden="true">✒️</span>Art is your right.</p>
+<p class="footer-credit-text">Built for the Community at <a href="https://lbcc.edu/" aria-label="LBCC, Long Beach City College">LBCC</a> by Professor T.</p>
+</div>
+<div>
+<p class="footer-label" id="footer-resources">Resources</p>
+<nav class="footer-links" aria-labelledby="footer-resources">
+<a href="https://lbcc.edu/digitalmedia">LBCC Digital Media Arts</a>
+<a href="https://lbcc.edu/disabled-student-services">Disabled Student Services</a>
+<a href="https://lbcc.edu/sthd">Student Tech Help Desk</a>
+<a href="accessibility.html">Rough Pass Accessibility</a>
+</nav>
+</div>
+<div>
+<p class="footer-label">Something broken?</p>
+<a class="footer-contact-link" href="mailto:dgarcia@lbcc.edu">Email Professor T</a>
+</div>
+</div>
+<div class="footer-meta">
+<p>Rough Pass · <time data-footer-year datetime="2026">2026</time></p>
+</div>
+</div>
+</footer>
+</body>
+</html>

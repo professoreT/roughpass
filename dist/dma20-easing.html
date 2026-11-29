@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en" class="has-lesson-route">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2D Easing and Drawing Holds · Rough Pass</title>
+<meta name="description" content="Play, scrub, and onion-skin three 2D moves. Compare easing and drawing holds on ones, twos, and threes.">
+<link rel="icon" type="image/png" href="assets/rough-pass-icon.png">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="timing.css">
+<link rel="stylesheet" href="dma20-easing.css">
+<script src="dma30-lab.js" defer></script>
+<script src="motion-easing.js" defer></script>
+<script src="dma20-easing.js" defer></script>
+<script src="disclosure-links.js" defer></script>
+<script src="glossary-data.js" defer></script>
+<script src="glossary-preview.js" defer></script>
+<script src="site-footer.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<header class="site-header"><div class="wrap bar">
+<a class="brand" href="./"><span class="brand-mark" aria-hidden="true"></span>Rough Pass</a>
+<nav aria-label="Lesson navigation"><a href="index.html#search">Search Rough Pass</a><a href="#drawing-easing-lab">Motion lab</a><a href="#technical">App steps</a></nav>
+<span class="draft">Draft · For Review</span>
+</div></header>
+<main id="main" class="wrap lesson" tabindex="-1">
+<p class="eyebrow">DMA 20 · <a class="glossary-term" href="studio-reference.html?q=Timing">Timing</a> and <a class="glossary-term" href="studio-reference.html?q=Spacing">Spacing</a> extension</p>
+<h1>2D Easing and Drawing Holds</h1>
+<p class="lede">Make a ball slide, a kite rise, or a sign swing. Keep the same start, finish, and duration while changing how the drawings are spaced and held.</p>
+<nav class="lesson-route" aria-label="Course and next step">
+<a href="index.html#dma20-paths">DMA 20 course guide</a><a href="#next-step">Next step</a>
+</nav>
+<p class="analog-note"><strong>Analog.</strong> Thumbnail the first and last poses of a move. On one version, space three rough poses evenly between them. On another, bunch the early poses close together. Point to where the move starts slowly.</p>
+
+<div class="tier-controls" role="group" aria-label="Lesson tier" hidden>
+<button type="button" data-tier="understand" aria-controls="understand" aria-pressed="true">Understand</button>
+<button type="button" data-tier="explore" aria-controls="explore" aria-pressed="false">Explore</button>
+<button type="button" data-tier="technical" aria-controls="technical" aria-pressed="false">Technical</button>
+</div>
+
+<section class="tier-copy" id="understand" aria-labelledby="drawing-spacing-title">
+<h2 id="drawing-spacing-title">Where a drawing goes and how long it stays</h2>
+<p><strong><a class="glossary-term" href="studio-reference.html?q=Easing">Easing</a></strong> changes how positions are spaced across the move. <strong>Exposure</strong> is how many frames show the same drawing. A two-frame hold repeats one drawing for two frames. The next position appears when the hold ends.</p>
+<p><strong>Linear</strong> spaces positions evenly. <strong>Ease In</strong> starts slowly and speeds up. <strong>Ease Out</strong> starts quickly and settles. <strong>Ease In Out</strong> starts and ends slowly. Ask which pattern helps someone read the action, then decide how many drawings that action needs.</p>
+</section>
+
+<section class="tier-copy" id="explore" aria-labelledby="drawing-easing-explore">
+<h2 id="drawing-easing-explore">Find the change by stepping</h2>
+<ol class="project-flow">
+<li><strong>Ball slide.</strong> Keep drawings on ones and step to frame 7. Compare Ease In and Ease Out. Which puts the ball closer to the start?</li>
+<li><strong>Kite arc.</strong> Keep one easing choice. Set <a class="glossary-term" href="studio-reference.html?q=Exposure%20or%20drawing%20hold">drawing holds</a> to twos. At frames 7 and 8, see what changes in the reference and what stays in place in Your Try.</li>
+<li><strong>Swinging sign.</strong> Turn on the previous drawing. Try Ease Out on threes. Play from start, then check the spacing near the landing pose. Where would one extra drawing make the swing clearer?</li>
+</ol>
+<p><strong>Rough to final.</strong> Apply one of these tests to your paper thumbnails. Record the start and finish frames, your easing choice, and one place you would hold or add a drawing.</p>
+</section>
+
+<section class="tier-copy" id="technical" aria-labelledby="drawing-easing-apps">
+<h2 id="drawing-easing-apps">Try the same spacing in your app</h2>
+<p>Keep the same start and finish drawings. Sketch the in-between positions or change drawing durations, then replay the same span.</p>
+<details class="lesson-history"><summary>2Dope · Draw and Timing</summary><p>Sketch the key poses and in-betweens in <strong>Draw</strong>. In <strong>Timing</strong>, check how many frames each drawing stays on screen. Try a two-frame hold and step through it. <a href="app-manuals.html#2dope">2Dope manual and walkthroughs</a></p></details>
+<details class="lesson-history"><summary>Procreate Dreams · Flipbook</summary><p>Draw your poses in <strong>Flipbook</strong>. Use <strong>Multi-select</strong>, select a drawing, and tap it twice to reveal its frame handles. Drag a handle to extend the drawing. Compare one two-frame hold with two one-frame drawings. <a href="https://help.procreate.com/dreams/handbook/draw-and-paint/flipbook">Procreate Dreams Handbook · Flipbook</a></p></details>
+<details class="lesson-history"><summary>Blender · Grease Pencil</summary><p>Use a Grease Pencil drawing keyframe for each new pose. In the Dope Sheet, leave one empty frame between keys to hold a drawing on twos. Scrub between the keys to check which drawing stays visible. <a href="blender-practice.html#layered-loop">Rough Pass · Grease Pencil practice</a> · <a href="https://docs.blender.org/manual/en/5.0/grease_pencil/animation/introduction.html">Blender Manual · Grease Pencil animation</a></p></details>
+</section>
+
+<details class="lesson-history">
+<summary>History · From exposure sheets to timeline blocks</summary>
+<p>An exposure sheet told the camera operator which frames used the same drawing. Digital timelines show the same decision as a block with duration. Animating a quiet beat on twos or threes gives you fewer drawings to make. You can spend that time on a fast change or an important pose where more drawings help the action read. <a href="foundations.html#technical">Compare an exposure sheet with a timeline</a></p>
+</details>
+
+<section class="lesson-section" id="drawing-easing-lab" aria-labelledby="drawing-easing-lab-title">
+<h2 id="drawing-easing-lab-title">Compare three moves</h2>
+<p>Both moves reach the finish on frame 25, one second after frame 1 at 24 fps. The reference always plays Linear on ones.</p>
+<div class="control-panel drawing-lab" id="drawing-controls" hidden>
+<div class="drawing-settings">
+<div><label for="drawing-scene">Example</label><select id="drawing-scene"><option value="slide">Ball slide</option><option value="kite">Paper kite arc</option><option value="swing">Swinging sign</option></select></div>
+<div><label for="drawing-ease">Your Try easing</label><select id="drawing-ease"><option value="linear">Linear</option><option value="in">Ease In</option><option value="out" selected>Ease Out</option><option value="in-out">Ease In Out</option></select></div>
+<div><label for="drawing-hold">Your Try drawing holds</label><select id="drawing-hold"><option value="1">Ones · every frame</option><option value="2">Twos · every 2 frames</option><option value="3">Threes · every 3 frames</option></select></div>
+</div>
+<div class="drawing-options">
+<label><input type="checkbox" id="drawing-onion"> Show previous drawing</label>
+<label><input type="checkbox" id="drawing-slow"> Half-speed playback</label>
+</div>
+<p id="drawing-scene-note" class="drawing-scene-note"></p>
+<label for="drawing-frame">Compare frame <span aria-hidden="true" class="visual-value" id="drawing-frame-label">7 of 25</span></label>
+<input id="drawing-frame" type="range" min="1" max="25" value="7">
+<div class="transport" role="group" aria-label="Playback and frame controls">
+<button type="button" id="drawing-play">Play from start</button>
+<button type="button" class="secondary" data-drawing-step="-1">Previous frame</button>
+<button type="button" class="secondary" data-drawing-step="1">Next frame</button>
+<button type="button" class="secondary" data-drawing-frame="7">Jump to frame 7</button>
+<button type="button" class="secondary" data-drawing-frame="19">Jump to frame 19</button>
+</div>
+<p class="visually-hidden" id="drawing-status" role="status"></p>
+<div class="comparison drawing-comparison">
+<section class="sample">
+<h3>Reference · Linear on ones</h3>
+<canvas id="drawing-reference" class="drawing-stage" width="420" height="215" aria-hidden="true"></canvas>
+<p id="drawing-reference-position" class="drawing-position"></p>
+<p id="drawing-reference-exposure" class="readout"></p>
+<div class="drawing-strip" id="drawing-reference-strip" aria-hidden="true"></div>
+</section>
+<section class="sample">
+<h3 id="drawing-practice-title">Your Try · Ease Out on ones</h3>
+<canvas id="drawing-practice" class="drawing-stage" width="420" height="215" aria-hidden="true"></canvas>
+<p id="drawing-practice-position" class="drawing-position"></p>
+<p id="drawing-practice-exposure" class="readout"></p>
+<div class="drawing-strip" id="drawing-practice-strip" aria-hidden="true"></div>
+</section>
+</div>
+<p class="drawing-key">Dots mark drawing positions. The outlined block shows the current drawing. Wider blocks hold for more frames. The dashed pose marks the previous drawing when shown.</p>
+</div>
+<details class="lesson-history" id="drawing-easing-text">
+<summary>Compare the moves in words and numbers</summary>
+<p>At frame 7 on ones, Linear is 25% through the move, Ease In is at 6.25%, Ease Out is at 43.75%, and Ease In Out is at 12.5%. All reach the finish at frame 25. The examples use quadratic easing.</p>
+<p>With Ease Out on twos, frame 8 still shows frame 7’s drawing at 43.75%. The pose changes again at frame 9. On threes, frames 7–9 share a drawing and the next drawing starts at frame 10. Including the finish drawing, the example needs 25 drawings on ones, 13 on twos, or 9 on threes.</p>
+</details>
+</section>
+
+<nav class="lesson-end" aria-label="Continue learning">
+<a class="lesson-end-next" id="next-step" href="animatic.html#comparison-title"><span>Next step</span><strong>Check the timing of a full shot in the animatic</strong></a>
+<a href="dma30-easing.html">Compare keyframes and curves in DMA 30</a>
+</nav>
+</main>
+<footer class="site-footer">
+<div class="wrap">
+<div class="footer-layout">
+<div>
+<p class="footer-motto"><span class="footer-nib" aria-hidden="true">✒️</span>Art is your right.</p>
+<p class="footer-credit-text">Built for the Community at <a href="https://lbcc.edu/" aria-label="LBCC, Long Beach City College">LBCC</a> by Professor T.</p>
+</div>
+<div>
+<p class="footer-label" id="footer-resources">Resources</p>
+<nav class="footer-links" aria-labelledby="footer-resources">
+<a href="https://lbcc.edu/digitalmedia">LBCC Digital Media Arts</a>
+<a href="https://lbcc.edu/disabled-student-services">Disabled Student Services</a>
+<a href="https://lbcc.edu/sthd">Student Tech Help Desk</a>
+<a href="accessibility.html">Rough Pass Accessibility</a>
+</nav>
+</div>
+<div>
+<p class="footer-label">Something broken?</p>
+<a class="footer-contact-link" href="mailto:dgarcia@lbcc.edu">Email Professor T</a>
+</div>
+</div>
+<div class="footer-meta">
+<p>Rough Pass · <time data-footer-year datetime="2026">2026</time></p>
+</div>
+</div>
+</footer>
+</body>
+</html>

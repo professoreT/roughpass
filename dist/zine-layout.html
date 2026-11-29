@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en" class="has-lesson-route">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Four-Page Zine · DMA 1 · Rough Pass</title>
+<link rel="icon" type="image/png" href="assets/rough-pass-icon.png">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="timing.css">
+<link rel="stylesheet" href="dma1.css">
+<script src="dma1.js" defer></script>
+<script src="disclosure-links.js" defer></script>
+<script src="glossary-data.js" defer></script>
+<script src="glossary-preview.js" defer></script>
+<script src="site-footer.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<header class="site-header"><div class="wrap bar">
+<a class="brand" href="./"><span class="brand-mark" aria-hidden="true"></span>Rough Pass</a>
+<nav aria-label="Lesson navigation"><a href="index.html#search">Search Rough Pass</a><a href="dma1-course.html#ipad">iPad setup</a></nav>
+<span class="draft">Draft · For Review</span>
+</div></header>
+<main id="main" class="wrap lesson dma1-zine-lesson" tabindex="-1">
+<p class="eyebrow">DMA 1 · Introduction to Computer Graphics</p>
+<h1>Four-Page Zine</h1>
+<p class="lede">Give each page a job and test where a reader looks first.</p>
+<nav class="lesson-route" aria-label="Course and next step">
+<a href="dma1-course.html#zine">DMA 1 course guide</a><a href="#next-step">Next step</a>
+</nav>
+<nav class="dma1-lesson-links" aria-label="Practice and app steps"><a href="#zine-comparison">Try the example</a><a href="#lesson-guides">App steps</a></nav>
+<p class="analog-note"><strong>Analog.</strong> Put a title on the cover, an idea on each inside page, and an intentional ending with creator credit on the back. <a href="studio-start.html#warmup-cover">Compare two cover thumbnails on paper</a>.</p>
+<div class="tier-controls" role="group" aria-label="Lesson tier">
+<button type="button" data-tier="understand" aria-controls="understand" aria-pressed="true">Understand</button>
+<button type="button" data-tier="explore" aria-controls="explore" aria-pressed="false">Explore</button>
+<button type="button" data-tier="technical" aria-controls="technical" aria-pressed="false">Technical</button>
+</div>
+<section id="understand" class="tier-copy">
+<h2>Decide what the reader sees first</h2>
+<p>The cover introduces the idea. The next two pages develop it. The back gives a deliberate ending. Use size, contrast, and space to set the <a class="glossary-term" href="studio-reference.html?q=Visual%20hierarchy">visual hierarchy</a>.</p>
+</section>
+<section id="explore" class="tier-copy" hidden>
+<h2>Test one piece of feedback</h2>
+<p>Imagine a reader says the headline feels crowded next to the art. Keep the words and artwork the same. Move the headline above the art and see where the eye goes first.</p>
+</section>
+<section id="technical" class="tier-copy" hidden>
+<h2>Choose raster, vector, or layout</h2>
+<p>Place raster art at the size readers will see it. Keep the logo as editable vector paths so you can resize it. Arrange both with type in a page layout that makes the <a class="glossary-term" href="studio-reference.html?q=Reading%20order">reading order</a> clear.</p>
+<p><a href="analog-to-screen.html#media-compare">Compare pixels with vector paths</a> · <a href="analog-to-screen.html#ink-cleanup">Clean up ink before placing it</a></p>
+<label for="feedback-note">Feedback note you can copy</label>
+<textarea id="feedback-note" class="dma1-checklist" rows="4" readonly>Suggestion:
+One change I tested:
+What the reader noticed:
+Choice I’ll carry forward and why:</textarea>
+<p class="tool-reference"><a href="tool-visuals.html#page-layout">Find this tool · Layout Studio</a></p>
+</section>
+
+<details class="lesson-history" id="history">
+<summary>History · Photocopying a punk zine</summary>
+<p>In London in 1976, Mark Perry made early copies of the punk <a class="glossary-term" href="studio-reference.html?q=Zine">zine</a> <cite>Sniffin’ Glue</cite> on a workplace copier. The cover of the 1978 compilation gives you a reference for how hand lettering and a bold title establish what readers see first. <a href="https://www.moma.org/collection/works/156153">See the compilation at MoMA</a> · <a href="https://centaur.reading.ac.uk/87866/3/Punk%20%26%20PP%20Fanzines.pdf">Read the history of British punk fanzines</a></p>
+<p>Pick the cover in the lab and move the title. Which version would you notice first if you saw it on a table? <a href="#zine-comparison">Compare the two cover layouts</a></p>
+</details>
+
+<section class="lesson-section" aria-labelledby="zine-comparison">
+<h2 id="zine-comparison">Compare a first draft and revision</h2>
+<p>Move through the four pages of <cite>Tide Pool Club</cite> and test headline placement.</p>
+<div data-dma1-example="layout">
+<div class="zine-page-strip" role="group" aria-label="Choose a page by its artwork" hidden>
+<button type="button" data-zine-page="0" aria-controls="zine-spread" aria-pressed="true"><img src="assets/dma1/tide-page-1.png" width="800" height="500" alt="">Cover</button>
+<button type="button" data-zine-page="1" aria-controls="zine-spread" aria-pressed="false"><img src="assets/dma1/tide-page-2.png" width="800" height="500" alt="">Inside left</button>
+<button type="button" data-zine-page="2" aria-controls="zine-spread" aria-pressed="false"><img src="assets/dma1/tide-page-3.png" width="800" height="500" alt="">Inside right</button>
+<button type="button" data-zine-page="3" aria-controls="zine-spread" aria-pressed="false"><img src="assets/dma1/tide-page-4.png" width="800" height="500" alt="">Back</button>
+</div>
+<div class="control-panel dma1-controls">
+<div><label for="zine-page">Page</label><select id="zine-page"><option value="0">1 · Cover</option><option value="1">2 · Inside left</option><option value="2">3 · Inside right</option><option value="3">4 · Back</option></select></div>
+<div><label for="zine-change">Headline placement in Your Try</label><select id="zine-change"><option value="overlap">Along the top edge of the art</option><option value="separate">On its own line above the art</option></select></div>
+</div>
+<div class="comparison" id="zine-spread">
+<article class="sample dma1-sample">
+<h3>Reference · Revised</h3>
+<div class="zine-page" data-zine-preview>
+<p class="zine-headline">Tide Pool Club</p>
+<img src="assets/dma1/tide-page-1.png" width="800" height="500" alt="An illustrated tide pool surrounded by pebbles.">
+<p class="zine-copy">A small field guide for a shoreline walk.</p>
+</div>
+</article>
+<article class="sample dma1-sample">
+<h3>Your Try</h3>
+<div class="zine-page headline-over-art" data-zine-preview>
+<p class="zine-headline">Tide Pool Club</p>
+<img src="assets/dma1/tide-page-1.png" width="800" height="500" alt="An illustrated tide pool surrounded by pebbles.">
+<p class="zine-copy">A small field guide for a shoreline walk.</p>
+</div>
+</article>
+</div>
+<p id="zine-layout-result" role="status">The title overlaps the illustration. The reference gives it a separate line.</p>
+</div>
+</section>
+<section class="lesson-section" aria-labelledby="zine-brief">
+<h2 id="zine-brief">Four-page sprint brief</h2>
+<p>Plan four pages by hand. Make a readable first draft, get feedback, and test one <a class="glossary-term" href="studio-reference.html?q=Iteration">revision</a>. Use original raster work, an editable vector contribution, and intentional page layout.</p>
+<details><summary>What to save</summary><p>Save the paper plan with proposal, asset notes, and time budget. Keep the first and revised four-page PDFs, the editable Affinity file and any linked assets, a feedback note, your own class or production notes, and a 3–6 sentence reflection. Credit permitted outside assets or note that you created them.</p></details>
+<details><summary>What completion looks like</summary><p>Each page shows a real content decision. A reader can open the drafts and editable source, identify the raster, vector, and layout work, and see what you tested. If a test or export fails, keep the attempt and name the recovery step. A readable typed or accessible equivalent can stand in for notes on paper.</p></details>
+</section>
+<section class="lesson-section" id="lesson-guides" aria-labelledby="zine-app-title">
+<h2 id="zine-app-title">Test page layout in your app</h2>
+<p>Pick one page and make two versions. Change the title’s position or size, then ask someone where they look first.</p>
+<details class="dma1-guide" id="affinity-page-pass">
+<summary>Affinity steps for all four pages</summary>
+<ol class="project-flow">
+<li><strong>Cover.</strong> Set up four <a class="glossary-term" href="studio-reference.html?q=Artboard">artboards</a> at the brief’s size and put them in reading order. Place and mask copies of your collage assets. Keep the title and creator name readable over the art. <a href="https://www.affinity.studio/help/artboards-artboards-add-delete/">Add artboards</a> · <a href="https://www.affinity.studio/help/layers-layer-drop-zones/">Mask and clipping drop zones</a></li>
+<li><strong>Illustration page.</strong> Place the cleaned art at the intended size. Keep the corrected scan, ink, and flats in a named group in your working drawing. Check that fine marks still read after placing the art, then add the caption as page text. <a href="analog-to-screen.html#affinity-ink">Capture, adjust, and color in Affinity</a> · <a href="https://www.affinity.studio/help/media-place-images/">Place art</a></li>
+<li><strong>Photo page.</strong> Keep a locked original. Crop or mask the working copy and attach an HSL adjustment to it if a color change supports the page. Compare the composition with the text in two positions. <a href="https://www.affinity.studio/help/layers-layer-drop-zones/">Mask and clipping drop zones</a> · <a href="https://www.affinity.studio/help/adjustments-adjustment-hsl/">HSL adjustment</a></li>
+<li><strong>Back cover.</strong> Place your sketch as a locked, faded reference. Trace it in Vector Studio with editable curves, group and name the shapes, then hide the sketch and check the mark at back-cover size. <a href="vector-logo.html#hierarchy">Vector layers and depth practice</a> · <a href="https://www.affinity.studio/features/vector-drawing">Affinity vector drawing tools</a></li>
+</ol>
+<p>In <strong class="step-label"><img class="step-icon" src="assets/tool-visuals/affinity-layout.svg" width="26" height="26" loading="lazy" decoding="async" alt=""><span>Layout Studio</span></strong>, check the page order. Use the export settings in your current brief. Open the four exported pages in a separate viewer. <a href="zine-export.html#lesson-guides">PDF and source steps by app</a></p>
+</details>
+<div id="zine-app-handoffs">
+<details class="dma1-guide" id="2dope-layout">
+<summary>2Dope · Rough out the page sequence</summary>
+<p>Use <strong class="step-label"><img class="step-icon" src="assets/tool-visuals/2dope-board.svg" width="26" height="26" loading="lazy" decoding="async" alt=""><span>Story</span></strong> to sketch the cover and the inside sequence as panels. Change their order and check the idea they convey. Use <strong class="step-label"><img class="step-icon" src="assets/tool-visuals/2dope-draw.svg" width="26" height="26" loading="lazy" decoding="async" alt=""><span>Draw</span></strong> for a placement test, then export a still PNG through <strong class="step-label"><img class="step-icon" src="assets/tool-visuals/2dope-export.svg" width="26" height="26" loading="lazy" decoding="async" alt=""><span>Share → Picture</span></strong>. <a href="animatic.html#2dope-story">Rough Pass Story walkthrough</a> · <a href="analog-to-screen.html#2dope-ink">2Dope drawing and export steps</a></p>
+</details>
+<details class="dma1-guide" id="inkflo-layout">
+<summary>Inkflo · Try panels, collage, and lettering</summary>
+<p>Use Layout to try a panel order, Draw to place or collage images, and Caption to test balloon order. Export a PNG or layered PSD if you’re continuing in a layout app. Keep a book backup. <a href="https://inkflo.xyz/manual/index.html#layout">Panel layout</a> · <a href="https://inkflo.xyz/manual/index.html#collage">Collage</a> · <a href="https://inkflo.xyz/manual/index.html#reading">Lettering and reading order</a> · <a href="https://inkflo.xyz/manual/index.html#psd">Layered PSD</a></p>
+</details>
+<details class="dma1-guide" id="procreate-layout">
+<summary>Procreate · Test one page at a time</summary>
+<p>Give the title, illustration, and photo their own layers. Duplicate the canvas or a layer to compare a second arrangement. Share PNG for a finished illustration or PSD for a layered handoff. <a href="analog-to-screen.html#procreate-ink">Procreate cleanup steps</a> · <a href="https://help.procreate.com/procreate/handbook/actions/actions-share">Share and file formats</a></p>
+</details>
+</div>
+<details class="dma1-guide" id="other-layout">
+<summary>Another app · Look for pages, image placement, and type</summary>
+<p>Try a page canvas with separate text and artwork. Compare two layouts using size, contrast, or spacing. Use a multi-page tool when you need to assemble all four pages in one PDF.</p>
+</details>
+</section>
+<section class="lesson-section">
+<h2>Try it in your project</h2>
+<ol class="project-flow" start="2">
+<li><strong>Rough.</strong> Save a first draft. Ask a reader what they see first, then test one change in placement, size, or contrast.</li>
+<li><strong>Finalize.</strong> Save the revision and the feedback note. Open the page outside your working view and see if the idea still reads.</li>
+</ol>
+</section>
+<nav class="lesson-end" aria-label="Continue learning">
+<a class="lesson-end-next" id="next-step" href="zine-export.html"><span>Next step</span><strong>Check the PDF and editable source</strong></a>
+<a href="dma1-course.html#zine">DMA 1 course guide</a>
+</nav>
+</main>
+<footer class="site-footer">
+<div class="wrap">
+<div class="footer-layout">
+<div>
+<p class="footer-motto"><span class="footer-nib" aria-hidden="true">✒️</span>Art is your right.</p>
+<p class="footer-credit-text">Built for the Community at <a href="https://lbcc.edu/" aria-label="LBCC, Long Beach City College">LBCC</a> by Professor T.</p>
+</div>
+<div>
+<p class="footer-label" id="footer-resources">Resources</p>
+<nav class="footer-links" aria-labelledby="footer-resources">
+<a href="https://lbcc.edu/digitalmedia">LBCC Digital Media Arts</a>
+<a href="https://lbcc.edu/disabled-student-services">Disabled Student Services</a>
+<a href="https://lbcc.edu/sthd">Student Tech Help Desk</a>
+<a href="accessibility.html">Rough Pass Accessibility</a>
+</nav>
+</div>
+<div>
+<p class="footer-label">Something broken?</p>
+<a class="footer-contact-link" href="mailto:dgarcia@lbcc.edu">Email Professor T</a>
+</div>
+</div>
+<div class="footer-meta">
+<p>Rough Pass · <time data-footer-year datetime="2026">2026</time></p>
+</div>
+</div>
+</footer>
+</body>
+</html>

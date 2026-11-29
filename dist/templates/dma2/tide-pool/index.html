@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tide Pool Signal · Rough Pass DMA 2 starter</title>
+<link rel="stylesheet" href="screen.css">
+<script src="scene.js" defer></script>
+</head>
+<body>
+<main>
+<header>
+<p class="label">Rough Pass · DMA 2 starter</p>
+<h1>Tide Pool Signal</h1>
+<p>Find the marker that matches the clue.</p>
+</header>
+<div class="scene">
+<div class="controls">
+<button type="button" id="reveal-clue" aria-controls="clue" aria-expanded="false">Reveal clue</button>
+<p id="clue" hidden></p>
+<fieldset>
+<legend>Choose a marker</legend>
+<div class="markers">
+<button type="button" data-marker="stripes"><span class="symbol stripes" aria-hidden="true"></span>Stripes</button>
+<button type="button" data-marker="dots"><span class="symbol dots" aria-hidden="true"></span>Dots</button>
+<button type="button" data-marker="wave"><span class="symbol wave" aria-hidden="true">≈</span>Wave</button>
+</div>
+</fieldset>
+<p id="status" role="status">Start by revealing the clue.</p>
+<button type="button" id="reset">Reset scene</button>
+<noscript><p>Enable JavaScript to try the scene.</p></noscript>
+</div>
+<figure id="scene-art">
+<img src="assets/tide-pool.png" width="800" height="500" alt="An illustrated tide pool surrounded by pebbles.">
+</figure>
+</div>
+</main>
+</body>
+</html>

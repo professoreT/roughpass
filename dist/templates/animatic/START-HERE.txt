@@ -1,0 +1,32 @@
+ROUGH PASS / DMA 20
+Storyboard and animatic starter
+Draft for review
+
+Paper workflow
+Print storyboard-worksheet.pdf, copy storyboard-worksheet.txt into your notes,
+or open blank-board.png as a guide layer in a drawing program. Sketch or
+describe a new action and label each panel with its frame range.
+Use blank-shot.csv for action, camera, audio cues, and handoff notes.
+
+Worked example
+Project: 24 fps. Frame numbers start at 1.
+01-notice.png  = frames 1–36  (36 frames, 1.5 seconds).
+02-reach.png   = frames 37–84 (48 frames, 2 seconds).
+03-arrive.png  = frames 85–120 (36 frames, 1.5 seconds).
+Place ceramic-tap.wav at the start of frame 85 (3.5 seconds after frame 1).
+example-shot.csv records camera, action, sound, and production notes.
+The PNGs and WAV are original practice assets. Replace the images with your
+own boards when you move from the example to your own film.
+
+2Dope (https://2dope.xyz/)
+Open Story and use the three panels as references as you set up Notice,
+Reach, and Arrive. Use Timing to compare the beats with the example chart.
+Where the app supports image import, use the individual PNGs. Otherwise,
+keep the references open beside the app and sketch the panels in Story.
+
+Other animation or art apps
+Extract the ZIP first. Import the individual PNGs as images or reference
+layers where supported, then set each panel's hold by hand. Use the WAV in
+a timeline that accepts audio, or keep the cue frame in your notes.
+In an app that numbers from zero, the example starts at 0, 36, and 84,
+and the tap starts at 84. The CSV is a planning chart.

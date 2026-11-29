@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en" class="has-lesson-route">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Same Keys, Different Breakdown · Rough Pass</title>
+<link rel="icon" type="image/png" href="assets/rough-pass-icon.png">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="timing.css">
+<link rel="stylesheet" href="breakdowns.css">
+<script src="breakdowns.js" defer></script>
+<script src="disclosure-links.js" defer></script>
+<script src="glossary-data.js" defer></script>
+<script src="glossary-preview.js" defer></script>
+<script src="site-footer.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<header class="site-header"><div class="wrap bar">
+<a class="brand" href="./"><span class="brand-mark" aria-hidden="true"></span>Rough Pass</a>
+<nav aria-label="Lesson navigation"><a href="index.html#search">Search Rough Pass</a><a href="timing.html#bounce">Bouncing ball</a><a href="#guides">App guides</a></nav>
+<span class="draft">Draft · For Review</span>
+</div></header>
+<main class="wrap lesson" id="main" tabindex="-1">
+<p class="eyebrow">DMA 20 · Keys, breakdowns, and <a class="glossary-term" href="studio-reference.html?q=Arc">arcs</a></p>
+<h1>Same Keys, Different Breakdown</h1>
+<p class="lede">How can one middle drawing change the way a hand reaches for a mug?</p>
+<nav class="lesson-route" aria-label="Course and next step">
+<a href="index.html#dma20-paths">DMA 20 course guide</a><a href="#next-step">Next step</a>
+</nav>
+<p class="analog-note" id="analog-note"><strong>Analog.</strong> Thumbnail the start, middle, and end poses on paper. Draw an arrow through them to show the path you expect. <a href="studio-start.html#warmup-poses">Try the pose and hold warm-up</a>. <a href="./#dma20-thumbnails">Optional thumbnail templates</a></p>
+
+<div class="tier-controls" role="group" aria-label="Lesson tier">
+<button type="button" data-tier="understand" aria-pressed="true" aria-controls="understand">Understand</button>
+<button type="button" data-tier="explore" aria-pressed="false" aria-controls="explore">Explore</button>
+<button type="button" data-tier="technical" aria-pressed="false" aria-controls="technical">Technical</button>
+</div>
+<section class="tier-copy" id="understand">
+<h2>Predict the reach</h2>
+<p>The hand starts in the same place and reaches the mug on the same frame in both examples. Look at the middle pose and predict which hand will lift first. Then play both reaches.</p>
+</section>
+<section class="tier-copy" id="explore" hidden>
+<h2>Move one drawing</h2>
+<p>Lower the frame 13 pose until the path is straight, then lift it and play again. Compare frames 1 and 25 in both versions. Which movement suits the way you want the character to reach?</p>
+</section>
+<section class="tier-copy" id="technical" hidden>
+<h2>Name the drawing’s job</h2>
+<dl class="pose-terms">
+<dt>Key drawing</dt><dd>Shows an important story pose. Here, the hand starts at rest and ends at the mug.</dd>
+<dt>Extreme</dt><dd>Marks a limit of the motion, such as the highest, lowest, or farthest position.</dd>
+<dt><a class="glossary-term" href="studio-reference.html?q=Breakdown">Breakdown</a></dt><dd>Defines how one pose leads into another. Here, frame 13 decides how high the hand passes along the reach.</dd>
+<dt>In-between</dt><dd>Fills in smaller steps between the main drawings so the action follows the chosen path.</dd>
+</dl>
+<p>One drawing can do two jobs. When you lift frame 13, it becomes the highest point of the arc as well as the breakdown. The path line shows where the wrist travels. The frame number tells you when it gets there.</p>
+<p class="tool-reference"><a href="tool-visuals.html#timelines">Find this tool · Timing and Flipbook</a></p>
+</section>
+
+<details class="lesson-history" id="history">
+<summary>History · McCay’s split system</summary>
+<p>For <cite>Gertie the Dinosaur</cite> (1914), Winsor McCay planned important positions and filled in the action between them. A middle drawing can decide the path even when the start and finish stay fixed. <a href="https://www.loc.gov/static/programs/national-film-preservation-board/documents/gertie.pdf">Library of Congress · Gertie the Dinosaur essay (PDF)</a></p>
+<p><a href="#compare-reaches">Compare the middle pose in both reaches</a></p>
+</details>
+
+<section class="lesson-section" aria-labelledby="compare-reaches">
+<h2 id="compare-reaches">Compare the reaches</h2>
+<div class="control-panel">
+<label for="reach-frame">Compare frame <span class="visual-value" aria-hidden="true"><span id="reach-frame-label">13</span> of 25</span></label>
+<input id="reach-frame" type="range" min="1" max="25" value="13">
+<div class="transport">
+<button type="button" class="secondary" id="prev-reach">Previous frame</button>
+<button type="button" class="secondary" id="next-reach">Next frame</button>
+<button type="button" id="play-reach">Play both</button>
+<button type="button" class="secondary" id="middle-reach">Go to breakdown</button>
+</div>
+<div id="edit-reach" hidden>
+<label for="lift">Frame 13 lift<span class="visually-hidden"> in pixels</span> <span class="visual-value" aria-hidden="true"><span id="lift-value">64</span> px</span></label>
+<input id="lift" type="range" min="0" max="96" value="64" step="4" aria-describedby="lift-hint">
+<p id="lift-hint">Zero gives a direct reach. Higher values lift the hand into an arc.</p>
+<button type="button" class="secondary" id="reset-reach">Reset Your Try</button>
+</div>
+</div>
+<div class="comparison reach-pair">
+<section class="sample"><h3>Reference</h3><canvas id="reference-reach" width="640" height="360" aria-hidden="true"></canvas><p id="reference-pose"></p></section>
+<section class="sample"><h3>Your Try</h3><canvas id="practice-reach" width="640" height="360" aria-hidden="true"></canvas><p id="practice-pose"></p></section>
+</div>
+</section>
+
+<section class="lesson-section" id="guides">
+<h2>App quick guides</h2>
+<details><summary>2Dope</summary><p>Sketch the start and finish in Draw. Place a different pose between them and use Timing to compare how the path changes.</p></details>
+<details><summary>Procreate Dreams</summary><p>Rough in the start and finish poses on the timeline. Change the middle drawing and replay before filling in the rest.</p></details>
+<details><summary>Blender Grease Pencil</summary><p>Place the start, breakdown, and finish drawings in the Dope Sheet. Toggle onion skinning to check the path between them.</p></details>
+<details><summary>Reading</summary><p>Richard Williams, <cite>The Animator’s Survival Kit</cite>, “Extremes and Breakdowns” (p. 48) and “Keys” (p. 57). Page numbers refer to the printed pages in the course reference.</p></details>
+<p><a href="rough-shot.html">Also check a rough shot before cleanup</a></p>
+</section>
+<section class="lesson-section" aria-labelledby="project-test-title">
+<h2 id="project-test-title">Try it in your project</h2>
+<ol class="project-flow" start="2">
+<li><strong>Rough.</strong> Test two middle poses with the same start and finish. Compare the paths and what each one says about the move.</li>
+<li><strong>Finalize.</strong> Keep the middle pose that fits your intent. Mark its frame number and path before adding <a class="glossary-term" href="studio-reference.html?q=In-between">in-betweens</a>.</li>
+</ol>
+<p><a href="#analog-note">Back to the thumbnail note</a></p>
+</section>
+<nav class="lesson-end" aria-label="Continue learning">
+<a class="lesson-end-next" id="next-step" href="weight.html"><span>Next step</span><strong>Check weight and foot contact</strong></a>
+<a href="index.html#dma20-paths">DMA 20 course guide</a>
+</nav>
+</main>
+<footer class="site-footer">
+<div class="wrap">
+<div class="footer-layout">
+<div>
+<p class="footer-motto"><span class="footer-nib" aria-hidden="true">✒️</span>Art is your right.</p>
+<p class="footer-credit-text">Built for the Community at <a href="https://lbcc.edu/" aria-label="LBCC, Long Beach City College">LBCC</a> by Professor T.</p>
+</div>
+<div>
+<p class="footer-label" id="footer-resources">Resources</p>
+<nav class="footer-links" aria-labelledby="footer-resources">
+<a href="https://lbcc.edu/digitalmedia">LBCC Digital Media Arts</a>
+<a href="https://lbcc.edu/disabled-student-services">Disabled Student Services</a>
+<a href="https://lbcc.edu/sthd">Student Tech Help Desk</a>
+<a href="accessibility.html">Rough Pass Accessibility</a>
+</nav>
+</div>
+<div>
+<p class="footer-label">Something broken?</p>
+<a class="footer-contact-link" href="mailto:dgarcia@lbcc.edu">Email Professor T</a>
+</div>
+</div>
+<div class="footer-meta">
+<p>Rough Pass · <time data-footer-year datetime="2026">2026</time></p>
+<p>Use Canvas for current assignments and submissions.</p>
+</div>
+</div>
+</footer>
+</body>
+</html>

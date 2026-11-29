@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="en" class="has-lesson-route">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Analog to Screen · DMA 1 · Rough Pass</title>
+<link rel="icon" type="image/png" href="assets/rough-pass-icon.png">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="timing.css">
+<link rel="stylesheet" href="dma1.css">
+<script src="dma1.js" defer></script>
+<script src="disclosure-links.js" defer></script>
+<script src="glossary-data.js" defer></script>
+<script src="glossary-preview.js" defer></script>
+<script src="site-footer.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<header class="site-header"><div class="wrap bar">
+<a class="brand" href="./"><span class="brand-mark" aria-hidden="true"></span>Rough Pass</a>
+<nav aria-label="Lesson navigation"><a href="index.html#search">Search Rough Pass</a><a href="dma1-course.html#ipad">iPad setup</a></nav>
+<span class="draft">Draft · For Review</span>
+</div></header>
+<main id="main" tabindex="-1" class="wrap lesson dma1-zine-lesson">
+<p class="eyebrow">DMA 1 · Introduction to Computer Graphics</p>
+<h1>Analog to Screen</h1>
+<p class="lede">Capture a paper plan, clean up ink, and put color on separate layers.</p>
+<nav class="lesson-route" aria-label="Course and next step">
+<a href="dma1-course.html#zine">DMA 1 course guide</a><a href="#next-step">Next step</a>
+</nav>
+<nav class="dma1-lesson-links" aria-label="Practice and app steps"><a href="#ink-cleanup">Try the example</a><a href="#lesson-guides">App steps</a></nav>
+<p class="analog-note"><strong>Analog.</strong> Thumbnail the cover, two inside pages, and the back. Add a few actual words or mark what an image will say on its own. On your ink drawing, mark which shapes you want to fill with color and where their edges meet. <a href="studio-start.html#warmup-ink">Try the open-and-closed outline warm-up</a>.</p>
+<div class="tier-controls" role="group" aria-label="Lesson tier">
+<button type="button" data-tier="understand" aria-controls="understand" aria-pressed="true">Understand</button>
+<button type="button" data-tier="explore" aria-controls="explore" aria-pressed="false">Explore</button>
+<button type="button" data-tier="technical" aria-controls="technical" aria-pressed="false">Technical</button>
+</div>
+<section id="understand" class="tier-copy">
+<h2>Make the plan readable</h2>
+<p>Show all four corners and the smallest notes. Scan the page or photograph it in even light with the camera parallel to the paper. The capture is a raster image, even when the subject is a clean ink drawing.</p>
+</section>
+<section id="explore" class="tier-copy" hidden>
+<h2>Check the angle and light</h2>
+<p>Look for skewed corners and dark shadows. In the ink example, compare straightening with a tonal adjustment. Then test what happens when color reaches a gap in the outline.</p>
+<p><a href="#media-compare">Compare pixels and vectors</a> · <a href="#capture-title">Compare paper captures</a> · <a href="#ink-cleanup">Test a color fill</a></p>
+</section>
+<section id="technical" class="tier-copy" hidden>
+<h2>Keep a useful original</h2>
+<p>Save the original capture. On a copy, correct the angle, adjust the tones, repair the lines, and add flat color. Keep the scan, cleanup, and color editable in the working file.</p>
+<label for="capture-checklist">Capture checklist you can copy</label>
+<textarea id="capture-checklist" class="dma1-checklist" rows="6" readonly>Original photo or scan saved and locked.
+Corners square and smallest notes readable.
+Ink contrast checked without losing thin marks.
+Test fill stays within each intended outline.
+Color and clean ink can be toggled independently.
+Layer groups named by part and purpose.</textarea>
+</section>
+
+<details class="lesson-history" id="history">
+<summary>History · Early scans and separate color passes</summary>
+<p>In 1957, Russell Kirsch and his colleagues used a rotating-drum scanner to digitize a photograph. The image measured 176 × 176 pixels. That small grid makes it easy to see why enlarging a scan can reveal its pixels. <a href="https://www.nist.gov/mathematics-statistics/first-digital-image">See the 1957 scan at NIST</a></p>
+<p>In Edo-period Japan, makers of multicolor <i lang="ja-Latn">ukiyo-e</i> prints carved separate blocks for different colors and aligned the impressions on the paper. Digital ink and flats work on the same practical idea of keeping passes separate and checking how their edges line up. <a href="https://www.metmuseum.org/essays/woodblock-prints-in-the-ukiyo-e-style">Explore Japanese woodblock printing at The Met</a></p>
+<p>Try zooming the two curves, then compare the repaired outline with the color pass. <a href="#media-compare">Compare pixels and vectors</a> · <a href="#ink-cleanup">Test the ink and flats</a></p>
+</details>
+
+<section class="lesson-section" id="media-compare" aria-labelledby="media-title">
+<h2 id="media-title">Pixels and vectors</h2>
+<p><a class="glossary-term" href="studio-reference.html?q=Raster%20image">Raster (pixel) art</a> is a grid of colored samples. A scan, photo, or pixel brush mark has a fixed number of pixels. It can look blocky or soft when enlarged. <a class="glossary-term" href="studio-reference.html?q=Vector%20art">Vector art</a> stores shapes as editable paths with nodes, fills, and strokes. The app redraws the path at the new size, so it stays sharp until you export it as a bitmap.</p>
+<p>Use pixels for the ink and texture you captured. Use vectors for a logo or shape you want to resize and edit by its nodes. Both can sit on the same Affinity page.</p>
+<div class="control-panel" id="media-panel" hidden>
+<div class="dma1-controls"><div><label for="media-zoom">Compare the same curve</label><select id="media-zoom"><option value="1">100% · original size</option><option value="3">300% · enlarged</option></select></div></div>
+<div class="comparison">
+<figure class="sample"><figcaption>Fixed pixel grid</figcaption><canvas id="media-raster" class="dma1-media-view" width="240" height="144" aria-hidden="true"></canvas></figure>
+<figure class="sample"><figcaption>Editable vector path</figcaption><canvas id="media-vector" class="dma1-media-view" width="240" height="144" aria-hidden="true"></canvas></figure>
+</div>
+<p id="media-result" role="status">Both curves look similar at the original size.</p>
+</div>
+</section>
+
+<section class="lesson-section" aria-labelledby="capture-title">
+<h2 id="capture-title">Compare a paper capture</h2>
+<div data-dma1-example="capture">
+<div class="control-panel dma1-controls">
+<div>
+<label for="capture-option">Paper capture</label>
+<select id="capture-option">
+<option value="photo">Tilted and shadowed</option>
+<option value="straightened">Straightened, with shadow</option>
+<option value="readable">Straightened and evenly lit</option>
+</select>
+</div>
+</div>
+<div class="comparison">
+<article class="sample dma1-sample">
+<h3>Reference</h3>
+<img src="assets/dma1/sketch-readable.png" width="700" height="510" alt="Four straight, evenly lit thumbnail boxes labeled Cover, Look, Leave it, and Back.">
+<p>The four boxes and their labels read clearly.</p>
+</article>
+<article class="sample dma1-sample">
+<h3>Your Try</h3>
+<img id="capture-image" src="assets/dma1/sketch-photo.png" width="700" height="510" alt="The same sketch viewed from an angle with a shadow across the left edge.">
+<p id="capture-result" role="status">The plan tilts and a shadow darkens the left side.</p>
+</article>
+</div>
+</div>
+</section>
+
+<section class="lesson-section" id="ink-cleanup" aria-labelledby="ink-title">
+<h2 id="ink-title">Clean up ink and test a fill</h2>
+<p>Follow the same fish from a tilted capture to a finished illustration. Compare the two color tests. One small gap in the belly is enough to let the color spread into the paper.</p>
+<div data-dma1-example="ink">
+<div class="control-panel dma1-controls" id="ink-controls" hidden>
+<div>
+<label for="ink-stage">Ink workflow stage</label>
+<select id="ink-stage">
+<option value="capture">1 · Original capture</option>
+<option value="straightened">2 · Straighten and crop</option>
+<option value="levels">3 · Black &amp; White and Levels</option>
+<option value="spill">4 · Fill before repair</option>
+<option value="repaired">5 · Close the gap</option>
+<option value="flats">6 · Fill after repair</option>
+<option value="finished">7 · Add a shadow layer</option>
+</select>
+</div>
+</div>
+<div class="comparison">
+<article class="sample dma1-sample">
+<h3>Your Try</h3>
+<img id="ink-image" src="assets/dma1/ink-capture.webp" loading="lazy" width="640" height="360" alt="The fish drawing photographed at an angle with a shadow across the paper.">
+<p id="ink-result" role="status">The paper tilts and a shadow darkens one edge of the capture.</p>
+<noscript><p>Compare the tilted capture with the finished reference. Square the edges, correct the tones, and close the outline before adding color.</p></noscript>
+</article>
+<article class="sample dma1-sample">
+<h3>Reference · Clean ink and color</h3>
+<img src="assets/dma1/ink-finished.png" loading="lazy" width="640" height="360" alt="A fish with a continuous dark outline, teal flat color, and a darker shadow along its belly.">
+<p>The outline is continuous. The flat color stays inside it and the shadow sits on top of the flat.</p>
+</article>
+</div>
+</div>
+<details class="dma1-guide" id="ink-stack">
+<summary>Copy the layer order</summary>
+<p>Within a named group, read the stack from front to back. Keep a hidden, locked original. Trace the contours onto a transparent ink layer for a clean fill reference. To keep the scanned ink texture, use a repaired copy of the scan in Multiply over the flats.</p>
+<label for="ink-layer-order">Example layer names, top to bottom</label>
+<textarea id="ink-layer-order" class="dma1-checklist" rows="6" readonly>Illustration — Tide Pool Fish (group)
+  Ink — Clean lines
+  Color — Shadow
+  Color — Flats
+  Sketch — Corrected capture (hidden when tracing is finished)
+  Scan — Original (locked and hidden)</textarea>
+<p>A <strong>reference</strong> tells a fill tool which pixels are the boundary. The <strong>active layer</strong> is where the new color goes. A vector fill can span the endpoints of an open path. A pixel bucket follows connected pixels and can leak through the same opening.</p>
+</details>
+</section>
+
+<section class="lesson-section" id="lesson-guides">
+<h2>Capture, clean, and color in your app</h2>
+<p>Choose an app and try one shape first. Look for a clean outline that contains the fill and separate ink and color layers you can toggle.</p>
+<p class="tool-reference"><a href="#ink-cleanup">Return to the ink comparison</a> · <a href="#ink-stack">Find the layer order to copy</a></p>
+<p>Import the practice fish to try tracing and closing the outline on a clean layer. <a href="assets/dma1/ink-levels.png" download="rough-pass-practice-fish.png">Download the practice fish (PNG)</a></p>
+<details class="dma1-guide" id="affinity-ink">
+<summary>Affinity · Paper capture, adjustments, and pixel color</summary>
+<ol class="project-flow">
+<li><strong>Capture.</strong> Scan or photograph the sheet. Place the image in <strong class="step-label"><img class="step-icon" src="assets/dma1/fill-tools/affinity-pixel-studio.svg" width="26" height="26" loading="lazy" decoding="async" alt=""><span>Pixel Studio</span></strong>. Lock and hide the original, then duplicate it into a named illustration group. Apply a single-plane Live Perspective filter to square the working copy against the page edges, then crop. If a shadow covers a thin line, recapture in even light. <a href="https://www.affinity.studio/help/media-place-images/">Placing content</a> · <a href="https://www.affinity.studio/help/filters-filter-perspective/">Live Perspective</a></li>
+<li><strong>Adjust.</strong> Attach Black &amp; White and <a class="glossary-term" href="studio-reference.html?q=Levels">Levels</a> to the working capture so they affect just that art. Black &amp; White removes the paper’s color cast. In <strong class="step-label"><img class="step-icon" src="assets/tool-visuals/affinity-levels.svg" width="26" height="26" loading="lazy" decoding="async" alt=""><span>Levels</span></strong>, move the black point toward the ink values and the white point toward the paper values. Use the midtone control to bring back faint lines. Toggle the <a class="glossary-term" href="studio-reference.html?q=Adjustment%20layer">adjustments</a> and zoom in to check the thinnest strokes. <a href="https://www.affinity.studio/help/adjustments-adjustment-black-and-white/">Black &amp; White</a> · <a href="https://www.affinity.studio/help/adjustments-adjustment-levels/">Levels</a></li>
+<li><strong>Clean.</strong> Lower the corrected capture’s <a class="glossary-term" href="studio-reference.html?q=Opacity">opacity</a> while tracing onto a transparent pixel layer named <code>Ink — Clean lines</code>. Use a solid Paint Brush to bridge accidental gaps and an Erase Brush to remove stray marks on the working ink. For a light-touch cleanup that preserves the scanned texture, put a repair layer above the adjusted copy and use Multiply on the cleaned ink composite over the color. Multiply makes white visually disappear over color. The capture still has white pixels. <a href="https://www.affinity.studio/help/painting-raster-painting/">Raster brush strokes</a> · <a href="https://www.affinity.studio/help/painting-erasing/">Erasing</a></li>
+<li><strong>Fill.</strong> For transparent clean ink, put a new <code>Color — Flats</code> pixel layer under it. Use <strong class="step-label"><img class="step-icon" src="assets/dma1/fill-tools/affinity-flood-select.svg" width="26" height="26" loading="lazy" decoding="async" alt=""><span>Flood Select</span></strong> on the clean ink to select an enclosed area, then paint on the flats layer while the selection is active. If you prefer the <a class="glossary-term" href="studio-reference.html?q=Flood%20fill">Flood Fill</a> Tool, place the blank flats layer directly above the ink, turn on <strong>Contiguous</strong>, and choose <strong>Layers Beneath</strong> or <strong>Current Layer &amp; Below</strong> if available. Fill, then move the flats below the ink. If color spills, undo, close the gap with the Paint Brush, and test again. <a href="https://www.affinity.studio/help/selections-selections-flood/">Flood Select</a> · <a href="https://affinity.help/photo2/en-US.lproj/pages/Tools/tools_floodFill.html">Pixel Flood Fill controls (V2 reference)</a></li>
+<li><strong>Finish and place.</strong> Add shadow above the flats and below the ink. Hide the working sketch for the final pass. Keep the editable drawing and place it or a PNG at its intended size in Layout Studio. Check a transparent PNG over a contrasting background to catch a leftover white rectangle. <a href="https://www.affinity.studio/help/panels-layers-panel/">Layers panel</a> · <a href="https://www.affinity.studio/help/sharing-export-dialog/">Export dialog</a></li>
+</ol>
+</details>
+<details class="dma1-guide" id="procreate-ink">
+<summary>Procreate · Import a scan and use it as a fill reference</summary>
+<ol class="project-flow">
+<li><strong>Capture and adjust.</strong> Import your photo or insert it into a canvas. Duplicate its layer and hide the original. Use Transform → Distort on the copy to square the corners, then lower Saturation in Hue, Saturation, Brightness. Use Curves to lift paper values and darken ink, checking thin strokes as you go. <a href="https://help.procreate.com/procreate/handbook/gallery/gallery-import-share">Import photos</a> · <a href="https://help.procreate.com/procreate/handbook/transform">Transform</a> · <a href="https://help.procreate.com/procreate/handbook/5.4/adjustments/adjustments-color">Color adjustments</a></li>
+<li><strong>Clean.</strong> Turn down scan opacity. Redraw or repair on a separate, transparent ink layer with Brush and Eraser. Name and group the sketch, ink, and color layers. Hide the scan for your fill test. <a href="https://help.procreate.com/procreate/handbook/layers/layers-organize">Group and organize layers</a></li>
+<li><strong>Fill.</strong> Tap the clean ink layer and make it the <a class="glossary-term" href="studio-reference.html?q=Reference%20layer">Reference layer</a>. Select a separate layer underneath and drag ColorDrop inside an enclosed shape. If it floods the canvas, close gaps or hold the dropped color and drag left to lower Threshold. Shade on a new layer above the flats. <a href="https://help.procreate.com/procreate/handbook/5.4/layers/layers-options">Reference layers</a> · <a href="https://help.procreate.com/articles/dxxave-color-flood-using-colordrop">Fix a ColorDrop spill</a></li>
+<li><strong>Hand off.</strong> Keep a <code>.procreate</code> copy. Share PNG for placement or PSD when the next editor needs layers. For clear space around the drawing, hide the canvas Background color before exporting PNG. <a href="https://help.procreate.com/procreate/handbook/actions/actions-share">Share and file formats</a></li>
+</ol>
+<div class="app-shot-grid">
+<figure class="app-shot">
+  <a href="assets/dma1/fill-tools/procreate-reference-layer.webp" aria-label="View full size. Procreate’s Layers panel with Reference under the selected layer.">
+    <img src="assets/dma1/fill-tools/procreate-reference-layer.webp" width="1200" height="900" alt="Procreate’s Layers panel with Reference under the selected layer." loading="lazy" decoding="async">
+    <span class="app-shot-action">View full size</span>
+  </a>
+  <figcaption>Tap the ink layer and choose <strong>Reference</strong>. Check for the label under the layer name.</figcaption>
+</figure>
+<figure class="app-shot">
+  <a href="assets/dma1/fill-tools/procreate-colordrop-threshold.webp" aria-label="View full size. Procreate canvas shows the ColorDrop Threshold percentage after a drop.">
+    <img src="assets/dma1/fill-tools/procreate-colordrop-threshold.webp" width="1200" height="900" alt="Procreate canvas shows the ColorDrop Threshold percentage after a drop." loading="lazy" decoding="async">
+    <span class="app-shot-action">View full size</span>
+  </a>
+  <figcaption>If color spills through a closed outline, adjust <strong>ColorDrop Threshold</strong> during the drop.</figcaption>
+</figure>
+</div>
+</details>
+<details class="dma1-guide" id="2dope-ink">
+<summary>2Dope · Trace a capture, repair ink, and fill in Draw</summary>
+<ol class="project-flow">
+<li><strong>Capture and import.</strong> Bring in a squared, readable PNG or JPG. Use the image as a reference or import it as its own layer, rename it, and lock it. In Draw, <strong>Adjust</strong> can change saturation or brightness on a working drawing. Use Affinity first for precise <a class="glossary-term" href="studio-reference.html?q=Perspective%20correction">perspective correction</a> and Levels. <a href="https://2dope.xyz/">In-app Manual · Import SVG, EPS and transparent pictures / Draw and the flipbook</a></li>
+<li><strong>Clean.</strong> In Draw, select <strong class="step-label"><img class="step-icon" src="assets/dma1/fill-tools/2dope-ink.svg" width="26" height="26" loading="lazy" decoding="async" alt=""><span>Ink</span></strong> as the paint target for the drawing. Brush in missing edges and erase stray marks from the working ink. Set aside the paper image so you can judge the clean silhouette. Group the drawing and any other related layers where useful. <a href="https://2dope.xyz/">In-app Manual · Draw and the flipbook / Layers, backgrounds and notes</a></li>
+<li><strong>Fill.</strong> <strong class="step-label"><img class="step-icon" src="assets/dma1/fill-tools/2dope-bucket.svg" width="26" height="26" loading="lazy" decoding="async" alt=""><span>Bucket</span></strong> puts paint in the drawing’s <strong class="step-label"><img class="step-icon" src="assets/dma1/fill-tools/2dope-colour.svg" width="26" height="26" loading="lazy" decoding="async" alt=""><span>Colour</span></strong> part. For a separate drawing layer, mark the cleaned ink as <strong>Reference</strong> and use <strong>Use lines from other layers</strong> in Fill options. Try <strong>Close gaps</strong> for tiny breaks and paint larger gaps closed. Toggle Ink and Colour independently to inspect your work. <a href="https://2dope.xyz/">In-app Manual · Draw and the flipbook</a></li>
+<li><strong>Hand off.</strong> Use <strong class="step-label"><img class="step-icon" src="assets/tool-visuals/2dope-export.svg" width="26" height="26" loading="lazy" decoding="async" alt=""><span>Share → Picture</span></strong> and choose PNG for an illustration to place in Affinity. Keep the editable <code>.2dope</code> project. Story is also available for a panel or sequence plan. <a href="https://2dope.xyz/">In-app Manual · Share, saving and handing in</a> · <a href="animatic.html#2dope-story">Rough Pass Story walkthrough</a></li>
+</ol>
+<p>Open <strong>Menu → Manual</strong> in 2Dope and find the named topic.</p>
+</details>
+<details class="dma1-guide" id="inkflo-ink">
+<summary>Inkflo · Import reference art, clean panel inks, and add flats</summary>
+<ol class="project-flow">
+<li><strong>Capture and import.</strong> Straighten and adjust the original in Affinity or Procreate if it needs corner correction or precise levels. In Inkflo Draw, select your panel and choose <strong>Place image</strong>. Use Position image to frame it. Inkflo’s layer adjustments can change brightness or saturation for a quick touch-up. <a href="https://inkflo.xyz/manual/index.html#collage">Place and position images</a> · <a href="https://inkflo.xyz/manual/index.html#layers">Layer adjustments</a></li>
+<li><strong>Clean.</strong> In the panel group, retain the placed reference and work on separate ink. Use Brush to close breaks and Erase ink to clear stray strokes. Hide the background reference when checking the lines. <a href="https://inkflo.xyz/manual/index.html#draw">Pencils, inks, and color</a></li>
+<li><strong>Fill.</strong> Open <strong class="step-label"><span class="step-icon step-glyph" aria-hidden="true">◐</span><span>Colour</span></strong> and choose <strong>Bucket</strong>. Turn on <strong class="step-label"><span class="step-icon step-glyph" aria-hidden="true">☐</span><span>Check gaps</span></strong>. Inkflo uses the panel’s ink boundary and fills its color layer underneath. Use <strong>Close gaps</strong> for small breaks or adjust <strong>Line sensitivity</strong> for light lines. Darken a weak edge by hand if the fill keeps leaking. <a href="https://inkflo.xyz/manual/index.html#colour">Color and fills</a></li>
+<li><strong>Hand off.</strong> Save the <code>.inkflo</code> book. Export a page PNG for placement or use <strong>Export for drawing → Keep artwork</strong> for a layered PSD. <a href="https://inkflo.xyz/manual/index.html#export">Export and sharing</a> · <a href="https://inkflo.xyz/manual/index.html#psd">Layered PSD export</a></li>
+</ol>
+</details>
+<details class="dma1-guide" id="other-ink">
+<summary>Another app · Find the equivalent ink tools</summary>
+<p>Look for crop or perspective correction, tonal adjustment, layers, and a brush. On a separate layer, test a bucket fill that can read the ink, or select the closed shape and paint inside the selection. Toggle the ink and flats separately to check the result.</p>
+</details>
+<p class="tool-reference"><a href="fill-spill-card.html">Find this tool · Ink and fill</a></p>
+</section>
+<section class="lesson-section">
+<h2>Try it in your project</h2>
+<ol class="project-flow" start="2">
+<li><strong>Rough.</strong> Compare two captures. On a copy, adjust the better one and test a fill on one repaired shape.</li>
+<li><strong>Finalize.</strong> Keep the readable original, the named working layers, and a finished image to place in your layout.</li>
+</ol>
+</section>
+<nav class="lesson-end" aria-label="Continue learning">
+<a class="lesson-end-next" id="next-step" href="zine-layout.html"><span>Next step</span><strong>Lay out the four-page zine</strong></a>
+<a href="dma1-course.html#zine">DMA 1 course guide</a>
+</nav>
+</main>
+<footer class="site-footer">
+<div class="wrap">
+<div class="footer-layout">
+<div>
+<p class="footer-motto"><span class="footer-nib" aria-hidden="true">✒️</span>Art is your right.</p>
+<p class="footer-credit-text">Built for the Community at <a href="https://lbcc.edu/" aria-label="LBCC, Long Beach City College">LBCC</a> by Professor T.</p>
+</div>
+<div>
+<p class="footer-label" id="footer-resources">Resources</p>
+<nav class="footer-links" aria-labelledby="footer-resources">
+<a href="https://lbcc.edu/digitalmedia">LBCC Digital Media Arts</a>
+<a href="https://lbcc.edu/disabled-student-services">Disabled Student Services</a>
+<a href="https://lbcc.edu/sthd">Student Tech Help Desk</a>
+<a href="accessibility.html">Rough Pass Accessibility</a>
+</nav>
+</div>
+<div>
+<p class="footer-label">Something broken?</p>
+<a class="footer-contact-link" href="mailto:dgarcia@lbcc.edu">Email Professor T</a>
+</div>
+</div>
+<div class="footer-meta">
+<p>Rough Pass · <time data-footer-year datetime="2026">2026</time></p>
+</div>
+</div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,14 @@
+.hit-pair { margin-block: .8rem; }
+.hit-stage { position: relative; height: clamp(6.5rem, 22vw, 10rem); margin-block: .6rem; border-radius: .35rem; background: linear-gradient(#e9f4ef 69%, #ccdcd6 69%); overflow: hidden; }
+.hit-shape { position: absolute; bottom: 34%; left: 27%; width: 2.55rem; height: 2.55rem; transform: translateX(-50%); border: 2px solid var(--ink); border-radius: .45rem; background: var(--lime); }
+#hit-try .hit-shape { background: #eee7fc; }
+.hit-target { position: absolute; left: 74%; bottom: 30%; height: 34%; border-left: 3px dashed var(--line); }
+[data-pose="prepare"] .hit-shape { left: 20%; bottom: 24%; transform: translateX(-50%) rotate(-12deg); }
+[data-pose="hit"] .hit-shape { left: calc(74% - 1.275rem); bottom: 34%; height: 2rem; }
+[data-pose="follow"] .hit-shape { left: 69%; bottom: 41%; transform: translateX(-50%) rotate(12deg); }
+[data-pose="rest"] .hit-shape { left: 66%; bottom: 30%; }
+.hit-controls { display: flex; flex-wrap: wrap; gap: .65rem 1rem; border: 1px solid var(--soft-line); border-radius: .4rem; }
+.hit-controls select { min-height: 2.85rem; width: 100%; padding: .4rem .55rem; color: var(--ink); background: white; border: 1px solid var(--line); border-radius: .4rem; font: inherit; }
+.hit-check { display: inline-flex; align-items: center; align-self: end; gap: .4rem; min-height: 2.75rem; margin: 0; }
+.hit-check input { width: 1.15rem; min-height: 0; margin: 0; accent-color: var(--teal); }
+#hit-audio-status:empty { margin: 0; }

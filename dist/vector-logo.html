@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en" class="has-lesson-route">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vector Design Lab · DMA 1 · Rough Pass</title>
+<link rel="icon" type="image/png" href="assets/rough-pass-icon.png">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="timing.css">
+<link rel="stylesheet" href="dma1.css">
+<link rel="stylesheet" href="vector-logo.css">
+<script src="dma1.js" defer></script>
+<script src="vector-logo.js" defer></script>
+<script src="disclosure-links.js" defer></script>
+<script src="glossary-data.js" defer></script>
+<script src="glossary-preview.js" defer></script>
+<script src="site-footer.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<header class="site-header"><div class="wrap bar">
+<a class="brand" href="./"><span class="brand-mark" aria-hidden="true"></span>Rough Pass</a>
+<nav aria-label="Lesson navigation"><a href="index.html#search">Search Rough Pass</a><a href="dma1-course.html#ipad">iPad setup</a></nav>
+<span class="draft">Draft · For Review</span>
+</div></header>
+<main id="main" class="wrap lesson dma1-zine-lesson" tabindex="-1">
+<p class="eyebrow">DMA 1 · Vector design</p>
+<h1>Vector Design Lab</h1>
+<p class="lede">Shape a curve, stack and name layers to create depth, and cut one shape with another.</p>
+<nav class="lesson-route" aria-label="Course and next step">
+<a href="dma1-course.html#zine">DMA 1 course guide</a><a href="#next-step">Next step</a>
+</nav>
+<nav class="dma1-lesson-links" aria-label="Practice and app steps"><a href="#bezier">Try the example</a><a href="#lesson-guides">App steps</a></nav>
+<p class="analog-note"><strong>Analog.</strong> Sketch a face in smoke. Mark where a wisp passes behind the head and where another crosses in front.</p>
+<div class="tier-controls" role="group" aria-label="Lesson tier" hidden id="vector-tiers">
+<button type="button" data-tier="understand" aria-controls="understand" aria-pressed="true">Understand</button>
+<button type="button" data-tier="explore" aria-controls="explore" aria-pressed="false">Explore</button>
+<button type="button" data-tier="technical" aria-controls="technical" aria-pressed="false">Technical</button>
+</div>
+<section id="understand" class="tier-copy">
+<section class="quick-read" id="quick-read-layers" aria-labelledby="quick-read-layers-title">
+  <div>
+    <h2 id="quick-read-layers-title">Quick read · Layer order</h2>
+    <p>Think of paper cutouts. Put the smoke on top and it hides part of the face. Slide it under the face and the chin shows again. In the app, change the order in the <strong>Layers</strong> panel.</p>
+    <nav class="quick-read-links" aria-label="Layer order next steps">
+      <a href="#hierarchy">Move the smoke layer</a>
+      <a href="#affinity-vector">See the Affinity steps</a>
+    </nav>
+  </div>
+  <div class="quick-read-figures">
+    <figure><img src="assets/quick-read/smoke-front.png" width="560" height="276" alt="The smoke wisp runs across the lower face and hides part of the chin." decoding="async"><figcaption>Smoke in front</figcaption></figure>
+    <figure><img src="assets/quick-read/smoke-behind.png" width="560" height="276" alt="The face hides the middle of the same wisp, leaving the chin visible." decoding="async"><figcaption>Smoke behind</figcaption></figure>
+  </div>
+</section>
+<h2>Paths, containers, and stacking order</h2>
+<p>A <strong>node</strong> sits on a <a class="glossary-term" href="studio-reference.html?q=Path">path</a>. A <a class="glossary-term" href="studio-reference.html?q=Node%20and%20B%C3%A9zier%20handle">Bézier handle</a> steers the curve near that node. An open path can have a fill. The fill spans the gap between the two endpoints, which stay separate.</p>
+<p>A <strong><a class="glossary-term" href="studio-reference.html?q=Layer%20group">group</a></strong> keeps related layers together. A <a class="glossary-term" href="studio-reference.html?q=Clipping%20mask">clipping shape</a> limits where a child is visible. <a class="glossary-term" href="studio-reference.html?q=Layer%20stack">Stacking order</a> controls which parts cover other parts.</p>
+<p>A vector fill belongs to a path. A pixel flood fill searches for neighboring pixels and can escape through a gap in ink. <a href="analog-to-screen.html#media-compare">Compare an enlarged vector and bitmap</a> · <a href="analog-to-screen.html#ink-cleanup">Try a pixel fill</a></p>
+</section>
+<section id="explore" class="tier-copy">
+<h2>One change at a time</h2>
+<p>Move a node, then adjust a handle. Move the front smoke behind the face and see what happens to the chin. Turn clipping off and watch where the shadow spills. In the <a class="glossary-term" href="studio-reference.html?q=Boolean%20operations">Boolean</a> test, swap the layer order and see which shape remains.</p>
+<p><a href="#bezier">Edit a curve</a> · <a href="#hierarchy">Reorder the layers</a> · <a href="#booleans">Cut overlapping shapes</a></p>
+</section>
+<section id="technical" class="tier-copy">
+<h2>Keep the shape editable</h2>
+<p>Use one named layer per part. Put the front shape above the back shape, clip the shadow to the base, and save copies of the original shapes before combining them. Reopen the result and check that you can still select a path and move a node.</p>
+<p class="tool-reference"><a href="tool-visuals.html#vectors">Find this tool · Pen, Node, and Layers</a></p>
+</section>
+
+<details class="lesson-history" id="history">
+<summary>History · Bézier curves and car bodies</summary>
+<p>French automakers needed a way to describe smooth body shapes that designers could revise and reproduce. Paul de Casteljau developed a curve construction method at Citroën in 1959. Pierre Bézier worked on related computer-aided design methods at Renault in the 1960s. The same kind of curve now helps you edit the outline of a vector mark with a few control points. <a href="https://history.computer.org/annals/dtp/fw/">Read the IEEE Computer Society history of digital curves</a></p>
+<p>Keep the node fixed and move a handle. Watch how much of the outline you can change in one move. <a href="#bezier">Try the curve controls</a></p>
+</details>
+
+<section class="lesson-section" id="bezier" aria-labelledby="curve-title">
+<h2 id="curve-title">Bézier nodes and handles</h2>
+<p>Watch the square where the two segments meet. The round handle ends steer the curve on either side of the node.</p>
+<div class="control-panel vector-panel" id="curve-panel" hidden>
+<div>
+<canvas id="curve-view" class="vector-view" width="480" height="230" aria-hidden="true"></canvas>
+<p class="vector-legend">Square · node &nbsp; Round ends · handles</p>
+</div>
+<div class="vector-controls">
+<label for="node-height">Node height <span id="node-height-value" aria-hidden="true">0</span></label>
+<input id="node-height" type="range" min="-40" max="40" value="0" aria-valuetext="Centered">
+<label for="handle-length">Right handle length <span id="handle-length-value" aria-hidden="true">72</span></label>
+<input id="handle-length" type="range" min="24" max="104" value="72">
+<label for="handle-angle">Right handle angle <span id="handle-angle-value" aria-hidden="true">20° up</span></label>
+<input id="handle-angle" type="range" min="-35" max="45" value="20" aria-valuetext="20 degrees up">
+<label for="node-join">How the segments meet</label>
+<select id="node-join"><option value="smooth">Smooth join</option><option value="corner">Corner join</option></select>
+<p id="curve-result" class="vector-result" role="status"></p>
+</div>
+</div>
+<noscript><p>A smooth join aligns the handles in opposite directions. A corner can have handles pointing in different directions.</p></noscript>
+</section>
+
+<section class="lesson-section" id="hierarchy" aria-labelledby="hierarchy-title">
+<h2 id="hierarchy-title">Build depth with named layers</h2>
+<p>Our smoky face has wisps behind the head and in front of the chin. Move a layer, then check the artwork and the Layers list together.</p>
+<div class="control-panel vector-panel" id="hierarchy-panel" hidden>
+<div>
+<canvas id="hierarchy-view" class="vector-view smoke-view" width="480" height="310" aria-hidden="true"></canvas>
+<p class="vector-legend" id="open-fill-legend" hidden>Solid line · drawn path. Dots · separate endpoints. Dashed line · edge of the fill across the gap.</p>
+<p id="hierarchy-result" class="vector-result" role="status"></p>
+</div>
+<div class="vector-controls">
+<label for="smoke-order">Stacking order</label>
+<select id="smoke-order"><option value="layered">Front smoke crosses the chin</option><option value="behind">Move front smoke behind face</option><option value="covered">Move eyes and highlights below Face — Base</option></select>
+<label class="vector-choice"><input id="clip-shadow" type="checkbox" checked> Clip shadow to Face — Base</label>
+<label class="vector-choice"><input id="show-open-fill" type="checkbox"> Show the open smoke path</label>
+<section class="vector-layer-panel" aria-labelledby="vector-layers-title">
+<h3 id="vector-layers-title">Layers</h3>
+<p>Front at the top. Indented rows belong to a parent. Name each layer for its part and job.</p>
+<div id="vector-layer-tree"></div>
+</section>
+</div>
+</div>
+<noscript><p>Put front smoke above the face group and distant smoke below it. Put the eyes above the base of the face. Clip the face shadow to the base so the shadow stops at its edge.</p></noscript>
+</section>
+
+<section class="lesson-section" id="booleans" aria-labelledby="booleans-title">
+<h2 id="booleans-title">Combine shapes with Booleans</h2>
+<p><strong>Add</strong> keeps the area of both shapes. <strong>Subtract</strong> cuts the front shape out of the back shape. <strong>Intersect</strong> keeps only their overlap.</p>
+<div class="control-panel" id="boolean-panel" hidden>
+<div class="vector-controls boolean-controls">
+<div><label for="boolean-operation">Operation</label>
+<select id="boolean-operation"><option value="subtract">Subtract</option><option value="add">Add</option><option value="intersect">Intersect</option></select></div>
+<div><label for="front-shape">Front shape in the stack</label>
+<select id="front-shape"><option value="B">B · Circle</option><option value="A">A · Rectangle</option></select></div>
+</div>
+<div class="comparison vector-comparison">
+<figure><figcaption>Input shapes</figcaption><canvas id="boolean-input" class="vector-view" width="360" height="205" aria-hidden="true"></canvas></figure>
+<figure><figcaption>Result</figcaption><canvas id="boolean-output" class="vector-view" width="360" height="205" aria-hidden="true"></canvas></figure>
+</div>
+<p id="boolean-result" class="vector-result" role="status"></p>
+</div>
+<noscript><p>With the circle in front, Subtract leaves a rectangle with a curved bite. With the rectangle in front, it leaves the part of the circle outside the rectangle.</p></noscript>
+</section>
+<section class="lesson-section" id="lesson-guides" aria-labelledby="vector-app-title">
+<h2 id="vector-app-title">Practice curves and layers in your app</h2>
+<p>Choose a vector editor to move nodes and combine paths. You can also test the same front-to-back order in a pixel drawing app by putting each shape on its own layer.</p>
+<details class="dma1-guide" id="affinity-vector">
+<summary>Affinity · Edit curves and combine shapes</summary>
+<ol class="project-flow">
+<li>In Vector Studio, click or tap with the <strong class="step-label"><img class="step-icon" src="assets/tool-visuals/affinity-pen.svg" width="26" height="26" loading="lazy" decoding="async" alt=""><span>Pen Tool</span></strong> to place a sharp point, or drag to pull out handles. Select a point with the <strong class="step-label"><img class="step-icon" src="assets/tool-visuals/affinity-node.svg" width="26" height="26" loading="lazy" decoding="async" alt=""><span>Node Tool</span></strong> to move it or edit the handles.</li>
+<li>Group the artwork as <strong>Smoky Face</strong>. Name each layer for its job, such as <strong>Smoke — Back</strong>, <strong>Face — Base</strong>, or <strong>Smoke — Front</strong>. Give a smoke curve a fill and leave its end nodes separate.</li>
+<li>In the Layers panel, place <strong>Face — Shadow</strong> in the clipping drop zone for <strong>Face — Base</strong>. Check that the shadow is indented beneath its parent and stays inside the face.</li>
+<li>Select two overlapping filled shapes and use <strong>Geometry</strong> to Add, Subtract, or Intersect. For a standard Subtract, put the cutter above the shape you want to keep. Keep a copy of both originals so you can revise them.</li>
+</ol>
+<figure class="app-shot">
+  <a href="assets/tool-visuals/affinity-layers.png" aria-label="View full size. Affinity’s Layers panel with a drop indicator for nesting a child layer.">
+    <img src="assets/tool-visuals/affinity-layers.png" width="527" height="358" alt="Affinity’s Layers panel with a drop indicator for nesting a child layer." loading="lazy" decoding="async">
+    <span class="app-shot-action">View full size</span>
+  </a>
+  <figcaption>Watch the drop indicator to nest the shadow inside its parent.</figcaption>
+</figure>
+<p><a href="https://www.affinity.studio/features/vector-drawing">Affinity vector drawing tools</a> · <a href="https://www.affinity.studio/help/layers-layer-drop-zones/">Affinity layer drop zones</a> · <a href="https://affinity.help/designer2/en-US.lproj/pages/ObjectControl/join.html">Affinity Geometry reference (V2)</a></p>
+</details>
+<details class="dma1-guide" id="2dope-vector">
+<summary>2Dope · Test a curve and layer order</summary>
+<p>In Draw, use <strong class="step-label"><img class="step-icon" src="assets/tool-visuals/2dope-pen.svg" width="26" height="26" loading="lazy" decoding="async" alt=""><span>Vector</span></strong> to sketch a curve. For an imported SVG, use Vector objects to edit its path. Use separate layers for front and back shapes, then move one layer and check the overlap. Keep your working project. <a href="https://2dope.xyz/">In-app Manual · Import SVG, EPS and transparent pictures / Layers</a></p>
+</details>
+<details class="dma1-guide" id="inkflo-vector">
+<summary>Inkflo · Edit a vector contour</summary>
+<p>In Draw, use Vector pen and Edit lines to change the points of a contour. Open Layers to see how the panel groups organize the artwork. Compare that organization with the front-to-back order in the example. <a href="https://inkflo.xyz/manual/index.html#drawing-tools">Inkflo drawing tools</a> · <a href="https://inkflo.xyz/manual/index.html#layers">Inkflo layers and groups</a></p>
+</details>
+<details class="dma1-guide" id="procreate-vector">
+<summary>Procreate · Sketch the mark and test depth</summary>
+<p>Make a raster sketch with the front, middle, and back on separate layers. Move one layer to check the overlap. For an editable vector mark, export the sketch as a PNG reference and rebuild it as paths in a vector editor. <a href="https://help.procreate.com/procreate/handbook/layers/layers-organize">Organize layers</a> · <a href="https://help.procreate.com/procreate/handbook/actions/actions-share">Procreate export formats</a></p>
+</details>
+<details class="dma1-guide" id="other-vector">
+<summary>Another app · Look for nodes, layers, and shape operations</summary>
+<p>Look for a Pen or Path tool, node editing, clipping, and Boolean commands. In Illustrator on iPad, look for Combine Shapes. Use two overlapping shapes and check what remains after each operation. <a href="https://helpx.adobe.com/illustrator/ipad/draw-and-edit-objects/draw-edit-shapes-ipad.html">Illustrator for iPad shape tools</a> · <a href="https://helpx.adobe.com/illustrator/desktop/manage-objects/reshape-transform-objects/pathfinder-panel-overview.html">Desktop Pathfinder reference</a></p>
+</details>
+</section>
+<p><strong>Rough.</strong> Build an illustration or mark from a few shapes. <strong>Finalize.</strong> Check the front-to-back order, name the layers, and keep the editable vector.</p>
+<p><a href="app-manuals.html#affinity">Affinity Help Center links</a></p>
+<nav class="lesson-end" aria-label="Continue learning">
+<a class="lesson-end-next" id="next-step" href="zine-layout.html#affinity-page-pass"><span>Next step</span><strong>Place your mark on the zine’s back cover</strong></a>
+<a href="dma1-course.html#zine">DMA 1 course guide</a>
+</nav>
+</main>
+<footer class="site-footer">
+<div class="wrap">
+<div class="footer-layout">
+<div>
+<p class="footer-motto"><span class="footer-nib" aria-hidden="true">✒️</span>Art is your right.</p>
+<p class="footer-credit-text">Built for the Community at <a href="https://lbcc.edu/" aria-label="LBCC, Long Beach City College">LBCC</a> by Professor T.</p>
+</div>
+<div>
+<p class="footer-label" id="footer-resources">Resources</p>
+<nav class="footer-links" aria-labelledby="footer-resources">
+<a href="https://lbcc.edu/digitalmedia">LBCC Digital Media Arts</a>
+<a href="https://lbcc.edu/disabled-student-services">Disabled Student Services</a>
+<a href="https://lbcc.edu/sthd">Student Tech Help Desk</a>
+<a href="accessibility.html">Rough Pass Accessibility</a>
+</nav>
+</div>
+<div>
+<p class="footer-label">Something broken?</p>
+<a class="footer-contact-link" href="mailto:dgarcia@lbcc.edu">Email Professor T</a>
+</div>
+</div>
+<div class="footer-meta">
+<p>Rough Pass · <time data-footer-year datetime="2026">2026</time></p>
+</div>
+</div>
+</footer>
+</body>
+</html>

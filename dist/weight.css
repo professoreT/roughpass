@@ -1,0 +1,5 @@
+.step-pair { margin-top: .75rem; }
+.step-pair canvas { display: block; width: 100%; height: auto; margin-block: .5rem; border: 1px solid var(--line); border-radius: .35rem; }
+#step-adjustment { margin-top: 1rem; }
+.step-checks { max-width: 70ch; }
+.step-checks li + li { margin-top: .35rem; }

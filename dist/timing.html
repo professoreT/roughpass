@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en" class="has-lesson-route">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Timing and Spacing · Rough Pass</title>
+<link rel="icon" type="image/png" href="assets/rough-pass-icon.png">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="timing.css">
+<script src="timing.js" defer></script>
+<script src="bounce.js" defer></script>
+<script src="disclosure-links.js" defer></script>
+<script src="glossary-data.js" defer></script>
+<script src="glossary-preview.js" defer></script>
+<script src="site-footer.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<header class="site-header"><div class="wrap bar">
+<a class="brand" href="./"><span class="brand-mark" aria-hidden="true"></span>Rough Pass</a>
+<nav aria-label="Lesson navigation"><a href="index.html#search">Search Rough Pass</a><a href="#bounce">Bouncing ball</a><a href="#guides">App quick guides</a></nav>
+<span class="draft">Draft · For Review</span>
+</div></header>
+<main class="wrap lesson" id="main" tabindex="-1">
+<header class="lesson-head">
+<p class="eyebrow">DMA 20 · Digital Animation: 2D</p>
+<h1>Timing and Spacing</h1>
+<p class="lede">Why does my animation jump when it stops?</p>
+</header>
+<nav class="lesson-route" aria-label="Course and next step">
+<a href="index.html#dma20-paths">DMA 20 course guide</a><a href="#next-step">Next step</a>
+</nav>
+<p class="analog-note" id="analog-note"><strong>Analog.</strong> Thumbnail two versions of the same move on paper. Add dots for the frame positions and crowd the last few dots together on one. <a href="./#dma20-thumbnails">Optional thumbnail templates</a></p>
+<div class="tier-controls" role="group" aria-label="Lesson tier">
+<button type="button" data-tier="understand" aria-pressed="true" aria-controls="understand">Understand</button>
+<button type="button" data-tier="explore" aria-pressed="false" aria-controls="explore">Explore</button>
+<button type="button" data-tier="technical" aria-pressed="false" aria-controls="technical">Technical</button>
+</div>
+<section id="understand" class="tier-copy">
+<section class="quick-read" id="quick-read-spacing" aria-labelledby="quick-read-spacing-title">
+  <div>
+    <h2 id="quick-read-spacing-title">Quick read · Timing and spacing</h2>
+    <p>Take one step on every beat. Shorter steps make you slow down while the beat stays steady. In the demo, each step is the distance the ball moves between frames.</p>
+    <nav class="quick-read-links" aria-label="Timing and spacing next steps">
+      <a href="#try-spacing">Try a smoother stop</a>
+      <a href="#frame-chart">Read the frame chart</a>
+    </nav>
+  </div>
+  <div class="quick-read-figures">
+    <figure><img src="assets/quick-read/spacing-even.png" width="560" height="276" alt="Five footprints with equal gaps from start to finish." decoding="async"><figcaption>Same-size steps</figcaption></figure>
+    <figure><img src="assets/quick-read/spacing-ease-out.png" width="560" height="276" alt="Five footprints cover the same distance, with the smallest gaps near the finish." decoding="async"><figcaption>Shorter steps near the end</figcaption></figure>
+  </div>
+</section>
+<h2>Same duration. Different motion.</h2>
+<p>On paper, mark a start and a finish. Where would you put the last few drawings if a ball were slowing to a stop? <a class="glossary-term" href="studio-reference.html?q=Timing">Timing</a> tells us when each drawing appears. <a class="glossary-term" href="studio-reference.html?q=Spacing">Spacing</a> tells us how far the ball moves between drawings.</p>
+<p>The examples below travel the same distance in seven frames. Select <strong>Play both</strong> to compare them, or step through the last three frames. Notice how the gaps shrink in the reference.</p>
+</section>
+<section id="explore" class="tier-copy" hidden>
+<h2 id="try-spacing">Try a smoother stop</h2>
+<p>Drag the frame 5 marker, type a position, or choose <strong>Try a smoother stop</strong>. Step through frames 5–7 and compare the distances with the reference.</p>
+</section>
+<section id="technical" class="tier-copy" hidden>
+<h2>Read the frame chart</h2>
+<p>Each row shows the object’s position as a percentage of the path and the distance it moved since the previous frame. Smaller distances near the end produce a gradual stop. Use the numbers as a reference while you draw.</p>
+<a href="#frame-chart">Go to the frame chart</a>
+<p class="tool-reference"><a href="tool-visuals.html#timelines">Find this tool · Timing and Flipbook</a></p>
+</section>
+
+<section class="lab" id="motion-comparison" aria-label="Motion comparison">
+<div class="control-panel">
+  <div><label for="frame">Compare frame <span class="visual-value" aria-hidden="true"><span id="frame-number">1</span> of 7</span></label><input id="frame" type="range" min="1" max="7" value="1"></div>
+  <div class="transport"><button type="button" id="prev" class="secondary" aria-label="Previous frame">Previous</button><button type="button" id="next" class="secondary" aria-label="Next frame">Next</button><button type="button" id="play">Play both</button></div>
+  <p class="visually-hidden" id="motion-announcement" role="status"></p>
+  <div id="edit" hidden>
+    <label for="position">Frame 5 position (%)</label>
+    <div class="transport"><input id="position" type="number" min="41" max="85" value="48" step="1" aria-describedby="bounds"><button type="button" id="smooth-stop" class="secondary">Try a smoother stop</button><button type="button" id="reset" class="secondary">Reset Your Try</button></div>
+    <p id="bounds">Choose 41–85% to keep frame 5 between frames 4 and 6.</p>
+  </div>
+</div>
+<div class="comparison motion-paths">
+  <section class="sample">
+    <h2>Reference</h2><p>Gradual stop</p>
+    <div class="motion-path" aria-hidden="true">
+      <div class="track" id="reference-track"><span class="ball"></span></div>
+      <div class="motion-scale"><span>Start</span><span>Halfway</span><span>Finish</span></div>
+    </div>
+    <p class="readout" id="reference-readout"></p>
+    <div class="motion-gap" aria-hidden="true"><span id="reference-gap"></span></div>
+  </section>
+  <section class="sample">
+    <h2>Your Try</h2><p>Edit frame 5 in Explore</p>
+    <div class="motion-path" aria-hidden="true">
+      <div class="track" id="practice-track"><span class="ball"></span><span class="drag-marker" id="drag-marker" hidden>5</span></div>
+      <div class="motion-scale"><span>Start</span><span>Halfway</span><span>Finish</span></div>
+    </div>
+    <p class="readout" id="practice-readout"></p>
+    <div class="motion-gap" aria-hidden="true"><span id="practice-gap"></span></div>
+  </section>
+</div>
+<details class="lesson-history" id="timing-text">
+<summary>Compare the stops without playback</summary>
+<p>Both travel the same distance. In the reference, the last three gaps are 13%, 8%, and 4% of the path. Each gap is smaller than the one before.</p>
+<p>In the starting Your Try, the last three gaps are 8%, 38%, and 14%. The large jump near the end makes the stop abrupt. Try changing frame 5 to 70%. Those same gaps become 30%, 16%, and 14%. Each gap now shrinks near the end. <a href="#frame-chart">Compare every frame in the chart</a>.</p>
+</details>
+</section>
+<section class="lesson-section" aria-labelledby="project-test-title">
+<h2 id="project-test-title">Try it in your project</h2>
+<ol class="project-flow" start="2">
+<li><strong>Rough.</strong> Test both versions with the same distance and duration. Play them back and compare how the motion stops.</li>
+<li><strong>Finalize.</strong> Keep the spacing that suits the action. Mark where the slowdown begins.</li>
+</ol>
+<p><a href="#analog-note">Back to the thumbnail note</a></p>
+</section>
+
+<section id="bounce" class="lesson-section">
+<h2>Bouncing ball</h2>
+<p class="analog-note"><strong>Analog.</strong> Thumbnail the release, floor contact, and top of the rebound on paper. Mark where you expect drawings to bunch up. <a href="./#dma20-thumbnails">Optional thumbnail templates</a></p>
+<details class="lesson-history" id="history">
+<summary>History · Galileo and the gaps between frames</summary>
+<p>Galileo used inclined planes to study acceleration in the 1600s. In an idealized fall from rest, doubling the time quadruples the distance. At a constant <a class="glossary-term" href="studio-reference.html?q=Frame%20rate">frame rate</a>, that acceleration shows up as larger gaps between positions. <a href="https://catalogue.museogalileo.it/indepth/GalileosLawFallingBodies.html">Museo Galileo · The law of falling bodies</a></p>
+<p><a href="#bounce-start">Compare the gaps just before contact</a></p>
+</details>
+<p id="bounce-start">Start with <strong>Go to contact</strong> to compare the shapes at impact. Change one setting in <strong>Your Try</strong> and play both.</p>
+<div class="control-panel">
+  <label for="bounce-frame">Compare frame <span class="visual-value" aria-hidden="true"><span id="bounce-frame-value">1</span></span></label>
+  <input id="bounce-frame" type="range" min="1" max="25" value="1">
+  <div class="transport"><button type="button" class="secondary" data-bounce-step="-1">Previous frame</button><button type="button" class="secondary" data-bounce-step="1">Next frame</button><button type="button" id="bounce-play">Play both</button><button type="button" class="secondary" id="bounce-contact">Go to contact</button></div>
+  <p class="visually-hidden" id="bounce-announcement" role="status"></p>
+  <fieldset class="bounce-controls">
+    <legend>Adjust Your Try</legend>
+    <div><label for="bounce-spacing">Spacing</label><select id="bounce-spacing"><option value="even">Even</option><option value="gravity">Gravity-like</option></select></div>
+    <div><label for="bounce-timing">Contact frame</label><input type="number" id="bounce-timing" min="6" max="16" value="13" step="1"></div>
+    <div><label for="bounce-squash">Contact squash (%)</label><input type="number" id="bounce-squash" min="0" max="40" value="0" step="1"></div>
+  </fieldset>
+  <button type="button" id="reset-bounce" class="secondary">Reset Your Try</button>
+</div>
+<div class="comparison">
+  <section class="sample"><h3>Reference</h3><p>Gravity-like spacing</p><div class="bounce-stage" aria-hidden="true"><span class="bounce-ball" id="bounce-reference"></span></div><p id="bounce-reference-value"></p></section>
+  <section class="sample"><h3>Your Try</h3><p>Change the bounce below</p><div class="bounce-stage" aria-hidden="true"><span class="bounce-ball" id="bounce-practice"></span></div><p id="bounce-practice-value"></p></section>
+</div>
+<details class="lesson-history" id="bounce-text">
+<summary>Read why the bounce works</summary>
+<p><strong>Timing</strong> is how many frames an action takes. <strong>Spacing</strong> is how far the ball moves between consecutive frames. With gravity-like spacing, the ball falls farther on each frame as it nears the floor. On the way back up, the gaps shrink near the top. Compare that with even spacing at the same <a class="glossary-term" href="studio-reference.html?q=Contact%20pose">contact frame</a>.</p>
+<p><strong><a class="glossary-term" href="studio-reference.html?q=Squash%20and%20stretch">Squash and stretch</a></strong> suggest how the ball responds to impact. At contact, make it shorter and wider, with its bottom still touching the floor. Compare a rigid ball with a softer one.</p>
+<p>With the starting settings, at frame 12 the reference falls about 15% of the release height while Your Try falls about 8%. Both reach the floor at frame 13. The reference is 25% shorter at contact. Your Try stays round until you add squash.</p>
+</details>
+<details>
+<summary>Use this in your animation</summary>
+<p><strong>Rough.</strong> Set Your Try to contact on frame 13, like the reference. Step through frames 11, 12, and 13 and compare the gaps. Change just the spacing, then play again. Next, jump to contact and increase squash while keeping the bottom on the floor.</p>
+<p><strong>Finalize.</strong> Mark the chosen contact frame and spacing on your thumbnail note. In 2Dope or Procreate Dreams, draw the release, contact, and rebound poses first. Use the frame and height readouts as a reference for the drawings between them.</p>
+</details>
+</section>
+<p>More motion practice. <a href="dma20-easing.html">Compare 2D easing on ones, twos, and threes</a> · <a href="breakdowns.html">Compare breakdowns</a> · <a href="anticipation.html">Compare anticipation and follow-through</a></p>
+<details id="frame-chart" class="lesson-section">
+<summary>Frame chart</summary>
+<p>Positions and gaps are measured as percentages of the path.</p>
+<table><caption>Reference and Your Try by frame</caption><thead><tr><th scope="col">Frame</th><th scope="col">Reference<br>position</th><th scope="col">Reference<br>gap</th><th scope="col">Your Try<br>position</th><th scope="col">Your Try<br>gap</th></tr></thead><tbody id="chart-body"></tbody></table>
+<button type="button" id="copy">Copy frame chart</button><p id="copy-status" role="status"></p>
+<label for="chart-text" id="chart-label" hidden>Frame chart text</label><textarea id="chart-text" readonly hidden></textarea>
+</details>
+<section class="lesson-section" id="guides">
+<h2>App quick guides</h2>
+<p>Keep the reference and chart open while you place your own drawings.</p>
+<details><summary>2Dope</summary><ol><li>In <strong class="step-label"><img class="step-icon" src="assets/tool-visuals/2dope-draw.svg" width="26" height="26" loading="lazy" decoding="async" alt=""><span>Draw</span></strong>, make one drawing per frame with the same start and finish as your sketch.</li><li>Use <strong class="step-label"><img class="step-icon" src="assets/tool-visuals/2dope-time.svg" width="26" height="26" loading="lazy" decoding="async" alt=""><span>Timing</span></strong> to compare the last three frames. Bring one drawing closer to the next and play it again.</li><li>For a short film, use <strong class="step-label"><img class="step-icon" src="assets/tool-visuals/2dope-board.svg" width="26" height="26" loading="lazy" decoding="async" alt=""><span>Story</span></strong> to <a href="storyboarding.html">plan the shot</a> before testing the motion.</li></ol><a href="https://2dope.xyz/">Open 2Dope</a></details>
+<details><summary>Procreate Dreams</summary><ol><li>Make a short frame-by-frame test with a consistent frame rate. Use simple marks or pose artwork prepared in Procreate.</li><li>Step through the last three drawings. Adjust their spacing while keeping the same number of frames.</li><li>Play the shot and compare its stop with the Rough Pass reference.</li></ol>
+<figure class="app-shot">
+  <a href="assets/tool-visuals/dreams-flipbook.webp" aria-label="View full size. Procreate Dreams Flipbook with a strip of drawing frames.">
+    <img src="assets/tool-visuals/dreams-flipbook.webp" width="1040" height="780" alt="Procreate Dreams Flipbook with a strip of drawing frames." loading="lazy" decoding="async">
+    <span class="app-shot-action">View full size</span>
+  </a>
+  <figcaption>Find the frame strip in <strong>Flipbook</strong> when you want to step through drawings.</figcaption>
+</figure>
+</details>
+</section>
+
+<nav class="lesson-end" aria-label="Continue learning">
+<a class="lesson-end-next" id="next-step" href="animatic.html#comparison-title"><span>Next step</span><strong>Apply timing to an animatic</strong></a>
+<a href="index.html#dma20-paths">DMA 20 course guide</a>
+</nav>
+</main>
+<footer class="site-footer">
+<div class="wrap">
+<div class="footer-layout">
+<div>
+<p class="footer-motto"><span class="footer-nib" aria-hidden="true">✒️</span>Art is your right.</p>
+<p class="footer-credit-text">Built for the Community at <a href="https://lbcc.edu/" aria-label="LBCC, Long Beach City College">LBCC</a> by Professor T.</p>
+</div>
+<div>
+<p class="footer-label" id="footer-resources">Resources</p>
+<nav class="footer-links" aria-labelledby="footer-resources">
+<a href="https://lbcc.edu/digitalmedia">LBCC Digital Media Arts</a>
+<a href="https://lbcc.edu/disabled-student-services">Disabled Student Services</a>
+<a href="https://lbcc.edu/sthd">Student Tech Help Desk</a>
+<a href="accessibility.html">Rough Pass Accessibility</a>
+</nav>
+</div>
+<div>
+<p class="footer-label">Something broken?</p>
+<a class="footer-contact-link" href="mailto:dgarcia@lbcc.edu">Email Professor T</a>
+</div>
+</div>
+<div class="footer-meta">
+<p>Rough Pass · <time data-footer-year datetime="2026">2026</time></p>
+<p>Use Canvas for current assignments and submissions.</p>
+</div>
+</div>
+</footer>
+</body>
+</html>

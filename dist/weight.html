@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en" class="has-lesson-route">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Weight and Foot Contact · Rough Pass</title>
+<link rel="icon" type="image/png" href="assets/rough-pass-icon.png">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="timing.css">
+<link rel="stylesheet" href="weight.css">
+<script src="weight.js" defer></script>
+<script src="disclosure-links.js" defer></script>
+<script src="glossary-data.js" defer></script>
+<script src="glossary-preview.js" defer></script>
+<script src="site-footer.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<header class="site-header"><div class="wrap bar">
+<a class="brand" href="./"><span class="brand-mark" aria-hidden="true"></span>Rough Pass</a>
+<nav aria-label="Lesson navigation"><a href="index.html#search">Search Rough Pass</a><a href="breakdowns.html">Breakdowns</a><a href="#guides">App guides</a></nav>
+<span class="draft">Draft · For Review</span>
+</div></header>
+<main class="wrap lesson" id="main" tabindex="-1">
+<p class="eyebrow">DMA 20 · Acting and movement</p>
+<h1>Weight and Foot Contact</h1>
+<p class="lede">What makes a step feel like it lands on the ground?</p>
+<nav class="lesson-route" aria-label="Course and next step">
+<a href="index.html#dma20-paths">DMA 20 course guide</a><a href="#next-step">Next step</a>
+</nav>
+<p class="analog-note" id="analog-note"><strong>Analog.</strong> Thumbnail two moments on paper. Show where the foot lands and where the weight settles. Mark the ground with one line. <a href="./#dma20-thumbnails">Optional thumbnail templates</a></p>
+<div class="tier-controls" role="group" aria-label="Lesson tier">
+<button type="button" data-tier="understand" aria-pressed="true" aria-controls="understand">Understand</button>
+<button type="button" data-tier="explore" aria-pressed="false" aria-controls="explore">Explore</button>
+<button type="button" data-tier="technical" aria-pressed="false" aria-controls="technical">Technical</button>
+</div>
+<section class="tier-copy" id="understand">
+<h2>Watch the foot that supports the body</h2>
+<p>Use the floor mark as a reference. In a step on firm ground, the hip travels over the supporting foot while the foot stays in place. Play both examples. Which one looks like the character can push off the ground?</p>
+</section>
+<section class="tier-copy" id="explore" hidden>
+<h2>Take the slide out of the step</h2>
+<p>Scrub from <a class="glossary-term" href="studio-reference.html?q=Contact%20pose">contact</a> to lift. Lower <strong>Foot slide</strong> until the shoe stays at the floor mark through the <a class="glossary-term" href="studio-reference.html?q=Passing%20pose">passing pose</a>. Try sliding again and imagine a different surface, like ice. What would you change about the body to make that slide believable?</p>
+</section>
+<section class="tier-copy" id="technical" hidden>
+<h2>Check three poses</h2>
+<ol class="step-checks">
+<li><strong>Contact (frame 1).</strong> The foot first touches the ground. Mark its position.</li>
+<li><strong>Passing (frame 13).</strong> The supporting foot holds its spot as the hip moves above it. The other leg travels through.</li>
+<li><strong>Lift (frame 20).</strong> The tracked foot leaves the floor as the other leg takes support. A heel rise or toe roll can clarify the transition in your own animation.</li>
+</ol>
+<p>This study isolates foot placement. The pose, timing, and reaction of the body help sell how heavy a step feels.</p>
+<p class="tool-reference"><a href="tool-visuals.html#timelines">Find this tool · Timing and Flipbook</a></p>
+</section>
+<details class="lesson-history" id="history">
+<summary>History · A walk broken into photographs</summary>
+<p>In the 1880s, Eadweard Muybridge photographed walks in sequence for <cite>Animal Locomotion</cite>. In the walking plate, find the moment the shoe touches the ground and the moment the body passes over it. <a href="https://www.loc.gov/pictures/item/92502807/">Library of Congress · Muybridge locomotion plate</a></p>
+<p><a href="#step-title">Check the planted foot frame by frame</a></p>
+</details>
+
+<section class="lesson-section" aria-labelledby="step-title">
+<h2 id="step-title">Compare one step</h2>
+<div class="control-panel">
+<label for="step-frame">Compare frame <span class="visual-value" aria-hidden="true"><span id="step-frame-label">13</span> of 25</span></label>
+<input id="step-frame" type="range" min="1" max="25" value="13">
+<div class="transport">
+<button type="button" class="secondary" id="step-contact">Contact</button>
+<button type="button" class="secondary" id="step-passing">Passing</button>
+<button type="button" class="secondary" id="step-lift">Lift</button>
+<button type="button" id="play-step">Play both</button>
+</div>
+<div id="step-adjustment" hidden>
+<label for="foot-slide">Foot slide<span class="visually-hidden"> in pixels</span> <span class="visual-value" aria-hidden="true"><span id="foot-slide-label">36</span> px</span></label>
+<input id="foot-slide" type="range" min="0" max="60" step="4" value="36">
+<button type="button" class="secondary" id="reset-step">Reset Your Try</button>
+</div>
+</div>
+<div class="comparison step-pair">
+<section class="sample"><h3>Reference</h3><canvas id="reference-step" width="640" height="360" aria-hidden="true"></canvas><p id="reference-contact"></p></section>
+<section class="sample"><h3>Your Try</h3><canvas id="practice-step" width="640" height="360" aria-hidden="true"></canvas><p id="practice-contact"></p></section>
+</div>
+</section>
+<section class="lesson-section" id="walk-cycle" aria-labelledby="walk-cycle-title">
+<h2 id="walk-cycle-title">Four poses in a walk</h2>
+<ol class="project-flow">
+<li><strong>Contact.</strong> The leading foot touches the ground. Mark where it lands.</li>
+<li><strong>Down.</strong> Weight loads onto the leading leg and the hips drop.</li>
+<li><strong>Passing.</strong> The free leg passes as the hips travel over the support foot.</li>
+<li><strong>Up.</strong> The body rises and the supporting heel starts to lift before the next contact.</li>
+</ol>
+<p>Repeat on the other side. Check the join from the last pose back to the first and watch for drift in the planted foot.</p>
+</section>
+<section class="lesson-section" id="guides">
+<h2>App quick guides</h2>
+<details><summary>2Dope or Procreate Dreams</summary><p>Draw a temporary mark on a separate layer at first contact. Step through your rough drawings and compare the shoe with that mark. Check the hip movement with the full shot playing.</p></details>
+<details><summary>Blender Grease Pencil</summary><p>Check the foot in camera view and use onion skinning to compare the contact poses. If the camera moves, use a mark on the ground plane to check where the foot is planted.</p></details>
+<details><summary>Reading</summary><p>Richard Williams, <cite>The Animator’s Survival Kit</cite>, “Walks” (pp. 102–108), for contact and passing positions.</p></details>
+</section>
+<section class="lesson-section" aria-labelledby="project-test-title">
+<h2 id="project-test-title">Try it in your project</h2>
+<ol class="project-flow" start="2">
+<li><strong>Rough.</strong> Mark the landing point on a separate layer. Step through the frames where the foot supports the body and check for drift.</li>
+<li><strong>Finalize.</strong> Keep the version with a steady plant. Record the first and last frames where the foot stays put.</li>
+</ol>
+<p><a href="#analog-note">Back to the thumbnail note</a></p>
+</section>
+<nav class="lesson-end" aria-label="Continue learning">
+<a class="lesson-end-next" id="next-step" href="game-animation.html"><span>Next step</span><strong>Apply foot contact to a game action</strong></a>
+<a href="index.html#dma20-paths">DMA 20 course guide</a>
+</nav>
+</main>
+<footer class="site-footer">
+<div class="wrap">
+<div class="footer-layout">
+<div>
+<p class="footer-motto"><span class="footer-nib" aria-hidden="true">✒️</span>Art is your right.</p>
+<p class="footer-credit-text">Built for the Community at <a href="https://lbcc.edu/" aria-label="LBCC, Long Beach City College">LBCC</a> by Professor T.</p>
+</div>
+<div>
+<p class="footer-label" id="footer-resources">Resources</p>
+<nav class="footer-links" aria-labelledby="footer-resources">
+<a href="https://lbcc.edu/digitalmedia">LBCC Digital Media Arts</a>
+<a href="https://lbcc.edu/disabled-student-services">Disabled Student Services</a>
+<a href="https://lbcc.edu/sthd">Student Tech Help Desk</a>
+<a href="accessibility.html">Rough Pass Accessibility</a>
+</nav>
+</div>
+<div>
+<p class="footer-label">Something broken?</p>
+<a class="footer-contact-link" href="mailto:dgarcia@lbcc.edu">Email Professor T</a>
+</div>
+</div>
+<div class="footer-meta">
+<p>Rough Pass · <time data-footer-year datetime="2026">2026</time></p>
+<p>Use Canvas for current assignments and submissions.</p>
+</div>
+</div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,34 @@
+.studio-setup h3 {
+  margin-block-start: 1rem;
+}
+.studio-setup code {
+  overflow-wrap: anywhere;
+}
+.studio-example {
+  margin: 0 0 1rem;
+}
+.studio-example img {
+  display: block;
+  width: min(100%, 31rem);
+  height: auto;
+  border-radius: .4rem;
+}
+.studio-example figcaption {
+  margin-block-start: .5rem;
+}
+.studio-tree {
+  max-width: 42rem;
+  margin-block: .75rem;
+  padding: .85rem;
+  border: 1px solid var(--soft-line);
+  border-radius: .4rem;
+  background: var(--surface);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.studio-formats th {
+  vertical-align: top;
+}
+.studio-formats tbody th {
+  width: 29%;
+}

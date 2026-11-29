@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en" class="has-lesson-route">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Layout, Staging, and Design · Rough Pass</title>
+<link rel="icon" type="image/png" href="assets/rough-pass-icon.png">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="timing.css">
+<link rel="stylesheet" href="layout-design.css">
+<script src="layout-design.js" defer></script>
+<script src="disclosure-links.js" defer></script>
+<link rel="stylesheet" href="live-models.css">
+<script type="importmap">{"imports":{"three":"./assets/three/build/three.module.min.js"}}</script>
+<script src="live-model-controls.js" defer></script>
+<script src="glossary-data.js" defer></script>
+<script src="glossary-preview.js" defer></script>
+<link rel="stylesheet" href="viewport-input.css">
+<script src="site-footer.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<header class="site-header"><div class="wrap bar">
+<a class="brand" href="./"><span class="brand-mark" aria-hidden="true"></span>Rough Pass</a>
+<nav aria-label="Lesson navigation"><a href="index.html#search">Search Rough Pass</a><a href="#upa">UPA design reference</a></nav>
+<span class="draft">Draft · For Review</span>
+</div></header>
+<main class="wrap lesson" id="main" tabindex="-1">
+<p class="eyebrow">DMA 20 · Pre-production and visual design</p>
+<h1>Layout, Staging, and Design</h1>
+<p class="lede">Where do you want the audience to look when the action happens?</p>
+<nav class="lesson-route" aria-label="Course and next step">
+<a href="index.html#dma20-paths">DMA 20 course guide</a><a href="#next-step">Next step</a>
+</nav>
+<p class="analog-note" id="analog-note"><strong>Analog.</strong> Use a paper thumbnail from your board. Block in the <a class="glossary-term" href="studio-reference.html?q=Foreground%2C%20middle%20ground%2C%20and%20background">foreground and background</a> with simple shapes, then circle where you want the eye to go first. <a href="./#dma20-thumbnails">Optional thumbnail templates</a></p>
+
+<div class="tier-controls" role="group" aria-label="Lesson tier">
+<button type="button" data-tier="understand" aria-pressed="true" aria-controls="understand">Understand</button>
+<button type="button" data-tier="explore" aria-pressed="false" aria-controls="explore">Explore</button>
+<button type="button" data-tier="technical" aria-pressed="false" aria-controls="technical">Technical</button>
+</div>
+<section id="understand" class="tier-copy">
+<h2>Plan space for the action</h2>
+<p><a class="glossary-term" href="studio-reference.html?q=Layout">Layout</a> sets up the frame, the ground or space, and the layers. <a class="glossary-term" href="studio-reference.html?q=Staging">Staging</a> places the subject and directs where it moves or pauses. Design gives the important pose or form a <a class="glossary-term" href="studio-reference.html?q=Silhouette">silhouette</a> and contrast you can read quickly.</p>
+<p><a href="#parallax-study">See how foreground, subject, and background move across the frame</a>.</p>
+</section>
+<section id="explore" class="tier-copy" hidden>
+<h2>Make room for the important pose</h2>
+<p>Move the foreground aside until the action is clear. Switch between <strong>Character</strong> and <strong>Abstract shapes</strong> to see how the same staging choice works in both. Then compare an open and a compact design.</p>
+<p><a href="#layout-value">Try the light–dark value study</a> to see what changes when the pose stays still.</p>
+</section>
+<section id="technical" class="tier-copy" hidden>
+<h2>Give the team a readable layout</h2>
+<ul>
+<li><strong>Frame and layers:</strong> Mark the camera boundary and place foreground, moving subject, and background on separate layers. Use the frame and ground line to keep placement consistent.</li>
+<li><strong>Stage direction:</strong> Mark where the action begins, where the audience should look at the main change, and where the action ends. Label subject motion and camera motion separately.</li>
+<li><strong>Design for motion:</strong> In a character shot, choose a simple head-to-body proportion and check that the outline reads in a few poses. In an abstract shot, pick which shapes, colors, or textures recur and what changes over time.</li>
+</ul>
+<details><summary>Character and form design check</summary>
+<p>Sketch a compact and an open version at thumbnail size. Look for the gap between an arm and torso or between two moving forms. Choose a version that reads in motion and can be redrawn within the project’s time.</p>
+</details>
+<p class="tool-reference"><a href="tool-visuals.html#story-panels">Find this tool · Story and Draw</a></p>
+</section>
+
+<details class="lesson-history" id="history">
+<summary>History · Chinese ink painting in motion</summary>
+<p>At Shanghai Animation Film Studio, <cite>Little Tadpoles Look for Mama</cite> (1960) brought ink painting into animation. Cinematographer Duan Xiaoxuan recalls developing the technique with the studio. Soft-edged forms can stay readable when placement and open space distinguish them. In the lab’s abstract study, move the foreground aside and see how much the space around a form helps. <a href="https://acas.world/2018/06/14/walking-our-own-path-and-making-innovations-in-chinese-animated-filmmaking/">Association for Chinese Animation Studies · Duan Xiaoxuan interview</a></p>
+<p><a href="#layout-practice">Try the abstract staging study</a></p>
+</details>
+
+<section class="lesson-section" aria-labelledby="layout-practice">
+<h2 id="layout-practice">Compare the staging</h2>
+<div class="control-panel">
+<div class="layout-controls">
+<div><label for="layout-mode">Study</label><select id="layout-mode"><option value="character">Character · Reach for the light</option><option value="abstract">Abstract shapes · Open and close</option></select></div>
+</div>
+<div class="comparison layout-pair">
+<section class="sample"><h3>Reference</h3><canvas id="reference-layout" width="640" height="360" aria-hidden="true"></canvas><p id="reference-layout-caption"></p></section>
+<section class="sample"><h3>Your Try</h3><canvas id="practice-layout" width="640" height="360" aria-hidden="true"></canvas><p id="practice-layout-caption"></p></section>
+</div>
+<div class="transport layout-poses" role="group" aria-label="Blocking poses">
+<button type="button" class="secondary" data-pose="0" aria-pressed="false">Start</button>
+<button type="button" class="secondary" data-pose="1" aria-pressed="true">Action</button>
+<button type="button" class="secondary" data-pose="2" aria-pressed="false">Finish</button>
+<button type="button" id="play-layout">Play three poses</button>
+</div>
+<div id="layout-adjustments" hidden>
+<div class="layout-controls">
+<div><label for="foreground-placement">Foreground position<span class="visually-hidden"> as a percentage</span> <span class="visual-value" aria-hidden="true"><span id="foreground-value">50%</span></span></label>
+<input id="foreground-placement" type="range" min="8" max="92" step="1" value="50"></div>
+<div><label for="layout-silhouette">Subject design</label><select id="layout-silhouette"><option value="open">Open silhouette</option><option value="compact">Compact silhouette</option></select></div>
+</div>
+<button type="button" id="reset-layout" class="secondary">Reset Your Try</button>
+</div>
+</div>
+</section>
+
+<section class="lesson-section" id="parallax-study" aria-labelledby="parallax-title" data-model-source>
+<h2 id="parallax-title">Move the camera through layered space</h2>
+<p>Slide the camera sideways. Look for which shape travels farthest across the frame.</p>
+<figure class="layout-depth-graphic" data-model-fallback>
+<div><span class="depth-post" aria-hidden="true"></span><span>Foreground post</span></div>
+<div><span class="depth-subject" aria-hidden="true"></span><span>Subject</span></div>
+<div><span class="depth-hill" aria-hidden="true"></span><span>Background hill</span></div>
+</figure>
+<details class="lesson-history"><summary>Read the comparison</summary><p>When the camera moves sideways, the near post crosses more of the frame than the subject. The distant hill shifts least. This difference is called <a class="glossary-term" href="studio-reference.html?q=Parallax">parallax</a>.</p></details>
+<div class="live-model" id="live-parallax" data-live-model="parallax">
+<button type="button" class="secondary" data-model-open aria-controls="live-parallax-stage" aria-expanded="false" hidden>Open live 3D</button>
+<p data-model-status role="status"></p>
+<div id="live-parallax-stage" data-model-stage hidden>
+<p id="live-parallax-input-help" class="viewport-help">Drag the slider or use the arrow keys while it has focus. The camera slides across the scene to show how near and far layers shift.</p>
+<div data-model-viewport aria-hidden="true" aria-describedby="live-parallax-input-help"></div>
+<label for="parallax-camera">Slide camera left or right</label>
+<input type="range" id="parallax-camera" min="-1" max="1" step=".05" value="0" data-model-sync>
+<p data-parallax-result role="status">Camera centered. Move it left or right to compare the three depths.</p>
+</div>
+</div>
+</section>
+
+<details class="lesson-section" id="layout-value">
+<summary>Value study · Make a pose stand out</summary>
+<p><strong><a class="glossary-term" href="studio-reference.html?q=Value">Value</a></strong> is how light or dark a shape looks. Both panels show the same reach. Where can you see the gap between the hand and the switch?</p>
+<div class="control-panel" id="value-controls" hidden>
+<div class="layout-controls">
+<div><label for="value-background">Your Try wall value</label><select id="value-background"><option value="dark">Dark</option><option value="middle" selected>Middle</option><option value="light">Light</option></select></div>
+<label class="layout-toggle"><input id="value-grayscale" type="checkbox">View both in grayscale</label>
+</div>
+<div class="comparison layout-pair" id="value-comparison">
+<section class="sample"><h3>Reference</h3><canvas id="value-reference" width="480" height="270" aria-hidden="true"></canvas><p>The figure is darker than the light wall, so the outline of the reach stands out.</p></section>
+<section class="sample"><h3>Your Try</h3><canvas id="value-practice" width="480" height="270" aria-hidden="true"></canvas><p id="value-result" role="status"></p></section>
+</div>
+</div>
+<noscript><p>Draw one pose over a gray wall close to the figure’s value. Then try a lighter wall and see whether you can follow the reach more easily.</p></noscript>
+<p>Try it on paper or in your drawing app. Make two three-tone thumbnails of one shot. Change only the value behind the action, then compare where your eye goes first.</p>
+</details>
+
+<section class="lesson-section" id="production">
+<h2>Try it in your project</h2>
+<ol class="project-flow" start="2">
+<li><strong>Rough.</strong> Shift one foreground shape in your rough layout. Compare both versions and ask a viewer where they looked first.</li>
+<li><strong>Finalize.</strong> Save the layout that directs attention to the action. Mark the subject’s path for whoever animates the shot.</li>
+</ol>
+<p><a href="#analog-note">Back to the thumbnail note</a></p>
+<details>
+<summary>Ideas for a character-driven or experimental short</summary>
+<ul>
+<li><strong>Character performance:</strong> Change the silhouette so a reach, hesitation, or reaction reads quickly.</li>
+<li><strong>Shape or collage:</strong> Hide and reveal a form, change the scale, or repeat a pattern and then break it.</li>
+<li><strong>Type or drawn marks:</strong> Stage a transition with spacing, contrast, and rhythm to draw the eye.</li>
+</ul>
+</details>
+<details>
+<summary>Check a layout intended for a camera move</summary>
+<p>Start with an abstract arrangement of shapes. Place one <a class="glossary-term" href="studio-reference.html?q=Focal%20point">focal point</a> and separate foreground, middle ground, and background. Thumbnail where the camera begins and ends. The subject should stay readable at both ends of the move.</p>
+</details>
+<details id="upa">
+<summary>UPA · Simple shapes, strong composition</summary>
+<p>United Productions of America (UPA) used flat color, simplified silhouettes, and open space to direct attention. Study how much of the story a few well-placed shapes can communicate.</p>
+<ul>
+<li><cite>Gerald McBoing-Boing</cite> gives a character room to stand out against broad fields of color. Look for which background marks establish the setting and where open space keeps the gesture clear. <a href="https://content.ucpress.edu/title/9780520298132/9780520298132_intro.pdf">Dan Bashara on UPA’s graphic style</a></li>
+<li><cite>The Tell-Tale Heart</cite> uses angular shapes and strong light–dark contrast to create tension. Watch how shadows and diagonals guide attention through the frame. <a href="https://www.moma.org/calendar/events/8557">MoMA on the film and Paul Julian’s design</a></li>
+</ul>
+<p><strong>Try it on paper.</strong> Draw two thumbnails of a frame from your film. In the second, use only three values—light, middle, and dark. Ask someone where their eye goes first in each version. Keep the shapes and details that help the moment read.</p>
+<p><a href="#layout-value">Compare the same reach against different values</a></p>
+</details>
+<p><a href="staging.html">More practice with shot framing and board notes</a></p>
+</section>
+
+<nav class="lesson-end" aria-label="Continue learning">
+<a class="lesson-end-next" id="next-step" href="animatic.html"><span>Next step</span><strong>Time the animatic</strong></a>
+<a href="index.html#dma20-paths">DMA 20 course guide</a>
+</nav>
+</main>
+<footer class="site-footer">
+<div class="wrap">
+<div class="footer-layout">
+<div>
+<p class="footer-motto"><span class="footer-nib" aria-hidden="true">✒️</span>Art is your right.</p>
+<p class="footer-credit-text">Built for the Community at <a href="https://lbcc.edu/" aria-label="LBCC, Long Beach City College">LBCC</a> by Professor T.</p>
+</div>
+<div>
+<p class="footer-label" id="footer-resources">Resources</p>
+<nav class="footer-links" aria-labelledby="footer-resources">
+<a href="https://lbcc.edu/digitalmedia">LBCC Digital Media Arts</a>
+<a href="https://lbcc.edu/disabled-student-services">Disabled Student Services</a>
+<a href="https://lbcc.edu/sthd">Student Tech Help Desk</a>
+<a href="accessibility.html">Rough Pass Accessibility</a>
+</nav>
+</div>
+<div>
+<p class="footer-label">Something broken?</p>
+<a class="footer-contact-link" href="mailto:dgarcia@lbcc.edu">Email Professor T</a>
+</div>
+</div>
+<div class="footer-meta">
+<p>Rough Pass · <time data-footer-year datetime="2026">2026</time></p>
+<p>Use Canvas for current assignments and submissions.</p>
+</div>
+</div>
+</footer>
+</body>
+</html>

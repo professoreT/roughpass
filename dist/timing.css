@@ -1,0 +1,91 @@
+.lesson { max-width: 62rem; padding-block: clamp(1.5rem, 5vw, 3.5rem); }
+.lesson-head .lede { margin-bottom: 1rem; }
+.analog-note {
+  max-width: 68ch;
+  margin: 1rem 0;
+  padding: .65rem .85rem;
+  border-inline-start: 3px solid var(--teal);
+  background: #e9f4ef;
+}
+.project-flow { padding-inline-start: 1.5rem; }
+.project-flow li + li { margin-block-start: .5rem; }
+.tier-controls, .transport { display: flex; flex-wrap: wrap; gap: .5rem; }
+@media (any-pointer: coarse) {
+  .tier-controls, .transport { gap: .65rem; }
+}
+.tier-controls { padding: .35rem; width: fit-content; max-width: 100%; border: 1px solid var(--soft-line); border-radius: .6rem; background: var(--surface); }
+.tier-controls button, .secondary { background: white; border-color: var(--line); color: var(--ink); }
+.tier-controls button[aria-pressed="true"] { background: var(--lime); border-color: var(--ink); text-decoration: underline; text-underline-offset: .2em; }
+.tier-copy, .lesson-section { margin-top: 1.75rem; }
+.tier-copy p, .lesson-section p, .lesson-section li { max-width: 68ch; }
+.comparison { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: .75rem; }
+.sample, .control-panel { min-width: 0; padding: 1rem; background: var(--surface); border: 1px solid var(--soft-line); border-radius: .6rem; }
+.sample { border-block-start: 3px solid var(--teal); }
+.sample + .sample { border-block-start-color: var(--violet); }
+.sample h2 { font-size: 1.35rem; }
+.sample p { margin: .25rem 0; color: var(--muted); }
+.track { position: relative; margin: 1.4rem .9rem; height: 2px; background: var(--line); }
+.ball, .drag-marker { position: absolute; left: var(--position, 0%); top: 50%; transform: translate(-50%, -50%); border: 2px solid var(--ink); border-radius: 50%; }
+.ball { width: 1.35rem; height: 1.35rem; background: var(--lime); pointer-events: none; }
+#practice-track .ball { background: #eee7fc; }
+.drag-marker { left: var(--marker-position); top: -.95rem; transform: translateX(-50%); width: 2rem; height: 2rem; display: grid; place-items: center; background: white; font-weight: 700; touch-action: none; cursor: grab; }
+.readout { font-variant-numeric: tabular-nums; }
+.motion-paths .sample { --motion-accent: var(--teal); }
+.motion-paths .sample + .sample { --motion-accent: var(--violet); }
+.motion-path {
+  min-width: 0;
+  margin-block: .75rem;
+  padding: .85rem .8rem .5rem;
+  border: 1px solid var(--soft-line);
+  border-radius: .45rem;
+  background: var(--paper);
+}
+.motion-path .track {
+  height: 2.9rem;
+  margin: .55rem .65rem 0;
+  background:
+    linear-gradient(var(--line), var(--line)) center / 100% 2px no-repeat,
+    linear-gradient(var(--soft-line), var(--soft-line)) center / 1px 100% no-repeat;
+}
+.motion-scale { display: flex; justify-content: space-between; gap: .35rem; font-size: .875rem; font-weight: 700; color: var(--muted); }
+.motion-dot {
+  position: absolute;
+  left: var(--dot-position);
+  top: 50%;
+  width: .5rem;
+  height: .5rem;
+  transform: translate(-50%, -50%);
+  border: 1px solid var(--motion-accent);
+  border-radius: 50%;
+  background: var(--surface);
+  pointer-events: none;
+}
+.motion-path .ball { z-index: 1; width: 1.15rem; height: 1.15rem; }
+.motion-path .drag-marker { z-index: 2; top: -1.3rem; width: 2.75rem; height: 2.75rem; }
+.motion-gap { height: .45rem; margin-block: .55rem .25rem; border-radius: .25rem; background: var(--soft-line); }
+.motion-gap span { display: block; height: 100%; width: var(--gap-width, 0%); border-radius: inherit; background: var(--motion-accent); }
+.control-panel { margin-top: .75rem; }
+.control-panel + .comparison { margin-top: .75rem; }
+input[type="range"] { padding: 0; accent-color: var(--teal); }
+#position { width: 7rem; }
+#edit { margin-top: 1rem; }
+#bounds { margin: .4rem 0 0; color: var(--muted); }
+table { width: 100%; max-width: 42rem; margin: .75rem 0; border-collapse: collapse; background: white; font-variant-numeric: tabular-nums; }
+caption { text-align: left; font-weight: 700; }
+th, td { padding: .4rem; border-bottom: 1px solid var(--soft-line); text-align: left; overflow-wrap: anywhere; }
+tr[aria-current="true"] { background: #eef6cf; font-weight: 700; }
+textarea { width: 100%; max-width: 42rem; min-height: 11rem; font: inherit; }
+#guides details { border-top: 1px solid var(--soft-line); }
+@media (max-width: 37rem) {
+  .tier-controls button { padding-inline: .55rem; }
+  th, td { padding: .3rem; font-size: .875rem; }
+}
+#bounce .comparison { margin-top: .75rem; }
+#bounce > details { margin-top: .65rem; border-top: 1px solid var(--soft-line); }
+.bounce-stage { height: 10rem; position: relative; margin: .75rem 0; border-bottom: 3px solid var(--ink); background: repeating-linear-gradient(to top, #f4f6fa 0 23px, #d8dfe8 23px 24px); }
+.bounce-ball { position: absolute; left: 50%; bottom: var(--height, 75%); width: 2rem; height: 2rem; border: 2px solid var(--ink); border-radius: 50%; background: var(--lime); transform: translateX(-50%) scale(var(--width, 1), var(--scale, 1)); transform-origin: center bottom; }
+#bounce-practice { background: #eee7fc; }
+.bounce-controls { display: flex; flex-wrap: wrap; gap: .75rem 1rem; margin: 1rem 0 0; border: 1px solid var(--line); border-radius: .4rem; }
+.bounce-controls input, .bounce-controls select { width: 100%; }
+.bounce-controls select { font: inherit; min-height: 2.85rem; padding: .4rem; color: var(--ink); background: white; border: 1px solid var(--line); border-radius: .4rem; }
+.bounce-controls + button { margin-top: .75rem; }

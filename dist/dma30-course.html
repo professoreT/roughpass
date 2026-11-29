@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DMA 30 Course Guide · Rough Pass</title>
+<link rel="icon" type="image/png" href="assets/rough-pass-icon.png">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="timing.css">
+<link rel="stylesheet" href="dma30.css">
+<script src="dma30-uv.js" defer></script>
+<script src="disclosure-links.js" defer></script>
+<script src="glossary-data.js" defer></script>
+<script src="glossary-preview.js" defer></script>
+<link rel="stylesheet" href="live-models.css">
+<script type="importmap">{"imports":{"three":"./assets/three/build/three.module.min.js"}}</script>
+<script src="live-model-controls.js" defer></script>
+<link rel="stylesheet" href="viewport-input.css">
+<script src="site-footer.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<header class="site-header"><div class="wrap bar">
+<a class="brand" href="./"><span class="brand-mark" aria-hidden="true"></span>Rough Pass</a>
+<nav aria-label="Lesson navigation"><a href="index.html#search">Search</a><a href="index.html#dma30">DMA 30 topics</a></nav>
+<span class="draft">Draft · For Review</span>
+</div></header>
+<main id="main" class="wrap lesson" tabindex="-1">
+<p class="eyebrow">DMA 30 · Digital Animation: 3D</p>
+<h1>From a sketch to a 3D shot</h1>
+<p class="lede">Find a class step, try a small example, then return to your scene in Blender.</p>
+<section class="first-pass" id="first-pass" aria-labelledby="first-pass-title">
+  <h2 id="first-pass-title">Start with one silhouette</h2>
+  <p><strong>See it.</strong> The robot’s arm overlaps its body in one view.</p>
+  <p><strong>Try it.</strong> Extend the arm and compare Front and Side.</p>
+  <p><strong>Check it.</strong> Point to the view where you can best tell how far the arm sticks out.</p>
+  <nav aria-label="First practice links"><a href="dma30-blockout.html#silhouette-lab">Try the robot comparison</a><a href="dma30-blockout.html#technical">Build the same check in Blender</a></nav>
+</section>
+
+<details class="course-more">
+<summary>Jump to a topic</summary>
+<nav class="section-nav" aria-label="On this page">
+<a href="#catch-up">Catch up</a><a href="#practice">Early practice</a><a href="#uv">UVs and textures</a><a href="#group-project">Group micro-project</a><a href="#final">Final storyboard</a><a href="#open-studio">Open Studio</a><a href="#delivery">Final delivery</a>
+</nav>
+</details>
+
+<details class="course-catch-up" id="catch-up">
+<summary id="catch-up-title">Catch up after an absence</summary>
+<ol class="catch-up-steps">
+<li><strong>What we practiced.</strong> Check the current class module and match the step to <a href="#setup">Blender setup</a>, <a href="#uv">UVs and textures</a>, the <a href="#group-project">group micro-project</a>, or <a href="#open-studio">Open Studio</a>.</li>
+<li><strong>What to try.</strong> Repeat one step in a copy of your latest <code>.blend</code>. For group work, ask the team which file is current and what you can take on.</li>
+<li><strong>What to check.</strong> Inspect the result from the intended view or play it back if it moves. Bring a screenshot or short clip and a note about where you got stuck. Use the <a href="#open-studio">progress report prompts</a> during Open Studio.</li>
+</ol>
+</details>
+
+<details class="course-more">
+<summary>More Blender practice</summary>
+<section class="lesson-section dma30-stage" id="practice" aria-labelledby="practice-title">
+<h2 id="practice-title">Early Blender practice</h2>
+<p><a href="blender-help.html#blender-start">Start with the Blender interface</a> · <a href="app-manuals.html#blender">Blender manuals</a> · <a href="blender-help.html#blender-addons">Free Blender add-ons</a> · <a href="dma30-python.html">Optional Blender Python recipes</a></p>
+<p class="analog-note"><strong>Analog, rough, finalize.</strong> Thumbnail one choice, test it in Blender, then note what you’ll keep and why.</p>
+<p><a href="practice-prompts.html?course=dma30">Start with your own 3D subject</a> or draw a random prompt for form, materials, or lighting.</p>
+<ul class="stage-list">
+<li id="setup"><h3>Set up and navigate</h3>
+<p><a href="studio-start.html">Draw and capture the Week 1 sheets</a>. Use the <a href="studio-files.html#dma30-folders">DMA 30 folder layout</a> for the photos and your first versioned <code>.blend</code>.</p>
+<p>Before modeling, learn to find an object, choose what the viewport shows, and organize a test scene.</p>
+<details id="viewport-practice">
+<summary>Practice · Get your bearings in Blender</summary>
+<ol class="project-flow">
+<li><a href="blender-help.html#blender-start">Read the interface map</a>. In <strong><a class="glossary-term" href="studio-reference.html?q=Object%20Mode">Object Mode</a></strong>, select the default cube by name in the Outliner, then find its settings in Properties.</li>
+<li><a href="blender-help.html#transform-practice">Practice the transform keys</a> on the sample block. In Blender, try the same move in <strong>Object Mode</strong> on the whole cube and in <strong><a class="glossary-term" href="studio-reference.html?q=Edit%20Mode">Edit Mode</a></strong> on one face. With the cube selected and the pointer over the viewport, use <kbd>Tab</kbd> or the mode menu to switch.</li>
+<li>Return to <strong>Object Mode</strong>. <a href="blender-help.html#blender-new-scene">Make a Full Copy of the scene</a> and name it as a test. Put the copied cube in a named collection, then switch back to the original. Explain when you would use a new scene and when a View Layer would do.</li>
+</ol>
+<p><strong>Check your work.</strong> Save a versioned practice file and keep one note about a selection, an axis-constrained change, or how you switched scenes.</p>
+</details>
+<p>Continue with <a href="dma30-foundations.html">3D Foundations</a> to learn meshes, polygon types, and axes. <a href="dma30-python.html#shot-setup">Optional Python shot setup</a></p></li>
+<li id="timing"><h3>Keyframe a move and build a loop</h3><p><a href="dma30-easing.html#easing-lab">Compare four easing curves on Blender shapes</a>, then <a href="dma30-arm.html">apply the idea to the tool arm</a>. For a loop, key a return to the starting pose and check the join in playback. <a href="dma30-python.html#beat-markers">Mark three beats with Python</a>.</p></li>
+<li id="modeling"><h3>Block out a form</h3><p><a href="dma30-foundations.html#mesh">Review mesh structure and edge loops</a>. Use <strong>Edit Mode</strong> to shape a mesh. If you need to select hidden vertices, <a href="blender-help.html#viewport-modes">compare box selection with X-Ray off and on</a>. Use <strong>Object Mode</strong> to add the second part as its own object, then enter Edit Mode to box-model it. <a href="dma30-blockout.html">Test the silhouette from two views</a>. <a href="dma30-python.html#mesh-check">Check mesh topology with Python</a>.</p><p><a href="dma30-foundations.html#game-mesh-budget">For game assets, compare the silhouette and triangle count</a> before adding geometry.</p></li>
+<li id="drawing"><h3>Draw in 3D</h3><p>Use Grease Pencil to draw a detail or time a few mouth poses on a simple 3D form. <a href="blender-help.html#drawing-in-space">See what changes when you orbit a stroke</a>. <a href="dma30-python.html#beat-markers">Mark drawing beats</a>.</p></li>
+<li id="rigging"><h3>Set up a pose</h3><p>Use an <a class="glossary-term" href="studio-reference.html?q=Armature">armature</a>, or skeleton, to test the model in two poses. If bending the elbow pulls vertices far from the joint, inspect the forearm bone’s vertex group in <a class="glossary-term" href="studio-reference.html?q=Weight%20painting">Weight Paint</a> and see where its influence reaches. <a href="dma30-python.html#beat-markers">Mark the poses you want to test</a>.</p></li>
+<li id="uv">
+<h3>Unwrap and place a texture</h3>
+<p>After you can block out a form, practice UVs before building its final material. You’ll choose how the surface opens, where its islands land, and how much texture detail each part gets.</p>
+<section class="quick-read" id="quick-read-uv" aria-labelledby="quick-read-uv-title">
+  <div>
+    <h4 id="quick-read-uv-title">Quick read · UV seams</h4>
+    <p>Think of the paper label on a can. Cut it once and it opens into a strip. In Blender, the cut is a <a class="glossary-term" href="studio-reference.html?q=UV%20map%20and%20seam">seam</a>. The flat strip is a <a class="glossary-term" href="studio-reference.html?q=UV%20island%20and%20packing">UV island</a>.</p>
+    <nav class="quick-read-links" aria-label="UV seams next steps">
+      <a href="#uv-explore">Compare the checker pattern</a>
+      <a href="#uv-blender">Try it in Blender</a>
+    </nav>
+  </div>
+  <div class="quick-read-figures">
+    <figure><img src="assets/quick-read/uv-can-seam.png" width="560" height="276" alt="A diamond is printed on a curved can label. A dashed line marks a single cut." loading="lazy" decoding="async"><figcaption>Cut along the seam</figcaption></figure>
+    <figure><img src="assets/quick-read/uv-flat-label.png" width="560" height="276" alt="The label is now flat. The two dashed ends came from the same cut, and the printed diamond is still on the label." loading="lazy" decoding="async"><figcaption>Open it into a strip</figcaption></figure>
+  </div>
+</section>
+<p>A <strong>UV map</strong> tells the surface which part of a flat image to use. <strong>U</strong> goes across the image and <strong>V</strong> goes up it.</p>
+<p class="analog-note"><strong>Analog.</strong> Sketch a can and its flat label. Draw the same dot on both to show where one spot on the image lands on the can.</p>
+<div id="uv-explore">
+<div class="control-panel uv-checker-lab" id="uv-checker-lab" data-model-source hidden>
+<h4>Explore · What happens to the squares?</h4>
+<p>Look at the center of the cylinder. Switch to <strong>Stretched UVs</strong> and compare the checks. Switch back to fix the stretch.</p>
+<div class="transport uv-options" role="group" aria-label="Cylinder side mapping">
+<button type="button" class="secondary" data-uv-columns="8" aria-pressed="true">Even UVs</button>
+<button type="button" class="secondary" data-uv-columns="16" aria-pressed="false">Stretched UVs</button>
+</div>
+<div class="uv-comparison">
+<figure class="sample">
+<canvas id="uv-image" width="300" height="270" aria-hidden="true"></canvas>
+<figcaption><strong>Flat checker image.</strong> The outline shows the side island. Read U across and V up.</figcaption>
+</figure>
+<figure class="sample">
+<canvas id="uv-cylinder" width="300" height="270" data-model-fallback aria-hidden="true"></canvas>
+<div class="live-model" id="live-uv" data-live-model="uv">
+<button type="button" class="secondary" data-model-open aria-controls="live-uv-stage" aria-expanded="false" hidden>Open live 3D</button>
+<p data-model-status role="status"></p>
+<div id="live-uv-stage" data-model-stage hidden>
+<p id="live-uv-input-help" class="viewport-help">Click or tap the cylinder to enter, then drag to turn it. Press Escape or tap Exit 3D controls to leave. Turn buttons and UV presets also work by touch or keyboard.</p>
+<div data-model-viewport aria-hidden="true" aria-describedby="live-uv-input-help"></div>
+<div class="transport" role="group" aria-label="3D camera">
+<button type="button" class="secondary" data-model-orbit="left">Turn left</button>
+<button type="button" class="secondary" data-model-orbit="right">Turn right</button>
+<button type="button" class="secondary" data-model-orbit="above">View from above</button>
+<button type="button" class="secondary" data-model-orbit="reset">Reset view</button>
+</div>
+</div>
+</div>
+<figcaption><strong>Same cylinder.</strong> The checker image and model stay the same as you change the island.</figcaption>
+</figure>
+</div>
+<p id="uv-result" class="lab-status" role="status"></p>
+</div>
+<p id="uv-checker-fallback"><strong>Explore on paper.</strong> Draw two same-size labels. Put eight checks across the first and sixteen across the second. More checks share the same width, so each one looks narrower.</p>
+</div>
+<details id="uv-flattening">
+<summary>Choose a way to flatten the shape</summary>
+<p>Unwrapping decides how connected faces open up. Place cuts where the texture can break naturally, such as a rim, a panel join, or the back of an object. Compare a checker at the intended camera angle after every change.</p>
+<ul class="project-flow">
+<li><strong>Seams + Unwrap.</strong> Use this when a continuous pattern needs to cross several faces, such as a sleeve or a can label. Mark the cuts you want and let Blender flatten the connected parts.</li>
+<li><strong>Project from View.</strong> Good for a flat sign or a front-facing decal. Look straight at the face using an orthographic view before projecting. Faces angled away from the view can squeeze.</li>
+<li><strong>Cylinder Projection.</strong> Try it on the wall of a straight pipe or bottle. Wrap the wall around the cylinder’s axis and check the seam. Map the flat caps separately.</li>
+<li><strong>Smart UV Project.</strong> A quick first pass for a hard-surface blockout. Blender cuts face groups by angle, which can leave many small islands on a detailed mesh. Revisit the joins if you need to paint continuous details.</li>
+</ul>
+<p><a href="https://docs.blender.org/manual/en/5.0/modeling/meshes/editing/uv.html">Blender Manual · Unwrap and projection methods</a></p>
+</details>
+<details id="uv-placement">
+<summary>Place, scale, and pack the islands</summary>
+<p>Unwrapping makes the pieces. Placement decides which part of the image each piece reads and how many pixels it gets. Use one 0–1 tile, the square that represents the full image, for this exercise.</p>
+<ol class="project-flow">
+<li><strong>Move and turn.</strong> Put a label’s island over the printed label. Rotate it to follow a stripe or grain. Check the readable direction on the model.</li>
+<li><strong>Balance detail.</strong> Use <strong>UV → Average Island Scale</strong> as a starting point for similar <a class="glossary-term" href="studio-reference.html?q=Texel%20density">texel density</a>, the amount of texture detail per unit of surface. A face or hero logo can get more texture space when it needs to read close up.</li>
+<li><strong>Pack with room.</strong> For a unique painted texture or bake, keep the islands separate. Use <strong>UV → Pack Islands</strong> and leave a margin so nearby colors are less likely to bleed when a game samples smaller versions of the image. Intentional overlap lets identical parts share pixels when that suits the asset.</li>
+</ol>
+<p>Compare check <em>shape</em> for stretching and check <em>size</em> across different surfaces for detail density. <a href="https://docs.blender.org/manual/en/5.0/modeling/meshes/uv/editing.html">Blender Manual · Island scale, packing, and stretch</a></p>
+</details>
+<details id="uv-blender">
+<summary>Technical · Repeat the checker test in Blender</summary>
+<figure class="app-shot">
+  <a href="assets/tool-visuals/blender-uv.png" aria-label="View full size. Blender UV Editor on the left shows flat pieces of the model shown in the 3D Viewport on the right.">
+    <img src="assets/tool-visuals/blender-uv.png" width="960" height="508" alt="Blender UV Editor on the left shows flat pieces of the model shown in the 3D Viewport on the right." loading="lazy" decoding="async">
+    <span class="app-shot-action">View full size</span>
+  </a>
+  <figcaption>In <strong>UV Editing</strong>, compare the flat islands with the model beside them.</figcaption>
+</figure>
+<p><a href="templates/dma30/uv-checker.blend" download>Download the optional practice cylinder (.blend)</a>. The checker image is packed in the file.</p>
+<ol class="project-flow">
+<li>Open the cylinder in Blender on a lab or desktop computer. Switch to the <strong>UV Editing</strong> workspace. With the cylinder in <strong>Edit Mode</strong>, select all faces in the 3D Viewport. The long UV island is the wall. The two round islands are the caps.</li>
+<li>In the UV Editor, deselect the UVs with <strong>Select → None</strong>. Hover over the long strip and press <kbd>L</kbd> to select that linked island. In Material Preview, look at the checks near the center of the cylinder.</li>
+<li>With the pointer over the UV Editor, press <kbd>S</kbd>, <kbd>X</kbd>, <kbd>2</kbd>, then <kbd>Enter</kbd>. More checks now share the same surface width. Undo and check that the center squares return.</li>
+</ol>
+<details>
+<summary>Check your own model</summary>
+<p>In Edit Mode, mark the cut edges as seams and unwrap the selected faces. A basic cylinder needs a seam down the back and around each rim. <a href="https://docs.blender.org/manual/en/5.0/modeling/meshes/editing/uv.html">Blender Manual · UV operators</a></p>
+<p>Create a <strong>UV Grid</strong> image in the UV Editor. In the Shader Editor, choose that image in an <strong>Image Texture</strong> node. Connect <strong>UV</strong> on a Texture Coordinate node to <strong>Vector</strong> on Image Texture. Connect the image’s <strong>Color</strong> to the material’s <strong>Base Color</strong>. Switch to Material Preview. If a check looks long or narrow, adjust that island or try a different seam. Check from the intended camera angle.</p>
+<p><a href="dma30-python.html#mesh-check">List UV maps with Python</a></p>
+</details>
+<p class="tool-reference"><a href="#uv">Return to the checker comparison</a></p>
+</details>
+<details id="uv-practice">
+<summary>Practice · Unwrap, place, and check one surface</summary>
+<ol class="project-flow">
+<li><strong>Analog.</strong> Pick a simple prop or use the practice cylinder. Sketch where you’d put a seam and where one stripe or label should show up.</li>
+<li><strong>Rough.</strong> Select the mesh in <strong>Object Mode</strong>, then switch to <strong>Edit Mode</strong> to mark seams and <a href="#uv-flattening">choose an unwrap</a>. Use a checker to find stretching. In the UV Editor, adjust <a href="#uv-placement">one island’s placement, scale, or padding</a> and compare from the same view.</li>
+<li><strong>Finalize.</strong> Save the working <code>.blend</code>. Keep a before-and-after screenshot pair or a short written comparison. Name the unwrap method, what you changed, and what improved on the surface.</li>
+</ol>
+<p>You can do this with Blender’s built-in UV tools. Use <a href="#uv-mio3">Mio3 UV</a> as an optional second workflow and compare the result with your first pass.</p>
+</details>
+<details id="uv-mio3">
+<summary>Optional · Straighten and align a UV with Mio3 UV</summary>
+<p>Mio3 UV is a free add-on for UV editing. The developer lists 2.x for Blender 5 and 1.5 for Blender 4. Choose a compatible release for your version. <a href="blender-help.html#blender-install-addons">Install a Blender add-on</a> · <a href="https://extensions.blender.org/add-ons/mio3-uv/versions/">Mio3 UV versions</a></p>
+<ol class="project-flow">
+<li>Open a copy of the practice file. In the <strong>UV Editing</strong> workspace, put the mesh in <strong>Edit Mode</strong> and select the faces you’ll work with. Point inside the <strong>UV Editor</strong>, press <kbd>N</kbd>, and choose the <strong>Mio3</strong> tab.</li>
+<li>On a practice strip, select a UV edge loop that should be straight. Try Mio3’s <strong>Straight</strong> unwrap. Use <strong>Align</strong> to line up selected UVs when they need to follow an image edge or stripe.</li>
+<li>Look at the checker from the same view you used before. Keep the edit if it helps the surface read. If the new checks stretch, undo and try a different seam or placement.</li>
+</ol>
+<p><a href="https://extensions.blender.org/add-ons/mio3-uv/">Mio3 UV on Blender Extensions</a> · <a href="https://github.com/mio3io/mio3_uv">Developer’s controls and examples</a></p>
+</details>
+<details class="lesson-history" id="uv-games">
+<summary>UV techniques in Japanese games</summary>
+<ul class="project-flow">
+<li><strong>Move what the surface samples.</strong> In <cite>Astral Chain</cite> (2019), PlatinumGames artist Shohei Kameoka animated UVs across a black-and-white mask to reveal and hide parts of hologram imagery. Watch how the sign changes as the sampled part of the mask moves. <a href="https://www.platinumgames.com/official-blog/article/10739">PlatinumGames · UV animation walkthrough with video</a></li>
+<li><strong>Use distortion on purpose.</strong> For <cite>FOAMSTARS</cite>, Toylogic reshaped UVs so a shockwave texture spread unevenly across the same model. The team also scrolled two overlapping textures at different speeds to vary the movement. Compare the studio’s two shockwaves and see where each one spreads. <a href="https://blog.toylogic.co.jp/designer/4781.html">Toylogic · UV layout and scrolling examples (Japanese)</a></li>
+</ul>
+</details>
+</li>
+<li id="materials"><h3>Build a material</h3><p><a href="dma30-shaders.html">Try the shader-node lab</a> to compare glossy and matte surfaces under the same light. <a href="dma30-shaders.html#python-roughness">Set roughness with Python</a>.</p></li>
+<li id="lighting"><h3>Light the shot</h3><p><a href="dma30-lighting.html">Move one light on the same robot</a> and see how brightness separates overlapping shapes. Try the optional <a href="dma30-python.html#area-key">area light</a> or <a href="dma30-python.html#hdri">HDRI world</a> recipe.</p></li>
+</ul>
+<p class="tool-reference"><a href="tool-visuals.html#blender">Find app controls for Blender practice</a></p>
+</section>
+
+</details>
+<details class="course-more">
+<summary>Group project, final, and Open Studio</summary>
+<section class="lesson-section dma30-stage" id="group-project" aria-labelledby="group-title">
+<h2 id="group-title">Group micro-project</h2>
+<p>In Weeks 7–8, make one modeled, textured, and lit Blender scene as a team, with up to five seconds of animation.</p>
+<ol class="project-flow">
+<li><strong><a class="glossary-term" href="studio-reference.html?q=Pre-production">Pre-production</a>.</strong> Pick one action and thumbnail it. Assign roles for the build and agree on what the viewer needs to notice.</li>
+<li><strong><a class="glossary-term" href="studio-reference.html?q=Production">Production</a>.</strong> Assemble a first pass. Use the <a href="#uv-practice">UV check</a> on one textured asset and inspect it from the shot camera. Ask a teammate to open the scene and check that the objects and textures load.</li>
+<li><strong><a class="glossary-term" href="studio-reference.html?q=Post-production">Post-production</a>.</strong> Screen the first pass, test one revision from feedback, and play the export. Keep both versions and evidence of your own contribution.</li>
+</ol>
+<p><a href="animatic.html#rough-shot-handoff">Review a rough-shot handoff</a> · <a href="dma30-python.html#handoff">Check linked images with Python</a></p>
+<details class="lesson-history" id="history">
+<summary>History · Digital images become part of a film production</summary>
+<p>The 1982 film <cite>Tron</cite> brought computer-generated imagery into a feature film alongside live action and other effects. Its digital imagery was part of a larger production with work that had to fit together in the final shot. For the group short, agree on the camera and asset handoff before each person starts refining their part. <a href="https://www.computerhistory.org/tdih/july/9/">Computer History Museum · Tron</a></p>
+<p><a href="#group-project">Review the group handoff</a></p>
+</details>
+<h3 id="missing-textures">Textures missing on a teammate’s computer?</h3>
+<p>If an image texture turns pink, use <strong>File → External Data → Find Missing Files</strong> and choose the folder with the original images. Check the material in Material Preview, then use <strong><a class="glossary-term" href="studio-reference.html?q=Pack%20Resources">Pack Resources</a></strong>, save, and ask your teammate to reopen the new copy. Include any files that couldn’t be packed. <a href="https://docs.blender.org/manual/en/5.2/files/blend/packed_data.html">Blender manual · Packed Data</a></p>
+</section>
+
+<section class="lesson-section dma30-stage" id="final" aria-labelledby="final-title">
+<h2 id="final-title">Storyboard the final short</h2>
+<p>In Week 9, thumbnail the complete shot on paper or a tablet. Label scenes (SC) and sequences (SEQ), then note the action, sound, and camera on each card.</p>
+<details><summary>Check the scope of your shot</summary>
+<p>Plan for about 5–10 seconds, one simple 3D build, edited keyframe motion, one technique from class, and one small technique you research independently.</p>
+</details>
+<p><a href="storyboarding.html">Review storyboard fundamentals</a>, <a href="animatic.html#2dope-story">test timing in 2Dope Story</a>, or use an Inkflo panel as a shot reference in Blender. If the scene needs a look-around view, try the <a href="dma30-python.html#camera-360">360° camera recipe</a> in a separate file.</p>
+</section>
+
+<section class="lesson-section dma30-stage" id="open-studio" aria-labelledby="open-title">
+<h2 id="open-title">Build and revise in Open Studio</h2>
+<p>In Weeks 10–15, use your board to guide the build. Before you try a new technique in your main scene, test it in a separate file. Save the source, Blender version, and result. Record a fallback if the technique fails. Attach current work evidence to your individual <strong>Open Studio progress report</strong> in the current week’s Canvas module.</p>
+<label for="dma30-progress">Open Studio note you can copy</label>
+<textarea id="dma30-progress" rows="4" readonly>What changed since my last pass:
+Evidence of the current work:
+My next test:
+A blocker or question:</textarea>
+<p><a href="blender-help.html#panic-button">Open the Blender Panic Button</a> if the problem is in the viewport or with selection. <a href="dma30-python.html">Browse optional Python recipes for your next test</a>.</p>
+</section>
+<section class="lesson-section dma30-stage" id="delivery" aria-labelledby="delivery-title">
+<h2 id="delivery-title">Check the final delivery</h2>
+<p>In Week 16, play the MP4 outside Blender. Use <strong>File → External Data → Pack Resources</strong>, save, and reopen the <code>.blend</code> to check the textures. Include any assets that couldn’t be packed, plus a short note naming your research source and how you used the technique.</p>
+<p><a href="studio-files.html#zip-project">Make a ZIP for the project and its remaining assets</a> if the brief asks for one package. <a href="dma30-python.html#handoff">Check render settings and linked still images</a> before sending it.</p>
+</section>
+<p class="dma30-source">Based on the DMA 30 syllabus and course export. Check the current class brief for dates and submission details.</p>
+</details>
+</main>
+<footer class="site-footer">
+<div class="wrap">
+<div class="footer-layout">
+<div>
+<p class="footer-motto"><span class="footer-nib" aria-hidden="true">✒️</span>Art is your right.</p>
+<p class="footer-credit-text">Built for the Community at <a href="https://lbcc.edu/" aria-label="LBCC, Long Beach City College">LBCC</a> by Professor T.</p>
+</div>
+<div>
+<p class="footer-label" id="footer-resources">Resources</p>
+<nav class="footer-links" aria-labelledby="footer-resources">
+<a href="https://lbcc.edu/digitalmedia">LBCC Digital Media Arts</a>
+<a href="https://lbcc.edu/disabled-student-services">Disabled Student Services</a>
+<a href="https://lbcc.edu/sthd">Student Tech Help Desk</a>
+<a href="accessibility.html">Rough Pass Accessibility</a>
+</nav>
+</div>
+<div>
+<p class="footer-label">Something broken?</p>
+<a class="footer-contact-link" href="mailto:dgarcia@lbcc.edu">Email Professor T</a>
+</div>
+</div>
+<div class="footer-meta">
+<p>Rough Pass · <time data-footer-year datetime="2026">2026</time></p>
+</div>
+</div>
+</footer>
+</body>
+</html>

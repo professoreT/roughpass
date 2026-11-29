@@ -1,0 +1,10 @@
+.rough-comparison { margin-top: .75rem; }
+.rough-comparison canvas { display: block; width: 100%; height: auto; margin-block: .5rem; border: 1px solid var(--line); border-radius: .35rem; }
+#rough-adjustments { align-items: start; }
+#rough-adjustments > div { flex: 1 1 11rem; min-width: 0; }
+#rough-adjustments > .transport, #rough-feedback { flex: 1 1 100%; }
+#rough-adjustments p { margin: .3rem 0; }
+#rough-adjustments select { max-width: 100%; }
+#rough-feedback:empty, #copy-status:empty { margin: 0; }
+#rough-cue { margin-bottom: 0; }
+@media (max-width: 31rem) { #rough-adjustments > div { flex-basis: 100%; } }

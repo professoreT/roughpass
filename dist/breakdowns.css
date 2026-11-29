@@ -1,0 +1,11 @@
+.reach-pair { margin-top: .75rem; }
+.reach-pair canvas { display: block; width: 100%; height: auto; margin-block: .5rem; border: 1px solid var(--line); border-radius: .35rem; }
+.pose-terms { display: grid; grid-template-columns: minmax(7rem, 10rem) minmax(0, 1fr); gap: .35rem 1rem; max-width: 68ch; }
+.pose-terms dt { font-weight: 700; }
+.pose-terms dd { margin: 0; }
+#edit-reach { margin-top: 1rem; }
+#lift-hint { margin-top: .25rem; }
+@media (max-width: 32rem) {
+  .pose-terms { grid-template-columns: 1fr; }
+  .pose-terms dd { margin-bottom: .45rem; }
+}

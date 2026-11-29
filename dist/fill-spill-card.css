@@ -1,0 +1,44 @@
+.fill-card-bar { min-height: 0; gap: .15rem .9rem; }
+.fill-card { max-width: 39rem; padding-block: 1.35rem 2rem; }
+.fill-card h1 { font-size: clamp(2rem, 6vw, 3.15rem); }
+.fill-card h2 { font-size: 1.25rem; letter-spacing: -.018em; }
+.fill-card-fix { margin-block: .7rem 1rem; }
+.fill-card-section { margin-block-start: 1.2rem; }
+.fill-card-comparison { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr)); gap: .5rem; margin-block: .55rem; }
+.fill-card-comparison figure { min-width: 0; margin: 0; border: 1px solid var(--line); border-radius: .45rem; background: white; overflow: hidden; }
+.fill-card-image { position: relative; }
+.fill-card-image img { display: block; width: 100%; height: auto; }
+.fill-card-marker { display: none; position: absolute; left: 42%; top: 66.5%; transform: translate(-50%, -50%); width: 13%; aspect-ratio: 1; border: 2px solid white; border-radius: 50%; box-shadow: 0 0 0 2px var(--violet); pointer-events: none; }
+.fill-card-comparison[data-mark-gap] .fill-card-marker { display: block; }
+.fill-card-comparison figcaption { padding: .45rem .55rem; line-height: 1.35; }
+.fill-card-comparison figcaption span { display: block; }
+.fill-card-status, .fill-card-inspect p { margin: .45rem 0 0; }
+.fill-card-status:empty { margin: 0; }
+.fill-card select { width: 100%; max-width: 20rem; padding: .35rem .55rem; color: var(--ink); background: white; border: 1px solid var(--line); }
+#fill-app-chooser { margin-block: .55rem .35rem; }
+.fill-app-steps { border-block-start: 1px solid var(--soft-line); }
+.fill-step-list { margin: .35rem 0 .6rem; padding-inline-start: 1.45rem; }
+.fill-step-list li + li { margin-top: .4rem; }
+.fill-app-steps a, .fill-card-check a { display: inline-flex; align-items: center; min-height: 2.75rem; }
+.fill-app-steps p { margin: 0; }
+.fill-tool-list { display: flex; flex-wrap: wrap; gap: .45rem .9rem; padding: 0; margin: 0 0 .6rem; list-style: none; }
+.fill-tool-list li { display: flex; align-items: center; gap: .4rem; }
+.fill-tool-tile { display: grid; flex: 0 0 2rem; place-items: center; width: 2rem; height: 2rem; background: #26262d; color: #fff; border-radius: .3rem; }
+.fill-tool-tile img { display: block; width: 1.35rem; height: 1.35rem; }
+.fill-tool-glyph { font: 1.35rem/1 system-ui, sans-serif; }
+.fill-tool-checkbox { width: .9rem; height: .9rem; border: 2px solid #fff; border-radius: .12rem; }
+.fill-tool-list kbd { color: var(--muted); font-size: .9rem; }
+.fill-app-steps .fill-tool-location { margin-bottom: .65rem; }
+.fill-tool-shots { margin: .3rem 0 .65rem; padding: 0 .65rem; border-inline-start: 3px solid var(--violet); background: var(--violet-paper); }
+.fill-tool-shots figure { margin: 0; padding-bottom: .65rem; }
+.fill-tool-shots figcaption { margin-top: .35rem; }
+.fill-tool-shots a.fill-tool-shot { display: block; position: relative; overflow: hidden; border: 1px solid var(--line); border-radius: .35rem; background: #26262d; }
+.fill-tool-shot img { position: absolute; display: block; top: 0; right: 0; height: auto; max-width: none; }
+.fill-tool-shot-layers { max-width: 22rem; aspect-ratio: 1; }
+.fill-tool-shot-layers img { width: 238%; }
+.fill-tool-shot-threshold { aspect-ratio: 7 / 1; }
+.fill-tool-shot-threshold img { width: 100%; }
+#fill-copy-fallback { margin-block-start: .55rem; }
+#fill-copy-text { display: block; padding: .5rem; }
+.fill-card-check { margin-top: 1rem; padding: .7rem .85rem; border-inline-start: 3px solid var(--teal); background: var(--mint-paper); }
+.fill-card-check p { margin: .5rem 0 .15rem; }

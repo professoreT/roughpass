@@ -1,0 +1,414 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DMA 2 Studio Path · Rough Pass</title>
+<meta name="description" content="Five short DMA 2 labs for interaction, motion, projection, asset handoff, and game prototyping.">
+<link rel="icon" type="image/png" href="assets/rough-pass-icon.png">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="timing.css">
+<link rel="stylesheet" href="dma2.css">
+<script src="dma2.js" defer></script>
+<script src="disclosure-links.js" defer></script>
+<script src="glossary-data.js" defer></script>
+<script src="glossary-preview.js" defer></script>
+<link rel="stylesheet" href="live-models.css">
+<script type="importmap">{"imports":{"three":"./assets/three/build/three.module.min.js"}}</script>
+<script src="live-model-controls.js" defer></script>
+<link rel="stylesheet" href="viewport-input.css">
+<script src="site-footer.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<header class="site-header"><div class="wrap bar">
+<a class="brand" href="./"><span class="brand-mark" aria-hidden="true"></span>Rough Pass</a>
+<nav aria-label="Lesson navigation"><a href="index.html#search">Search</a><a href="index.html#dma2">DMA 2 topics</a><a href="app-manuals.html#interactive">App manuals</a></nav>
+<span class="draft">Draft · For Review</span>
+</div></header>
+<main id="main" class="wrap lesson dma2-lesson" tabindex="-1">
+<p class="eyebrow">DMA 2 · Introduction to Digital Media Arts</p>
+<h1>Make a scene respond</h1>
+<p class="lede">Take an idea from paper to a motion comic, then turn it into something an audience can try.</p>
+<section class="first-pass" id="first-pass" aria-labelledby="first-pass-title">
+  <h2 id="first-pass-title">Start with one button rule</h2>
+  <p><strong>See it.</strong> In the clue demo, the clue starts hidden.</p>
+  <p><strong>Try it.</strong> Sketch before and after on paper, then choose Reveal the clue and tap Test the input.</p>
+  <p><strong>Check it.</strong> Explain which action made the clue appear. Tap Reset to try again.</p>
+  <nav aria-label="First practice links"><a href="#rule-practice">Try the clue demo</a><a href="#input-steps">Find the rule in the web files</a></nav>
+</section>
+
+<details class="course-more">
+<summary>Jump to a topic</summary>
+<nav class="section-nav" aria-label="On this page">
+<a href="#catch-up">Catch up</a><a href="#paper-warmup">Paper warm-up</a><a href="#labs">Practice labs</a><a href="#starter">Browser starter</a><a href="#research">Research and testing</a><a href="#midterm">Midterm</a><a href="#final">Final</a>
+</nav>
+</details>
+<details class="course-catch-up" id="catch-up">
+<summary>Catch up after an absence</summary>
+<ol class="catch-up-steps">
+<li><strong>What we practiced.</strong> Find the step you missed in the current class module, then open the matching <a href="#labs">practice lab</a>.</li>
+<li><strong>What to try.</strong> Repeat one comparison. For example, <a href="#input">test what changes after a tap</a>. If you missed team work, ask for the current version and one visitor action you can work on.</li>
+<li><strong>What to check.</strong> Try the action from the starting state. Bring a sketch or screenshot of what changes and one note about what the visitor might still miss.</li>
+</ol>
+</details>
+
+<section class="lesson-section dma2-stage" id="input" aria-labelledby="input-title">
+<h2 id="input-title">Input, state, and response</h2>
+<section class="quick-read" id="quick-read-interaction" aria-labelledby="quick-read-interaction-title">
+  <div>
+    <h3 id="quick-read-interaction-title">Quick read · Make a door open</h3>
+    <p>Think of a door with an Open button. The tap starts the rule. The rule checks whether the door is closed and unlocked, then opens it.</p>
+    <nav class="quick-read-links" aria-label="Interaction rule next steps">
+      <a href="#rule-practice">Try the same idea with a clue</a>
+      <a href="#input-steps">Find the rule in the web files</a>
+    </nav>
+  </div>
+  <ol class="quick-read-rule">
+    <li><strong>Trigger</strong> Tap Open.</li>
+    <li><strong>Condition</strong> Is the door closed and unlocked?</li>
+    <li><strong>Response</strong> Open an unlocked door. If it’s locked, keep it closed and show a hint.</li>
+  </ol>
+</section>
+<p><strong>Understand.</strong> An <em><a class="glossary-term" href="studio-reference.html?q=Input">input</a></em> is an action such as tapping a button. A <a class="glossary-term" href="studio-reference.html?q=State">state</a> is what is true now, such as a clue being hidden. A <em>response</em> lets the visitor see or hear what the system did.</p>
+<p class="analog-note" id="rule-practice"><strong>Analog.</strong> Draw one card for <em>Waiting</em> and one for <em>Clue visible</em>. Ask a partner to tap the paper button. Swap the card and ask what changed. <a href="#paper-warmup">Try the before-and-after paper warm-up</a>.</p>
+<div class="control-panel" id="rule-lab" hidden>
+<h3>Explore one rule</h3>
+<p>Test both outcomes. Which one gives the visitor enough information to keep going?</p>
+<label for="rule-action">When the visitor activates the button</label>
+<select id="rule-action"><option value="reveal">Reveal the clue</option><option value="confirm">Show a confirmation</option></select>
+<div class="transport dma2-transport">
+<button type="button" id="run-rule">Test the input</button><button type="button" class="secondary" id="reset-rule">Reset</button>
+</div>
+<div class="dma2-reveal" id="rule-clue" hidden aria-hidden="true"><strong>Clue</strong><span>Look for the striped marker.</span></div>
+<p class="dma2-output" id="rule-result" role="status">Waiting. The clue is hidden.</p>
+</div>
+<details class="dma2-technical" id="input-steps">
+<summary>Technical · Find the rule in three web files</summary>
+<p><code>index.html</code> holds the button label and picture. <code>screen.css</code> controls appearance and spacing. <code>scene.js</code> handles the click, updates the state, and shows the result. In the starter, find the button labeled <strong>Reveal clue</strong> and trace it to its click handler.</p>
+<p>Sketch the states on paper or in your drawing app, then try the same rule in the browser starter. Test it with touch and by pressing Tab, then Enter or Space on the focused button. <a href="#starter">Get the browser starter</a> · <a href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Scripting/Events">MDN · Introduction to events</a></p>
+<p class="tool-reference"><a href="#input">Return to the button test</a> · <a href="tool-visuals.html#interactive">Find app controls for prototypes and projection</a></p>
+</details>
+<details class="lesson-history" id="input-history">
+<summary>History · An artwork that responds to people</summary>
+<p>In Scott Snibbe’s <cite>Boundary Functions</cite> (1998), a line appears on the floor when a second person enters and moves as the visitors move. Describe the state before and after the second person arrives. <a href="https://www.snibbe.com/projections/boundaryfunctions">Scott Snibbe · Boundary Functions</a></p>
+</details>
+<nav class="lesson-end" aria-label="After the input lab">
+<a class="lesson-end-next" href="#feedback"><span>Next step</span><strong>Use motion and sound as feedback</strong></a>
+<a href="#labs">DMA 2 lab list</a>
+</nav>
+</section>
+
+<details class="course-more" id="dma2-more">
+<summary>More labs, app handoffs, and projects</summary>
+<section class="lesson-section" id="paper-warmup" aria-labelledby="paper-warmup-title">
+<h2 id="paper-warmup-title">Show a change on paper</h2>
+<p><a href="studio-start.html">Open the shared Week 1 drawing and capture routine</a> if you’re just getting started.</p>
+<p>On scrap paper, draw what a visitor sees <strong>before</strong> and <strong>after</strong> one action. Label the action, such as “Tap the kettle” or “Lift the flap.” Cover the second sketch and reveal it when a partner points to the first. Ask what they noticed first and what changed. Working solo, cover and reveal the second sketch yourself and write down what changed.</p>
+<p>Keep the sketch and one note about what you would change. <a href="#input">Try the same idea in the input, state, and response lab</a> or <a href="studio-start.html#warmups-dma2">find another DMA 2 paper warm-up</a>.</p>
+</section>
+
+<section class="lesson-section" id="path" aria-labelledby="path-title">
+<h2 id="path-title">From paper to a playable scene</h2>
+<ol class="project-flow">
+<li><strong>Analog to digital.</strong> Sketch three beats on paper. Capture the plan, name the artwork, and save the editable file.</li>
+<li><a class="glossary-term" href="studio-reference.html?q=Motion%20comic">Motion comic</a>. Turn the beats into panels. Try a reveal, a hold, and an optional sound cue. The sequence can use illustration, type, photographs, or abstract shapes.</li>
+<li><strong>Motion graphics.</strong> Animate one title, symbol, or transition. Reuse it to show what changed when a visitor acts.</li>
+<li><strong>UX/UI and projection.</strong> Sketch the states of one interaction. Test it at arm’s length on an iPad and at projection scale.</li>
+<li><strong>Game prototyping.</strong> Give the visitor a goal, a choice, feedback, and a way to retry. Rebuild one rule in an engine if the project needs it.</li>
+</ol>
+<p>Start wherever your idea needs work. DMA 1 is recommended preparation. The paper and browser exercises are designed for beginners. <a href="analog-to-screen.html#capture-title">Paper capture refresher</a> · <a href="https://lbcc-public.courseleaf.com/courses/dma-2/">LBCC course outline</a></p>
+</section>
+
+<section class="lesson-section" id="labs" aria-labelledby="labs-title">
+<h2 id="labs-title">Five practice labs</h2>
+<ol class="project-flow dma2-lab-list">
+<li><a href="#input">Input, state, and response</a></li>
+<li><a href="#feedback">Motion and sound as feedback</a></li>
+<li><a href="#projection">Test the interface on an iPad and projector</a></li>
+<li><a href="#handoff">Hand off and repair an asset</a></li>
+<li><a href="#playable-loop">Play, revise, and reset</a></li>
+</ol>
+<p>Read <strong>Understand</strong>, try one change in <strong>Explore</strong>, then open <strong>Technical</strong> for app steps or files. Draw a quick note before the test and mark the result you’d keep afterward.</p>
+<p><a href="practice-prompts.html?course=dma2">Choose a subject for your own interaction</a> or draw a random practice prompt.</p>
+</section>
+
+<section class="lesson-section dma2-stage" id="feedback" aria-labelledby="feedback-title">
+<h2 id="feedback-title">Motion and sound as feedback</h2>
+<p><strong>Understand.</strong> A reveal can tell the audience that an action worked and direct their eyes to what changed. The same two images can work as motion-comic panels or as states of an interface.</p>
+<p class="analog-note"><strong>Analog.</strong> Draw a closed panel and an open panel, then mark the moment a cue should play.</p>
+<div class="control-panel" id="feedback-lab" hidden>
+<h3>Explore three versions of one reveal</h3>
+<p>Start with the immediate reveal. Try adding motion, then sound. What does each version help you notice?</p>
+<label for="feedback-style">Feedback style</label>
+<select id="feedback-style"><option value="instant">Immediate reveal</option><option value="motion">Animated reveal</option><option value="sound">Animated reveal and sound</option></select>
+<div class="transport dma2-transport">
+<button type="button" id="run-feedback">Play the reveal</button><button type="button" class="secondary" id="reset-feedback">Reset</button>
+</div>
+<div class="dma2-reveal" id="feedback-reveal" hidden><strong>Clue revealed</strong><span>Look for the striped marker.</span></div>
+<p id="feedback-result" role="status">The clue is hidden.</p>
+<audio id="feedback-audio" preload="none" src="templates/animatic/ceramic-tap.wav"></audio>
+</div>
+<details class="dma2-technical" id="feedback-steps">
+<summary>Technical · Reuse a motion comic or graphic</summary>
+<p>Use Inkflo’s motion comic export to carry a page into 2Dope, where you can adjust the panel holds or animate a cue. In another tool, keep the before and after as separate assets and label their order. Make sure the response still reads with sound off. <a href="#export-formats">See the export and handoff steps</a> · <a href="foundations.html#rate-comparison">Compare motion and frame rates</a></p>
+</details>
+<details class="lesson-history">
+<summary>History · Plan an image around a sound</summary>
+<p>In <cite>Begone Dull Care</cite>, Evelyn Lambart and Norman McLaren made marks on film to follow recorded jazz. Use one beat as a timing anchor for your reveal. <a href="animatic.html#history">Animation history and the sound-cue lab</a></p>
+</details>
+<nav class="lesson-end" aria-label="After the feedback lab">
+<a class="lesson-end-next" href="#projection"><span>Next step</span><strong>Try the same cue on the iPad and projector</strong></a>
+<a href="#labs">DMA 2 lab list</a>
+</nav>
+</section>
+
+<section class="lesson-section dma2-stage" id="projection" aria-labelledby="projection-title">
+<h2 id="projection-title">Test at two distances</h2>
+<p>For <a class="glossary-term" href="studio-reference.html?q=Projection%20mapping">projection mapping</a>, check the cue from where the audience will stand.</p>
+<p><strong>Understand.</strong> The person holding the iPad needs to know where to act. Someone across the room needs to see what changed. Test the same interaction at both distances.</p>
+<p class="analog-note"><strong>Analog.</strong> Draw the controller and the projected wall in two boxes. Give each one a job. <a href="studio-start.html#warmup-projection">Try the near-and-far paper warm-up</a>.</p>
+<div class="control-panel" id="projection-lab" data-model-source hidden>
+<h3>Explore the same cue at two scales</h3>
+<p>Show the clue, switch to the room view, then compare the small label with the large marker. The clue stays visible as you change views.</p>
+<div class="projection-controls">
+<div><label for="display-mode">View</label><select id="display-mode" data-model-sync><option value="near">iPad · Near view</option><option value="room">Projector · Room view</option></select></div>
+<div><label for="projection-design">Cue design</label><select id="projection-design" data-model-sync><option value="label">Small label</option><option value="marker">Large marker and label</option></select></div>
+</div>
+<div class="transport dma2-transport"><button type="button" id="toggle-display" data-model-sync aria-pressed="false">Show clue</button></div>
+<figure class="projection-preview" data-model-fallback>
+<figcaption id="projection-view">iPad preview</figcaption>
+<div class="dma2-display" id="projection-display" data-mode="near" data-design="label" data-revealed="false">
+<div class="projection-cue">
+<span class="projection-marker" id="projection-marker" aria-hidden="true" hidden></span>
+<div><strong id="projection-label">Waiting for input</strong><span id="projection-detail">The clue is hidden.</span></div>
+</div>
+</div>
+</figure>
+<div class="live-model" id="live-projection" data-live-model="projection">
+<button type="button" class="secondary" data-model-open aria-controls="live-projection-stage" aria-expanded="false" hidden>Open live 3D</button>
+<p data-model-status role="status"></p>
+<div id="live-projection-stage" data-model-stage hidden>
+<p id="live-projection-input-help" class="viewport-help">Use View, Cue design, and Show clue to compare the room and tablet. These controls work by touch or keyboard. Swipe over the model to scroll the page.</p>
+<div data-model-viewport aria-hidden="true" aria-describedby="live-projection-input-help"></div>
+</div>
+</div>
+<p class="dma2-output" id="projection-status" role="status">iPad view. The clue is hidden.</p>
+</div>
+<details class="dma2-technical" id="projection-steps">
+<summary>Technical · Set up the display and run a usability test</summary>
+<ol class="project-flow">
+<li>Connect or mirror the iPad through the classroom’s display setup. For wireless mirroring, open Control Center and look for <strong class="step-label"><img class="step-icon" src="assets/tool-visuals/apple-screen-mirroring.png" width="26" height="26" loading="lazy" decoding="async" alt=""><span>Screen Mirroring</span></strong>. Open the example and check that the full frame is visible.</li>
+<li>Give a visitor one goal and observe without coaching. Ask a classmate farther away what changed. Try with sound off and check keyboard focus on the interactive screen.</li>
+<li>Change one thing such as size, contrast, or how long the cue stays visible. Run the same test again.</li>
+</ol>
+<p><strong>Extend.</strong> Choose a flat surface, use a test image with visible corners, and align it to the surface. Check the view from where the audience will stand or sit. <a href="https://support.apple.com/guide/ipad/ipadf1276cde/ipados">Apple · Connect iPad to a display</a> · <a href="https://www.w3.org/WAI/test-evaluate/preliminary/">W3C · Basic accessibility checks</a></p>
+</details>
+<details class="lesson-history">
+<summary>History · Projected film meets live performance</summary>
+<p>At Expo 58, <cite>Laterna magika</cite> combined live performers and projected film. A cue had to work for both the performer and the audience. <a href="https://www.narodni-divadlo.cz/en/ensembles/laterna-magika/about-us">Czech National Theatre · Laterna magika</a></p>
+</details>
+<nav class="lesson-end" aria-label="After the projection lab">
+<a class="lesson-end-next" href="#handoff"><span>Next step</span><strong>Hand off and repair an asset</strong></a>
+<a href="#labs">DMA 2 lab list</a>
+</nav>
+</section>
+
+<section class="lesson-section dma2-stage" id="handoff" aria-labelledby="handoff-title">
+<h2 id="handoff-title">Hand off and repair an asset</h2>
+<p><strong>Understand.</strong> A filename and folder path tell the browser where an image lives. Keeping the original alongside the export lets a teammate revise the art later.</p>
+<p class="analog-note"><strong>Analog.</strong> Label your sketch with the scene, what it shows, and the name you’ll give its export.</p>
+<div class="control-panel" id="repair-lab" hidden>
+<h3>Explore a missing image</h3>
+<label for="asset-path">Path used by the prototype</label>
+<select id="asset-path"><option value="missing">assets/tidepool.png</option><option value="correct">assets/tide-pool.png</option></select>
+<p>The image uses the <a class="glossary-term" href="studio-reference.html?q=Relative%20path">relative path</a> <code>assets/tide-pool.png</code>.</p>
+<p id="repair-result" role="status">Image missing. Compare the two filenames.</p>
+<img id="repair-image" src="templates/dma2/tide-pool/assets/tide-pool.png" alt="A rocky tide pool with small shapes around its edge." width="800" height="500" hidden>
+</div>
+<details class="dma2-technical" id="handoff-steps">
+<summary>Technical · Open the working and broken copies</summary>
+<p>Unzip the starter. Open <code>index.html</code> first, then open <code>repair.html</code>. Compare the image path in both files. Fix the path in the repair copy, reload, and check that the artwork appears while the game rules still work.</p>
+<p>Keep the editable project, named exports, original sound, and asset credits in your own handoff. <a href="#starter">Download both copies</a></p>
+</details>
+<details class="dma2-technical" id="export-formats">
+<summary>Choose what to export from Inkflo or 2Dope</summary>
+<ul>
+<li><strong>Motion comic.</strong> In Inkflo, export <strong>Motion comic (.2dope)</strong> and open it in 2Dope. Check the panel order and adjust the holds. <a href="https://inkflo.xyz/manual/index.html#export">Inkflo export options</a> · <a href="animatic.html#2dope-story">2Dope Story walkthrough</a></li>
+<li><strong>Artwork for an interactive scene.</strong> In Inkflo, choose <strong>Export → Export files → Apps &amp; games → Game engine package (.zip)</strong>. Try one panel PNG from the ZIP first. Use <code>manifest.json</code> when you need panel positions or camera boxes. <a href="https://inkflo.xyz/manual/index.html#layout-code">Inkflo game engine package</a></li>
+<li><strong>Motion for another tool.</strong> In 2Dope, use <strong class="step-label"><img class="step-icon" src="assets/tool-visuals/2dope-export.svg" width="26" height="26" loading="lazy" decoding="async" alt=""><span>Share</span></strong> to export numbered PNG frames. Keep the frame rate in the handoff and store the original audio separately for app-triggered playback. A 12-image sequence lasts 1 second at 12 fps and half a second at 24 fps. Use an MP4 to review timing. <a href="https://2dope.xyz/">2Dope · Menu, then Manual</a></li>
+</ul>
+</details>
+<details class="lesson-history">
+<summary>History · A file format different apps can read</summary>
+<p>In 1996, the W3C recommended PNG as a format for sharing pixel artwork with lossless compression and optional transparency. Export a transparent image and open it in a second app. Can you still see its edges against a different background? <a href="https://www.w3.org/TR/REC-png">W3C · Original PNG specification</a></p>
+</details>
+<nav class="lesson-end" aria-label="After the asset handoff lab">
+<a class="lesson-end-next" href="#playable-loop"><span>Next step</span><strong>Test the playable loop</strong></a>
+<a href="#labs">DMA 2 lab list</a>
+</nav>
+</section>
+
+<section class="lesson-section dma2-stage" id="playable-loop" aria-labelledby="play-title">
+<h2 id="play-title">Play, revise, and reset</h2>
+<p><strong>Understand.</strong> A short <a class="glossary-term" href="studio-reference.html?q=Game%20loop">playable loop</a> has a goal, a choice, <a class="glossary-term" href="studio-reference.html?q=Feedback">feedback</a>, and a way to retry. A wrong choice tells the player what they can do next.</p>
+<p class="analog-note"><strong>Analog.</strong> Sketch the goal and three moments in the player’s view. Add a branch for a wrong choice and an arrow back to the start.</p>
+<div class="control-panel">
+<h3>Explore Tide Pool Signal</h3>
+<p>Try a marker, reveal the clue, then find the match. What does the feedback tell you?</p>
+<div data-model-source>
+<figure class="dma2-pool-preview" data-model-fallback>
+<img src="assets/course-previews/dma2.webp" width="640" height="336" loading="lazy" alt="A tide pool with three markers. One has a ring, one has three stripes, and one has a dot.">
+</figure>
+<div class="live-model" id="live-tide-pool" data-live-model="tide-pool">
+<button type="button" class="secondary" data-model-open aria-controls="live-tide-pool-stage" aria-expanded="false" hidden>Open live 3D</button>
+<p data-model-status role="status"></p>
+<div id="live-tide-pool-stage" data-model-stage hidden>
+<p id="live-tide-pool-input-help" class="viewport-help">Click or tap the scene to enter. Then drag to orbit or tap a marker. Press Escape or tap Exit 3D controls to leave. The marker and camera buttons also work by touch or keyboard.</p>
+<div data-model-viewport aria-hidden="true" aria-describedby="live-tide-pool-input-help"></div>
+<div class="transport" role="group" aria-label="3D camera">
+<button type="button" class="secondary" data-model-orbit="left">Turn left</button>
+<button type="button" class="secondary" data-model-orbit="right">Turn right</button>
+<button type="button" class="secondary" data-model-orbit="above">View from above</button>
+<button type="button" class="secondary" data-model-orbit="reset">Reset view</button>
+</div>
+<div class="transport" role="group" aria-label="Test a tide pool marker">
+<button type="button" data-model-clue>Reveal clue</button>
+<button type="button" class="secondary" data-model-marker="ring">Ring</button>
+<button type="button" class="secondary" data-model-marker="stripe">Stripes</button>
+<button type="button" class="secondary" data-model-marker="dot">Dot</button>
+<button type="button" class="secondary" data-model-reset>Reset game</button>
+</div>
+<p data-model-game-status role="status">Reveal the clue or choose a marker.</p>
+</div>
+</div>
+</div>
+<a class="dma2-primary" href="templates/dma2/tide-pool/index.html" target="_blank" rel="noopener">Play the 2D starter in a new tab</a>
+</div>
+<details class="dma2-technical" id="play-steps">
+<summary>Technical · Carry the same rule into an engine</summary>
+<p>In the 3D example, <a class="glossary-term" href="studio-reference.html?q=Raycasting">raycasting</a> identifies the marker you tap.</p>
+<p>Start with the same goal, button labels, image, and state map. In Godot, connect a button <a class="glossary-term" href="studio-reference.html?q=Signal%20or%20event">signal</a> to the response. For Unity, try a UI Button click. In Unreal, use a UMG Widget Blueprint for the controls.</p>
+<div class="app-shot-grid">
+<figure class="app-shot">
+  <a href="assets/tool-visuals/godot-pressed.webp" aria-label="View full size. Godot Signals list with the pressed signal for a Button node.">
+    <img src="assets/tool-visuals/godot-pressed.webp" width="298" height="194" alt="Godot Signals list with the pressed signal for a Button node." loading="lazy" decoding="async">
+    <span class="app-shot-action">View full size</span>
+  </a>
+  <figcaption>Godot · Look for the <strong>pressed</strong> signal.</figcaption>
+</figure>
+<figure class="app-shot">
+  <a href="assets/tool-visuals/unity-inspector.png" aria-label="View full size. Unity Inspector showing the Button component and On Click event.">
+    <img src="assets/tool-visuals/unity-inspector.png" width="292" height="305" alt="Unity Inspector showing the Button component and On Click event." loading="lazy" decoding="async">
+    <span class="app-shot-action">View full size</span>
+  </a>
+  <figcaption>Unity · Look for <strong>On Click</strong> on the Button component.</figcaption>
+</figure>
+<figure class="app-shot">
+  <a href="assets/tool-visuals/unreal-widget.png" aria-label="View full size. Unreal’s asset menu with Widget Blueprint under User Interface.">
+    <img src="assets/tool-visuals/unreal-widget.png" width="515" height="369" alt="Unreal’s asset menu with Widget Blueprint under User Interface." loading="lazy" decoding="async">
+    <span class="app-shot-action">View full size</span>
+  </a>
+  <figcaption>Unreal · Look for <strong>Widget Blueprint</strong> under User Interface.</figcaption>
+</figure>
+</div>
+<p>Keep the browser version as a reference and try one rule in the engine first. The download has browser source and a state map you can carry over. <a href="https://docs.godotengine.org/en/stable/getting_started/step_by_step/signals.html">Godot · Signals</a> · <a href="https://docs.unity3d.com/Packages/com.unity.ugui@2.0/manual/script-Button.html">Unity · UI Button</a> · <a href="https://dev.epicgames.com/documentation/unreal-engine/umg-ui-designer-quick-start-guide-in-unreal-engine?lang=en-US">Unreal · UMG quick start</a></p>
+</details>
+<details class="lesson-history">
+<summary>History · Spacewar! and player control</summary>
+<p>In <cite>Spacewar!</cite> on the PDP-1 in 1962, players steered their ships while the program applied gravity near a star. Name one thing your player controls and one thing the scene does on its own. <a href="https://www.computerhistory.org/pdp-1/spacewar/">Computer History Museum · Spacewar!</a></p>
+</details>
+<nav class="lesson-end" aria-label="After the playable loop lab">
+<a class="lesson-end-next" href="#research"><span>Next step</span><strong>Plan one playtest</strong></a>
+<a href="#labs">DMA 2 lab list</a>
+</nav>
+</section>
+
+<section class="lesson-section dma2-stage" id="starter" aria-labelledby="starter-title">
+<h2 id="starter-title">Browser starter and repair copy</h2>
+<p>Download the working <a class="glossary-term" href="studio-reference.html?q=Prototype">prototype</a>, a repair exercise, and a state map you can reuse in a different tool.</p>
+<div class="transport">
+<a class="dma2-primary" href="templates/dma2/tide-pool/index.html" target="_blank" rel="noopener">Play Tide Pool Signal in a new tab</a>
+<a class="dma2-text-link" href="templates/dma2/rough-pass-dma2-starter.zip" download>Download the starter ZIP</a>
+</div>
+<p>Play from this page on an iPad. To edit the files, extract the ZIP, then use a browser editor that previews the full folder or a text editor and browser on a lab computer. <a href="studio-files.html#zip-project">Open the ZIP on your device</a>.</p>
+<p>Start by changing the visible text on the <strong>Reveal clue</strong> button in <code>index.html</code>. Keep its <code>reveal-clue</code> ID so the click handler can still find it. When you’re ready, swap the picture or change the solution and clue together in <code>scene.js</code>. Play from start to reset after each edit.</p>
+<p class="tool-reference"><a href="#input-steps">Trace the clue button through the files</a> · <a href="#handoff-steps">Compare the working and broken copies</a></p>
+</section>
+
+<section class="lesson-section dma2-stage" id="research" aria-labelledby="research-title">
+<h2 id="research-title">Research one question at a time</h2>
+<p>A good question names what you want the audience to understand. Use a reference to suggest one change. Compare both versions with the same goal and record what happened.</p>
+<details class="dma2-technical">
+<summary>Example · People missed the clue</summary>
+<ol class="project-flow">
+<li><strong>Question.</strong> Do visitors notice the clue after tapping?</li>
+<li><strong>Reference.</strong> Compare the immediate and animated reveals in the feedback lab.</li>
+<li><strong>Test.</strong> Try a still reveal and a short animated reveal using the same artwork and words.</li>
+<li><strong>Evidence.</strong> Record where the visitor looked first in each version.</li>
+<li><strong>Decision.</strong> Keep the version that directs attention to the clue. Test the same cue on the projector next.</li>
+</ol>
+<p><a href="#feedback">Compare the reveal styles</a></p>
+</details>
+<label for="research-notes">R&amp;D note you can copy</label>
+<textarea id="research-notes" rows="6" readonly>Question
+Reference or manual page
+Two versions and the one thing I changed
+What I observed or saved as evidence
+What I’ll keep and what I’d test next</textarea>
+<p>One sketch, screenshot, clip, or <a class="glossary-term" href="studio-reference.html?q=Playtest">playtest</a> observation can show the evidence. Reuse this note during the midterm and final.</p>
+</section>
+
+<section class="lesson-section dma2-stage" id="midterm" aria-labelledby="midterm-title">
+<h2 id="midterm-title">Midterm · Make one scene respond</h2>
+<p>Build one group scene with one meaningful choice and a clear response. Give each teammate a defined contribution in art, motion, interface, integration, or audience testing. In a 16-week term, aim to finish around week 8.</p>
+<ol class="project-flow">
+<li><strong>Plan.</strong> Agree on the goal and make a paper state map. Decide who owns each asset and where to put the files.</li>
+<li><strong>Build.</strong> Make the panels and one response. Put them into a playable browser draft and exchange working files.</li>
+<li><strong>Test and revise.</strong> Watch a visitor try it without coaching. Look at it on an iPad and at room scale when a projector is available. Each student records one test and what it changed.</li>
+</ol>
+<p>Keep the paper plan, playable draft, revised version, editable assets, and individual research notes. <a href="#research">Copy the R&amp;D note</a></p>
+<p><strong>Before the handoff.</strong> Have a teammate open the draft from a fresh copy. Check that the art loads, the choice works, and the scene can start over.</p>
+</section>
+
+<section class="lesson-section dma2-stage" id="final" aria-labelledby="final-title">
+<h2 id="final-title">Final · Design an experience for an audience</h2>
+<p>Choose a small interactive comic, game, projected installation, or explainer. Aim for one complete experience that another person can try. In a 16-week term, reserve the last six weeks for the final.</p>
+<ol class="project-flow">
+<li><strong>Week 11 · Pitch.</strong> Describe the audience and goal. Thumbnail the experience and choose one question to research.</li>
+<li><strong>Weeks 12–13 · Prototype.</strong> Build one complete interaction early. Have somebody else try it and save the evidence.</li>
+<li><strong>Weeks 14–15 · Revise.</strong> Change one part based on the test, then compare the new version with the old one. Check the result on the intended screen or surface.</li>
+<li><strong>Week 16 · Share.</strong> Deliver a playable version, editable files, asset credits, and a short note explaining the change you kept.</li>
+</ol>
+<p>The browser works for delivery. An engine can support projects that benefit from movement, navigation, or spatial design. <a href="#play-steps">Engine reference links</a> · <a href="studio-files.html#zip-project">Package the project folder for hand-in</a></p>
+</section>
+</details>
+</main>
+<footer class="site-footer">
+<div class="wrap">
+<div class="footer-layout">
+<div>
+<p class="footer-motto"><span class="footer-nib" aria-hidden="true">✒️</span>Art is your right.</p>
+<p class="footer-credit-text">Built for the Community at <a href="https://lbcc.edu/" aria-label="LBCC, Long Beach City College">LBCC</a> by Professor T.</p>
+</div>
+<div>
+<p class="footer-label" id="footer-resources">Resources</p>
+<nav class="footer-links" aria-labelledby="footer-resources">
+<a href="https://lbcc.edu/digitalmedia">LBCC Digital Media Arts</a>
+<a href="https://lbcc.edu/disabled-student-services">Disabled Student Services</a>
+<a href="https://lbcc.edu/sthd">Student Tech Help Desk</a>
+<a href="accessibility.html">Rough Pass Accessibility</a>
+</nav>
+</div>
+<div>
+<p class="footer-label">Something broken?</p>
+<a class="footer-contact-link" href="mailto:dgarcia@lbcc.edu">Email Professor T</a>
+</div>
+</div>
+<div class="footer-meta">
+<p>Rough Pass · <time data-footer-year datetime="2026">2026</time></p>
+</div>
+</div>
+</footer>
+</body>
+</html>

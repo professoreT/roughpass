@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en" class="has-lesson-route">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fill Spill Reference Card · Rough Pass</title>
+<meta name="description" content="Compare a leaking fill with a closed outline and get quick ink and color steps for your drawing app.">
+<link rel="icon" type="image/png" href="assets/rough-pass-icon.png">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="timing.css">
+<link rel="stylesheet" href="fill-spill-card.css">
+<script src="fill-spill-card.js" defer></script>
+<script src="glossary-data.js" defer></script>
+<script src="glossary-preview.js" defer></script>
+<script src="site-footer.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<header class="site-header"><div class="wrap bar fill-card-bar">
+<a class="brand" href="./"><span class="brand-mark" aria-hidden="true"></span>Rough Pass</a>
+<span class="draft">Draft · For Review</span>
+</div></header>
+<main class="wrap lesson fill-card" id="main" tabindex="-1">
+<p class="eyebrow">DMA 1 · Keep beside your work</p>
+<h1>Why is my fill spilling?</h1>
+<p class="fill-card-fix">Undo the spill. Zoom in and close gaps on your working ink. Test <a class="glossary-term" href="studio-reference.html?q=Flood%20fill">flood fill</a> on a separate color layer using the repaired ink as the boundary.</p>
+<nav class="lesson-route" aria-label="Course and next step">
+<a href="dma1-course.html#zine">DMA 1 course guide</a><a href="#next-step">Next step</a>
+</nav>
+
+<section class="fill-card-section" aria-labelledby="fill-compare-title">
+<h2 id="fill-compare-title">Compare the same fill</h2>
+<div class="fill-card-comparison" id="fill-card-comparison">
+  <figure>
+    <div class="fill-card-image">
+      <img src="assets/dma1/ink-spill.png" alt="The fish’s belly line has an opening near its tail." width="640" height="360">
+      <span class="fill-card-marker" aria-hidden="true"></span>
+    </div>
+    <figcaption><strong>Open gap</strong><span>Color spills onto the paper.</span></figcaption>
+  </figure>
+  <figure>
+    <div class="fill-card-image">
+      <img src="assets/dma1/ink-flats.png" alt="The fish’s belly line is continuous in the same spot." width="640" height="360">
+      <span class="fill-card-marker" aria-hidden="true"></span>
+    </div>
+    <figcaption><strong>Closed outline</strong><span>Color stays inside the fish.</span></figcaption>
+  </figure>
+</div>
+<div class="fill-card-inspect" id="fill-card-inspect" hidden>
+  <button class="secondary" type="button" id="fill-mark-gap" aria-pressed="false" aria-controls="fill-card-comparison">Mark the gap</button>
+  <p class="fill-card-status" id="fill-gap-status" role="status"></p>
+</div>
+</section>
+
+<section class="fill-card-section" aria-labelledby="fill-steps-title">
+<h2 id="fill-steps-title">Try it in your app</h2>
+<div id="fill-app-chooser" hidden>
+  <label for="fill-app">Drawing app</label>
+  <select id="fill-app">
+    <option value="affinity">Affinity</option>
+    <option value="procreate">Procreate</option>
+    <option value="inkflo">Inkflo</option>
+    <option value="2dope">2Dope</option>
+  </select>
+</div>
+<details class="fill-app-steps" data-fill-app="affinity" open>
+  <summary>Affinity</summary>
+  <ul class="fill-tool-list" role="list" aria-label="Affinity tools to look for">
+    <li><span class="fill-tool-tile"><img src="assets/dma1/fill-tools/affinity-pixel-studio.svg" width="24" height="24" alt=""></span><strong>Pixel Studio</strong></li>
+    <li><span class="fill-tool-tile"><img src="assets/dma1/fill-tools/affinity-flood-select.svg" width="24" height="24" alt=""></span><strong>Flood Select Tool</strong></li>
+  </ul>
+  <p class="fill-tool-location">Choose <strong>Pixel Studio</strong> from the studio toolbar. Look for the wand in the tools. <strong>Contiguous</strong> is in the tool’s context toolbar.</p>
+  <ol class="fill-step-list">
+    <li>In Pixel Studio, close the gap with the Paint Brush on the transparent working ink layer.</li>
+    <li>Use Flood Select on the ink with Contiguous on. Tap inside the shape to select the enclosed area.</li>
+    <li>Keep the selection active. Switch to a blank flats layer below the ink and paint inside the selection.</li>
+  </ol>
+  <p><a href="analog-to-screen.html#affinity-ink">Full Affinity steps</a> · <a href="https://www.affinity.studio/help/selections-selections-flood/">Affinity Help · Flood Select icons and iPad steps</a></p>
+</details>
+<details class="fill-app-steps" data-fill-app="procreate">
+  <summary>Procreate</summary>
+  <p class="fill-tool-location">At the upper right, tap the <strong>overlapping squares</strong> for Layers. Drag from the <strong>round color button</strong> for ColorDrop.</p>
+  <details class="fill-tool-shots">
+    <summary>See the Procreate controls</summary>
+    <figure>
+      <a class="fill-tool-shot fill-tool-shot-layers" href="assets/dma1/fill-tools/procreate-reference-layer.webp" aria-label="Open full Procreate Reference layer screenshot">
+        <img src="assets/dma1/fill-tools/procreate-reference-layer.webp" alt="The Layers icon is a pair of overlapping squares. The Shrubs row says Reference below its name, and the separate Shrub Fill row is active." width="1200" height="900" loading="lazy">
+      </a>
+      <figcaption>After choosing <strong>Reference</strong> in Layer Options, look for that label below the layer name. Tap the image for the full view. <a href="https://help.procreate.com/procreate/handbook/5.4/layers/layers-options">Procreate Handbook 5.4 · Layer options</a></figcaption>
+    </figure>
+    <figure>
+      <a class="fill-tool-shot fill-tool-shot-threshold" href="assets/dma1/fill-tools/procreate-colordrop-threshold.webp" aria-label="Open full Procreate ColorDrop Threshold screenshot">
+        <img src="assets/dma1/fill-tools/procreate-colordrop-threshold.webp" alt="A round green color button sits at the far right. The ColorDrop Threshold readout and its blue bar appear under the top toolbar." width="1200" height="900" loading="lazy">
+      </a>
+      <figcaption>Keep contact with the canvas after dragging in the color. The <strong>ColorDrop Threshold</strong> bar appears along the top. <a href="https://help.procreate.com/articles/dxxave-color-flood-using-colordrop">Procreate Help · ColorDrop spills</a></figcaption>
+    </figure>
+  </details>
+  <ol class="fill-step-list">
+    <li>Brush the gap closed on the working ink layer. Tap the layer and choose <a class="glossary-term" href="studio-reference.html?q=Reference%20layer">Reference</a>.</li>
+    <li>Switch to a blank color layer below the ink. Drag ColorDrop into the shape.</li>
+    <li>If it still spills, undo and check the outline. For a closed outline, keep your finger or Pencil down as you drop the color, then slide left to lower the fill’s <a class="glossary-term" href="studio-reference.html?q=Tolerance">Threshold</a>.</li>
+  </ol>
+  <p><a href="analog-to-screen.html#procreate-ink">Full Procreate steps</a></p>
+</details>
+<details class="fill-app-steps" data-fill-app="inkflo">
+  <summary>Inkflo</summary>
+  <ul class="fill-tool-list" role="list" aria-label="Inkflo tools to look for">
+    <li><span class="fill-tool-tile fill-tool-glyph" aria-hidden="true">◐</span><strong>Colour <kbd>F</kbd></strong></li>
+    <li><span class="fill-tool-tile" aria-hidden="true"><span class="fill-tool-checkbox"></span></span><strong>Check gaps <kbd>C</kbd></strong></li>
+  </ul>
+  <p class="fill-tool-location">In <strong>Draw</strong>, choose the half-filled circle for <strong>Colour</strong>. With <strong>Bucket</strong> selected, find the <strong>Check gaps (C)</strong> checkbox in the tool options.</p>
+  <ol class="fill-step-list">
+    <li>In Draw, select the panel and run Check gaps. Close any clear openings with Brush on the working ink.</li>
+    <li>Use the Colour tool’s Bucket to fill the panel’s color layer beneath the ink.</li>
+    <li>Try Close gaps for tiny breaks. If a faint edge still leaks, darken that part of the ink and test again.</li>
+  </ol>
+  <p><a href="analog-to-screen.html#inkflo-ink">Full Inkflo steps</a> · <a href="https://inkflo.xyz/manual/index.html#colour">Inkflo manual · Colour and fills</a></p>
+</details>
+<details class="fill-app-steps" data-fill-app="2dope">
+  <summary>2Dope</summary>
+  <ul class="fill-tool-list" role="list" aria-label="2Dope tools to look for">
+    <li><span class="fill-tool-tile"><img src="assets/dma1/fill-tools/2dope-ink.svg" width="24" height="24" alt=""></span><strong>Ink</strong></li>
+    <li><span class="fill-tool-tile"><img src="assets/dma1/fill-tools/2dope-colour.svg" width="24" height="24" alt=""></span><strong>Colour</strong></li>
+    <li><span class="fill-tool-tile"><img src="assets/dma1/fill-tools/2dope-bucket.svg" width="24" height="24" alt=""></span><strong>Bucket fill <kbd>G</kbd></strong></li>
+  </ul>
+  <p class="fill-tool-location">In the <strong>Draw</strong> toolbar, look for the wavy line and drop in the <strong>Paint on</strong> group. The tilted bucket is in the drawing tools.</p>
+  <ol class="fill-step-list">
+    <li>In Draw, choose the Ink paint target and brush the gap closed.</li>
+    <li>Use Bucket fill to add color to the drawing’s separate Colour part.</li>
+    <li>For ink on a different drawing layer, mark that layer as Reference and turn on Use lines from other layers in Fill options.</li>
+  </ol>
+  <p><a href="analog-to-screen.html#2dope-ink">Full 2Dope steps</a> · <a href="https://2dope.xyz/">2Dope · Menu, then Manual</a></p>
+</details>
+<div id="fill-copy-controls" hidden>
+  <button type="button" class="secondary" id="fill-copy-steps">Copy app steps</button>
+  <p class="fill-card-status" id="fill-copy-status" role="status"></p>
+  <div id="fill-copy-fallback" hidden>
+    <label for="fill-copy-text">Steps to copy</label>
+    <textarea id="fill-copy-text" rows="5" readonly></textarea>
+  </div>
+</div>
+</section>
+
+<section class="fill-card-check" aria-labelledby="fill-check-title">
+<h2 id="fill-check-title">Check your working file</h2>
+<p>Keep your original scan untouched. Hide the color layer or Colour part and check that the repaired outline stays visible. Show the color again and check the edges.</p>
+<a href="practice-prompts.html?course=dma1">Use your own sketch or draw a practice prompt</a>
+</section>
+<nav class="lesson-end" aria-label="Continue learning">
+<a class="lesson-end-next" id="next-step" href="analog-to-screen.html#ink-cleanup"><span>Next step</span><strong>Try the fill in the full ink lesson</strong></a>
+<a href="dma1-course.html#zine">DMA 1 course guide</a>
+</nav>
+</main>
+<footer class="site-footer">
+<div class="wrap">
+<div class="footer-layout">
+<div>
+<p class="footer-motto"><span class="footer-nib" aria-hidden="true">✒️</span>Art is your right.</p>
+<p class="footer-credit-text">Built for the Community at <a href="https://lbcc.edu/" aria-label="LBCC, Long Beach City College">LBCC</a> by Professor T.</p>
+</div>
+<div>
+<p class="footer-label" id="footer-resources">Resources</p>
+<nav class="footer-links" aria-labelledby="footer-resources">
+<a href="https://lbcc.edu/digitalmedia">LBCC Digital Media Arts</a>
+<a href="https://lbcc.edu/disabled-student-services">Disabled Student Services</a>
+<a href="https://lbcc.edu/sthd">Student Tech Help Desk</a>
+<a href="accessibility.html">Rough Pass Accessibility</a>
+</nav>
+</div>
+<div>
+<p class="footer-label">Something broken?</p>
+<a class="footer-contact-link" href="mailto:dgarcia@lbcc.edu">Email Professor T</a>
+</div>
+</div>
+<div class="footer-meta">
+<p>Rough Pass · <time data-footer-year datetime="2026">2026</time></p>
+</div>
+</div>
+</footer>
+</body>
+</html>
