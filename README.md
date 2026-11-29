@@ -28,6 +28,18 @@ Start with `dist/index.html`. Use the four course entry points, the search box, 
 
 Third-party notices for the fonts and Three.js are in `dist/assets/`. The classroom draft has no site-wide license declaration in this package.
 
+## Week-by-week course pages
+
+Each course's weeks live in `content/<course>.mjs`, one entry per Canvas module. That file is the master copy of the curriculum. Its fields mirror the Canvas module structure (module title, Start-here page, goals, wiki pages, one assignment) so a future Canvas export can be generated from it.
+
+After editing a content file, rebuild the pages and commit the results in `dist/`:
+
+```sh
+node scripts/build-weeks.mjs
+```
+
+This writes `dist/<course>-week-NN.html` and refreshes the week list between the `course-weeks` markers on the course hub page. Don't edit generated files by hand. `node scripts/build-weeks.mjs --check` fails if a page is out of date or an internal link is broken; the Pages workflow runs it before publishing.
+
 ## Deployment
 
 - Staging address: https://professoret.github.io/roughpass/
