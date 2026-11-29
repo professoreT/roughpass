@@ -27,6 +27,8 @@ jobs:
           node-version: 24
       - name: Check glossary, shortcuts and lesson references
         run: node scripts/check-studio-reference.mjs
+      - name: Check week pages are current and their links resolve
+        run: node scripts/build-weeks.mjs --check
       - uses: actions/configure-pages@v6
       - uses: actions/upload-pages-artifact@v5
         with:

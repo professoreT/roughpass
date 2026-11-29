@@ -1,0 +1,62 @@
+/* Week-by-week course pages. Loaded after style.css and timing.css. */
+.week-crumb { display: flex; flex-wrap: wrap; align-items: center; gap: 0 .5rem; margin-block: 0 .25rem; color: var(--muted); font-size: .95rem; }
+.week-crumb a { display: inline-flex; align-items: center; min-height: 2.75rem; font-weight: 650; }
+
+.week-steps { counter-reset: week-step; list-style: none; padding: 0; margin: 1rem 0 0; }
+.week-steps > li {
+  counter-increment: week-step; position: relative; min-width: 0;
+  padding: .2rem 0 1rem 3rem; border-inline-start: 2px solid var(--soft-line); margin-inline-start: 1rem;
+}
+.week-steps > li:last-child { border-inline-start-color: transparent; padding-block-end: 0; }
+.week-steps > li::before {
+  content: counter(week-step); position: absolute; inset-inline-start: -1.05rem; inset-block-start: 0;
+  display: grid; place-items: center; width: 2rem; height: 2rem; border-radius: 50%;
+  color: white; background: var(--teal); font: 700 1rem/1 ui-monospace, monospace;
+}
+.week-steps h3 { margin: .2rem 0 .35rem; font-size: 1.15rem; overflow-wrap: anywhere; }
+.week-steps p { max-inline-size: 65ch; margin: .3rem 0; }
+.week-step-links { display: flex; flex-wrap: wrap; gap: 0 1rem; }
+.week-step-links a { display: inline-flex; align-items: center; min-height: 2.75rem; font-weight: 650; }
+
+.week-hand-in {
+  margin-block-start: 1.5rem; padding: 1rem 1.1rem; border: 1px solid var(--soft-line);
+  border-inline-start: 4px solid var(--violet); border-radius: .4rem; background: var(--violet-paper);
+}
+.week-hand-in h2 { margin-top: 0; }
+.week-assignment { font-size: 1.08rem; overflow-wrap: anywhere; }
+.week-canvas-note { color: var(--muted); }
+
+.week-pager {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); gap: .75rem;
+  margin-block: 2rem 0; padding-block-start: 1rem; border-top: 1px solid var(--soft-line);
+}
+.week-pager a {
+  display: block; min-width: 0; padding: .7rem .9rem; border: 1px solid var(--soft-line); border-radius: .4rem;
+  background: var(--surface); font-weight: 700; text-decoration: none; overflow-wrap: anywhere;
+}
+.week-pager a:hover, .week-pager a:focus-visible { text-decoration: underline; }
+.week-pager span { display: block; color: var(--muted); font: 600 .85rem/1.4 ui-monospace, monospace; }
+.week-pager .week-next { text-align: end; }
+.week-pager .week-next:only-child { grid-column: -2; }
+
+.week-goals { margin-block: 0 1rem; }
+.week-goals summary { display: inline-flex; align-items: center; min-height: 2.75rem; color: var(--violet); font-weight: 650; cursor: pointer; }
+.week-goals ul { margin-block: .25rem 0; max-inline-size: 65ch; }
+.week-step-canvas { color: var(--muted); font-size: .9rem; }
+
+/* Course hub week list */
+.week-start-here { margin-block: 1rem; padding: .8rem 1rem; border: 1px solid var(--soft-line); border-radius: .4rem; background: var(--mint-paper); }
+.week-start-here h3 { margin: 0 0 .25rem; }
+.week-start-here p { margin: .25rem 0; }
+.week-index { list-style: none; padding: 0; margin: 1rem 0 0; display: grid; gap: .5rem; }
+.week-index li { display: grid; grid-template-columns: minmax(0, 1fr); padding: .55rem .85rem; border: 1px solid var(--soft-line); border-radius: .4rem; background: var(--surface); }
+.week-index a { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 .75rem; min-height: 2.75rem; align-content: center; font-weight: 700; overflow-wrap: anywhere; }
+.week-index-num { flex: 0 0 5.5rem; color: var(--teal); font: 700 .9rem/1.4 ui-monospace, monospace; }
+.week-index-title { flex: 1 1 14rem; min-width: 0; }
+.week-index-handin { color: var(--muted); font-size: .92rem; padding-inline-start: 6.25rem; overflow-wrap: anywhere; }
+.week-index-handin strong { font-weight: 650; }
+@media (max-width: 30rem) { .week-index-handin { padding-inline-start: 0; } }
+
+.week-guide { border-top: 1px solid var(--soft-line); }
+.week-guide summary { padding-block: .65rem; }
+.week-checklist { inline-size: 100%; min-height: 0; padding: .5rem; color: var(--ink); border: 1px solid var(--line); border-radius: .4rem; font: inherit; }
