@@ -147,12 +147,16 @@
 <button type="button" class="secondary" data-model-open aria-controls="live-uv-stage" aria-expanded="false" hidden>Open live 3D</button>
 <p data-model-status role="status"></p>
 <div id="live-uv-stage" data-model-stage hidden>
-<p id="live-uv-input-help" class="viewport-help">Click or tap the cylinder to enter, then drag to turn it. Press Escape or tap Exit 3D controls to leave. Turn buttons and UV presets also work by touch or keyboard.</p>
+<p id="live-uv-input-help" class="viewport-help">Click or tap the cylinder to enter, then drag to turn it. Press Escape or tap Exit 3D controls to leave. Turn buttons and UV presets also work by touch or keyboard. With 3D controls on, scroll or pinch to zoom, use the arrow keys to orbit, + and − to zoom, and 1, 3, or 7 for Front, Side, or Top, like Blender’s number pad.</p>
 <div data-model-viewport aria-hidden="true" aria-describedby="live-uv-input-help"></div>
 <div class="transport" role="group" aria-label="3D camera">
-<button type="button" class="secondary" data-model-orbit="left">Turn left</button>
-<button type="button" class="secondary" data-model-orbit="right">Turn right</button>
-<button type="button" class="secondary" data-model-orbit="above">View from above</button>
+<button type="button" class="secondary" data-model-orbit="front">Front <kbd>1</kbd></button>
+<button type="button" class="secondary" data-model-orbit="side">Side <kbd>3</kbd></button>
+<button type="button" class="secondary" data-model-orbit="top">Top <kbd>7</kbd></button>
+<button type="button" class="secondary" data-model-orbit="left" aria-label="Turn left">◀ Turn</button>
+<button type="button" class="secondary" data-model-orbit="right" aria-label="Turn right">Turn ▶</button>
+<button type="button" class="secondary" data-model-orbit="zoom-in" aria-label="Zoom in">Zoom +</button>
+<button type="button" class="secondary" data-model-orbit="zoom-out" aria-label="Zoom out">Zoom −</button>
 <button type="button" class="secondary" data-model-orbit="reset">Reset view</button>
 </div>
 </div>

@@ -12,7 +12,7 @@ export async function createArmViewer(host, onUnavailable, onOrbit) {
   if (!pivot) throw new Error('The model needs a shoulder pivot.');
 
   const renderer = new WebGLRenderer({antialias: true, powerPreference: 'low-power'});
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
   renderer.setClearColor('#eaf0f7');
   host.append(renderer.domElement);
 

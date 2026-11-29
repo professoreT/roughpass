@@ -15,3 +15,7 @@
 .live-model .transport { margin-block: .55rem; }
 .live-model .lab-choice { display: flex; align-items: center; gap: .5rem; min-height: 2.75rem; margin-block: .45rem; }
 .live-model .lab-choice input { width: 1.2rem; height: 1.2rem; min-height: 0; margin: 0; accent-color: var(--teal); }
+.transport button kbd {
+  display: inline-grid; place-items: center; min-inline-size: 1.3em; margin-inline-start: .3em; padding: 0 .25em;
+  border: 1px solid var(--line); border-radius: .25rem; background: var(--paper); font: 600 .8em/1.4 ui-monospace, monospace;
+}
