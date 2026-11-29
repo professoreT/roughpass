@@ -1,5 +1,7 @@
 // Let a student opt in to direct canvas gestures without taking over the surrounding controls.
-export function attachViewportInput(host, canvas, controls, label) {
+const defaultHelp = 'Direct 3D controls on. Drag to orbit. Press Escape or use Exit 3D controls to leave.';
+
+export function attachViewportInput(host, canvas, controls, label, help = defaultHelp) {
   const doc = host.ownerDocument;
   const win = doc.defaultView;
   const listeners = new win.AbortController();
@@ -49,7 +51,7 @@ export function attachViewportInput(host, canvas, controls, label) {
     active = true;
     host.focus({preventScroll: true});
     update();
-    notice.textContent = 'Direct 3D controls on. Drag to orbit. Press Escape or use Exit 3D controls to leave.';
+    notice.textContent = help;
   }, {signal});
   exit.addEventListener('click', () => leave(true), {signal});
   host.addEventListener('keydown', event => {

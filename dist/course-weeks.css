@@ -60,3 +60,8 @@
 .week-guide { border-top: 1px solid var(--soft-line); }
 .week-guide summary { padding-block: .65rem; }
 .week-checklist { inline-size: 100%; min-height: 0; padding: .5rem; color: var(--ink); border: 1px solid var(--line); border-radius: .4rem; font: inherit; }
+
+/* Emoji and step icons */
+.week-emoji { display: inline-block; margin-inline-end: .4em; font-style: normal; }
+.week-steps h3 { display: flex; align-items: center; gap: .5rem; }
+.week-step-icon { flex: none; width: 1.5rem; height: 1.5rem; }

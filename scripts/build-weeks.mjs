@@ -15,6 +15,7 @@ const END = '<!-- course-weeks:end -->';
 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const plain = (s) => String(s).replace(/<[^>]+>/g, '');
+const emo = (e) => `<span class="week-emoji" aria-hidden="true">${e}</span>`;
 const pad = (n) => String(n).padStart(2, '0');
 const weekFile = (course, n) => `${course.id}-week-${pad(n)}.html`;
 const linkList = (links, cls) => links.length
@@ -64,7 +65,7 @@ function renderWeek(course, w, i) {
   const next = course.weeks[i + 1];
   const fp = w.firstPass;
   const steps = w.steps.map((s) => `<li id="${esc(s.id)}">
-<h3>${s.title}</h3>
+<h3>${s.icon ? `<img class="week-step-icon" src="assets/icons/${esc(s.icon)}.svg" width="24" height="24" alt="">` : ''}${s.title}</h3>
 <p>${s.body}</p>
 ${linkList(s.links, 'week-step-links')}${s.canvasPage ? `\n<p class="week-step-canvas">Canvas page: ${esc(s.canvasPage)}</p>` : ''}
 </li>`).join('\n');
@@ -74,7 +75,7 @@ ${linkList(s.links, 'week-step-links')}${s.canvasPage ? `\n<p class="week-step-c
 ${linkList(d.links, 'week-step-links')}
 </details>`).join('\n');
   const progress = w.progressNote ? `
-<label for="progress-note">Progress report prompts you can copy</label>
+<label for="progress-note">${emo('📝')}Progress report prompts you can copy</label>
 <textarea id="progress-note" class="week-checklist" rows="5" readonly>${w.handIn.items.map((t) => t + '\n').join('')}</textarea>` : '';
   const prevLink = prev
     ? `<a class="week-prev" href="${weekFile(course, prev.week)}"><span>Week ${prev.week}</span>${esc(prev.module)}</a>`
@@ -108,14 +109,14 @@ ${header()}
 <h1>${esc(w.module)}</h1>
 <p class="lede">${w.lede}</p>
 <details class="week-goals">
-<summary>What you’ll learn this week</summary>
+<summary>${emo('🎯')}What you’ll learn this week</summary>
 <ul>
 ${w.goals.map((g) => `<li>${g}</li>`).join('\n')}
 </ul>
 </details>
 
 <section class="first-pass" id="first-pass" aria-labelledby="first-pass-title">
-  <h2 id="first-pass-title">${fp.title}</h2>
+  <h2 id="first-pass-title">${emo('🚀')}${fp.title}</h2>
   <p><strong>See it.</strong> ${fp.see}</p>
   <p><strong>Try it.</strong> ${fp.try}</p>
   <p><strong>Check it.</strong> ${fp.check}</p>
@@ -127,7 +128,7 @@ ${w.goals.map((g) => `<li>${g}</li>`).join('\n')}
 </nav>
 
 <section class="lesson-section" id="steps" aria-labelledby="steps-title">
-<h2 id="steps-title">This week’s steps</h2>
+<h2 id="steps-title">${emo('🪜')}This week’s steps</h2>
 <p>Same order as the Canvas module. Each step builds on the one before it.</p>
 <ol class="week-steps">
 ${steps}
@@ -135,7 +136,7 @@ ${steps}
 </section>
 
 <section class="lesson-section week-hand-in" id="hand-in" aria-labelledby="hand-in-title">
-<h2 id="hand-in-title">Hand in on Canvas</h2>
+<h2 id="hand-in-title">${emo('📤')}Hand in on Canvas</h2>
 <p class="week-assignment"><strong>${esc(w.handIn.assignment)}</strong></p>
 <p>${w.handIn.summary}</p>
 <ul>
@@ -145,12 +146,12 @@ ${w.handIn.items.map((t) => `<li>${t}</li>`).join('\n')}
 </section>
 
 <section class="lesson-section" id="go-deeper" aria-labelledby="go-deeper-title">
-<h2 id="go-deeper-title">Go deeper</h2>
+<h2 id="go-deeper-title">${emo('📚')}Go deeper</h2>
 ${deeper}
 </section>
 
 <details class="course-catch-up" id="catch-up">
-<summary>Missed this week?</summary>
+<summary>${emo('🩹')}Missed this week?</summary>
 <ol class="catch-up-steps">
 <li><strong>What we practiced.</strong> ${w.catchUp.practiced}</li>
 <li><strong>What to try.</strong> ${w.catchUp.try}</li>
@@ -171,7 +172,7 @@ ${footer()}
 
 function renderHubBlock(course) {
   const sh = course.startHere;
-  const items = course.weeks.map((w) => `<li><a href="${weekFile(course, w.week)}"><span class="week-index-num">Week ${w.week}</span><span class="week-index-title">${esc(w.module)}</span></a><span class="week-index-handin"><strong>Hand in:</strong> ${esc(w.handIn.assignment)}</span></li>`).join('\n');
+  const items = course.weeks.map((w) => `<li><a href="${weekFile(course, w.week)}"><span class="week-index-num">Week ${w.week}</span><span class="week-index-title">${w.emoji ? emo(w.emoji) : ''}${esc(w.module)}</span></a><span class="week-index-handin"><strong>Hand in:</strong> ${esc(w.handIn.assignment)}</span></li>`).join('\n');
   return `${START}
 <section class="lesson-section course-weeks" id="weeks" aria-labelledby="weeks-title">
 <h2 id="weeks-title">Week by week</h2>
@@ -208,7 +209,7 @@ for (const id of courses) {
 const problems = [];
 const readSite = (file) => outputs.get(file) ?? (existsSync(join(site, file)) ? readFileSync(join(site, file), 'utf8') : null);
 for (const [file, markup] of outputs) {
-  for (const [, href] of markup.matchAll(/href="([^"]+)"/g)) {
+  for (const [, href] of markup.matchAll(/(?:href|src)="([^"]+)"/g)) {
     if (/^(https?:|mailto:)/.test(href) || href === './') continue;
     const [pathAndQuery, hash] = href.split('#');
     const target = pathAndQuery.split('?')[0] || file;

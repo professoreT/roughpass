@@ -15,7 +15,7 @@ const cameraDirections = {
 
 export function createEasingViewer(host, {travel, colors, onOrbit, onUnavailable}) {
   const renderer = new WebGLRenderer({antialias: true, powerPreference: 'low-power'});
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
   renderer.setScissorTest(true);
 
   const scene = new Scene();

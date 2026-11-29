@@ -40,6 +40,12 @@ node scripts/build-weeks.mjs
 
 This writes `dist/<course>-week-NN.html` and refreshes the week list between the `course-weeks` markers on the course hub page. Don't edit generated files by hand. `node scripts/build-weeks.mjs --check` fails if a page is out of date or an internal link is broken; the Pages workflow runs it before publishing.
 
+## Images and icons
+
+- `IMAGES.md` lists every image and media file: where it's used, its size, and its rights status. Regenerate it with `node scripts/image-inventory.mjs` after adding or replacing images. Rights live in `content/image-rights.mjs`.
+- To replace an image, save the new file over the old one with the same name and format, at the listed size or aspect ratio.
+- Step icons are one SVG set in `dist/assets/icons/`, drawn by `node scripts/build-icons.mjs`. Edit the table in that script to change or add an icon.
+
 ## Deployment
 
 - Staging address: https://professoret.github.io/roughpass/

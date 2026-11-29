@@ -1,7 +1,8 @@
 import {
-  AmbientLight, BoxGeometry, BufferGeometry, CylinderGeometry, DataTexture, DirectionalLight, DoubleSide,
+  AmbientLight, Box3, BoxGeometry, BufferGeometry, CylinderGeometry, DataTexture, DirectionalLight, DoubleSide,
   Group, LineBasicMaterial, LineSegments, MathUtils, Mesh, MeshBasicMaterial, MeshStandardMaterial,
-  OrthographicCamera, PerspectiveCamera, Raycaster, Scene, SphereGeometry, SRGBColorSpace, TorusGeometry, Vector2, Vector3,
+  OrthographicCamera, PCFSoftShadowMap, PerspectiveCamera, PlaneGeometry, Raycaster, Scene, ShadowMaterial, SphereGeometry, SRGBColorSpace,
+  TorusGeometry, Vector2, Vector3,
   WebGLRenderer,
 } from 'three';
 import { OrbitControls } from './assets/three/examples/jsm/controls/OrbitControls.js';
@@ -259,7 +260,7 @@ function projection(root) {
   const stand = mesh(new BoxGeometry(.26, .43, .32), '#455d72', root);
   stand.position.set(-1.55, -.91, 1.1);
   return {
-    target: [0, .35, 0], framing: [2.45, 1.85], shot: [2, 1.3, 7], fixedCamera: true,
+    target: [0, .35, 0], framing: [2.45, 1.85], shot: [2, 1.3, 7], fixedCamera: true, floor: true,
     cameraPose({mode}) {
       if (mode === 'near') return {target: [-1.55, -.58, 1.15], offset: [.42, .56, 6], zoom: 2.35};
       return {target: [.05, .3, 0], offset: [2.2, .95, 7], zoom: 1};
@@ -285,7 +286,7 @@ function parallax(root) {
   const ground = mesh(new BoxGeometry(15, .12, 17), '#bbcfda', root);
   ground.position.y = -1.34;
   return {
-    shot: [0, .22, 9], perspective: true, fixedCamera: true,
+    shot: [0, .22, 9], perspective: true, fixedCamera: true, floor: true,
     cameraPose({offset}) { return {target: [offset, .05, 0], offset: [0, .22, 9], zoom: 1}; },
   };
 }
@@ -297,40 +298,114 @@ export function createLiveStudy(kind, parts) {
   return {root, ...studies[kind](root, parts)};
 }
 
+const minZoom = .6;
+const maxZoom = 3.5;
+
+// Soft contact shadow under a floating model: the key light casts onto an invisible catcher plane.
+function addGroundShadow(scene, root, light) {
+  root.updateMatrixWorld(true);
+  const box = new Box3().setFromObject(root);
+  const size = box.getSize(new Vector3());
+  const center = box.getCenter(new Vector3());
+  const reach = Math.max(size.x, size.y, size.z) * 1.4;
+  light.target.position.copy(center);
+  light.position.copy(center).add(new Vector3(4, 7, 5).normalize().multiplyScalar(reach * 3));
+  light.castShadow = true;
+  light.shadow.mapSize.set(1024, 1024);
+  light.shadow.radius = 5;
+  light.shadow.normalBias = .02;
+  Object.assign(light.shadow.camera, {left: -reach, right: reach, top: reach, bottom: -reach, near: .1, far: reach * 8});
+  light.shadow.camera.updateProjectionMatrix();
+  root.traverse(object => { if (object.isMesh) object.castShadow = true; });
+  const catcher = new Mesh(new PlaneGeometry(reach * 4, reach * 4), new ShadowMaterial({opacity: .16}));
+  catcher.rotation.x = -Math.PI / 2;
+  catcher.position.set(center.x, box.min.y - .005, center.z);
+  catcher.receiveShadow = true;
+  scene.add(catcher);
+}
+
 export function createLiveViewer(host, {kind, parts, onPick, onLost}) {
   const renderer = new WebGLRenderer({antialias: true, powerPreference: 'low-power'});
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
   renderer.setClearColor(background);
   const canvas = renderer.domElement;
   host.append(canvas);
   const study = createLiveStudy(kind, parts);
   const scene = new Scene();
   scene.add(study.root, new AmbientLight('#ffffff', study.fill ?? 1.55));
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = PCFSoftShadowMap;
+  let keyLight;
   if (!study.shadows) {
-    const light = new DirectionalLight('#ffffff', 2.2);
-    light.position.set(4, 7, 5);
-    scene.add(light);
+    keyLight = new DirectionalLight('#ffffff', 2.2);
+    keyLight.position.set(4, 7, 5);
+    scene.add(keyLight, keyLight.target);
+    if (!study.floor) addGroundShadow(scene, study.root, keyLight);
   }
-  renderer.shadowMap.enabled = Boolean(study.shadows);
 
   const camera = study.perspective ? new PerspectiveCamera(37, 1, .1, 40) : new OrthographicCamera(-2, 2, 1.5, -1.5, .1, 40);
   const controls = new OrbitControls(camera, canvas);
   controls.target.set(...(study.target || [0, 0, 0]));
-  controls.enableZoom = false;
+  controls.enableZoom = !study.fixedCamera;
+  controls.zoomSpeed = .6;
+  controls.minZoom = minZoom;
+  controls.maxZoom = maxZoom;
   controls.enablePan = false;
   controls.enabled = false;
-  controls.minPolarAngle = .18;
+  controls.minPolarAngle = 0;
   controls.maxPolarAngle = Math.PI - .18;
   canvas.style.touchAction = 'pan-y pinch-zoom';
-  const input = study.fixedCamera ? null : attachViewportInput(host, canvas, controls, 'Live 3D model');
+  const input = study.fixedCamera ? null : attachViewportInput(host, canvas, controls, 'Live 3D model',
+    'Direct 3D controls on. Drag or use the arrow keys to orbit. Scroll, pinch, or use plus and minus to zoom. Press 1, 3, or 7 for Front, Side, or Top, and 0 to reset. Press Escape or use Exit 3D controls to leave.');
 
   function render() { renderer.render(scene, camera); }
 
   function reset() {
     camera.position.copy(controls.target).add(new Vector3(...study.shot));
+    camera.zoom = 1;
+    camera.updateProjectionMatrix();
     controls.update();
     render();
   }
+
+  function zoomBy(factor) {
+    camera.zoom = MathUtils.clamp(camera.zoom * factor, minZoom, maxZoom);
+    camera.updateProjectionMatrix();
+    render();
+  }
+
+  // Blender's number-pad views: 1 front, 3 side (right), 7 top.
+  function snap(direction) {
+    const distance = camera.position.distanceTo(controls.target);
+    const offsets = {front: [0, 0, 1], side: [1, 0, 0], top: [0, 1, .0001]};
+    camera.position.copy(controls.target).add(new Vector3(...offsets[direction]).normalize().multiplyScalar(distance));
+    controls.update();
+  }
+
+  function orbit(azimuth, polar) {
+    const offset = camera.position.clone().sub(controls.target);
+    const spherical = {r: offset.length(), phi: Math.acos(MathUtils.clamp(offset.y / offset.length(), -1, 1)), theta: Math.atan2(offset.x, offset.z)};
+    spherical.theta += azimuth;
+    spherical.phi = MathUtils.clamp(spherical.phi + polar, .0001, controls.maxPolarAngle);
+    offset.setFromSphericalCoords(spherical.r, spherical.phi, spherical.theta);
+    camera.position.copy(controls.target).add(offset);
+    controls.update();
+  }
+
+  const keyActions = {
+    ArrowLeft: () => orbit(-Math.PI / 12, 0), ArrowRight: () => orbit(Math.PI / 12, 0),
+    ArrowUp: () => orbit(0, -Math.PI / 12), ArrowDown: () => orbit(0, Math.PI / 12),
+    '+': () => zoomBy(1.2), '=': () => zoomBy(1.2), '-': () => zoomBy(1 / 1.2), '_': () => zoomBy(1 / 1.2),
+    1: () => snap('front'), 3: () => snap('side'), 7: () => snap('top'), 0: () => reset(), Home: () => reset(),
+  };
+  function onKey(event) {
+    if (!input?.active || event.altKey || event.ctrlKey || event.metaKey) return;
+    const action = keyActions[event.key];
+    if (!action) return;
+    event.preventDefault();
+    action();
+  }
+  if (input) host.addEventListener('keydown', onKey);
 
   function resize() {
     const {clientWidth: width, clientHeight: height} = host;
@@ -399,6 +474,14 @@ export function createLiveViewer(host, {kind, parts, onPick, onLost}) {
         reset();
         return;
       }
+      if (direction === 'zoom-in' || direction === 'zoom-out') {
+        zoomBy(direction === 'zoom-in' ? 1.2 : 1 / 1.2);
+        return;
+      }
+      if (['front', 'side', 'top'].includes(direction)) {
+        snap(direction);
+        return;
+      }
       const offset = camera.position.clone().sub(controls.target);
       if (direction === 'above') {
         const azimuth = Math.atan2(offset.x, offset.z);
@@ -418,6 +501,8 @@ export function createLiveViewer(host, {kind, parts, onPick, onLost}) {
       if (disposed) return;
       disposed = true;
       observer.disconnect();
+      host.removeEventListener('keydown', onKey);
+      keyLight?.shadow.dispose();
       input?.dispose();
       controls.dispose();
       canvas.removeEventListener('webglcontextlost', lost);
