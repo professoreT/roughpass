@@ -24,6 +24,17 @@
   let active = 0;
   let cursor = null;
   const show = {onion: false, silhouette: false, tracks: true};
+  // Zoom: 1 shows the whole frame. Above 1, the view centres on `focus` (in shot pixels)
+  // and, with Follow on, moves to where the next drawing is likely to be.
+  let zoom = 1;
+  let focus = [0, 0];
+  const clamp = (value, low, high) => Math.max(low, Math.min(high, value));
+  function viewRegion() {
+    if (!shot || zoom <= 1) return null;
+    const w = shot.width / zoom;
+    const h = shot.height / zoom;
+    return [clamp(focus[0] - w / 2, 0, shot.width - w), clamp(focus[1] - h / 2, 0, shot.height - h), w];
+  }
   const history = [];
 
   const status = byId('load-status');
@@ -52,8 +63,10 @@
     await img.decode().catch(() => {});
     return {img, url, sig: signature(work)};
   }
-  const seek = (video, time) => new Promise(resolve => {
-    video.addEventListener('seeked', resolve, {once: true});
+  // Browsers pause video in a hidden tab, so a seek can stall. Don't wait forever.
+  const seek = (video, time) => new Promise((resolve, reject) => {
+    const timer = setTimeout(() => reject(new Error('Reading stopped. Keep this tab open and in front while your shot loads, then try again.')), 8000);
+    video.addEventListener('seeked', () => { clearTimeout(timer); resolve(); }, {once: true});
     video.currentTime = time;
   });
 
@@ -61,6 +74,7 @@
     const url = URL.createObjectURL(file);
     const video = Object.assign(document.createElement('video'), {muted: true, playsInline: true, preload: 'auto', src: url});
     await new Promise((resolve, reject) => {
+      setTimeout(() => reject(new Error('This video didn’t open. Keep this tab in front, or export an MP4 (H.264) and try again.')), 12000);
       video.addEventListener('loadeddata', resolve, {once: true});
       video.addEventListener('error', () => reject(new Error('This video format can’t be read here. Export an MP4 (H.264) and try again.')), {once: true});
     });
@@ -200,7 +214,7 @@
   function draw(ctx, view) {
     if (!shot || !clock) return;
     const {width: W, height: H} = shot;
-    const unit = W / 640;
+    const unit = view.w / 640;
     const frame = clock.frame;
     const img = shot.frames[frame - 1].img;
     ctx.fillStyle = '#fff';
@@ -262,8 +276,24 @@
       ctx.lineTo(cursor[0], cursor[1] + 12 * unit);
       ctx.stroke();
     }
+    // Mini-map: the whole frame, with a box showing where the zoomed view is.
+    if (zoom > 1 && img.complete) {
+      const mapW = view.w * .24;
+      const mapH = mapW * H / W;
+      const mapX = view.x + view.w - mapW - 10 * unit;
+      const mapY = view.y + 10 * unit;
+      ctx.fillStyle = '#fff';
+      ctx.fillRect(mapX, mapY, mapW, mapH);
+      ctx.drawImage(img, mapX, mapY, mapW, mapH);
+      ctx.strokeStyle = '#141414';
+      ctx.lineWidth = 1.5 * unit;
+      ctx.strokeRect(mapX, mapY, mapW, mapH);
+      ctx.strokeStyle = TRACKS[active].color;
+      ctx.lineWidth = 2 * unit;
+      ctx.strokeRect(mapX + view.x / W * mapW, mapY + view.y / H * mapH, view.w / W * mapW, view.h / H * mapH);
+    }
     // Which track is active, in the corner.
-    const label = `Track ${TRACKS[active].name} · frame ${frame}`;
+    const label = `Track ${TRACKS[active].name} · frame ${frame}${zoom > 1 ? ` · ${zoom}×` : ''}`;
     ctx.font = `700 ${14 * unit}px system-ui, sans-serif`;
     const width = ctx.measureText(label).width + 20 * unit;
     ctx.fillStyle = 'rgba(255,255,255,.9)';
@@ -361,7 +391,9 @@
       clip = await candidate.load().then(() => candidate).catch(() => null);
     }
     clock = null;
-    stage = sharpCanvas(canvas, shot.width, shot.height, draw);
+    zoom = Number(document.querySelector('input[name="zoom"]:checked')?.value) || 1;
+    focus = [shot.width / 2, shot.height / 2];
+    stage = sharpCanvas(canvas, shot.width, shot.height, draw, {view: viewRegion});
     clock = timeline(timelineHost, {frames: shot.frames.length, fps: shot.fps, start: 1, loop: true, sound: clip, onChange: () => clock && update()});
     byId('shot-spacing').replaceChildren();
     byId('shot-spacing').className = '';
@@ -380,17 +412,50 @@
     const frame = clock.frame;
     history.push({track, frame, before: track.points.get(frame)});
     track.points.set(frame, point.map(Math.round));
-    const step = Number(byId('track-step').value) || 1;
-    if (frame + step <= shot.frames.length) clock.set(frame + step);
+    const step = Number(byId('track-step').value) || 0;
+    if (zoom > 1 && byId('zoom-follow').checked) {
+      const earlier = trackList(track).filter(item => item.frame < frame).pop();
+      const velocity = earlier ? [(point[0] - earlier.x) / (frame - earlier.frame), (point[1] - earlier.y) / (frame - earlier.frame)] : [0, 0];
+      // Lead the view toward the next drawing. Sideways motion is predictable, so lead it by
+      // half a step; up-and-down motion reverses at contacts, so lead it only a little.
+      focus = [point[0] + velocity[0] * step * .5, point[1] + velocity[1] * step * .15];
+    }
+    if (step && frame + step <= shot.frames.length) clock.set(frame + step);
     update();
   }
 
   function wireCanvas() {
+    let press = null;
     canvas.addEventListener('pointerdown', event => {
       if (event.button !== 0) return;
-      cursor = stage.toLocal(event);
-      place(cursor);
+      canvas.setPointerCapture(event.pointerId);
+      press = {x: event.clientX, y: event.clientY, at: stage.toLocal(event), focus: [...focus], moved: false};
     });
+    canvas.addEventListener('pointermove', event => {
+      if (!press) return;
+      const dx = event.clientX - press.x;
+      const dy = event.clientY - press.y;
+      if (!press.moved && Math.hypot(dx, dy) > 8) press.moved = true;
+      if (press.moved && zoom > 1) {
+        const box = canvas.getBoundingClientRect();
+        const view = stage.view;
+        focus = [press.focus[0] - dx / box.width * view.w, press.focus[1] - dy / box.height * view.h];
+        // Keep the focus where the view can actually reach, so panning back feels immediate.
+        focus = [clamp(focus[0], view.w / 2, shot.width - view.w / 2), clamp(focus[1], view.h / 2, shot.height - view.h / 2)];
+        canvas.classList.add('is-panning');
+        stage.redraw();
+      }
+    });
+    const release = () => {
+      if (press && !press.moved) {
+        cursor = press.at;
+        place(cursor);
+      }
+      press = null;
+      canvas.classList.remove('is-panning');
+    };
+    canvas.addEventListener('pointerup', release);
+    canvas.addEventListener('pointercancel', () => { press = null; canvas.classList.remove('is-panning'); });
     canvas.addEventListener('keydown', event => {
       const move = {ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1]}[event.key];
       const unit = Math.max(1, shot.width / 640);
@@ -399,7 +464,11 @@
         cursor ??= TRACKS[active].points.get(clock.frame) || [shot.width / 2, shot.height / 2];
         const step = (event.shiftKey ? 10 : 1) * unit;
         cursor = [Math.max(0, Math.min(shot.width, cursor[0] + move[0] * step)), Math.max(0, Math.min(shot.height, cursor[1] + move[1] * step))];
+        if (zoom > 1) focus = cursor;
         stage.redraw();
+      } else if (event.key === '+' || event.key === '=' || event.key === '-') {
+        event.preventDefault();
+        setZoom(clamp(zoom + (event.key === '-' ? -1 : 1), 1, 4));
       } else if (event.key === 'Enter' || event.key === ' ') {
         event.preventDefault();
         place(cursor || [shot.width / 2, shot.height / 2]);
@@ -529,6 +598,22 @@
     TRACKS[active].points.clear();
     update();
   });
+  function setZoom(level) {
+    zoom = level;
+    const radio = document.querySelector(`input[name="zoom"][value="${level}"]`);
+    if (radio) radio.checked = true;
+    if (shot && zoom > 1) {
+      // Zoom in on this frame's tracked point, else the latest one before it, else the cross.
+      const track = TRACKS[active];
+      const last = trackList(track).filter(item => item.frame <= (clock?.frame || 1)).pop();
+      focus = track.points.get(clock.frame) || (last ? [last.x, last.y] : cursor || [shot.width / 2, shot.height / 2]);
+    }
+    stage?.redraw();
+  }
+  for (const radio of document.querySelectorAll('input[name="zoom"]')) {
+    radio.addEventListener('change', () => setZoom(Number(radio.value)));
+  }
+
   for (const name of ['onion', 'silhouette', 'tracks']) {
     byId(`view-${name}`).addEventListener('change', event => {
       show[name] = event.target.checked;

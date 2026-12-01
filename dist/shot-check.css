@@ -13,6 +13,8 @@
 #load-status { min-height: 1.5em; font-weight: 700; }
 
 .rp-stage canvas { cursor: crosshair; }
+.rp-stage canvas.is-panning { cursor: grabbing; }
+.zoom-pick { flex-wrap: wrap; }
 .track-tools { display: flex; flex-wrap: wrap; align-items: end; gap: .75rem 1.25rem; margin-top: .85rem; }
 .track-pick { display: flex; gap: .4rem; margin: 0; padding: 0; border: 0; }
 .track-pick legend { padding: 0; margin-bottom: .25rem; font-weight: 700; font-size: .9rem; }

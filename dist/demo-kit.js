@@ -20,8 +20,9 @@
   // Canvas drawn in fixed logical units (for example 640 × 360) but rendered at the
   // displayed size × devicePixelRatio, so lines stay crisp on Retina, iPad and zoom.
   // Optional `narrow`: {below: css px, view: [x, y, w]} zooms into a region on small screens.
+  // Optional `view`: a function returning [x, y, w] for a live zoom (it wins over `narrow`).
   // The region keeps the stage's aspect ratio, so the layout never jumps.
-  function sharpCanvas(canvas, width, height, draw, {narrow} = {}) {
+  function sharpCanvas(canvas, width, height, draw, {narrow, view: liveView} = {}) {
     canvas.style.aspectRatio = `${width} / ${height}`;
     let queued = false;
     let view = {x: 0, y: 0, w: width, h: height};
@@ -34,8 +35,9 @@
         canvas.width = backing;
         canvas.height = Math.round(backing * height / width);
       }
-      view = narrow && shown < narrow.below
-        ? {x: narrow.view[0], y: narrow.view[1], w: narrow.view[2], h: narrow.view[2] * height / width}
+      const region = liveView?.() || (narrow && shown < narrow.below ? narrow.view : null);
+      view = region
+        ? {x: region[0], y: region[1], w: region[2], h: region[2] * height / width}
         : {x: 0, y: 0, w: width, h: height};
       const ctx = canvas.getContext('2d');
       const scale = backing / view.w;
@@ -55,7 +57,7 @@
       return [view.x + (event.clientX - box.left) / box.width * view.w, view.y + (event.clientY - box.top) / box.height * view.h];
     }
     render();
-    return {redraw, renderNow: render, toLocal};
+    return {redraw, renderNow: render, toLocal, get view() { return view; }};
   }
 
   // Sound for a timeline: sample-accurate playback with Web Audio, one-frame scrubbing

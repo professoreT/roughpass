@@ -49,7 +49,7 @@
 <h2 id="workspace-title">Measure it</h2>
 <div class="rp-demo">
 <div class="rp-stage" id="shot-stage"></div>
-<p class="rp-stage-hint">Pick a track, then click the same spot on each drawing: the centre of the ball, the nose, the wrist. The frame moves on after each click. Keyboard: focus the shot, move the cross with the arrows, press Enter to place a point.</p>
+<p class="rp-stage-hint">Pick a track, then click the same spot on each drawing: the centre of the ball, the nose, the wrist. The frame moves on after each click. Zoomed in, the view follows the motion; drag to look around. Keyboard: focus the shot, move the cross with the arrows, Enter places a point, + and − zoom.</p>
 <div id="shot-timeline"></div>
 <div class="track-tools">
 <fieldset class="track-pick">
@@ -62,6 +62,14 @@
 <label for="track-step">After each click</label>
 <select id="track-step"><option value="1">next frame</option><option value="2" selected>skip 2 (on twos)</option><option value="3">skip 3</option><option value="0">stay</option></select>
 </div>
+<fieldset class="track-pick zoom-pick">
+<legend>Zoom</legend>
+<label class="rp-chip"><input type="radio" name="zoom" value="1" checked> 1×</label>
+<label class="rp-chip"><input type="radio" name="zoom" value="2"> 2×</label>
+<label class="rp-chip"><input type="radio" name="zoom" value="3"> 3×</label>
+<label class="rp-chip"><input type="radio" name="zoom" value="4"> 4×</label>
+<label class="rp-chip"><input type="checkbox" id="zoom-follow" checked> Follow</label>
+</fieldset>
 <div class="transport">
 <button type="button" class="secondary" id="undo-point">Undo point</button>
 <button type="button" class="secondary" id="clear-track">Clear track</button>
