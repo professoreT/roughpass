@@ -25,13 +25,21 @@
     const gameStatus = panel.querySelector('[data-model-game-status]');
     let viewer;
     let clueShown = false;
+    let solved = false;
     let selection = '';
 
+    // Same rules as the 2D starter's state map: Ready -> Clue -> Solved, and only Reset leaves Solved.
     function pick(marker) {
+      if (solved) {
+        gameStatus.textContent = 'Signal found. Reset to play again.';
+        return;
+      }
       selection = marker;
       if (!clueShown) gameStatus.textContent = 'Reveal the clue to find out which marker to choose.';
-      else if (marker === 'stripe') gameStatus.textContent = 'Match found. The striped marker has three lines. Reset to try again.';
-      else gameStatus.textContent = 'Try again. Look for the marker with three stripes.';
+      else if (marker === 'stripe') {
+        solved = true;
+        gameStatus.textContent = 'Match found. The striped marker has three lines. Reset to try again.';
+      } else gameStatus.textContent = 'Try again. Look for the marker with three stripes.';
       viewer?.update({selection});
     }
 
@@ -100,12 +108,13 @@
         } else viewer?.view(button.dataset.modelOrbit);
       }
       if (button.dataset.modelMarker) pick(button.dataset.modelMarker);
-      if (button.hasAttribute('data-model-clue')) {
+      if (button.hasAttribute('data-model-clue') && !solved) {
         clueShown = true;
         gameStatus.textContent = 'Clue: Find the marker with three stripes.';
       }
       if (button.hasAttribute('data-model-reset')) {
         clueShown = false;
+        solved = false;
         selection = '';
         gameStatus.textContent = 'Reveal the clue or choose a marker.';
         sync();

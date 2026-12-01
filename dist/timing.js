@@ -1,10 +1,14 @@
 const reference = [0, 31, 56, 75, 88, 96, 100];
-const initial = [0, 12, 25, 40, 48, 86, 100];
+// Students edit frames 5 and 6 (indexes 4 and 5). The start stalls at frame 5, then lurches at frame 6.
+const initial = [0, 28, 52, 72, 78, 97, 100];
 const practice = [...initial];
 const get = id => document.getElementById(id);
 const frame = get('frame');
 const position = get('position');
 const marker = get('drag-marker');
+const marker6 = get('drag-marker-6');
+const position6 = get('position-6');
+const checkText = get('spacing-check-text');
 const track = get('practice-track');
 const chart = get('chart-body');
 const copyStatus = get('copy-status');
@@ -12,8 +16,6 @@ const chartText = get('chart-text');
 const chartLabel = get('chart-label');
 const play = get('play');
 const motionAnnouncement = get('motion-announcement');
-const minimum = Number(position.min);
-const maximum = Number(position.max);
 let timer = null;
 
 const motionPaths = [
@@ -57,6 +59,8 @@ function render(announce = false) {
     path.gapBar.style.setProperty('--gap-width', distance + '%');
   }
   track.style.setProperty('--marker-position', practice[4] + '%');
+  track.style.setProperty('--marker-6-position', practice[5] + '%');
+  renderCheck();
   chartRows.forEach((row, rowIndex) => {
     row.cells[3].textContent = practice[rowIndex];
     row.cells[4].textContent = gap(practice, rowIndex);
@@ -77,11 +81,27 @@ function setFrame(value, announce = false) {
   render(announce);
 }
 
-function setPractice(value, announce = true) {
-  practice[4] = Math.max(minimum, Math.min(maximum, Math.round(value)));
+function setPractice(value, announce = true, index = 4) {
+  // Keep each edited frame strictly between its neighbours so the order never flips.
+  const low = practice[index - 1] + 1;
+  const high = practice[index + 1] - 1;
+  practice[index] = Math.max(low, Math.min(high, Math.round(value)));
   position.value = practice[4];
+  position6.value = practice[5];
+  position.max = practice[5] - 1;
+  position6.min = practice[4] + 1;
   copyStatus.textContent = '';
-  setFrame(5, announce);
+  setFrame(index + 1, announce);
+}
+
+// Check it: from frame 3 on, every gap must be smaller than the one before.
+function renderCheck() {
+  const gaps = [3, 4, 5, 6].map(index => practice[index] - practice[index - 1]);
+  const bad = gaps.findIndex((value, index) => index > 0 && value >= gaps[index - 1]);
+  const text = bad === -1
+    ? `Smooth stop. From frame 3 on, the gaps are ${gaps.join('%, ')}%, and each is smaller than the one before.`
+    : `Not yet. Frame ${bad + 3} to ${bad + 4} moves ${gaps[bad]}%, which is not smaller than the ${gaps[bad - 1]}% before it.`;
+  if (checkText.textContent !== text) checkText.textContent = text;
 }
 
 function stop() {
@@ -100,6 +120,7 @@ document.querySelectorAll('[data-tier]').forEach(button => {
     });
     get('edit').hidden = selected !== 'explore';
     marker.hidden = selected !== 'explore';
+    marker6.hidden = selected !== 'explore';
   });
 });
 
@@ -133,32 +154,40 @@ position.addEventListener('change', () => {
   stop();
   setPractice(position.value === '' ? practice[4] : Number(position.value));
 });
+position6.addEventListener('change', () => {
+  stop();
+  setPractice(position6.value === '' ? practice[5] : Number(position6.value), true, 5);
+});
 get('reset').addEventListener('click', () => {
   stop();
+  practice.splice(0, practice.length, ...initial);
   setPractice(initial[4]);
 });
 get('smooth-stop').addEventListener('click', () => {
   stop();
-  setPractice(70);
+  practice[5] = 95;
+  setPractice(86);
 });
 
-function moveMarker(event, announce) {
+function moveMarker(event, announce, index) {
   const bounds = track.getBoundingClientRect();
-  setPractice((event.clientX - bounds.left) / bounds.width * 100, announce);
+  setPractice((event.clientX - bounds.left) / bounds.width * 100, announce, index);
 }
 
-marker.addEventListener('pointerdown', event => {
-  if (!event.isPrimary || event.button !== 0) return;
-  stop();
-  marker.setPointerCapture(event.pointerId);
-  setFrame(5);
-});
-marker.addEventListener('pointermove', event => {
-  if (marker.hasPointerCapture(event.pointerId)) moveMarker(event, false);
-});
-marker.addEventListener('pointerup', event => {
-  if (marker.hasPointerCapture(event.pointerId)) moveMarker(event, true);
-});
+for (const [handle, index] of [[marker, 4], [marker6, 5]]) {
+  handle.addEventListener('pointerdown', event => {
+    if (!event.isPrimary || event.button !== 0) return;
+    stop();
+    handle.setPointerCapture(event.pointerId);
+    setFrame(index + 1);
+  });
+  handle.addEventListener('pointermove', event => {
+    if (handle.hasPointerCapture(event.pointerId)) moveMarker(event, false, index);
+  });
+  handle.addEventListener('pointerup', event => {
+    if (handle.hasPointerCapture(event.pointerId)) moveMarker(event, true, index);
+  });
+}
 
 function serializeChart() {
   const columns = 'Frame,Reference position (%),Reference gap (%),Your Try position (%),Your Try gap (%)';
@@ -180,4 +209,5 @@ get('copy').addEventListener('click', async () => {
     copyStatus.textContent = 'Select and copy the frame chart text.';
   }
 });
-render();
+setPractice(initial[4], false);
+setFrame(1);

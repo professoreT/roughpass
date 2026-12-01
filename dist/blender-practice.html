@@ -29,7 +29,7 @@
 <a href="dma1-course.html#blender">DMA 1 course guide</a><a href="#next-step">Next step</a>
 </nav>
 <p class="tool-reference"><a href="blender-help.html#blender-start">Find your way around Blender</a></p>
-<p class="analog-note"><strong>Analog.</strong> Sketch the largest shape and one separate part. For the loop, draw three quick poses and mark frames 1, 6, and 12.</p>
+<p class="analog-note"><strong>Analog.</strong> Sketch the largest shape and one separate part. For the loop, draw three quick poses and mark frames 1, 5, and 9. Each pose holds four frames, and frame 12 loops back to frame 1.</p>
 
 <div class="tier-controls" role="group" aria-label="Lesson tier">
 <button type="button" data-tier="understand" aria-controls="understand" aria-pressed="true">Understand</button>
@@ -43,13 +43,14 @@
 </section>
 <section id="explore" class="tier-copy" hidden>
 <h2>Step through the holds</h2>
-<p>Move from frame 1 to 6, then to 12. Check what each layer contributes. Compare the change at frame 12 with the Accent layer visible and hidden.</p>
+<p>Move from frame 1 to 5, then to 9, then on to 12. Each pose holds for four frames, so the loop stays even when frame 12 hands back to frame 1. Check what each layer contributes. Compare the third pose with the Accent layer visible and hidden.</p>
 </section>
 <section id="technical" class="tier-copy" hidden>
 <h2>Keep the editable file and numbered frames</h2>
 <p>Save the native Blender file and a preview. Set the render format to PNG and render the whole range into one folder. Check that every frame is present before bringing the sequence into Resolve.</p>
 <label for="sequence-checklist">Sequence check you can copy</label>
-<textarea id="sequence-checklist" class="dma1-checklist" rows="4" readonly>Three Main drawings visible at frames 1, 6, and 12.
+<textarea id="sequence-checklist" class="dma1-checklist" rows="4" readonly>Three Main drawings keyed at frames 1, 5, and 9, each held four frames.
+Scene range ends at frame 12 so the loop joins evenly.
 BG holds. Accent adds an optional change.
 Render folder has the complete numbered PNG sequence.
 Blender source and preview saved.</textarea>
@@ -89,10 +90,10 @@ Blender source and preview saved.</textarea>
 <label><input id="grease-bg-toggle" type="checkbox" checked> BG</label>
 <label><input id="grease-accent-toggle" type="checkbox" checked> Accent</label>
 </fieldset>
-<p id="grease-result" role="status">Frame 1 holds the first drawing on Main, at the left. BG is visible. The accent appears at frame 12.</p>
+<p id="grease-result" role="status">Frame 1 holds the first drawing on Main, at the left. BG is visible. The accent appears with the third pose, frames 9 to 12.</p>
 </div>
 </div>
-<p>In Blender, draw the first pose on Main. Move to frames 6 and 12 before inserting new blank drawing keyframes. Keep BG on one still drawing. Add an accent on its own layer if it helps the move read.</p>
+<p>In Blender, draw the first pose on Main. Move to frames 5 and 9 before inserting new blank drawing keyframes. Set the scene end to frame 12 so the last pose holds as long as the others before the loop starts again. Keep BG on one still drawing. Add an accent on its own layer if it helps the move read.</p>
 </section>
 
 <section class="lesson-section">

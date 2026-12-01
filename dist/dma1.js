@@ -206,16 +206,17 @@ function setUpGreasePencil(example) {
 
   function showFrame() {
     const current = Number(frame.value);
-    const keyframe = [12, 6, 1].find(key => current >= key);
-    const location = {1: 'at the left', 6: 'in the middle', 12: 'at the right'}[keyframe];
-    const accentVisible = accent.checked && current === 12;
+    const keyframe = [9, 5, 1].find(key => current >= key);
+    const location = {1: 'at the left', 5: 'in the middle', 9: 'at the right'}[keyframe];
+    const accentVisible = accent.checked && keyframe === 9;
     frameLabel.textContent = current;
     stage.dataset.pose = keyframe;
     byId('grease-bg').hidden = !background.checked;
     byId('grease-accent').hidden = !accentVisible;
     const accentStatus = !accent.checked ? ' Accent is hidden.'
-      : accentVisible ? ' The accent appears beside the drawing.' : ' The accent appears at frame 12.';
-    result.textContent = `Frame ${current}. Main shows the drawing from frame ${keyframe}, ${location}. BG is ${background.checked ? 'visible' : 'hidden'}.${accentStatus}`;
+      : accentVisible ? ' The accent appears beside the drawing.' : ' The accent appears with the third pose, frames 9 to 12.';
+    const loopNote = current === 12 ? ' Next frame loops back to frame 1.' : '';
+    result.textContent = `Frame ${current}. Main shows the drawing from frame ${keyframe}, ${location}.${loopNote} BG is ${background.checked ? 'visible' : 'hidden'}.${accentStatus}`;
   }
   frame.addEventListener('input', showFrame);
   background.addEventListener('change', showFrame);

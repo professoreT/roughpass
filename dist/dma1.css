@@ -45,8 +45,8 @@
 .grease-stage { position: relative; height: clamp(8rem, 27vw, 14rem); margin-top: .8rem; border: 1px solid var(--line); border-radius: .5rem; overflow: hidden; background: white; }
 .grease-bg { position: absolute; inset: 0; background: linear-gradient(#e9f4ef 65%, #97bdc2 65%); }
 .grease-main { position: absolute; top: 51%; left: 22%; width: 3.5rem; height: 2.4rem; border: 2px solid var(--ink); border-radius: .65rem; background: var(--lime); transform: translate(-50%, -50%) rotate(-10deg); }
-.grease-stage[data-pose="6"] .grease-main { top: 35%; left: 50%; transform: translate(-50%, -50%) rotate(8deg); }
-.grease-stage[data-pose="12"] .grease-main { top: 51%; left: 74%; transform: translate(-50%, -50%) rotate(-5deg); }
+.grease-stage[data-pose="5"] .grease-main { top: 35%; left: 50%; transform: translate(-50%, -50%) rotate(8deg); }
+.grease-stage[data-pose="9"] .grease-main { top: 51%; left: 74%; transform: translate(-50%, -50%) rotate(-5deg); }
 .grease-accent { position: absolute; top: 24%; left: 81%; color: var(--teal); font-size: 1.5rem; font-weight: 800; }
 .grease-controls fieldset { display: flex; flex-wrap: wrap; gap: .4rem 1.15rem; border: 1px solid var(--soft-line); border-radius: .4rem; }
 .grease-controls fieldset label { display: inline-flex; align-items: center; gap: .35rem; margin: 0; min-height: 2.75rem; }

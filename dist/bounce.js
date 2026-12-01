@@ -19,7 +19,11 @@ function bouncePose(frameNumber, {contact, squash, gravity}) {
     return {height: 0, scale: 1 - squash / 100, phase: 'Floor contact'};
   } else {
     const progress = (frameNumber - contact) / (bounceEnd - contact);
-    height = 52 * (gravity ? 4 * progress * (1 - progress) : 1 - Math.abs(2 * progress - 1));
+    // Same gravity as the fall: rising for half the rebound frames reaches (half / fall frames)^2 of the
+    // release height. The reference (contact 13, 29 frames) peaks at 44% on frame 21. Capped so short falls stay on screen.
+    const half = (bounceEnd - contact) / 2;
+    const peak = Math.min(70, 100 * (half / (contact - 1)) ** 2);
+    height = peak * (gravity ? 4 * progress * (1 - progress) : 1 - Math.abs(2 * progress - 1));
     phase = progress < .5 ? 'Rising' : progress === .5 ? 'Top of rebound' : progress === 1 ? 'Landed' : 'Falling after rebound';
   }
   return {height, scale: 1, phase};

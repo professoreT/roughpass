@@ -57,7 +57,7 @@
 </section>
 <section id="explore" class="tier-copy" hidden>
 <h2 id="try-spacing">Try a smoother stop</h2>
-<p>Drag the frame 5 marker, type a position, or choose <strong>Try a smoother stop</strong>. Step through frames 5–7 and compare the distances with the reference.</p>
+<p>Your Try stalls at frame 5, then lurches. Drag the 5 and 6 markers, type positions, or choose <strong>Try a smoother stop</strong>. The stop reads as smooth when every gap from frame 3 to frame 7 is smaller than the one before. <strong>Check it</strong> tells you when it is.</p>
 </section>
 <section id="technical" class="tier-copy" hidden>
 <h2>Read the frame chart</h2>
@@ -72,9 +72,13 @@
   <div class="transport"><button type="button" id="prev" class="secondary" aria-label="Previous frame">Previous</button><button type="button" id="next" class="secondary" aria-label="Next frame">Next</button><button type="button" id="play">Play both</button></div>
   <p class="visually-hidden" id="motion-announcement" role="status"></p>
   <div id="edit" hidden>
-    <label for="position">Frame 5 position (%)</label>
-    <div class="transport"><input id="position" type="number" min="41" max="85" value="48" step="1" aria-describedby="bounds"><button type="button" id="smooth-stop" class="secondary">Try a smoother stop</button><button type="button" id="reset" class="secondary">Reset Your Try</button></div>
-    <p id="bounds">Choose 41–85% to keep frame 5 between frames 4 and 6.</p>
+    <div class="transport">
+      <span><label for="position">Frame 5 (%)</label> <input id="position" type="number" min="73" max="96" value="78" step="1" aria-describedby="bounds"></span>
+      <span><label for="position-6">Frame 6 (%)</label> <input id="position-6" type="number" min="79" max="99" value="97" step="1" aria-describedby="bounds"></span>
+    </div>
+    <div class="transport"><button type="button" id="smooth-stop" class="secondary">Try a smoother stop</button><button type="button" id="reset" class="secondary">Reset Your Try</button></div>
+    <p id="bounds">Frame 4 sits at 72% and frame 7 at 100%. Frame 5 stays before frame 6.</p>
+    <p id="spacing-check" role="status"><strong>Check it:</strong> <span id="spacing-check-text"></span></p>
   </div>
 </div>
 <div class="comparison motion-paths">
@@ -88,9 +92,9 @@
     <div class="motion-gap" aria-hidden="true"><span id="reference-gap"></span></div>
   </section>
   <section class="sample">
-    <h2>Your Try</h2><p>Edit frame 5 in Explore</p>
+    <h2>Your Try</h2><p>Edit frames 5 and 6 in Explore</p>
     <div class="motion-path" aria-hidden="true">
-      <div class="track" id="practice-track"><span class="ball"></span><span class="drag-marker" id="drag-marker" hidden>5</span></div>
+      <div class="track" id="practice-track"><span class="ball"></span><span class="drag-marker" id="drag-marker" hidden>5</span><span class="drag-marker" id="drag-marker-6" style="--marker-position: var(--marker-6-position)" hidden>6</span></div>
       <div class="motion-scale"><span>Start</span><span>Halfway</span><span>Finish</span></div>
     </div>
     <p class="readout" id="practice-readout"></p>
@@ -100,7 +104,7 @@
 <details class="lesson-history" id="timing-text">
 <summary>Compare the stops without playback</summary>
 <p>Both travel the same distance. In the reference, the last three gaps are 13%, 8%, and 4% of the path. Each gap is smaller than the one before.</p>
-<p>In the starting Your Try, the last three gaps are 8%, 38%, and 14%. The large jump near the end makes the stop abrupt. Try changing frame 5 to 70%. Those same gaps become 30%, 16%, and 14%. Each gap now shrinks near the end. <a href="#frame-chart">Compare every frame in the chart</a>.</p>
+<p>In the starting Your Try, the gaps from frame 3 on are 20%, 6%, 19%, and 3%. The ball stalls, lurches, then stops dead. Try frame 5 at 86% and frame 6 at 95%. Those gaps become 20%, 14%, 9%, and 5%. Each gap is now smaller than the one before, so the ball slows into the stop without speeding up again. <a href="#frame-chart">Compare every frame in the chart</a>.</p>
 </details>
 </section>
 <section class="lesson-section" aria-labelledby="project-test-title">
@@ -123,7 +127,7 @@
 <p id="bounce-start">Start with <strong>Go to contact</strong> to compare the shapes at impact. Change one setting in <strong>Your Try</strong> and play both.</p>
 <div class="control-panel">
   <label for="bounce-frame">Compare frame <span class="visual-value" aria-hidden="true"><span id="bounce-frame-value">1</span></span></label>
-  <input id="bounce-frame" type="range" min="1" max="25" value="1">
+  <input id="bounce-frame" type="range" min="1" max="29" value="1">
   <div class="transport"><button type="button" class="secondary" data-bounce-step="-1">Previous frame</button><button type="button" class="secondary" data-bounce-step="1">Next frame</button><button type="button" id="bounce-play">Play both</button><button type="button" class="secondary" id="bounce-contact">Go to contact</button></div>
   <p class="visually-hidden" id="bounce-announcement" role="status"></p>
   <fieldset class="bounce-controls">
