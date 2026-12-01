@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en" class="has-lesson-route">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vocal Timing and Mouth Shapes · Rough Pass</title>
+<meta name="description" content="DMA 20 week 3. Use a voice as a timing ruler: find where each word starts, key mouth shapes on time, rest in the pauses, and hold shapes long enough to read.">
+<link rel="icon" type="image/png" href="assets/rough-pass-icon.png">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="timing.css">
+<link rel="stylesheet" href="demo-kit.css">
+<link rel="stylesheet" href="vocal-timing.css">
+<script src="demo-kit.js" defer></script>
+<script src="mouth-chart.js" defer></script>
+<script src="vocal-timing.js" defer></script>
+<script src="disclosure-links.js" defer></script>
+<script src="glossary-data.js" defer></script>
+<script src="glossary-preview.js" defer></script>
+<script src="site-footer.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<header class="site-header"><div class="wrap bar">
+<a class="brand" href="./"><span class="brand-mark" aria-hidden="true"></span>Rough Pass</a>
+<nav aria-label="Lesson navigation"><a href="index.html#search">Search Rough Pass</a><a href="timing.html">Timing</a><a href="#guides">App guides</a></nav>
+<span class="draft">Draft · For Review</span>
+</div></header>
+<main class="wrap lesson" id="main" tabindex="-1">
+<p class="eyebrow">DMA 20 · Week 3 · Timing control, hits and vocals</p>
+<h1>Vocal Timing and Mouth Shapes</h1>
+<p class="lede">How do you make a mouth land on the words?</p>
+<nav class="lesson-route" aria-label="Course and next step">
+<a href="index.html#dma20-paths">DMA 20 course guide</a><a href="#next-step">Next step</a>
+</nav>
+<p class="analog-note" id="analog-note"><strong>Analog · 10 min.</strong> Listen to the line three times before you draw. Mark where each word starts, where the loudest vowel is, and where the breath or pause sits. Then draw one thumbnail per word and write its frame number under it.</p>
+<div class="tier-controls" role="group" aria-label="Lesson tier">
+<button type="button" data-tier="understand" aria-pressed="true" aria-controls="understand">Understand</button>
+<button type="button" data-tier="explore" aria-pressed="false" aria-controls="explore">Explore</button>
+<button type="button" data-tier="technical" aria-pressed="false" aria-controls="technical">Technical</button>
+</div>
+<section class="tier-copy" id="understand">
+<h2>A voice is a timing ruler</h2>
+<p>Every word has a shape you can hear: a consonant that snaps, a vowel that opens, a pause where the mouth rests. Lip sync is not one drawing per letter. It is a few clear shapes, on time, held long enough to read. Press <strong>Play</strong> and watch the loudness bar: each orange burst is a word.</p>
+</section>
+<section class="tier-copy" id="explore" hidden>
+<h2>Key the mouth on the words</h2>
+<p>Use <strong>Next sound</strong> to jump to just before each word. Pick a mouth shape from the chart (or press 1–8) to set a key on that frame. Open the mouth on the loudest vowel of each word, close it in the pauses, and keep every shape for at least 2 frames. <strong>Check it</strong> lists what to fix. Then record your own line and do it again.</p>
+</section>
+<section class="tier-copy" id="technical" hidden>
+<h2>What Check it measures</h2>
+<ul class="step-checks">
+<li><strong>On time.</strong> The mouth starts to move on the frame the sound starts, or up to 3 frames before. A mouth that arrives early reads as in sync; a late one looks dubbed.</li>
+<li><strong>Opens.</strong> Every word reaches an open vowel shape: A I, E or O.</li>
+<li><strong>Rests.</strong> In a pause, the mouth closes (Rest or M B P) from 3 frames after a word until 3 frames before the next.</li>
+<li><strong>Reads.</strong> No shape lasts only 1 frame. On twos, that is the shortest drawing anyone will see.</li>
+</ul>
+<p>Sounds are found from loudness: a word starts when the waveform rises above a quiet floor. Very soft consonants can start a frame or two earlier than the detector hears.</p>
+</section>
+
+<section class="lesson-section" aria-labelledby="vocal-title">
+<h2 id="vocal-title">Key the mouth on the line</h2>
+<div class="rp-demo vocal-demo" id="vocal-demo">
+<div class="vocal-source">
+<button type="button" class="secondary" id="use-example">Use the example line</button>
+<label class="button-link" for="own-line">Load your own line</label>
+<input id="own-line" type="file" accept="audio/*,video/mp4,video/quicktime" class="visually-hidden">
+<a class="button-link" href="assets/audio/vocal-line.wav" download>Download the example (WAV)</a>
+<p id="vocal-status" role="status"></p>
+<p class="vocal-note">The example uses a computer voice as a placeholder. Your own line works the same way: a 5-second voice memo from your phone is perfect. It stays on your device.</p>
+</div>
+<div class="rp-stage">
+<canvas id="vocal-canvas" width="640" height="360" role="img" aria-label="A face whose mouth changes with the keys you set" aria-describedby="vocal-describe"></canvas>
+<p class="visually-hidden" id="vocal-describe"></p>
+</div>
+<div class="mouth-palette" id="mouth-palette" role="group" aria-label="Mouth chart: set a key on this frame"></div>
+<div class="transport rp-actions">
+<button type="button" class="secondary" id="prev-sound">◀ Previous sound</button>
+<button type="button" id="next-sound">Next sound ▶</button>
+<button type="button" class="secondary" id="remove-key">Remove key</button>
+<button type="button" class="secondary" id="clear-keys">Clear keys</button>
+</div>
+<div id="vocal-timeline"></div>
+<div id="vocal-toggles"></div>
+<p id="vocal-check"></p>
+<ol class="vocal-issues" id="vocal-check-list"></ol>
+<p class="rp-stage-hint">Keyboard: 1–8 set a shape on this frame, Delete removes it, comma and period step frames, K plays. Tab to a key on the Mouth keys lane and use ← → to slide it.</p>
+</div>
+</section>
+
+<details class="lesson-history" id="history">
+<summary>History · Drawing to a recorded voice</summary>
+<p>Once sound film arrived in the late 1920s, studios began recording voices first and timing drawings to them. Animators read the track frame by frame and wrote the sounds onto exposure sheets, so every mouth drawing could be placed on the right frame. The same idea drives this lesson: listen first, mark the frames, then draw.</p>
+</details>
+
+<section class="lesson-section" id="in-your-app" aria-labelledby="in-your-app-title">
+<h2 id="in-your-app-title">Do it in your app · 60 min</h2>
+<ol class="project-flow">
+<li><strong>Sound first.</strong> Import your line at 24 fps. Scrub with audio on and mark the frame where each word starts.</li>
+<li><strong>Thumbnail.</strong> Draw one mouth per word on its own layer, using the chart. Put the open vowel on the loudest part of the word.</li>
+<li><strong>Act it.</strong> Add a head tilt or brow lift on the strongest word: anticipation before the hit, a small settle after it.</li>
+<li><strong>Hold and test.</strong> Hold every mouth at least 2 frames. Play with sound and nudge any word that feels late.</li>
+</ol>
+<details><summary>2Dope</summary><p>Import your voice memo as the scene’s audio. Step through the timeline with sound to find each word, and draw the mouth on a separate layer from the head so you can retime it.</p></details>
+<details><summary>Procreate Dreams</summary><p>Put the voice on its own audio track and keep the mouth drawings on their own track above the head. Slide mouth drawings in time until each lands on its word.</p></details>
+</section>
+
+<section class="lesson-section film-note" aria-labelledby="film-title">
+<h2 id="film-title">Use it in your film</h2>
+<p>Any line of dialogue, a gasp or a laugh in your short starts here. Record the voice before you animate, then add each word and its frame to your <strong>sound map</strong>. Clear shapes on time beat many shapes off time.</p>
+</section>
+
+<section class="lesson-section" aria-labelledby="project-test-title">
+<h2 id="project-test-title">Bring to class</h2>
+<ol class="project-flow">
+<li><strong>Export.</strong> Your line, at least 4 vocal hits, as an MP4 with sound. Check it in <a href="shot-check.html">Check your own shot</a>: count your drawings and holds.</li>
+<li><strong>Sound map.</strong> Each word, its frame, and the mouth shape you chose.</li>
+<li><strong>One question for critique.</strong> Which word still feels late, and by how many frames?</li>
+</ol>
+<p><a href="#analog-note">Back to the warm-up</a></p>
+</section>
+<nav class="lesson-end" aria-label="Continue learning">
+<a class="lesson-end-next" id="next-step" href="anticipation.html"><span>Next step</span><strong>Anticipation and follow-through on a hit</strong></a>
+<a href="index.html#dma20-paths">DMA 20 course guide</a>
+</nav>
+</main>
+<footer class="site-footer">
+<div class="wrap">
+<div class="footer-layout">
+<div>
+<p class="footer-motto"><span class="footer-nib" aria-hidden="true">✒️</span>Art is your right.</p>
+<p class="footer-credit-text">Built for the Community at <a href="https://lbcc.edu/" aria-label="LBCC, Long Beach City College">LBCC</a> by Professor T.</p>
+</div>
+<div>
+<p class="footer-label" id="footer-resources">Resources</p>
+<nav class="footer-links" aria-labelledby="footer-resources">
+<a href="https://lbcc.edu/digitalmedia">LBCC Digital Media Arts</a>
+<a href="https://lbcc.edu/disabled-student-services">Disabled Student Services</a>
+<a href="https://lbcc.edu/sthd">Student Tech Help Desk</a>
+<a href="accessibility.html">Rough Pass Accessibility</a>
+</nav>
+</div>
+<div>
+<p class="footer-label">Something broken?</p>
+<a class="footer-contact-link" href="mailto:dgarcia@lbcc.edu">Email Professor T</a>
+</div>
+</div>
+<div class="footer-meta">
+<p>Rough Pass · <time data-footer-year datetime="2026">2026</time></p>
+<p>Use Canvas for current assignments and submissions.</p>
+</div>
+</div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,33 @@
+/* Vocal Timing and Mouth Shapes · page-only styles. */
+.button-link { display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0 1rem; border: 1px solid var(--line); border-radius: .45rem; background: white; color: var(--ink); font-weight: 700; text-decoration: none; cursor: pointer; }
+.button-link:hover { background: var(--mint-paper); }
+#own-line:focus-visible + a, .vocal-source:focus-within label.button-link { outline-offset: 3px; }
+
+.vocal-source { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; margin-bottom: .75rem; }
+.vocal-source p { flex-basis: 100%; margin: 0; }
+#vocal-status { font-weight: 700; min-height: 1.4em; }
+.vocal-note { color: var(--muted); font-size: .9rem; }
+
+.mouth-palette { display: grid; grid-template-columns: repeat(auto-fill, minmax(6.2rem, 1fr)); gap: .4rem; margin-top: .75rem; }
+.mouth-button { display: grid; justify-items: center; gap: .1rem; padding: .35rem .25rem .45rem; background: white; color: var(--ink); border: 1px solid var(--line); border-radius: .5rem; font-weight: 700; position: relative; }
+.mouth-button canvas { width: 100%; max-width: 6rem; height: auto; aspect-ratio: 120 / 72; }
+.mouth-button kbd { position: absolute; top: .2rem; right: .35rem; font-size: .7rem; color: var(--muted); font-family: inherit; }
+.mouth-button:hover { background: var(--mint-paper); }
+.mouth-button[aria-pressed="true"] { background: var(--lime); border-color: var(--ink); }
+
+.vocal-demo .rp-lane-key { width: auto; min-width: 2.3rem; padding: 0 .45rem; border-radius: 1.2rem; font-size: .76rem; }
+/* Mouth keys sit close together: always stagger them onto two rows. */
+.vocal-demo .rp-lane-track { height: 4.7rem; }
+.vocal-demo .rp-lane-key { height: 2.1rem; }
+.vocal-demo .rp-lane-key.is-alt { top: 2.45rem; }
+.vocal-issues { margin: .4rem 0 0; padding-inline-start: 1.4rem; }
+.vocal-issues li + li { margin-top: .3rem; }
+.vocal-issues:empty { display: none; }
+.step-checks { max-width: 70ch; }
+.step-checks li + li { margin-top: .35rem; }
+/* On phones the lane is narrow: keys become small dots (each keeps its spoken label). */
+@media (max-width: 30rem) {
+  .vocal-demo .rp-lane-track { height: 2.9rem; }
+  .vocal-demo .rp-lane-key { width: 1.15rem; min-width: 1.15rem; height: 1.15rem; min-height: 0; padding: 0; font-size: 0; }
+  .vocal-demo .rp-lane-key.is-alt { top: 1.5rem; }
+}

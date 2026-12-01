@@ -106,6 +106,21 @@
         if (!source || !context || context.state !== 'running') return null;
         return offset + context.currentTime - startedAt - (context.outputLatency || context.baseLatency || 0);
       },
+      // Loudness per film frame (RMS), scaled so the loudest frame is 1.
+      energy(fps) {
+        if (!buffer) return [];
+        const data = buffer.getChannelData(0);
+        const size = Math.round(buffer.sampleRate / fps);
+        const out = [];
+        for (let start = 0; start < data.length; start += size) {
+          let sum = 0;
+          const end = Math.min(data.length, start + size);
+          for (let i = start; i < end; i++) sum += data[i] * data[i];
+          out.push(Math.sqrt(sum / Math.max(1, end - start)));
+        }
+        const loudest = Math.max(...out, 1e-6);
+        return out.map(value => value / loudest);
+      },
       peaks(columns) {
         if (!buffer) return [];
         const data = buffer.getChannelData(0);
@@ -251,14 +266,14 @@
 
     // A lane of keys a student drags along the frames (mouse, touch or arrow keys).
     // Keys keep their order: each stays between its neighbours.
-    function addLane({label, values, min = 1, max = frames, name = index => `${label} ${index + 1}`, onChange: changed}) {
+    function addLane({label, values, min = 1, max = frames, name = index => `${label} ${index + 1}`, text = index => String(index + 1), onChange: changed}) {
       const row = el('div', {class: 'rp-lane', role: 'group', 'aria-label': label});
       const title = el('span', {class: 'rp-lane-title', text: label, 'aria-hidden': 'true'});
       const track = el('div', {class: 'rp-lane-track'});
       row.append(title, track);
       lanes.append(row);
       const buttons = values.map((_, index) => {
-        const button = el('button', {type: 'button', class: 'rp-lane-key' + (index % 2 ? ' is-alt' : ''), text: String(index + 1)});
+        const button = el('button', {type: 'button', class: 'rp-lane-key' + (index % 2 ? ' is-alt' : ''), text: text(index)});
         track.append(button);
         return button;
       });
@@ -301,6 +316,8 @@
       return {
         get values() { return values; },
         set(next) { next.forEach((value, index) => { values[index] = value; }); paint(); changed?.(values); },
+        focus(index) { buttons[index]?.focus(); },
+        remove() { row.remove(); },
       };
     }
 
@@ -458,6 +475,26 @@
     return {checked: checked.length, breaks, contacts: contacts.map(index => unique[index].frame), points: unique};
   }
 
+  // Speech or sound segments from per-frame loudness: where sound starts and stops.
+  // Returns [{start, end}] in 1-based frame numbers. Short dips (under `bridge` frames) are
+  // joined so one word with a soft consonant stays one segment.
+  function soundSegments(energy, {on = .06, bridge = 3, shortest = 2} = {}) {
+    const segments = [];
+    let start = null;
+    energy.forEach((value, index) => {
+      if (value > on && start === null) start = index;
+      if (value <= on && start !== null) { segments.push({start: start + 1, end: index}); start = null; }
+    });
+    if (start !== null) segments.push({start: start + 1, end: energy.length});
+    const joined = [];
+    for (const segment of segments) {
+      const last = joined[joined.length - 1];
+      if (last && segment.start - last.end <= bridge) last.end = segment.end;
+      else joined.push({...segment});
+    }
+    return joined.filter(segment => segment.end - segment.start + 1 >= shortest);
+  }
+
   // Sagitta: how far a middle point bows away from the straight line between two ends.
   // Positive means it bows up on screen (smaller y).
   function bow(start, middle, end) {
@@ -517,5 +554,5 @@
     };
   }
 
-  window.RoughPassDemo = {arcFit, arcBreaks, bow, spacing, spacingBars, sharpCanvas, sound, timeline, toggles, check, keyAction, el, lerp, smooth, keyed, reducedMotion};
+  window.RoughPassDemo = {arcFit, arcBreaks, soundSegments, bow, spacing, spacingBars, sharpCanvas, sound, timeline, toggles, check, keyAction, el, lerp, smooth, keyed, reducedMotion};
 })();
