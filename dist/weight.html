@@ -7,7 +7,10 @@
 <link rel="icon" type="image/png" href="assets/rough-pass-icon.png">
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="timing.css">
+<link rel="stylesheet" href="demo-kit.css">
 <link rel="stylesheet" href="weight.css">
+<script src="demo-kit.js" defer></script>
+<script src="rig-2d.js" defer></script>
 <script src="weight.js" defer></script>
 <script src="disclosure-links.js" defer></script>
 <script src="glossary-data.js" defer></script>
@@ -36,21 +39,39 @@
 </div>
 <section class="tier-copy" id="understand">
 <h2>Watch the foot that supports the body</h2>
-<p>Use the floor mark as a reference. In a step on firm ground, the hip travels over the supporting foot while the foot stays in place. Play both examples. Which one looks like the character can push off the ground?</p>
+<p>Press <strong>Play</strong> and watch the lime shoe against the purple floor mark. On firm ground, the hip travels over the supporting foot while that foot stays put. Does this character look like it can push off the ground, or is it skating?</p>
 </section>
 <section class="tier-copy" id="explore" hidden>
 <h2>Take the slide out of the step</h2>
-<p>Scrub from <a class="glossary-term" href="studio-reference.html?q=Contact%20pose">contact</a> to lift. Lower <strong>Foot slide</strong> until the shoe stays at the floor mark through the <a class="glossary-term" href="studio-reference.html?q=Passing%20pose">passing pose</a>. Try sliding again and imagine a different surface, like ice. What would you change about the body to make that slide believable?</p>
+<p>The lime shoe has four ◆ keys: <a class="glossary-term" href="studio-reference.html?q=Contact%20pose">contact</a>, down, <a class="glossary-term" href="studio-reference.html?q=Passing%20pose">passing</a>, and up. Drag the shoe on each key until <strong>Check it</strong> passes. Turn on <strong>Motion trail</strong>: a planted heel stacks its dots in one spot, a sliding heel smears them along the floor. Then choose <strong>Try ice</strong>. What would you change about the body to make that slide believable?</p>
 </section>
 <section class="tier-copy" id="technical" hidden>
 <h2>Check three poses</h2>
 <ol class="step-checks">
-<li><strong>Contact (frame 1).</strong> The foot first touches the ground. Mark its position.</li>
+<li><strong>Contact (frame 1).</strong> The heel strikes first, toe up. Mark the heel position.</li>
+<li><strong>Down (frame 5).</strong> Weight loads onto the leg and the hip reaches its lowest point. The foot is flat and has not moved.</li>
 <li><strong>Passing (frame 13).</strong> The supporting foot holds its spot as the hip moves above it. The other leg travels through.</li>
-<li><strong>Lift (frame 20).</strong> The tracked foot leaves the floor as the other leg takes support. A heel rise or toe roll can clarify the transition in your own animation.</li>
+<li><strong>Up (frame 19).</strong> The hip is at its highest. The heel peels off and the foot rolls on the toe, which stays put until it pushes off around frame 21.</li>
 </ol>
 <p>This study isolates foot placement. The pose, timing, and reaction of the body help sell how heavy a step feels.</p>
 <p class="tool-reference"><a href="tool-visuals.html#timelines">Find this tool · Timing and Flipbook</a></p>
+</section>
+<section class="lesson-section" aria-labelledby="step-title">
+<h2 id="step-title">Plant the foot</h2>
+<div class="rp-demo" id="step-demo">
+<div class="rp-stage">
+<canvas id="step-canvas" width="640" height="360" tabindex="0" role="slider" aria-label="Lime shoe position on the nearest key frame" aria-valuemin="240" aria-valuemax="360" aria-describedby="step-describe step-keys-help"></canvas>
+<p class="rp-stage-hint" id="step-keys-help">Drag the lime shoe on a ◆ key. Keyboard: focus the stage, then use ← and → (Shift for 5 px). Comma and period step frames; K plays.</p>
+<p class="visually-hidden" id="step-describe"></p>
+</div>
+<div id="step-timeline"></div>
+<div id="step-toggles"></div>
+<p id="step-check"></p>
+<div class="transport rp-actions">
+<button type="button" class="secondary" id="ice-step">Try ice</button>
+<button type="button" class="secondary" id="reset-step">Reset Your Try</button>
+</div>
+</div>
 </section>
 <details class="lesson-history" id="history">
 <summary>History · A walk broken into photographs</summary>
@@ -58,28 +79,6 @@
 <p><a href="#step-title">Check the planted foot frame by frame</a></p>
 </details>
 
-<section class="lesson-section" aria-labelledby="step-title">
-<h2 id="step-title">Compare one step</h2>
-<div class="control-panel">
-<label for="step-frame">Compare frame <span class="visual-value" aria-hidden="true"><span id="step-frame-label">13</span> of 25</span></label>
-<input id="step-frame" type="range" min="1" max="25" value="13">
-<div class="transport">
-<button type="button" class="secondary" id="step-contact">Contact</button>
-<button type="button" class="secondary" id="step-passing">Passing</button>
-<button type="button" class="secondary" id="step-lift">Lift</button>
-<button type="button" id="play-step">Play both</button>
-</div>
-<div id="step-adjustment" hidden>
-<label for="foot-slide">Foot slide<span class="visually-hidden"> in pixels</span> <span class="visual-value" aria-hidden="true"><span id="foot-slide-label">36</span> px</span></label>
-<input id="foot-slide" type="range" min="0" max="60" step="4" value="36">
-<button type="button" class="secondary" id="reset-step">Reset Your Try</button>
-</div>
-</div>
-<div class="comparison step-pair">
-<section class="sample"><h3>Reference</h3><canvas id="reference-step" width="640" height="360" aria-hidden="true"></canvas><p id="reference-contact"></p></section>
-<section class="sample"><h3>Your Try</h3><canvas id="practice-step" width="640" height="360" aria-hidden="true"></canvas><p id="practice-contact"></p></section>
-</div>
-</section>
 <section class="lesson-section" id="walk-cycle" aria-labelledby="walk-cycle-title">
 <h2 id="walk-cycle-title">Four poses in a walk</h2>
 <ol class="project-flow">

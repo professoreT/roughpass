@@ -1,0 +1,36 @@
+/* Rough Pass demo kit · stage, timeline, toggles and Check it shared by interactive demos. */
+.rp-demo { margin-top: .75rem; padding: clamp(.6rem, 2vw, 1rem); background: var(--surface); border: 1px solid var(--soft-line); border-radius: .75rem; }
+.rp-stage { position: relative; }
+.rp-stage canvas { display: block; width: 100%; height: auto; border-radius: .5rem; background: #e9eef3; touch-action: none; cursor: default; }
+.rp-stage canvas.is-grabbable { cursor: grab; }
+.rp-stage canvas.is-dragging { cursor: grabbing; }
+.rp-stage canvas:focus-visible { outline: 3px solid var(--violet); outline-offset: 3px; }
+.rp-stage-hint { margin: .45rem 0 0; color: var(--muted); font-size: .92rem; }
+
+.rp-timeline { margin-top: .85rem; }
+.rp-ruler { position: relative; height: 2.6rem; margin: 1.2rem .55rem .1rem; border-bottom: 2px solid var(--line); cursor: ew-resize; touch-action: none; user-select: none; }
+.rp-tick { position: absolute; bottom: 0; left: calc(var(--at) * 100%); width: 1px; height: .55rem; background: var(--line); }
+.rp-tick.is-pose { height: 1rem; width: 2px; background: var(--ink); }
+.rp-tick.is-key::after { content: ""; position: absolute; left: 50%; bottom: -.42rem; width: .62rem; height: .62rem; background: var(--lime); border: 2px solid var(--ink); transform: translateX(-50%) rotate(45deg); }
+.rp-tick-label { position: absolute; bottom: 1.15rem; left: 50%; transform: translateX(-50%); font-size: .78rem; font-weight: 700; white-space: nowrap; color: var(--ink); }
+.rp-playhead { position: absolute; top: 1.35rem; bottom: -.5rem; left: calc(var(--at, 0) * 100%); width: 3px; margin-left: -1px; background: var(--violet); border-radius: 2px; pointer-events: none; }
+.rp-playhead::before { content: ""; position: absolute; top: -.35rem; left: 50%; width: .8rem; height: .8rem; background: var(--violet); border-radius: 50% 50% 50% 0; transform: translateX(-50%) rotate(-45deg); }
+.rp-scrub { width: 100%; margin: .6rem 0 .2rem; }
+.rp-transport { align-items: center; }
+.rp-readout { margin-left: auto; font-variant-numeric: tabular-nums; font-weight: 700; color: var(--ink); }
+.rp-play { min-width: 5.5rem; }
+
+.rp-toggles { display: flex; flex-wrap: wrap; gap: .45rem; margin-top: .75rem; }
+.rp-chip { min-height: 2.75rem; box-sizing: border-box; display: inline-flex; align-items: center; gap: .4rem; padding: .2rem .8rem; line-height: 1.15; border: 1px solid var(--line); border-radius: 999px; background: white; font-weight: 600; cursor: pointer; }
+.rp-chip:has(input:checked) { background: var(--mint-paper); border-color: var(--teal); }
+.rp-chip input { width: 1.05rem; height: 1.05rem; margin: 0; accent-color: var(--teal); }
+
+.rp-check { margin: .85rem 0 0; padding: .6rem .8rem; border-radius: .5rem; border-inline-start: 4px solid #b4541a; background: #fbefe6; }
+.rp-check[data-pass="true"] { border-inline-start-color: var(--teal); background: var(--mint-paper); }
+.rp-check-badge { white-space: nowrap; }
+
+@media (max-width: 30rem) {
+  .rp-tick-label { font-size: .68rem; }
+  .rp-readout { margin-left: 0; width: 100%; order: -1; }
+  .rp-chip { font-size: .95rem; }
+}
