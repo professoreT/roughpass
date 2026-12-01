@@ -1,0 +1,46 @@
+/* Check Your Own Shot · page-only styles. */
+.button-link { display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0 1rem; border: 1px solid var(--line); border-radius: .45rem; background: white; color: var(--ink); font-weight: 700; text-decoration: none; cursor: pointer; }
+.button-link:hover { background: var(--mint-paper); }
+.file-button { background: var(--teal); border-color: var(--teal); color: white; }
+.file-button:hover { background: #00534d; }
+#shot-file:focus-visible + p, .drop-zone:focus-within .file-button { outline: 3px solid var(--violet); outline-offset: 3px; }
+
+.privacy-note { padding: .55rem .8rem; border-inline-start: 4px solid var(--teal); background: var(--mint-paper); border-radius: .4rem; }
+.drop-zone { display: grid; gap: .5rem; justify-items: start; padding: 1.25rem; border: 2px dashed var(--line); border-radius: .75rem; background: var(--surface); }
+.drop-zone.is-over { border-color: var(--teal); background: var(--mint-paper); }
+.drop-zone p { margin: 0; color: var(--muted); }
+.load-options { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem .75rem; }
+#load-status { min-height: 1.5em; font-weight: 700; }
+
+.rp-stage canvas { cursor: crosshair; }
+.track-tools { display: flex; flex-wrap: wrap; align-items: end; gap: .75rem 1.25rem; margin-top: .85rem; }
+.track-pick { display: flex; gap: .4rem; margin: 0; padding: 0; border: 0; }
+.track-pick legend { padding: 0; margin-bottom: .25rem; font-weight: 700; font-size: .9rem; }
+.track-step { display: grid; gap: .2rem; }
+.track-step label { font-weight: 700; font-size: .9rem; }
+.swatch { width: .8rem; height: .8rem; border-radius: 50%; }
+.swatch-a { background: #6537a8; }
+.swatch-b { background: #00665f; }
+.swatch-c { background: #b4541a; }
+
+.timing-title { margin: 1.25rem 0 .25rem; font-size: 1.05rem; }
+.xsheet { display: flex; flex-wrap: wrap; gap: 2px; max-width: 100%; }
+.xsheet-cell { display: inline-block; width: .7rem; height: 1.4rem; border-radius: 2px; background: #e4e4df; cursor: pointer; vertical-align: middle; }
+.xsheet-cell.is-new { background: var(--ink); }
+.xsheet-cell.is-current { outline: 2px solid var(--violet); outline-offset: 1px; }
+.xsheet-key { margin-top: .4rem; font-size: .85rem; color: var(--muted); }
+.xsheet-key .xsheet-cell { cursor: default; margin-inline: .2rem .1rem; }
+
+.notes { margin-top: 1.25rem; display: grid; gap: .4rem; }
+.notes label { font-weight: 700; }
+.notes input[type="text"] { max-width: 34rem; }
+.notes textarea { max-width: 42rem; font-family: ui-monospace, monospace; }
+#notes-status { min-height: 1.4em; margin: 0; }
+
+.pose-terms { display: grid; grid-template-columns: minmax(7rem, 11rem) minmax(0, 1fr); gap: .35rem 1rem; max-width: 70ch; }
+.pose-terms dt { font-weight: 700; }
+.pose-terms dd { margin: 0; }
+@media (max-width: 32rem) {
+  .pose-terms { grid-template-columns: 1fr; }
+  .pose-terms dd { margin-bottom: .45rem; }
+}

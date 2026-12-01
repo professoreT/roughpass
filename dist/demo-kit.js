@@ -405,6 +405,57 @@
     return {cx, cy, r, deviations, worst: {index: worst, value: deviations[worst]}};
   }
 
+  // Arc breaks on a tracked path that may hold several arcs (a bounce, a walk).
+  // points: [{frame, x, y}] in frame order. Contacts (fast vertical reversals, like a ball
+  // hitting the floor) split the path into separate arcs. Each other point is predicted from
+  // nearby points on its own arc (a curve through them, by frame time), leaving itself out.
+  // The miss splits into:
+  //   off   — distance across the path (the drawing leaves the arc)
+  //   along — distance along the path (a spacing problem, not an arc problem)
+  function arcBreaks(points, {threshold = 4} = {}) {
+    const unique = points.filter((point, index) => index === 0 || Math.hypot(point.x - points[index - 1].x, point.y - points[index - 1].y) > .5);
+    const n = unique.length;
+    const speed = unique.slice(1).map((point, index) => (point.y - unique[index].y) / (point.frame - unique[index].frame));
+    const fastest = Math.max(...speed.map(Math.abs), 0);
+    const contacts = [];
+    for (let index = 1; index < n - 1; index++) {
+      const [before, after] = [speed[index - 1], speed[index]];
+      // Moving down the screen, then up: a hit on the floor (or any surface below), not the top of an arc.
+      if (before > 0 && after < 0 && Math.min(before, -after) > fastest * .2) contacts.push(index);
+    }
+    const bounds = [0, ...contacts, n - 1];
+    const segmentOf = index => {
+      for (let k = 1; k < bounds.length; k++) if (index <= bounds[k]) return [bounds[k - 1], bounds[k]];
+      return [0, n - 1];
+    };
+    const windows = index => [[-2, -1, 1, 2], [-1, 1, 2, 3], [-3, -2, -1, 1], [-1, 1, 2], [-2, -1, 1]].map(offsets => offsets.map(offset => index + offset));
+    const checked = [];
+    for (let index = 1; index < n - 1; index++) {
+      if (contacts.includes(index)) continue;
+      const [from, to] = segmentOf(index);
+      const around = windows(index).find(list => list.every(k => k >= from && k <= to))?.map(k => unique[k]);
+      if (!around) continue;
+      const at = unique[index].frame;
+      const predict = key => around.reduce((sum, point, i) => {
+        let weight = 1;
+        around.forEach((other, j) => { if (i !== j) weight *= (at - other.frame) / (point.frame - other.frame); });
+        return sum + weight * point[key];
+      }, 0);
+      const miss = [unique[index].x - predict('x'), unique[index].y - predict('y')];
+      const tangent = [unique[Math.min(index + 1, to)].x - unique[Math.max(index - 1, from)].x, unique[Math.min(index + 1, to)].y - unique[Math.max(index - 1, from)].y];
+      const length = Math.hypot(...tangent) || 1;
+      const along = (miss[0] * tangent[0] + miss[1] * tangent[1]) / length;
+      const off = Math.abs(miss[0] * tangent[1] - miss[1] * tangent[0]) / length;
+      checked.push({frame: at, index, off, along});
+    }
+    // A bad drawing also throws off the prediction for its neighbours. Keep the worst one only.
+    const breaks = [];
+    for (const item of checked.filter(entry => entry.off > threshold).sort((a, b) => b.off - a.off)) {
+      if (!breaks.some(kept => Math.abs(kept.index - item.index) <= 2)) breaks.push(item);
+    }
+    return {checked: checked.length, breaks, contacts: contacts.map(index => unique[index].frame), points: unique};
+  }
+
   // Sagitta: how far a middle point bows away from the straight line between two ends.
   // Positive means it bows up on screen (smaller y).
   function bow(start, middle, end) {
@@ -464,5 +515,5 @@
     };
   }
 
-  window.RoughPassDemo = {arcFit, bow, spacing, spacingBars, sharpCanvas, sound, timeline, toggles, check, keyAction, el, lerp, smooth, keyed, reducedMotion};
+  window.RoughPassDemo = {arcFit, arcBreaks, bow, spacing, spacingBars, sharpCanvas, sound, timeline, toggles, check, keyAction, el, lerp, smooth, keyed, reducedMotion};
 })();

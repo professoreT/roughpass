@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Check Your Own Shot · Rough Pass</title>
+<meta name="description" content="Open your own animation export and measure it frame by frame: arcs, spacing, held drawings and silhouette. Your file stays on your device.">
+<link rel="icon" type="image/png" href="assets/rough-pass-icon.png">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="timing.css">
+<link rel="stylesheet" href="demo-kit.css">
+<link rel="stylesheet" href="shot-check.css">
+<script src="demo-kit.js" defer></script>
+<script src="shot-check.js" defer></script>
+<script src="disclosure-links.js" defer></script>
+<script src="glossary-data.js" defer></script>
+<script src="glossary-preview.js" defer></script>
+<script src="site-footer.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<header class="site-header"><div class="wrap bar">
+<a class="brand" href="./"><span class="brand-mark" aria-hidden="true"></span>Rough Pass</a>
+<nav aria-label="Lesson navigation"><a href="index.html#search">Search Rough Pass</a><a href="timing.html">Timing</a><a href="#guides">App guides</a></nav>
+<span class="draft">Draft · For Review</span>
+</div></header>
+<main class="wrap lesson" id="main" tabindex="-1">
+<p class="eyebrow">Toolbox · DMA 1 · DMA 20 · DMA 2</p>
+<h1>Check Your Own Shot</h1>
+<p class="lede">Open your export and measure it frame by frame: arcs, spacing, held drawings and silhouette.</p>
+
+<section class="lesson-section" id="load-panel" aria-labelledby="load-title">
+<h2 id="load-title">Open a shot</h2>
+<p class="privacy-note"><strong>Your file stays on this device.</strong> Rough Pass reads it in your browser. Nothing is uploaded or saved.</p>
+<div class="drop-zone" id="drop-zone">
+<label class="button-link file-button" for="shot-file">Choose a video, GIF or frames</label>
+<input id="shot-file" type="file" accept="video/mp4,video/quicktime,video/webm,image/gif,image/png,image/jpeg,image/webp" multiple class="visually-hidden">
+<p>or drop it here. MP4 works best. For a numbered PNG sequence, select all the frames at once.</p>
+<div class="load-options">
+<label for="shot-fps">Frame rate</label>
+<select id="shot-fps"><option value="24" selected>24 fps</option><option value="12">12 fps</option><option value="25">25 fps</option><option value="30">30 fps</option></select>
+<button type="button" class="secondary" id="load-sample">Try the sample shot</button>
+</div>
+</div>
+<p id="load-status" role="status"></p>
+</section>
+
+<section class="lesson-section" id="workspace" aria-labelledby="workspace-title" hidden>
+<h2 id="workspace-title">Measure it</h2>
+<div class="rp-demo">
+<div class="rp-stage" id="shot-stage"></div>
+<p class="rp-stage-hint">Pick a track, then click the same spot on each drawing: the centre of the ball, the nose, the wrist. The frame moves on after each click. Keyboard: focus the shot, move the cross with the arrows, press Enter to place a point.</p>
+<div id="shot-timeline"></div>
+<div class="track-tools">
+<fieldset class="track-pick">
+<legend>Track</legend>
+<label class="rp-chip"><input type="radio" name="track" value="0" checked> <span class="swatch swatch-a" aria-hidden="true"></span>A</label>
+<label class="rp-chip"><input type="radio" name="track" value="1"> <span class="swatch swatch-b" aria-hidden="true"></span>B</label>
+<label class="rp-chip"><input type="radio" name="track" value="2"> <span class="swatch swatch-c" aria-hidden="true"></span>C</label>
+</fieldset>
+<div class="track-step">
+<label for="track-step">After each click</label>
+<select id="track-step"><option value="1">next frame</option><option value="2" selected>skip 2 (on twos)</option><option value="3">skip 3</option><option value="0">stay</option></select>
+</div>
+<div class="transport">
+<button type="button" class="secondary" id="undo-point">Undo point</button>
+<button type="button" class="secondary" id="clear-track">Clear track</button>
+</div>
+</div>
+<div class="rp-toggles">
+<label class="rp-chip"><input type="checkbox" id="view-onion"> Onion skin</label>
+<label class="rp-chip"><input type="checkbox" id="view-silhouette"> Silhouette</label>
+<label class="rp-chip"><input type="checkbox" id="view-tracks" checked> Show tracks</label>
+</div>
+<p id="shot-check"></p>
+<div id="shot-spacing"></div>
+<h3 class="timing-title">Drawings and holds</h3>
+<p id="timing-summary"></p>
+<div class="xsheet" id="xsheet" aria-hidden="true"></div>
+<p class="xsheet-key"><span class="xsheet-cell is-new" aria-hidden="true"></span> new drawing <span class="xsheet-cell" aria-hidden="true"></span> held frame</p>
+<div class="notes">
+<label for="critique-question">Your question for critique (optional)</label>
+<input id="critique-question" type="text" placeholder="Does the second bounce feel too floaty?">
+<div class="transport rp-actions">
+<button type="button" id="save-image">Save notes image</button>
+<button type="button" class="secondary" id="copy-notes">Copy notes</button>
+<button type="button" class="secondary" id="load-another">Open another shot</button>
+</div>
+<p id="notes-status" role="status"></p>
+<label for="notes-text" class="visually-hidden">Notes to copy</label>
+<textarea id="notes-text" rows="6" hidden readonly></textarea>
+</div>
+</div>
+</section>
+
+<section class="lesson-section" aria-labelledby="how-title">
+<h2 id="how-title">How to read the numbers</h2>
+<dl class="pose-terms">
+<dt>Off the arc</dt><dd>How far one drawing sits from the curve its neighbours make. A few pixels is fine. Bigger numbers read as a wobble or a pop.</dd>
+<dt>Contacts</dt><dd>Where a tracked point hits a surface and changes direction fast, like a ball on the floor. Each side is checked as its own arc.</dd>
+<dt>Spacing</dt><dd>The distance between tracked drawings. A sudden jump or stall reads as a hitch. Gradual change reads as slow in and slow out.</dd>
+<dt>Drawings and holds</dt><dd>Frames that look the same are one drawing held. “On twos” means each drawing lasts two frames.</dd>
+<dt>Silhouette</dt><dd>The shot as solid shapes. If the pose still reads, the staging works.</dd>
+</dl>
+<p>Practice on the sample first: it has one drawing that leaves its arc. Can you find it?</p>
+</section>
+</main>
+<footer class="site-footer">
+<div class="wrap">
+<div class="footer-layout">
+<div>
+<p class="footer-motto"><span class="footer-nib" aria-hidden="true">✒️</span>Art is your right.</p>
+<p class="footer-credit-text">Built for the Community at <a href="https://lbcc.edu/" aria-label="LBCC, Long Beach City College">LBCC</a> by Professor T.</p>
+</div>
+<div>
+<p class="footer-label" id="footer-resources">Resources</p>
+<nav class="footer-links" aria-labelledby="footer-resources">
+<a href="https://lbcc.edu/digitalmedia">LBCC Digital Media Arts</a>
+<a href="https://lbcc.edu/disabled-student-services">Disabled Student Services</a>
+<a href="https://lbcc.edu/sthd">Student Tech Help Desk</a>
+<a href="accessibility.html">Rough Pass Accessibility</a>
+</nav>
+</div>
+<div>
+<p class="footer-label">Something broken?</p>
+<a class="footer-contact-link" href="mailto:dgarcia@lbcc.edu">Email Professor T</a>
+</div>
+</div>
+<div class="footer-meta">
+<p>Rough Pass · <time data-footer-year datetime="2026">2026</time></p>
+<p>Use Canvas for current assignments and submissions.</p>
+</div>
+</div>
+</footer>
+</body>
+</html>
