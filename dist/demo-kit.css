@@ -1,7 +1,7 @@
 /* Rough Pass demo kit · stage, timeline, toggles and Check it shared by interactive demos. */
 .rp-demo { margin-top: .75rem; padding: clamp(.6rem, 2vw, 1rem); background: var(--surface); border: 1px solid var(--soft-line); border-radius: .75rem; }
 .rp-stage { position: relative; }
-.rp-stage canvas { display: block; width: 100%; height: auto; border-radius: .5rem; background: #e9eef3; touch-action: none; cursor: default; }
+.rp-stage canvas { display: block; width: 100%; height: auto; border-radius: .5rem; background: #f7f7f4; touch-action: none; cursor: default; }
 .rp-stage canvas.is-grabbable { cursor: grab; }
 .rp-stage canvas.is-dragging { cursor: grabbing; }
 .rp-stage canvas:focus-visible { outline: 3px solid var(--violet); outline-offset: 3px; }

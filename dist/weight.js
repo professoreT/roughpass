@@ -79,14 +79,14 @@
   // ---- Drawing ------------------------------------------------------------
   function drawSet(ctx) {
     const sky = ctx.createLinearGradient(0, 0, 0, GROUND);
-    sky.addColorStop(0, '#eef3f8');
-    sky.addColorStop(1, '#dfe7ef');
+    sky.addColorStop(0, '#fbfbf9');
+    sky.addColorStop(1, '#f1f1ed');
     ctx.fillStyle = sky;
     ctx.fillRect(0, 0, W, GROUND);
-    ctx.fillStyle = '#cfd9cf';
+    ctx.fillStyle = '#e4e4df';
     ctx.fillRect(0, GROUND, W, H - GROUND);
     // Floorboard ticks every 20 px make any slide easy to measure by eye.
-    ctx.strokeStyle = '#9fb0a4';
+    ctx.strokeStyle = '#b9b9b2';
     ctx.lineWidth = 1.5;
     for (let x = 14; x < W; x += 20) {
       ctx.beginPath();
@@ -196,7 +196,7 @@
         if (at >= 1 && at <= FRAMES) drawFigure(ctx, pose(at, keys), {ghost: color, alpha});
       }
     }
-    drawFigure(ctx, pose(frame, keys));
+    drawFigure(ctx, pose(frame, keys), {accent: {nearShoe: '#d9f77a'}});
     drawGrab(ctx, frame);
     drawKeyBadge(ctx, frame, view);
   }
