@@ -1,5 +1,4 @@
 /* Sound as a Ruler · page-only styles. */
-.rp-actions { margin-top: .75rem; align-items: center; }
 .button-link { display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0 1rem; border: 1px solid var(--line); border-radius: .45rem; background: white; color: var(--ink); font-weight: 700; text-decoration: none; }
 .button-link:hover { background: var(--mint-paper); }
 
@@ -15,5 +14,3 @@
 .to-frames input { width: 7rem; }
 .to-frames p { margin: 0; font-weight: 700; font-variant-numeric: tabular-nums; }
 
-.film-note { padding: .9rem 1rem; border: 1px solid var(--soft-line); border-inline-start: 4px solid var(--violet); border-radius: .5rem; background: var(--violet-paper); }
-.film-note h2 { margin-top: 0; }

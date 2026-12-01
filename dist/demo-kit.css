@@ -40,9 +40,22 @@
 .rp-chip:has(input:checked) { background: var(--mint-paper); border-color: var(--teal); }
 .rp-chip input { width: 1.05rem; height: 1.05rem; margin: 0; accent-color: var(--teal); }
 
+/* Spacing bars: one bar per gap between frames. */
+.rp-bars { margin-top: .75rem; }
+.rp-bars-title { margin: 0 0 .25rem; font-size: .85rem; font-weight: 700; color: var(--muted); }
+.rp-bars-row { display: flex; align-items: flex-end; gap: 2px; height: 3.2rem; padding: 0 .55rem; border-bottom: 2px solid var(--line); }
+.rp-bar { flex: 1; height: calc(var(--h) * 100%); min-height: 2px; background: #b9b9b2; border-radius: 2px 2px 0 0; }
+.rp-bar.is-current { background: var(--violet); }
+.rp-bar.is-pop { background: #b4541a; }
+
 .rp-check { margin: .85rem 0 0; padding: .6rem .8rem; border-radius: .5rem; border-inline-start: 4px solid #b4541a; background: #fbefe6; }
 .rp-check[data-pass="true"] { border-inline-start-color: var(--teal); background: var(--mint-paper); }
 .rp-check-badge { white-space: nowrap; }
+
+/* "Use it in your film" note shared by every lesson. */
+.film-note { padding: .9rem 1rem; border: 1px solid var(--soft-line); border-inline-start: 4px solid var(--violet); border-radius: .5rem; background: var(--violet-paper); }
+.film-note h2 { margin-top: 0; }
+.rp-actions { margin-top: .75rem; align-items: center; }
 
 @media (max-width: 30rem) {
   /* Close keys stagger onto two rows so they never cover each other. */

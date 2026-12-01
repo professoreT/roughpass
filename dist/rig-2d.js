@@ -9,7 +9,7 @@
 
   const INK = '#141414';
   const LIMB = 56; // thigh and shin length
-  const ARM = [32, 30]; // upper arm, forearm
+  const ARM = [40, 37]; // upper arm, forearm: hands hang to mid-thigh
   const NEAR = '#ffffff';
   const FAR = '#d2d2d2'; // the far-side limbs sit a step back in grey so the two legs never merge
   const palette = {near: NEAR, far: FAR};
@@ -19,6 +19,7 @@
   const fromAngle = (length, angle) => [Math.sin(angle) * length, Math.cos(angle) * length]; // 0 = straight down, + = forward
 
   // Two-bone IK. Knee (or elbow) bends toward +x when bendForward is true.
+  // bend: true = toward +x (knees), false = toward -x, 'down' = the lower of the two (elbows in a reach).
   function joint(root, end, upper, lower, bendForward = true) {
     const dx = end[0] - root[0];
     const dy = end[1] - root[1];
@@ -30,6 +31,7 @@
     const base = [root[0] + ux * along, root[1] + uy * along];
     const a = [base[0] - uy * out, base[1] + ux * out];
     const b = [base[0] + uy * out, base[1] - ux * out];
+    if (bendForward === 'down') return a[1] > b[1] ? a : b;
     return (a[0] > b[0]) === bendForward ? a : b;
   }
 
@@ -103,9 +105,23 @@
     return {knee, ankle};
   }
 
+  // An arm either swings (a number, radians from straight down) or reaches ({hand: [x, y]}).
   function arm(ctx, shoulder, swing, near, style) {
-    const elbow = add(shoulder, fromAngle(ARM[0], swing));
-    const hand = add(elbow, fromAngle(ARM[1], swing + .45));
+    let elbow;
+    let hand;
+    if (typeof swing === 'number') {
+      elbow = add(shoulder, fromAngle(ARM[0], swing));
+      hand = add(elbow, fromAngle(ARM[1], swing + .45));
+    } else {
+      hand = swing.hand;
+      elbow = joint(shoulder, hand, ARM[0], ARM[1], 'down');
+      // Out of reach: the hand stops at full stretch along the line to the target.
+      const reach = Math.hypot(hand[0] - shoulder[0], hand[1] - shoulder[1]);
+      if (reach > ARM[0] + ARM[1]) {
+        const scale = (ARM[0] + ARM[1]) / reach;
+        hand = [shoulder[0] + (hand[0] - shoulder[0]) * scale, shoulder[1] + (hand[1] - shoulder[1]) * scale];
+      }
+    }
     limb(ctx, [shoulder, elbow, hand], near ? NEAR : FAR, near ? 11 : 10, style);
     blob(ctx, () => ctx.arc(hand[0], hand[1], 6.5, 0, Math.PI * 2), near ? NEAR : FAR, style, 2.5);
   }
@@ -142,8 +158,14 @@
     }
     arm(ctx, shoulder, pose.arms.near, true, look);
     ctx.restore();
-    return {chest, head, ...joints};
+    return {chest, head, shoulder, ...joints};
   }
 
-  window.RoughPassRig = {drawFigure, footFrame, palette, INK, LIMB};
+  // Where the shoulder sits for a pose, without drawing (for planning reaches).
+  function shoulderOf(pose) {
+    const lean = pose.lean ?? .06;
+    return add(add(pose.hip, rotate([0, -58], lean)), rotate([2, 4], lean));
+  }
+
+  window.RoughPassRig = {drawFigure, footFrame, shoulderOf, palette, INK, LIMB, ARM};
 })();

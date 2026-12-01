@@ -249,7 +249,7 @@
 
     // A lane of keys a student drags along the frames (mouse, touch or arrow keys).
     // Keys keep their order: each stays between its neighbours.
-    function addLane({label, values, name = index => `${label} ${index + 1}`, onChange: changed}) {
+    function addLane({label, values, min = 1, max = frames, name = index => `${label} ${index + 1}`, onChange: changed}) {
       const row = el('div', {class: 'rp-lane', role: 'group', 'aria-label': label});
       const title = el('span', {class: 'rp-lane-title', text: label, 'aria-hidden': 'true'});
       const track = el('div', {class: 'rp-lane-track'});
@@ -260,7 +260,7 @@
         track.append(button);
         return button;
       });
-      const clamp = (index, value) => Math.max(index === 0 ? 1 : values[index - 1] + 1, Math.min(index === values.length - 1 ? frames : values[index + 1] - 1, value));
+      const clamp = (index, value) => Math.max(index === 0 ? min : values[index - 1] + 1, Math.min(index === values.length - 1 ? max : values[index + 1] - 1, value));
       function paint() {
         buttons.forEach((button, index) => {
           button.style.setProperty('--at', at(values[index]));
@@ -369,5 +369,100 @@
     return keys[keys.length - 1][1];
   }
 
-  window.RoughPassDemo = {sharpCanvas, sound, timeline, toggles, check, keyAction, el, lerp, smooth, keyed, reducedMotion};
+
+  // ---- Measuring ---------------------------------------------------------------
+  // Arc fit: the circle that best fits a path (Kasa least-squares fit), plus how far each
+  // point sits off it. A point far off the circle is the frame that breaks the arc.
+  function arcFit(points) {
+    if (points.length < 3) return null;
+    let sx = 0, sy = 0, sxx = 0, syy = 0, sxy = 0, sxz = 0, syz = 0, sz = 0;
+    for (const [x, y] of points) {
+      const z = x * x + y * y;
+      sx += x; sy += y; sxx += x * x; syy += y * y; sxy += x * y; sxz += x * z; syz += y * z; sz += z;
+    }
+    const n = points.length;
+    // Solve [sxx sxy sx; sxy syy sy; sx sy n] [D E F] = -[sxz syz sz]
+    const m = [[sxx, sxy, sx, -sxz], [sxy, syy, sy, -syz], [sx, sy, n, -sz]];
+    for (let col = 0; col < 3; col++) {
+      let pivot = col;
+      for (let row = col + 1; row < 3; row++) if (Math.abs(m[row][col]) > Math.abs(m[pivot][col])) pivot = row;
+      [m[col], m[pivot]] = [m[pivot], m[col]];
+      if (Math.abs(m[col][col]) < 1e-9) return null; // straight line: no single arc
+      for (let row = 0; row < 3; row++) {
+        if (row === col) continue;
+        const factor = m[row][col] / m[col][col];
+        for (let k = col; k < 4; k++) m[row][k] -= factor * m[col][k];
+      }
+    }
+    const [D, E, F] = [m[0][3] / m[0][0], m[1][3] / m[1][1], m[2][3] / m[2][2]];
+    const cx = -D / 2;
+    const cy = -E / 2;
+    const r = Math.sqrt(Math.max(0, cx * cx + cy * cy - F));
+    if (!Number.isFinite(r) || r > 1e5) return null;
+    const deviations = points.map(([x, y]) => Math.hypot(x - cx, y - cy) - r);
+    let worst = 0;
+    deviations.forEach((value, index) => { if (Math.abs(value) > Math.abs(deviations[worst])) worst = index; });
+    return {cx, cy, r, deviations, worst: {index: worst, value: deviations[worst]}};
+  }
+
+  // Sagitta: how far a middle point bows away from the straight line between two ends.
+  // Positive means it bows up on screen (smaller y).
+  function bow(start, middle, end) {
+    const dx = end[0] - start[0];
+    const dy = end[1] - start[1];
+    const length = Math.hypot(dx, dy) || 1;
+    return ((middle[0] - start[0]) * dy - (middle[1] - start[1]) * dx) / length * (dx >= 0 ? 1 : -1);
+  }
+
+  // Spacing: the gap between each frame and the next, and any pop (a gap far bigger than the one before).
+  function spacing(points, {pop = 2.2, floor = 3} = {}) {
+    const gaps = points.slice(1).map((point, index) => Math.hypot(point[0] - points[index][0], point[1] - points[index][1]));
+    // A hitch is an abrupt change: one gap at least `pop` times bigger or smaller than the one before,
+    // and the change is large compared with the fastest gap (so a gentle slow out never counts).
+    const fastest = Math.max(...gaps, 0);
+    const hitches = [];
+    gaps.forEach((gap, index) => {
+      if (index === 0) return;
+      const before = gaps[index - 1];
+      const ratio = Math.max(gap, before) / Math.max(Math.min(gap, before), .5);
+      if (Math.max(gap, before) > floor && ratio >= pop && Math.abs(gap - before) >= fastest * .4) {
+        hitches.push({index, from: before, to: gap, kind: gap > before ? 'jump' : 'stall'});
+      }
+    });
+    const pops = hitches.map(hitch => hitch.index);
+    // Describe the shape of the spacing from where the biggest gap sits.
+    const most = Math.max(...gaps, 0);
+    const least = Math.min(...gaps);
+    const peak = gaps.indexOf(most) / Math.max(1, gaps.length - 1);
+    const soft = edge => edge < most * .5;
+    const profile = most < 1 || most / Math.max(least, .5) < 1.5 ? 'about even spacing'
+      : peak <= .2 && soft(gaps[gaps.length - 1]) ? 'starts fast, then slows in'
+      : peak >= .8 && soft(gaps[0]) ? 'slow out, then ends fast'
+      : soft(gaps[0]) && soft(gaps[gaps.length - 1]) ? 'slow out, fastest in the middle, slow in'
+      : 'uneven spacing';
+    return {gaps, pops, hitches, profile};
+  }
+
+  // Spacing bars: one bar per gap, the current frame highlighted, pops flagged.
+  function spacingBars(host, {label = 'Spacing between frames'} = {}) {
+    host.classList.add('rp-bars');
+    const title = el('p', {class: 'rp-bars-title', text: label});
+    const row = el('div', {class: 'rp-bars-row', 'aria-hidden': 'true'});
+    host.append(title, row);
+    return {
+      update(gaps, current, pops = []) {
+        const max = Math.max(...gaps, 1);
+        if (row.children.length !== gaps.length) row.replaceChildren(...gaps.map(() => el('span', {class: 'rp-bar'})));
+        gaps.forEach((gap, index) => {
+          const bar = row.children[index];
+          bar.style.setProperty('--h', Math.max(.04, gap / max));
+          bar.classList.toggle('is-current', index + 2 === current);
+          bar.classList.toggle('is-pop', pops.includes(index));
+          bar.title = `Frame ${index + 1} to ${index + 2}: ${Math.round(gap)} px`;
+        });
+      },
+    };
+  }
+
+  window.RoughPassDemo = {arcFit, bow, spacing, spacingBars, sharpCanvas, sound, timeline, toggles, check, keyAction, el, lerp, smooth, keyed, reducedMotion};
 })();
