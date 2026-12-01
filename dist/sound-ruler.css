@@ -1,0 +1,19 @@
+/* Sound as a Ruler · page-only styles. */
+.rp-actions { margin-top: .75rem; align-items: center; }
+.button-link { display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0 1rem; border: 1px solid var(--line); border-radius: .45rem; background: white; color: var(--ink); font-weight: 700; text-decoration: none; }
+.button-link:hover { background: var(--mint-paper); }
+
+.sound-offsets { max-width: 34rem; margin-top: .75rem; }
+.sound-offsets caption { text-align: left; font-weight: 700; padding-bottom: .3rem; }
+.sound-offsets th, .sound-offsets td { padding: .35rem .6rem; border-bottom: 1px solid var(--soft-line); text-align: left; }
+.sound-offsets tr[data-sync="true"] td:last-child { color: var(--teal); font-weight: 700; }
+.sound-offsets tr[data-sync="false"] td:last-child { color: #9a3d0c; font-weight: 700; }
+.sound-offsets tr[data-sync="true"] td:last-child::before { content: "✓ "; }
+.sound-offsets tr[data-sync="false"] td:last-child::before { content: "✗ "; }
+
+.to-frames { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem .75rem; margin: .5rem 0; }
+.to-frames input { width: 7rem; }
+.to-frames p { margin: 0; font-weight: 700; font-variant-numeric: tabular-nums; }
+
+.film-note { padding: .9rem 1rem; border: 1px solid var(--soft-line); border-inline-start: 4px solid var(--violet); border-radius: .5rem; background: var(--violet-paper); }
+.film-note h2 { margin-top: 0; }

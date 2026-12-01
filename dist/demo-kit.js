@@ -58,9 +58,70 @@
     return {redraw, renderNow: render, toLocal};
   }
 
+  // Sound for a timeline: sample-accurate playback with Web Audio, one-frame scrubbing
+  // (like stepping with audio scrub on in an animation app) and waveform peaks.
+  function sound(url) {
+    let context = null;
+    let buffer = null;
+    let loading = null;
+    let source = null;
+    let startedAt = 0;
+    let offset = 0;
+    const audio = () => (context ??= new (window.AudioContext || window.webkitAudioContext)());
+    function load() {
+      loading ??= fetch(url).then(response => response.arrayBuffer())
+        .then(data => audio().decodeAudioData(data)).then(decoded => (buffer = decoded));
+      return loading;
+    }
+    function halt() {
+      if (source) { try { source.stop(); } catch {} source.disconnect(); }
+      source = null;
+    }
+    async function start(at, length) {
+      await load();
+      // Browsers can keep audio suspended without a user gesture. Don't wait forever for it.
+      await Promise.race([audio().resume(), new Promise(resolve => setTimeout(resolve, 300))]);
+      halt();
+      source = context.createBufferSource();
+      source.buffer = buffer;
+      source.connect(context.destination);
+      source.start(0, Math.max(0, at), length);
+      startedAt = context.currentTime;
+      offset = at;
+    }
+    return {
+      url,
+      load,
+      get ready() { return Boolean(buffer); },
+      get duration() { return buffer ? buffer.duration : 0; },
+      play: at => start(at),
+      // Hear exactly one frame of sound, the way scrubbing works in 2Dope or Procreate Dreams.
+      scrub: (at, fps) => start(at, 1.4 / fps),
+      stop: halt,
+      // Seconds since the start of the clip, corrected for output latency so picture and sound line up.
+      time() {
+        // No running audio: the timeline falls back to its own clock.
+        if (!source || !context || context.state !== 'running') return null;
+        return offset + context.currentTime - startedAt - (context.outputLatency || context.baseLatency || 0);
+      },
+      peaks(columns) {
+        if (!buffer) return [];
+        const data = buffer.getChannelData(0);
+        const size = Math.max(1, Math.floor(data.length / columns));
+        return Array.from({length: columns}, (_, column) => {
+          let peak = 0;
+          for (let index = column * size; index < Math.min(data.length, (column + 1) * size); index++) peak = Math.max(peak, Math.abs(data[index]));
+          return peak;
+        });
+      },
+    };
+  }
+
   // Timeline: visual ruler (ticks, pose labels, key diamonds, playhead) over an accessible range input,
   // plus Previous, Play, Next, Loop and a frame readout.
-  function timeline(host, {frames, fps = 24, start = 1, poses = [], keys = [], loop: looping = true, onChange}) {
+  // Optional: `sound` (from sound()) plays in sync and draws a waveform; `cues` mark frames in the sound;
+  // lanes added with addLane() hold keys students drag along the same frames.
+  function timeline(host, {frames, fps = 24, start = 1, poses = [], keys = [], loop: looping = true, sound: clip = null, cues = [], onChange}) {
     let frame = start;
     let playing = null;
     const ruler = el('div', {class: 'rp-ruler', 'aria-hidden': 'true'});
@@ -70,6 +131,35 @@
       tick.style.setProperty('--at', (index - 1) / (frames - 1));
       if (pose) tick.append(el('span', {class: 'rp-tick-label', text: pose.label}));
       ruler.append(tick);
+    }
+    const at = frameNumber => (frameNumber - 1) / (frames - 1);
+    if (clip) {
+      ruler.classList.add('has-wave');
+      const wave = el('canvas', {class: 'rp-wave'});
+      ruler.prepend(wave);
+      const paint = () => {
+        const ratio = window.devicePixelRatio || 1;
+        const width = Math.max(1, Math.round(wave.clientWidth * ratio));
+        const height = Math.max(1, Math.round(wave.clientHeight * ratio));
+        wave.width = width;
+        wave.height = height;
+        const ctx = wave.getContext('2d');
+        ctx.fillStyle = '#8b8b86';
+        // The ruler spans frame 1 to the start of the last frame, so map seconds to that span.
+        const span = (frames - 1) / fps;
+        const columns = Math.round(width / (2 * ratio));
+        const peaks = clip.peaks(Math.round(columns * clip.duration / span));
+        peaks.slice(0, columns).forEach((peak, column) => {
+          const bar = Math.max(ratio, peak * height * .92);
+          ctx.fillRect(column * 2 * ratio, (height - bar) / 2, ratio * 1.2, bar);
+        });
+      };
+      clip.load().then(() => { paint(); new ResizeObserver(paint).observe(wave); }).catch(() => {});
+    }
+    for (const cue of cues) {
+      const mark = el('span', {class: 'rp-cue'}, el('span', {class: 'rp-cue-label', text: cue.label}));
+      mark.style.setProperty('--at', at(cue.frame));
+      ruler.append(mark);
     }
     const head = el('span', {class: 'rp-playhead'});
     ruler.append(head);
@@ -93,9 +183,13 @@
     const loop = el('input', {type: 'checkbox'});
     loop.checked = looping;
     const loopLabel = el('label', {class: 'rp-chip'}, loop, ' Loop');
-    const transport = el('div', {class: 'transport rp-transport'}, prev, play, next, loopLabel, readout);
+    const scrubSound = el('input', {type: 'checkbox'});
+    scrubSound.checked = Boolean(clip);
+    const scrubLabel = el('label', {class: 'rp-chip'}, scrubSound, ' Scrub sound');
+    const transport = el('div', {class: 'transport rp-transport'}, prev, play, next, loopLabel, ...(clip ? [scrubLabel] : []), readout);
+    const lanes = el('div', {class: 'rp-lanes'});
     host.classList.add('rp-timeline');
-    host.append(ruler, scrub, transport);
+    host.append(ruler, lanes, scrub, transport);
 
     function poseName(index) {
       const pose = poses.find(item => item.frame === index);
@@ -103,7 +197,9 @@
     }
     function set(value, fromUser = false) {
       if (fromUser) stop();
+      const previous = frame;
       frame = ((value - 1 + frames) % frames) + 1;
+      if (fromUser && clip && scrubSound.checked && frame !== previous) clip.scrub((frame - 1) / fps, fps).catch(() => {});
       scrub.value = frame;
       scrub.setAttribute('aria-valuetext', `Frame ${frame} of ${frames}${poseName(frame).replace(' · ', ', ')}`);
       head.style.setProperty('--at', (frame - 1) / (frames - 1));
@@ -111,23 +207,33 @@
       onChange?.(frame);
     }
     function stop() {
-      if (playing !== null) cancelAnimationFrame(playing);
+      if (playing !== null) {
+        cancelAnimationFrame(playing);
+        clip?.stop();
+      }
       playing = null;
       play.textContent = 'Play';
       play.setAttribute('aria-pressed', 'false');
     }
     function begin() {
       if (frame === frames && !loop.checked) set(1);
-      const began = performance.now();
-      const from = frame;
+      let began = performance.now();
+      let from = frame;
       play.textContent = 'Pause';
       play.setAttribute('aria-pressed', 'true');
+      const startSound = () => clip?.play((from - 1) / fps).catch(() => {});
+      startSound();
       function tick(now) {
-        const steps = Math.floor((now - began) * fps / 1000);
-        let target = from + steps;
+        // With sound, the audio clock leads so picture never drifts from the track.
+        const heard = clip?.time();
+        const seconds = heard == null ? (now - began) / 1000 : heard - (from - 1) / fps;
+        let target = from + Math.floor(Math.max(0, seconds) * fps);
         if (target > frames) {
           if (!loop.checked) { set(frames); stop(); return; }
-          target = ((target - 1) % frames) + 1;
+          from = 1;
+          began = now;
+          target = 1;
+          startSound();
         }
         if (target !== frame) set(target);
         playing = requestAnimationFrame(tick);
@@ -140,7 +246,64 @@
     scrub.addEventListener('input', () => set(Number(scrub.value), true));
     play.setAttribute('aria-pressed', 'false');
     set(frame);
+
+    // A lane of keys a student drags along the frames (mouse, touch or arrow keys).
+    // Keys keep their order: each stays between its neighbours.
+    function addLane({label, values, name = index => `${label} ${index + 1}`, onChange: changed}) {
+      const row = el('div', {class: 'rp-lane', role: 'group', 'aria-label': label});
+      const title = el('span', {class: 'rp-lane-title', text: label, 'aria-hidden': 'true'});
+      const track = el('div', {class: 'rp-lane-track'});
+      row.append(title, track);
+      lanes.append(row);
+      const buttons = values.map((_, index) => {
+        const button = el('button', {type: 'button', class: 'rp-lane-key' + (index % 2 ? ' is-alt' : ''), text: String(index + 1)});
+        track.append(button);
+        return button;
+      });
+      const clamp = (index, value) => Math.max(index === 0 ? 1 : values[index - 1] + 1, Math.min(index === values.length - 1 ? frames : values[index + 1] - 1, value));
+      function paint() {
+        buttons.forEach((button, index) => {
+          button.style.setProperty('--at', at(values[index]));
+          button.setAttribute('aria-label', `${name(index)}, frame ${values[index]}. Left and right arrows move it one frame.`);
+        });
+      }
+      function move(index, value) {
+        values[index] = clamp(index, Math.round(value));
+        paint();
+        set(values[index], true);
+        changed?.(values);
+      }
+      buttons.forEach((button, index) => {
+        button.addEventListener('keydown', event => {
+          const step = {ArrowLeft: -1, ArrowRight: 1, ArrowDown: -1, ArrowUp: 1}[event.key];
+          if (!step) return;
+          event.preventDefault();
+          move(index, values[index] + step * (event.shiftKey ? 4 : 1));
+        });
+        button.addEventListener('click', () => set(values[index], true));
+        button.addEventListener('pointerdown', event => {
+          button.setPointerCapture(event.pointerId);
+          button.classList.add('is-dragging');
+        });
+        button.addEventListener('pointermove', event => {
+          if (!button.hasPointerCapture(event.pointerId)) return;
+          const box = track.getBoundingClientRect();
+          const value = Math.round(Math.min(1, Math.max(0, (event.clientX - box.left) / box.width)) * (frames - 1)) + 1;
+          if (value !== values[index]) move(index, value);
+        });
+        const release = () => button.classList.remove('is-dragging');
+        button.addEventListener('pointerup', release);
+        button.addEventListener('pointercancel', release);
+      });
+      paint();
+      return {
+        get values() { return values; },
+        set(next) { next.forEach((value, index) => { values[index] = value; }); paint(); changed?.(values); },
+      };
+    }
+
     return {
+      addLane,
       get frame() { return frame; },
       get playing() { return playing !== null; },
       set: value => set(value, true),
@@ -206,5 +369,5 @@
     return keys[keys.length - 1][1];
   }
 
-  window.RoughPassDemo = {sharpCanvas, timeline, toggles, check, keyAction, el, lerp, smooth, keyed, reducedMotion};
+  window.RoughPassDemo = {sharpCanvas, sound, timeline, toggles, check, keyAction, el, lerp, smooth, keyed, reducedMotion};
 })();

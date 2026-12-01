@@ -15,6 +15,21 @@
 .rp-tick-label { position: absolute; bottom: 1.15rem; left: 50%; transform: translateX(-50%); font-size: .78rem; font-weight: 700; white-space: nowrap; color: var(--ink); }
 .rp-playhead { position: absolute; top: 1.35rem; bottom: -.5rem; left: calc(var(--at, 0) * 100%); width: 3px; margin-left: -1px; background: var(--violet); border-radius: 2px; pointer-events: none; }
 .rp-playhead::before { content: ""; position: absolute; top: -.35rem; left: 50%; width: .8rem; height: .8rem; background: var(--violet); border-radius: 50% 50% 50% 0; transform: translateX(-50%) rotate(-45deg); }
+/* Sound: waveform behind the ruler ticks, cue lines with labels. */
+.rp-ruler.has-wave { height: 5.4rem; }
+.rp-wave { position: absolute; left: 0; right: 0; top: 1.25rem; bottom: .7rem; width: 100%; height: calc(100% - 1.95rem); pointer-events: none; }
+.rp-cue { position: absolute; top: 1.1rem; bottom: 0; left: calc(var(--at) * 100%); width: 0; border-left: 2px dashed #b4541a; pointer-events: none; }
+.rp-cue-label { position: absolute; top: -1.15rem; left: 0; transform: translateX(-50%); font-size: .74rem; font-weight: 700; color: #8a3c0e; white-space: nowrap; }
+
+/* Lanes: rows of keys students drag along the same frames as the ruler. */
+.rp-lanes:empty { display: none; }
+.rp-lane { margin-top: .4rem; }
+.rp-lane-title { display: block; margin: 0 .55rem .1rem; font-size: .82rem; font-weight: 700; color: var(--muted); }
+.rp-lane-track { position: relative; height: 2.6rem; margin: 0 .55rem; border-radius: .4rem; background: #f1f1ed; box-shadow: inset 0 0 0 1px var(--soft-line); }
+.rp-lane-key { position: absolute; top: .15rem; left: calc(var(--at) * 100%); transform: translateX(-50%); width: 2.3rem; min-width: 0; height: 2.3rem; padding: 0; border-radius: 50%; background: white; color: var(--ink); border: 2px solid var(--ink); font-weight: 800; touch-action: none; cursor: grab; }
+.rp-lane-key:hover { background: var(--lime); }
+.rp-lane-key.is-dragging { cursor: grabbing; background: var(--lime); z-index: 2; }
+
 .rp-scrub { width: 100%; margin: .6rem 0 .2rem; }
 .rp-transport { align-items: center; }
 .rp-readout { margin-left: auto; font-variant-numeric: tabular-nums; font-weight: 700; color: var(--ink); }
@@ -30,6 +45,10 @@
 .rp-check-badge { white-space: nowrap; }
 
 @media (max-width: 30rem) {
+  /* Close keys stagger onto two rows so they never cover each other. */
+  .rp-lane-track { height: 4.5rem; }
+  .rp-lane-key { width: 2.05rem; height: 2.05rem; }
+  .rp-lane-key.is-alt { top: 2.3rem; }
   .rp-tick-label { font-size: .68rem; }
   .rp-readout { margin-left: 0; width: 100%; order: -1; }
   .rp-chip { font-size: .95rem; }

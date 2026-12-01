@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en" class="has-lesson-route">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sound as a Ruler · Rough Pass</title>
+<meta name="description" content="DMA 20 week 1. Use sound to time animation: find a hit in the waveform, turn seconds into frames, and land a bounce on the beat.">
+<link rel="icon" type="image/png" href="assets/rough-pass-icon.png">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="timing.css">
+<link rel="stylesheet" href="demo-kit.css">
+<link rel="stylesheet" href="sound-ruler.css">
+<script src="demo-kit.js" defer></script>
+<script src="sound-ruler.js" defer></script>
+<script src="disclosure-links.js" defer></script>
+<script src="glossary-data.js" defer></script>
+<script src="glossary-preview.js" defer></script>
+<script src="site-footer.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<header class="site-header"><div class="wrap bar">
+<a class="brand" href="./"><span class="brand-mark" aria-hidden="true"></span>Rough Pass</a>
+<nav aria-label="Lesson navigation"><a href="index.html#search">Search Rough Pass</a><a href="timing.html">Timing</a><a href="#guides">App guides</a></nav>
+<span class="draft">Draft · For Review</span>
+</div></header>
+<main class="wrap lesson" id="main" tabindex="-1">
+<p class="eyebrow">DMA 20 · Week 1 · Bouncing basics</p>
+<h1>Sound as a Ruler</h1>
+<p class="lede">How do you make a bounce land exactly on the sound?</p>
+<nav class="lesson-route" aria-label="Course and next step">
+<a href="index.html#dma20-paths">DMA 20 course guide</a><a href="#next-step">Next step</a>
+</nav>
+<p class="analog-note" id="analog-note"><strong>Analog · 10 min.</strong> Play the track with your eyes closed and tap the table on every hit. Draw a line, mark a tick for each hit, then thumbnail the ball touching the floor on each tick.</p>
+<div class="tier-controls" role="group" aria-label="Lesson tier">
+<button type="button" data-tier="understand" aria-pressed="true" aria-controls="understand">Understand</button>
+<button type="button" data-tier="explore" aria-pressed="false" aria-controls="explore">Explore</button>
+<button type="button" data-tier="technical" aria-pressed="false" aria-controls="technical">Technical</button>
+</div>
+<section class="tier-copy" id="understand">
+<h2>Sound is a ruler you can hear</h2>
+<p>At 24 frames per second, every second of sound covers 24 frames. A clap, a drum hit or a door slam happens on one exact frame. Press <strong>Play</strong> with your sound on. Does the ball touch the floor when you hear each hit, or before, or after?</p>
+</section>
+<section class="tier-copy" id="explore" hidden>
+<h2>Move the contacts onto the hits</h2>
+<p>Drag the numbered <strong>Ball contacts</strong> keys under the waveform onto the orange hit marks. With <strong>Scrub sound</strong> on, every frame you step plays its slice of sound, so you can hear the hit arrive. Landing on the hit, or one or two frames before it, feels in sync. Landing late feels sluggish. Then turn on <strong>Motion trail</strong>: closer hits mean shorter, lower bounces.</p>
+</section>
+<section class="tier-copy" id="technical" hidden>
+<h2>Turn seconds into frames</h2>
+<p>Frame numbers start at 1, so a sound at 0 seconds is on frame 1. At 24 fps: <strong>frame = seconds × 24 + 1</strong>. A hit at 1.25 s lands on frame 31.</p>
+<div class="to-frames">
+<label for="to-frames-seconds">Seconds</label>
+<input id="to-frames-seconds" type="number" min="0" step="0.01" value="1.25" inputmode="decimal">
+<p id="to-frames-result" role="status"></p>
+</div>
+<p>Each bounce here uses the same gravity, so a short gap between hits gives a low, quick bounce and a long gap gives a tall one. That is why the timing of the sound decides the spacing of the drawings.</p>
+</section>
+
+<section class="lesson-section" aria-labelledby="sound-title">
+<h2 id="sound-title">Land the bounce on the sound</h2>
+<div class="rp-demo" id="sound-demo">
+<div class="rp-stage">
+<canvas id="sound-canvas" width="640" height="360" role="img" aria-label="A ball bouncing across the floor in time with a sound track" aria-describedby="sound-describe"></canvas>
+<p class="visually-hidden" id="sound-describe"></p>
+<p class="rp-stage-hint">Sound on. Drag the numbered keys onto the orange ♪ marks. Keyboard: Tab to a key, then ← and → move it one frame (Shift for 4). Comma and period step frames; K plays.</p>
+</div>
+<div id="sound-timeline"></div>
+<div id="sound-toggles"></div>
+<p id="sound-check"></p>
+<table class="sound-offsets">
+<caption>Sound against picture</caption>
+<thead><tr><th scope="col">Hit</th><th scope="col">Sound frame</th><th scope="col">Contact frame</th><th scope="col">Offset</th></tr></thead>
+<tbody id="sound-offsets"></tbody>
+</table>
+<div class="transport rp-actions">
+<button type="button" class="secondary" id="sound-reset">Reset the contacts</button>
+<a class="button-link" href="assets/audio/hit-track.wav" download>Download the track (WAV)</a>
+<a class="button-link" href="assets/audio/hit-track.mp3" download>MP3</a>
+</div>
+</div>
+</section>
+
+<section class="lesson-section" id="in-your-app" aria-labelledby="in-your-app-title">
+<h2 id="in-your-app-title">Do it in your app · 60 min</h2>
+<ol class="project-flow">
+<li><strong>Set up.</strong> Make a new project at 24 fps. Import the track you downloaded. Check that it starts on frame 1.</li>
+<li><strong>Find the hits.</strong> Step one frame at a time with audio scrubbing on and watch the waveform. Each hit is where the waveform jumps up. Write its frame number down, or put a marker or a note on that frame.</li>
+<li><strong>Key the contacts.</strong> Draw the ball on the floor on each hit frame (or one before it). Then draw the top of each bounce halfway between two contacts.</li>
+<li><strong>In-between and play.</strong> Add drawings closer together near the top of each bounce and farther apart near the floor. Play with sound and adjust any contact that feels late.</li>
+</ol>
+<details><summary>2Dope</summary><p>Import the track as the scene’s audio and use the timeline to step frame by frame while you listen. Put each contact drawing on the frame where you hear the hit.</p></details>
+<details><summary>Procreate Dreams</summary><p>Add the track to its own audio track in the timeline. Scrub the playhead slowly to hear and see each hit, and place your contact drawings on those frames.</p></details>
+</section>
+
+<section class="lesson-section film-note" aria-labelledby="film-title">
+<h2 id="film-title">Use it in your film</h2>
+<p>Every impact, cut and music accent in your short lands on a frame you can find this way. Start your film folder with a <strong>sound map</strong>: one line per sound, with its time and frame, for example “door slam · 2.25 s · frame 55”.</p>
+</section>
+
+<section class="lesson-section" aria-labelledby="project-test-title">
+<h2 id="project-test-title">Bring to class</h2>
+<ol class="project-flow">
+<li><strong>Export.</strong> Your 4-second bounce as an MP4 with the track.</li>
+<li><strong>Sound map.</strong> The frame of each hit, and the frame of each contact you drew.</li>
+<li><strong>One question for critique.</strong> Which contact still feels late or early, and by how many frames?</li>
+</ol>
+<p><a href="#analog-note">Back to the warm-up</a></p>
+</section>
+<nav class="lesson-end" aria-label="Continue learning">
+<a class="lesson-end-next" id="next-step" href="timing.html"><span>Next step</span><strong>Timing and spacing: shape the bounce</strong></a>
+<a href="index.html#dma20-paths">DMA 20 course guide</a>
+</nav>
+</main>
+<footer class="site-footer">
+<div class="wrap">
+<div class="footer-layout">
+<div>
+<p class="footer-motto"><span class="footer-nib" aria-hidden="true">✒️</span>Art is your right.</p>
+<p class="footer-credit-text">Built for the Community at <a href="https://lbcc.edu/" aria-label="LBCC, Long Beach City College">LBCC</a> by Professor T.</p>
+</div>
+<div>
+<p class="footer-label" id="footer-resources">Resources</p>
+<nav class="footer-links" aria-labelledby="footer-resources">
+<a href="https://lbcc.edu/digitalmedia">LBCC Digital Media Arts</a>
+<a href="https://lbcc.edu/disabled-student-services">Disabled Student Services</a>
+<a href="https://lbcc.edu/sthd">Student Tech Help Desk</a>
+<a href="accessibility.html">Rough Pass Accessibility</a>
+</nav>
+</div>
+<div>
+<p class="footer-label">Something broken?</p>
+<a class="footer-contact-link" href="mailto:dgarcia@lbcc.edu">Email Professor T</a>
+</div>
+</div>
+<div class="footer-meta">
+<p>Rough Pass · <time data-footer-year datetime="2026">2026</time></p>
+<p>Use Canvas for current assignments and submissions.</p>
+</div>
+</div>
+</footer>
+</body>
+</html>
