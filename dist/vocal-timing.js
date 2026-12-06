@@ -1,4 +1,4 @@
-// Vocal Timing and Mouth Shapes · DMA 20 week 3.
+// Vocal Timing and Mouth Shapes · 2D Animation week 3.
 // Students listen to a line, then key mouth shapes on the frames where sounds begin.
 // Check it tests four things that work for any recording, including the student's own:
 //   1. the mouth starts to move on the sound, or up to 3 frames before it

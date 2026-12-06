@@ -6,7 +6,7 @@
   const play = byId('rate-play');
   const contexts = {
     12: 'Try this cadence for deliberately stepped motion. If the assignment calls for 24 fps delivery, you can get the same drawing cadence by holding each drawing for two frames.',
-    24: '24 fps is a common cinema delivery rate and the starting point for the DMA 20 exercises. Twos and threes can give a 24 fps project different rhythms.',
+    24: '24 fps is a common cinema delivery rate and the starting point for the 2D Animation exercises. Twos and threes can give a 24 fps project different rhythms.',
     25: '25 fps is common in broadcast and production workflows based on 50 Hz television systems. Use it when the project specifies that delivery rate.',
     30: '30 fps is one common choice for web and video delivery. Check the project spec for whether it calls for 30 or 29.97 fps.',
     50: '50 fps can show finer motion steps in 50 Hz delivery workflows. It helps when fast action benefits from more samples.',

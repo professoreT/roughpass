@@ -1,4 +1,4 @@
-// Shared Open Studio week template. Canvas uses the same module shape for Weeks 10–15 in every course:
+// Shared Open Studio week template. Every course uses the same module shape for Weeks 10–15 in every course:
 // one Start-here page and the "Open Studio progress report" assignment. Each course passes its own weekly focus.
 
 export const progressPrompts = [

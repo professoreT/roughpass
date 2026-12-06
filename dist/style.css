@@ -251,8 +251,8 @@ button[aria-disabled="true"] { border-style: dashed; cursor: default; }
 .quick-answer nav a { display: inline-flex; align-items: center; min-height: 2.75rem; }
 .columns { display: grid; align-items: start; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; }
 .course { background: var(--surface); min-width: 0; border: 1px solid var(--soft-line); border-top: 4px solid var(--teal); border-radius: .65rem; padding: 1.2rem; }
-#dma20 { border-top-color: var(--violet); }
-#dma2 { border-top-color: var(--ink); }
+#animation-2d { border-top-color: var(--violet); }
+#digital-media { border-top-color: var(--ink); }
 .course h3 { font-size: 1.45rem; }
 .course:target { outline: 3px solid var(--violet); outline-offset: 3px; }
 .course-links { display: flex; flex-wrap: wrap; gap: 0 .9rem; margin-block: .55rem; }
@@ -464,7 +464,7 @@ details p { margin: 0 0 .65rem; }
 .quick-read-rule li { padding: .35rem .6rem; border: 1px solid var(--soft-line); border-radius: .3rem; background: var(--surface); }
 .quick-read-rule li::marker { color: var(--teal); font-weight: 750; }
 .quick-read-rule strong { display: block; }
-.course-path h4, #dma20-midterm h4 { margin: 1rem 0 0; font-size: 1.05rem; }
+.course-path h4, #animation-2d-midterm h4 { margin: 1rem 0 0; font-size: 1.05rem; }
 .course-path:target { outline: 3px solid var(--violet); outline-offset: 4px; }
 .course-path ol { padding-inline-start: 1.4rem; }
 .course-path li::marker { color: var(--teal); font-weight: 700; }
@@ -475,7 +475,7 @@ details p { margin: 0 0 .65rem; }
 .thumbnail-example figure { margin: .75rem 0; }
 .thumbnail-example img { display: block; max-width: 100%; height: auto; border: 1px solid var(--soft-line); }
 .thumbnail-example figcaption { margin-top: .4rem; }
-#dma20-midterm h4 + p { margin-block-start: .4rem; }
+#animation-2d-midterm h4 + p { margin-block-start: .4rem; }
 .film-milestones { margin: .5rem 0 .9rem; padding-inline-start: 1.35rem; }
 .film-milestones li { border: 0; margin-block: .55rem; }
 @media (forced-colors: active) {

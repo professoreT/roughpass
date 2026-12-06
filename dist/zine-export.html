@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>PDF and Source Handoff · DMA 1 · Rough Pass</title>
+<title>PDF and Source Handoff · Computer Graphics · Rough Pass</title>
 <link rel="icon" type="image/png" href="assets/rough-pass-icon.png">
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="timing.css">
-<link rel="stylesheet" href="dma1.css">
-<script src="dma1.js" defer></script>
+<link rel="stylesheet" href="graphics.css">
+<script src="graphics.js" defer></script>
 <script src="disclosure-links.js" defer></script>
 <script src="glossary-data.js" defer></script>
 <script src="glossary-preview.js" defer></script>
@@ -18,17 +18,17 @@
 <a class="skip" href="#main">Skip to main content</a>
 <header class="site-header"><div class="wrap bar">
 <a class="brand" href="./"><span class="brand-mark" aria-hidden="true"></span>Rough Pass</a>
-<nav aria-label="Lesson navigation"><a href="index.html#search">Search Rough Pass</a><a href="dma1-course.html#ipad">iPad setup</a></nav>
+<nav aria-label="Lesson navigation"><a href="index.html#search">Search Rough Pass</a><a href="graphics-course.html#ipad">iPad setup</a></nav>
 <span class="draft">Draft · For Review</span>
 </div></header>
-<main id="main" class="wrap lesson dma1-zine-lesson" tabindex="-1">
-<p class="eyebrow">DMA 1 · Introduction to Computer Graphics</p>
+<main id="main" class="wrap lesson graphics-zine-lesson" tabindex="-1">
+<p class="eyebrow">Computer Graphics</p>
 <h1>PDF and Source Handoff</h1>
 <p class="lede">Check that a reader can open the PDF and a teammate can pick up the editable file.</p>
 <nav class="lesson-route" aria-label="Course and next step">
-<a href="dma1-course.html#zine">DMA 1 course guide</a><a href="#next-step">Next step</a>
+<a href="graphics-course.html#zine">Computer Graphics course guide</a><a href="#next-step">Next step</a>
 </nav>
-<nav class="dma1-lesson-links" aria-label="Practice and app steps"><a href="#preflight-title">Try the example</a><a href="#lesson-guides">App steps</a></nav>
+<nav class="graphics-lesson-links" aria-label="Practice and app steps"><a href="#preflight-title">Try the example</a><a href="#lesson-guides">App steps</a></nav>
 <p class="analog-note"><strong>Analog.</strong> Write the expected page order beside the plan. Mark the file and assets someone would need to make one edit.</p>
 <div class="tier-controls" role="group" aria-label="Lesson tier">
 <button type="button" data-tier="understand" aria-controls="understand" aria-pressed="true">Understand</button>
@@ -47,7 +47,7 @@
 <h2>Check the package before sharing</h2>
 <p>Export four individual PDF pages in <a class="glossary-term" href="studio-reference.html?q=Reading%20order">reading order</a>. Include the versioned native file and needed linked resources. Extract your <a class="glossary-term" href="studio-reference.html?q=ZIP%20archive">ZIP</a> to a different folder and check that the editable file can find its assets. <a href="studio-files.html#zip-project">Make and check a ZIP</a> · <a href="studio-files.html#compress-pdf">Reduce the size of a PDF review copy</a></p>
 <label for="handoff-checklist">Handoff note you can copy</label>
-<textarea id="handoff-checklist" class="dma1-checklist" rows="5" readonly>PDF opened with four pages in reading order.
+<textarea id="handoff-checklist" class="graphics-checklist" rows="5" readonly>PDF opened with four pages in reading order.
 Editable source filename and version:
 Linked assets included or embedded:
 Drafts, plan, notes, and credits checked.
@@ -64,15 +64,15 @@ If something failed, what I tried and what I’ll do next:</textarea>
 <section class="lesson-section" aria-labelledby="preflight-title">
 <h2 id="preflight-title">Try a handoff check</h2>
 <p>Choose what you found when you opened the PDF and the source package.</p>
-<div data-dma1-example="export">
-<div class="control-panel dma1-controls">
+<div data-graphics-example="export">
+<div class="control-panel graphics-controls">
 <div><label for="export-pages">PDF page count</label><select id="export-pages"><option value="4">Four pages</option><option value="3">Three pages</option></select></div>
 <div><label for="export-order">Page order</label><select id="export-order"><option value="reading">Cover first</option><option value="back-first">Back cover first</option></select></div>
 <div><label for="export-assets">Native file and assets</label><select id="export-assets"><option value="ready">Opens with all assets</option><option value="missing">Linked image is missing</option></select></div>
 </div>
 <div class="comparison">
-<section class="sample"><h3>Reference · Expected PDF</h3><ol class="dma1-page-order"><li>Cover</li><li>Inside left</li><li>Inside right</li><li>Back</li></ol></section>
-<section class="sample"><h3>Your Try · Opened PDF</h3><ol id="export-preview" class="dma1-page-order"><li>Cover</li><li>Inside left</li><li>Inside right</li><li>Back</li></ol></section>
+<section class="sample"><h3>Reference · Expected PDF</h3><ol class="graphics-page-order"><li>Cover</li><li>Inside left</li><li>Inside right</li><li>Back</li></ol></section>
+<section class="sample"><h3>Your Try · Opened PDF</h3><ol id="export-preview" class="graphics-page-order"><li>Cover</li><li>Inside left</li><li>Inside right</li><li>Back</li></ol></section>
 </div>
 <p id="export-result" class="analog-note" role="status">Ready to hand off. Four pages are in reading order and the editable file opens with its assets.</p>
 </div>
@@ -81,8 +81,8 @@ If something failed, what I tried and what I’ll do next:</textarea>
 <h2 id="practice-exports">Practice PDFs</h2>
 <p>Open both versions of <cite>Tide Pool Club</cite> and use the page labels to compare their reading order.</p>
 <ul>
-<li><a href="assets/dma1/tide-pool-reading-order.pdf">Tide Pool Club · PDF in reading order</a></li>
-<li><a href="assets/dma1/tide-pool-back-first.pdf">Tide Pool Club · PDF with the back cover first</a></li>
+<li><a href="assets/graphics/tide-pool-reading-order.pdf">Tide Pool Club · PDF in reading order</a></li>
+<li><a href="assets/graphics/tide-pool-back-first.pdf">Tide Pool Club · PDF with the back cover first</a></li>
 </ul>
 <details id="reading-order-text">
 <summary>Compare the two orders in words</summary>
@@ -93,7 +93,7 @@ If something failed, what I tried and what I’ll do next:</textarea>
 <section class="lesson-section" id="lesson-guides" aria-labelledby="handoff-app-title">
 <h2 id="handoff-app-title">Save the editable work and export a copy</h2>
 <p>Check the export in Files or a separate viewer. Keep the native files for the pieces you made, and use the current brief to check which files to submit.</p>
-<details class="dma1-guide" id="affinity-handoff">
+<details class="graphics-guide" id="affinity-handoff">
 <summary>Affinity · Export the reader PDF and check the source</summary>
 <ol class="project-flow">
 <li>Save the versioned Affinity source. Check Resource Manager or <a class="glossary-term" href="studio-reference.html?q=Preflight">Preflight</a> for missing placed art and relink it before exporting. <a href="https://www.affinity.studio/help/sharing-preflight/">Preflight</a></li>
@@ -102,20 +102,20 @@ If something failed, what I tried and what I’ll do next:</textarea>
 </ol>
 </details>
 <div id="art-handoff">
-<details class="dma1-guide" id="2dope-handoff">
+<details class="graphics-guide" id="2dope-handoff">
 <summary>2Dope · Save the project and a still image</summary>
 <p>Export a still through <strong class="step-label"><img class="step-icon" src="assets/tool-visuals/2dope-export.svg" width="26" height="26" loading="lazy" decoding="async" alt=""><span>Share → Picture</span></strong> as PNG and keep the <code>.2dope</code> project. Reopen the PNG and check the background before placing it in your layout app. <a href="https://2dope.xyz/">In-app Manual · Share, saving and handing in</a></p>
 </details>
-<details class="dma1-guide" id="inkflo-handoff">
+<details class="graphics-guide" id="inkflo-handoff">
 <summary>Inkflo · Back up the book and check page order</summary>
 <p>Keep the <code>.inkflo</code> backup. Export a page image for placement or use layered PSD to continue editing. If you export a PDF, check that the pages open in reading order. Booklet exports can arrange pages for folding. <a href="https://inkflo.xyz/manual/index.html#export">Export choices</a> · <a href="https://inkflo.xyz/manual/index.html#psd">Export for drawing</a></p>
 </details>
-<details class="dma1-guide" id="procreate-handoff">
+<details class="graphics-guide" id="procreate-handoff">
 <summary>Procreate · Keep layers and share a page image</summary>
 <p>Keep the <code>.procreate</code> source. Share PNG for placement or PSD for layers. After importing the PSD, check groups, blend modes, and visibility against the original. <a href="https://help.procreate.com/procreate/handbook/actions/actions-share">Share and file formats</a></p>
 </details>
 </div>
-<details class="dma1-guide" id="other-handoff">
+<details class="graphics-guide" id="other-handoff">
 <summary>Another app · Check its export and editable file</summary>
 <p>Save a native project and export the format in the brief. If your tool exports separate page images, assemble them in a layout app. Reopen both the editable file and the final PDF to check them.</p>
 </details>
@@ -129,7 +129,7 @@ If something failed, what I tried and what I’ll do next:</textarea>
 </section>
 <nav class="lesson-end" aria-label="Continue learning">
 <a class="lesson-end-next" id="next-step" href="studio-files.html#zip-project"><span>Next step</span><strong>Make and check the handoff ZIP</strong></a>
-<a href="dma1-course.html#zine">DMA 1 course guide</a>
+<a href="graphics-course.html#zine">Computer Graphics course guide</a>
 </nav>
 </main>
 <footer class="site-footer">
@@ -137,20 +137,17 @@ If something failed, what I tried and what I’ll do next:</textarea>
 <div class="footer-layout">
 <div>
 <p class="footer-motto"><span class="footer-nib" aria-hidden="true">✒️</span>Art is your right.</p>
-<p class="footer-credit-text">Built for the Community at <a href="https://lbcc.edu/" aria-label="LBCC, Long Beach City College">LBCC</a> by Professor T.</p>
+<p class="footer-credit-text">Built for the community by Professor T.</p>
 </div>
 <div>
 <p class="footer-label" id="footer-resources">Resources</p>
-<nav class="footer-links" aria-labelledby="footer-resources">
-<a href="https://lbcc.edu/digitalmedia">LBCC Digital Media Arts</a>
-<a href="https://lbcc.edu/disabled-student-services">Disabled Student Services</a>
-<a href="https://lbcc.edu/sthd">Student Tech Help Desk</a>
+<nav class="footer-links" aria-labelledby="footer-resources">
 <a href="accessibility.html">Rough Pass Accessibility</a>
 </nav>
 </div>
 <div>
 <p class="footer-label">Something broken?</p>
-<a class="footer-contact-link" href="mailto:dgarcia@lbcc.edu">Email Professor T</a>
+<a class="footer-contact-link" href="https://github.com/professoreT/roughpass/issues">Tell Professor T</a>
 </div>
 </div>
 <div class="footer-meta">

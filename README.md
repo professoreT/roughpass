@@ -1,6 +1,6 @@
 # Rough Pass
 
-Rough Pass is a draft classroom companion for Digital Media Arts at Long Beach City College. It includes practice and reference material for DMA 1, DMA 2, DMA 20, and DMA 30.
+Rough Pass is a draft classroom companion for digital media and animation. It includes practice and reference material for Computer Graphics, Digital Media, 2D Animation, and 3D Animation.
 
 ## Preview on your desktop
 
@@ -30,7 +30,7 @@ Third-party notices for the fonts and Three.js are in `dist/assets/`. The classr
 
 ## Week-by-week course pages
 
-Each course's weeks live in `content/<course>.mjs`, one entry per Canvas module. That file is the master copy of the curriculum. Its fields mirror the Canvas module structure (module title, Start-here page, goals, wiki pages, one assignment) so a future Canvas export can be generated from it.
+Each course's weeks live in `content/<course>.mjs`, one entry per weekly module. That file is the master copy of the curriculum. Its fields mirror a typical learning-platform module (module title, Start-here page, goals, wiki pages, one assignment) so a future course export can be generated from it.
 
 After editing a content file, rebuild the pages and commit the results in `dist/`:
 

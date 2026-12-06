@@ -8,9 +8,9 @@ Use the extracted Rough-Pass folder as the starting point for my existing studen
 
 ## Keep the current draft intact
 
-Rough Pass is a browser-based companion for my LBCC Digital Media Arts courses, DMA 1, DMA 2, DMA 20, and DMA 30. The editable static site is in `dist/`. There is no build step. Start with the current HTML, CSS, and JavaScript and preserve working URLs, hash links, and downloadable exercises.
+Rough Pass is a browser-based companion for my digital media and animation teaching: Computer Graphics, Digital Media, 2D Animation, and 3D Animation. The editable static site is in `dist/`. There is no build step. Start with the current HTML, CSS, and JavaScript and preserve working URLs, hash links, and downloadable exercises.
 
-Keep the student experience compact. The course entry points use See it → Try it → Check it. The lesson tiers are Understand, Explore, and Technical. Keep the relevant app steps near the practice. Put deeper history, references, and independent research one tap away. Keep the current draft status during setup. Canvas is the course submission platform.
+Keep the student experience compact. The course entry points use See it → Try it → Check it. The lesson tiers are Understand, Explore, and Technical. Keep the relevant app steps near the practice. Put deeper history, references, and independent research one tap away. Keep the current draft status during setup. Students hand work in through their class site.
 
 ## Prepare the GitHub baseline
 

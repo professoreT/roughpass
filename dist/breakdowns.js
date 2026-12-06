@@ -1,4 +1,4 @@
-// Same Keys, Different Breakdown · DMA 20 week 2.
+// Same Keys, Different Breakdown · 2D Animation week 2.
 // The start pose (hand at rest) and the end pose (hand on the mug) never change.
 // Students drag the breakdown hand so the reach arcs over the counter edge, and drag the
 // breakdown in time to see how favoring the start or the end changes the spacing.

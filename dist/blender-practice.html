@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Blender Blockout and Grease Pencil · DMA 1 · Rough Pass</title>
+<title>Blender Blockout and Grease Pencil · Computer Graphics · Rough Pass</title>
 <link rel="icon" type="image/png" href="assets/rough-pass-icon.png">
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="timing.css">
-<link rel="stylesheet" href="dma1.css">
-<script src="dma1.js" defer></script>
+<link rel="stylesheet" href="graphics.css">
+<script src="graphics.js" defer></script>
 <script src="disclosure-links.js" defer></script>
 <script src="glossary-data.js" defer></script>
 <script src="glossary-preview.js" defer></script>
@@ -22,11 +22,11 @@
 <span class="draft">Draft · For Review</span>
 </div></header>
 <main id="main" class="wrap lesson" tabindex="-1">
-<p class="eyebrow">DMA 1 · Introduction to Computer Graphics</p>
+<p class="eyebrow">Computer Graphics</p>
 <h1>Blender Blockout and Grease Pencil</h1>
 <p class="lede">Build a readable form, then test a short drawn move.</p>
 <nav class="lesson-route" aria-label="Course and next step">
-<a href="dma1-course.html#blender">DMA 1 course guide</a><a href="#next-step">Next step</a>
+<a href="graphics-course.html#blender">Computer Graphics course guide</a><a href="#next-step">Next step</a>
 </nav>
 <p class="tool-reference"><a href="blender-help.html#blender-start">Find your way around Blender</a></p>
 <p class="analog-note"><strong>Analog.</strong> Sketch the largest shape and one separate part. For the loop, draw three quick poses and mark frames 1, 5, and 9. Each pose holds four frames, and frame 12 loops back to frame 1.</p>
@@ -49,7 +49,7 @@
 <h2>Keep the editable file and numbered frames</h2>
 <p>Save the native Blender file and a preview. Set the render format to PNG and render the whole range into one folder. Check that every frame is present before bringing the sequence into Resolve.</p>
 <label for="sequence-checklist">Sequence check you can copy</label>
-<textarea id="sequence-checklist" class="dma1-checklist" rows="4" readonly>Three Main drawings keyed at frames 1, 5, and 9, each held four frames.
+<textarea id="sequence-checklist" class="graphics-checklist" rows="4" readonly>Three Main drawings keyed at frames 1, 5, and 9, each held four frames.
 Scene range ends at frame 12 so the loop joins evenly.
 BG holds. Accent adds an optional change.
 Render folder has the complete numbered PNG sequence.
@@ -63,7 +63,7 @@ Blender source and preview saved.</textarea>
 <p><a href="#layered-loop">Step through the three drawing poses</a></p>
 </details>
 
-<section class="lesson-section dma1-course-stage" id="blockout" aria-labelledby="blockout-title">
+<section class="lesson-section graphics-course-stage" id="blockout" aria-labelledby="blockout-title">
 <h2 id="blockout-title">Draw-first modeled blockout</h2>
 <ol class="project-flow">
 <li><strong>Make the main structure.</strong> Start with one vertex, add the <a class="glossary-term" href="studio-reference.html?q=Skin%20modifier">Skin modifier</a>, and extrude the structure in Edit Mode. Adjust thickness with Skin Resize.</li>
@@ -73,10 +73,10 @@ Blender source and preview saved.</textarea>
 <p><a href="blender-help.html#panic-button">Open Blender Help if an object or view disappears</a></p>
 </section>
 
-<section class="lesson-section dma1-course-stage" id="layered-loop" aria-labelledby="loop-title">
+<section class="lesson-section graphics-course-stage" id="layered-loop" aria-labelledby="loop-title">
 <h2 id="loop-title">Step through a three-pose layered loop</h2>
 <p><strong>BG</strong> holds the background. <strong>Main</strong> changes on the drawing keyframes. <strong>Accent</strong> contributes a small optional change.</p>
-<div data-dma1-example="grease">
+<div data-graphics-example="grease">
 <div class="grease-stage" data-pose="1" aria-hidden="true">
 <div id="grease-bg" class="grease-bg"></div>
 <span class="grease-main"></span>
@@ -104,8 +104,8 @@ Blender source and preview saved.</textarea>
 </ol>
 </section>
 <nav class="lesson-end" aria-label="Continue learning">
-<a class="lesson-end-next" id="next-step" href="dma1-course.html#resolve-sequence"><span>Next step</span><strong>Bring the numbered frames into Resolve</strong></a>
-<a href="dma1-course.html#blender">DMA 1 course guide</a>
+<a class="lesson-end-next" id="next-step" href="graphics-course.html#resolve-sequence"><span>Next step</span><strong>Bring the numbered frames into Resolve</strong></a>
+<a href="graphics-course.html#blender">Computer Graphics course guide</a>
 </nav>
 </main>
 <footer class="site-footer">
@@ -113,20 +113,17 @@ Blender source and preview saved.</textarea>
 <div class="footer-layout">
 <div>
 <p class="footer-motto"><span class="footer-nib" aria-hidden="true">✒️</span>Art is your right.</p>
-<p class="footer-credit-text">Built for the Community at <a href="https://lbcc.edu/" aria-label="LBCC, Long Beach City College">LBCC</a> by Professor T.</p>
+<p class="footer-credit-text">Built for the community by Professor T.</p>
 </div>
 <div>
 <p class="footer-label" id="footer-resources">Resources</p>
-<nav class="footer-links" aria-labelledby="footer-resources">
-<a href="https://lbcc.edu/digitalmedia">LBCC Digital Media Arts</a>
-<a href="https://lbcc.edu/disabled-student-services">Disabled Student Services</a>
-<a href="https://lbcc.edu/sthd">Student Tech Help Desk</a>
+<nav class="footer-links" aria-labelledby="footer-resources">
 <a href="accessibility.html">Rough Pass Accessibility</a>
 </nav>
 </div>
 <div>
 <p class="footer-label">Something broken?</p>
-<a class="footer-contact-link" href="mailto:dgarcia@lbcc.edu">Email Professor T</a>
+<a class="footer-contact-link" href="https://github.com/professoreT/roughpass/issues">Tell Professor T</a>
 </div>
 </div>
 <div class="footer-meta">

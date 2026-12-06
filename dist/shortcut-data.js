@@ -107,7 +107,7 @@ const shortcutApps = [
     ],
     updates: 'https://www.blender.org/download/releases/',
     locate: 'Check Help → Manual for your release and Edit → Preferences → Keymap for the active preset. Point over the named editor before pressing a key.',
-    sources: {viewport: 'blender-help.html#viewport-steps', interface: 'blender-help.html#blender-modes', transforms: 'blender-help.html#transform-practice', mio3: 'dma30-course.html#uv-mio3'},
+    sources: {viewport: 'blender-help.html#viewport-steps', interface: 'blender-help.html#blender-modes', transforms: 'blender-help.html#transform-practice', mio3: 'animation-3d-course.html#uv-mio3'},
     sets: [{versions: ['5.2', '4.5'], controls: [
       ['Search commands', 'keyboard', 'F3', 'Point over the editor where you want to run the command. With the default keymap, Edit → Menu Search also opens it.', 'operator search action find menu search'],
       ['Render Image', 'keyboard', 'F12', 'Render the current frame. You can also use Render → Render Image.', 'still render frame output'],
@@ -209,7 +209,7 @@ const shortcutApps = [
     releases: [{id: 'r180', label: 'r180 · Rough Pass viewers', guide: 'https://threejs.org/docs/pages/OrbitControls.html'}],
     updates: 'https://github.com/mrdoob/three.js/releases',
     locate: 'Each website configures its own input. Use the visible camera buttons in Rough Pass or consult the example using the library.',
-    sources: {easing: 'dma30-easing.html#easing-lab', arm: 'dma30-arm.html#inspect-arm'},
+    sources: {easing: 'animation-3d-easing.html#easing-lab', arm: 'animation-3d-arm.html#inspect-arm'},
     sets: [{versions: ['r180'], controls: [
       ['Orbit the easing scene', 'pointer', 'Drag with the primary mouse button', 'Open the 3D view in the easing lab first.', 'camera orbit object spin webgl', 'easing'],
       ['Orbit the easing scene', 'touch', 'Swipe sideways on the viewer', 'Dragging sideways rotates both views.', 'camera orbit ipad touch webgl', 'easing'],
@@ -226,7 +226,7 @@ const shortcutApps = [
     ]}],
   },
   {
-    id: 'onedrive', name: 'OneDrive for work or school', aliases: 'one drive onedrive microsoft sharepoint upload lbcc',
+    id: 'onedrive', name: 'OneDrive for work or school', aliases: 'one drive onedrive microsoft sharepoint upload',
     releases: [{id: 'web', label: 'Web · Microsoft’s current guide', guide: 'https://support.microsoft.com/en-us/accessibility/onedrive/keyboard-shortcuts-for-onedrive-for-work-or-school'}],
     updates: 'https://support.microsoft.com/onedrive',
     locate: 'Use the “Web” instructions in Microsoft’s guide. App shortcuts and desktop sync tools have their own controls.',

@@ -505,7 +505,7 @@
     const out = byId('notes-text');
     try {
       await navigator.clipboard.writeText(text);
-      byId('notes-status').textContent = 'Notes copied. Paste them into your Canvas submission comment.';
+      byId('notes-status').textContent = 'Notes copied. Paste them into your submission comment.';
     } catch {
       out.hidden = false;
       out.value = text;

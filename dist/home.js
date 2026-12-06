@@ -90,7 +90,7 @@ function findQuickAnswer(terms, courseFilter, value) {
   let bestScore = 0;
   for (const answer of answers) {
     if (answer === interfaceAnswer) continue;
-    if (courseFilter && !(answer.dataset.course ?? 'dma20').split(' ').includes(courseFilter)) continue;
+    if (courseFilter && !(answer.dataset.course ?? 'animation-2d').split(' ').includes(courseFilter)) continue;
     const questions = answer.dataset.answer.split('|');
     if (questions.some(alias => withoutCourse(alias).join(' ') === question)) return answer;
     for (const phrase of answer.dataset.answerKeys.split('|')) {
@@ -217,7 +217,7 @@ function previewMatches(value) {
   }
   if (quickAnswer) addQuickAnswer(quickAnswer, quickAnswer.querySelector('h3').textContent.trim());
   if (!quickAnswer && topicTerms.length) {
-    const candidates = answerIndex.filter(({node}) => !courseFilter || (node.dataset.course ?? 'dma20').split(' ').includes(courseFilter));
+    const candidates = answerIndex.filter(({node}) => !courseFilter || (node.dataset.course ?? 'animation-2d').split(' ').includes(courseFilter));
     for (const {node, title} of rank(candidates, topicTerms, {prefix: true}).slice(0, 2)) addQuickAnswer(node, title);
   }
 

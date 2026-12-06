@@ -1,4 +1,4 @@
-// Sound as a Ruler · DMA 20 week 1.
+// Sound as a Ruler · 2D Animation week 1.
 // A ball bounces across 4 seconds (96 frames at 24 fps). Students drag its five floor
 // contacts onto the five hits in the track. Check it passes when every contact lands on
 // its hit or up to two frames before it, which reads as in sync.

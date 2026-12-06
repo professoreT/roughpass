@@ -1,6 +1,6 @@
 (() => {
   const exercises = {
-    dma1: [
+    graphics: [
       {
         name: 'Ink cleanup and fill',
         task: 'Sketch one shape from your idea. Capture it and test a fill with a gap left open, then with the gap closed. Keep the ink and color on separate layers.',
@@ -17,7 +17,7 @@
         lesson: 'vector-logo.html#hierarchy',
       },
     ],
-    dma20: [
+    animation-2d: [
       {
         name: 'Storyboard a beat',
         task: 'Sketch three loose panels that introduce the idea, show one change, and let the viewer react. Try a different shot size for one panel and compare what it reveals.',
@@ -34,38 +34,38 @@
         lesson: 'layout-design.html#layout-practice',
       },
     ],
-    dma2: [
+    digital-media: [
       {
         name: 'Input, state, and response',
         task: 'Draw a before card and an after card for your idea. Name one tap or keypress that changes the state. Ask a partner what tells them the action worked.',
-        lesson: 'dma2.html#input',
+        lesson: 'digital-media.html#input',
       },
       {
         name: 'Motion and sound cues',
         task: 'Choose one change to reveal. Plan a version with a visual cue and another with the same cue plus sound. Check whether the visitor can tell what changed with sound off.',
-        lesson: 'dma2.html#feedback',
+        lesson: 'digital-media.html#feedback',
       },
       {
         name: 'Playable choice and retry',
         task: 'Give a visitor one goal based on your idea and two possible choices. Sketch what they see after each choice and how they try again.',
-        lesson: 'dma2.html#playable-loop',
+        lesson: 'digital-media.html#playable-loop',
       },
     ],
-    dma30: [
+    animation-3d: [
       {
         name: 'Draw-first blockout',
         task: 'Sketch one form from your idea using a few simple volumes. Compare the silhouette from the front and side before adding detail.',
-        lesson: 'dma30-blockout.html',
+        lesson: 'animation-3d-blockout.html',
       },
       {
         name: 'Simple materials',
         task: 'Pick one surface. Keep the light fixed and compare a glossy version with a matte one. Save the settings that make the material read clearly.',
-        lesson: 'dma30-shaders.html#shader-lab',
+        lesson: 'animation-3d-shaders.html#shader-lab',
       },
       {
         name: 'Light the shot',
         task: 'Thumbnail the scene and name the first detail the viewer should notice. Move one light while you keep the camera fixed. Compare how the two versions separate the forms.',
-        lesson: 'dma30-lighting.html#lighting-lab',
+        lesson: 'animation-3d-lighting.html#lighting-lab',
       },
     ],
   };
