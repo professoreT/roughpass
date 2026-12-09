@@ -9,7 +9,6 @@ const workspaceQuery = (() => {
     return value.toLowerCase().normalize('NFD')
       .replace(/[\u0300-\u036f]/g, '')
       .replace(/[‐‑‒–—]/g, '-')
-      .replace(/\bdma[\s-]*(?:30|20|2|1)\b/g, '')
       .replace(/\bv?\d+\.\d+(?:\.\d+)*\b/g, '')
       .replace(/\b2[\s-]*dope\b/g, '2dope')
       .replace(/\b(?:isn['’]t|aren['’]t|not) showing\b/g, 'missing')

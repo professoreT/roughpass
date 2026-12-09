@@ -35,7 +35,6 @@
       .replace(/\bx[\s-]*sheets?\b/g, 'exposure sheet')
       .replace(/\b(in[\s-]*between)s?\b/g, 'inbetween')
       .replace(/['’]s\b/g, '')
-      .replace(/\bdma[\s-]*(?:30|20|2|1)\b/g, '')
       .replace(/\bedge[\s-]+(loop|ring)s\b/g, 'edge $1')
       .replace(/\bspace\s*bar\b/g, 'spacebar')
       .replace(/([a-z0-9])\?/g, '$1');

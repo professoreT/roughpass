@@ -15,7 +15,7 @@ const openStudio = (n, focus) => sharedOpenStudio({n, planName: 'Week 9 storyboa
 export default {
   id: 'graphics',
   code: 'Computer Graphics',
-  title: 'Introduction to Computer Graphics',
+  title: 'Computer Graphics',
   hub: 'graphics-course.html',
   outcomes: [
     'Develop a personal system of critical evaluation for digital imagery and interrelationships within the various fields of computer graphics.',
@@ -30,7 +30,7 @@ export default {
       ['accessibility.html', 'Accessibility and support'],
     ],
     canvasPages: [
-      'Computer Graphics — Introduction to Computer Graphics', 'Welcome to Computer Graphics — how this course works', 'Course policies',
+      'Computer Graphics', 'Welcome to Computer Graphics — how this course works', 'Course policies',
       'Studio culture and classroom agreements', 'How class works — the save and upload ritual', 'Software and hardware setup',
       'Student support and accessibility', 'Introduce yourself (discussion)', 'How to succeed in a studio course',
       'Day one — what we cover in the first 30 minutes', 'The truth about learning this work',

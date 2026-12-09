@@ -12,7 +12,6 @@ function manualTerms(value) {
     .replace(/[\u0300-\u036f]/g, '')
     .replace(/[‐‑‒–—]/g, '-')
     .replace(/['’]s\b/g, '')
-    .replace(/\bdma[\s-]*(30|20|2|1)\b/g, '')
     .replace(/\b2[\s-]*dope\b/g, '2dope')
     .replace(/\bthree[.\s-]*js\b/g, 'threejs')
     .replace(/\bf[\s-]*curves?\b/g, 'fcurve')

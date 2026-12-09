@@ -32,7 +32,6 @@ function searchTerms(text) {
     .replace(/[\u0300-\u036f]/g, '')
     .replace(/[‐‑‒–—]/g, '-')
     .replace(/['’]s\b/g, '')
-    .replace(/\bdma[\s-]*(30|20|2|1)\b/g, 'dma$1')
     .replace(/\b2[\s-]*dope\b/g, '2dope')
     .replace(/\bhot[\s-]+keys?\b/g, 'hotkeys')
     .replace(/\badd[\s-]*ons?\b/g, 'addon')
@@ -227,7 +226,7 @@ function previewMatches(value) {
   for (const entry of (related ? rank(topics, topicTerms, {related: true}) : matches)) {
     entries.push({
       title: entry.title, href: entry.href,
-      subtitle: entry.course.querySelector('.course-label').textContent + (related ? ' · Related topic' : ' · Lesson or guide'),
+      subtitle: entry.course.querySelector('h3').textContent + (related ? ' · Related topic' : ' · Lesson or guide'),
     });
   }
   const seen = new Set();

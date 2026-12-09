@@ -10,7 +10,7 @@ const manual = (path) => `https://docs.blender.org/manual/en/5.2/${path}`;
 export default {
   id: 'animation-3d',
   code: '3D Animation',
-  title: 'Digital Animation: 3D',
+  title: '3D Animation',
   hub: 'animation-3d-course.html',
   outcomes: [
     'Develop a personal system of critical evaluation for digital 3D forms and their interrelationships within the various fields of computer graphics.',
@@ -25,7 +25,7 @@ export default {
       ['accessibility.html', 'Accessibility and support'],
     ],
     canvasPages: [
-      '3D Animation — Digital Animation: 3D', 'The truth about learning 3D', 'Why note-taking matters in this course', 'Course policies',
+      '3D Animation', 'The truth about learning 3D', 'Why note-taking matters in this course', 'Course policies',
       'Setting up — software and storage', 'Student support', 'Introduce yourself (discussion)',
       'The Panic Button — when Blender does something alarming',
     ],
