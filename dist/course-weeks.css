@@ -65,3 +65,15 @@
 .week-emoji { display: inline-block; margin-inline-end: .4em; font-style: normal; }
 .week-steps h3 { display: flex; align-items: center; gap: .5rem; }
 .week-step-icon { flex: none; width: 1.5rem; height: 1.5rem; }
+
+/* Screenshot inside a step card */
+.week-step-figure { margin: .6rem 0 .4rem; max-inline-size: 40rem; }
+.week-step-figure img { display: block; inline-size: 100%; block-size: auto; border: 1px solid var(--soft-line); border-radius: var(--radius); background: var(--surface); }
+.week-step-figure figcaption { margin-block-start: .3rem; color: var(--muted); font-size: .9rem; }
+
+/* Choice cards (pick one path) */
+.path-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); gap: .75rem; margin-block: 1rem; padding: 0; list-style: none; }
+.path-cards > li { padding: .8rem 1rem; border: 1px solid var(--soft-line); border-radius: var(--radius); background: var(--surface); }
+.path-cards h3 { margin: 0 0 .3rem; font-size: 1.1rem; }
+.path-cards p { margin: .3rem 0; }
+.path-cards .path-tag { display: inline-block; margin-block-end: .3rem; color: var(--teal); font: 700 .85rem/1.4 ui-monospace, monospace; }
