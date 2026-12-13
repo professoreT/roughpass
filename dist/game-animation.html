@@ -29,35 +29,6 @@
 <a href="index.html#animation-2d-paths">2D Animation course guide</a><a href="#next-step">Next step</a>
 </nav>
 <nav class="section-nav page-shortcuts" aria-label="Shortcuts"><a href="#game-history">Game examples</a></nav>
-<p class="analog-note" id="analog-note"><strong>Analog.</strong> Thumbnail three beats on paper: input, contact, and ready again. Put a star by the cue the player needs to notice. <a href="./#animation-2d-thumbnails">Optional thumbnail templates</a></p>
-
-<div class="tier-controls" role="group" aria-label="Lesson tier">
-<button type="button" data-tier="understand" aria-pressed="true" aria-controls="understand">Understand</button>
-<button type="button" data-tier="explore" aria-pressed="false" aria-controls="explore">Explore</button>
-<button type="button" data-tier="technical" aria-pressed="false" aria-controls="technical">Technical</button>
-</div>
-<section class="tier-copy" id="understand">
-<h2>Spend drawings on the action that matters</h2>
-<p>In a game, the animation can tell the player their input registered, show when an action takes effect, and signal when they can act again. Try the switch below. Watch the windup, the press, and the recovery.</p>
-<p><a class="glossary-term" href="studio-reference.html?q=Economy%20of%20motion">Economy of motion</a> means choosing where a new drawing helps. Hold a clear pose, repeat a cycle, or animate just the moving part. Extra drawings can make contact clearer. Each one can add drawing, cleanup, and testing time.</p>
-</section>
-<section class="tier-copy" id="explore" hidden>
-<h2>Try a smaller drawing budget</h2>
-<p>Trigger both versions. Switch to <strong>Sparse throughout</strong> and replay. Which plan makes the press easiest to read? Go to contact and compare what’s visible when the switch turns on.</p>
-</section>
-<section class="tier-copy" id="technical" hidden>
-<h2>Keep the switch timing consistent</h2>
-<p>This example uses <strong>60 game ticks per second</strong>. A tick is one step of the game’s update clock. At tick 12, the switch turns on. A drawing can hold for several ticks. Your drawing plan changes what the player sees between events while the game keeps those events on the same ticks.</p>
-<p>Display refresh is another clock. A 60 Hz screen can refresh repeatedly while one pose holds. Use the same idea as an X-sheet: decide which drawing is visible and for how long.</p>
-<table><caption>Drawing budget for one action</caption><thead><tr><th scope="col">Phase</th><th scope="col">Ticks</th><th scope="col">Reference</th><th scope="col">Your Try</th></tr></thead><tbody>
-<tr><th scope="row">Windup</th><td>0–11</td><td>12</td><td id="budget-windup">4</td></tr>
-<tr><th scope="row">Press</th><td>12–23</td><td>12</td><td id="budget-press">12</td></tr>
-<tr><th scope="row">Recovery</th><td>24–59</td><td>36</td><td id="budget-recovery">6</td></tr>
-<tr><th scope="row">Total</th><td>60</td><td>60 drawings</td><td id="budget-total">22 drawings</td></tr>
-</tbody></table>
-<details><summary>Carry it into a sprite workflow</summary><p>Draw the <a class="glossary-term" href="studio-reference.html?q=Key%20pose%20and%20keyframe">key poses</a> and label the input, contact, and recovery. On your exposure chart, give each pose a duration. If you use Godot, <code>AnimatedSprite2D</code> uses <code>SpriteFrames</code> to store drawings and frame durations. Test the animation with the actual game input and event timing. <a href="https://docs.godotengine.org/en/stable/classes/class_spriteframes.html">Godot SpriteFrames documentation</a></p></details>
-<p class="tool-reference"><a href="tool-visuals.html#timelines">Find this tool · Timing and Flipbook</a></p>
-</section>
 
 <section class="lesson-section" aria-labelledby="game-practice">
 <h2 id="game-practice">Press the switch</h2>
@@ -80,6 +51,34 @@
 <section class="sample"><h3>Your Try</h3><p id="game-plan-label">Spend drawings on the press</p><canvas id="practice-game" width="640" height="360" aria-hidden="true"></canvas><p id="practice-game-caption"></p></section>
 </div>
 </section>
+<div class="tier-controls" role="group" aria-label="Lesson tier">
+<button type="button" data-tier="understand" aria-pressed="true" aria-controls="understand">Understand</button>
+<button type="button" data-tier="explore" aria-pressed="false" aria-controls="explore">Explore</button>
+<button type="button" data-tier="technical" aria-pressed="false" aria-controls="technical">Technical</button>
+</div>
+<section class="tier-copy" id="understand">
+<h2>Spend drawings on the action that matters</h2>
+<p>In a game, the animation can tell the player their input registered, show when an action takes effect, and signal when they can act again. Try the switch above. Watch the windup, the press, and the recovery.</p>
+<p><a class="glossary-term" href="studio-reference.html?q=Economy%20of%20motion">Economy of motion</a> means choosing where a new drawing helps. Hold a clear pose, repeat a cycle, or animate just the moving part. Extra drawings can make contact clearer. Each one can add drawing, cleanup, and testing time.</p>
+</section>
+<section class="tier-copy" id="explore" hidden>
+<h2>Try a smaller drawing budget</h2>
+<p>Trigger both versions. Switch to <strong>Sparse throughout</strong> and replay. Which plan makes the press easiest to read? Go to contact and compare what’s visible when the switch turns on.</p>
+</section>
+<section class="tier-copy" id="technical" hidden>
+<h2>Keep the switch timing consistent</h2>
+<p>This example uses <strong>60 game ticks per second</strong>. A tick is one step of the game’s update clock. At tick 12, the switch turns on. A drawing can hold for several ticks. Your drawing plan changes what the player sees between events while the game keeps those events on the same ticks.</p>
+<p>Display refresh is another clock. A 60 Hz screen can refresh repeatedly while one pose holds. Use the same idea as an X-sheet: decide which drawing is visible and for how long.</p>
+<table><caption>Drawing budget for one action</caption><thead><tr><th scope="col">Phase</th><th scope="col">Ticks</th><th scope="col">Reference</th><th scope="col">Your Try</th></tr></thead><tbody>
+<tr><th scope="row">Windup</th><td>0–11</td><td>12</td><td id="budget-windup">4</td></tr>
+<tr><th scope="row">Press</th><td>12–23</td><td>12</td><td id="budget-press">12</td></tr>
+<tr><th scope="row">Recovery</th><td>24–59</td><td>36</td><td id="budget-recovery">6</td></tr>
+<tr><th scope="row">Total</th><td>60</td><td>60 drawings</td><td id="budget-total">22 drawings</td></tr>
+</tbody></table>
+<details><summary>Carry it into a sprite workflow</summary><p>Draw the <a class="glossary-term" href="studio-reference.html?q=Key%20pose%20and%20keyframe">key poses</a> and label the input, contact, and recovery. On your exposure chart, give each pose a duration. If you use Godot, <code>AnimatedSprite2D</code> uses <code>SpriteFrames</code> to store drawings and frame durations. Test the animation with the actual game input and event timing. <a href="https://docs.godotengine.org/en/stable/classes/class_spriteframes.html">Godot SpriteFrames documentation</a></p></details>
+<p class="tool-reference"><a href="tool-visuals.html#timelines">Find this tool · Timing and Flipbook</a></p>
+</section>
+
 
 <section id="game-history" class="lesson-section">
 <h2>Three historical approaches</h2>
@@ -100,6 +99,7 @@
 </ul></details>
 <p><a href="foundations.html">Review exposure and drawing holds</a> · <a href="weight.html">Review weight and foot contact</a></p>
 </section>
+<p class="analog-note" id="analog-note"><strong>Analog.</strong> Thumbnail three beats on paper: input, contact, and ready again. Put a star by the cue the player needs to notice. <a href="./#animation-2d-thumbnails">Optional thumbnail templates</a></p>
 <section class="lesson-section" aria-labelledby="project-test-title">
 <h2 id="project-test-title">Try it in your project</h2>
 <ol class="project-flow" start="2">

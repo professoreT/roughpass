@@ -35,61 +35,6 @@
 <nav class="lesson-route" aria-label="Course and next step">
 <a href="animation-3d-course.html#timing">3D Animation course guide</a><a href="#next-step">Next step</a>
 </nav>
-<p class="analog-note"><strong>Analog.</strong> Draw two paths of the same length. Mark seven frame positions on each. Space them evenly on one path and bunch them near the finish on the other.</p>
-
-<div class="tier-controls" role="group" aria-label="Lesson tier" hidden>
-<button type="button" data-tier="understand" aria-controls="understand" aria-pressed="true">Understand</button>
-<button type="button" data-tier="explore" aria-controls="explore" aria-pressed="false">Explore</button>
-<button type="button" data-tier="technical" aria-controls="technical" aria-pressed="false">Technical</button>
-</div>
-
-<section class="tier-copy" id="understand" aria-labelledby="graph-reading">
-<h2 id="graph-reading">Read the slope</h2>
-<p>An <strong><a class="glossary-term" href="studio-reference.html?q=F-curve">F-curve</a></strong> shows how one animated property changes over time. In the straight-line example, the bottom axis shows frames and the side axis shows <strong>X Location</strong> in Blender units. A flatter part of the curve means the shape moves less each frame. A steeper part means it moves more.</p>
-<dl class="easing-terms">
-<div><dt>Linear</dt><dd>Move the same distance each frame.</dd></div>
-<div><dt>Ease In</dt><dd>Start slowly, then speed up.</dd></div>
-<div><dt>Ease Out</dt><dd>Start quickly, then slow toward the next key.</dd></div>
-<div><dt>Ease In Out</dt><dd>Start slowly, move fastest in the middle, and slow near the next key.</dd></div>
-</dl>
-</section>
-
-<section class="tier-copy" id="explore" aria-labelledby="easing-explore-title">
-<h2 id="easing-explore-title">Compare the same frame</h2>
-<ol class="project-flow">
-<li>Compare Ease In and Ease Out at frame 7. Which shape has traveled farther?</li>
-<li>Jump to frame 19 and compare the <strong>distance moved since the last frame</strong>. Which shape is moving less as it approaches the finish?</li>
-<li>Switch to Circle and open the 3D view. Choose Top to compare the spacing around each lap. Follow the ring around the shape and the dot on the graph.</li>
-</ol>
-</section>
-
-<section class="tier-copy" id="technical" aria-labelledby="easing-technical-title">
-<h2 id="easing-technical-title">Try it in Blender</h2>
-<figure class="app-shot">
-  <a href="assets/tool-visuals/blender-graph.png" aria-label="View full size. Blender Graph Editor showing channels at left and keyframe curves in the main area.">
-    <img src="assets/tool-visuals/blender-graph.png" width="2344" height="798" alt="Blender Graph Editor showing channels at left and keyframe curves in the main area." loading="lazy" decoding="async">
-    <span class="app-shot-action">View full size</span>
-  </a>
-  <figcaption>In the <strong>Graph Editor</strong>, choose a channel on the left and look for its curve in the main area.</figcaption>
-</figure>
-<p><a href="templates/animation-3d/easing-presets.blend" download>Download the Blender practice file (.blend)</a> and open it on a lab or desktop computer. Choose Cube, UV Sphere, or Cone from the Scene selector. Each of those scenes contains all four <a class="glossary-term" href="studio-reference.html?q=Easing">easing</a> presets. The Circle Path scene compares Linear and Ease Out.</p>
-<ol class="project-flow">
-<li><strong>Make the two keys.</strong> To build your own test, use <strong>Add → Mesh</strong> and add a Cube, UV Sphere, or Cone. Set the scene to 24 fps and the playback range to frames 1–25. In Object Mode, key <strong>X Location</strong> at 0 on frame 1 and at 6 on frame 25. Right-click the X field to insert a keyframe.</li>
-<li><strong>Find the curve.</strong> Change an area to <strong>Graph Editor</strong>. Select your object, expand its Location channels, and choose <strong>X Location</strong>. Use <kbd>Home</kbd> in the editor to frame the curve. In the supplied Circle Path scene, inspect the sphere’s <strong>Offset Factor</strong> curve instead.</li>
-<li><strong>Change the segment.</strong> Select the first key. In <strong>Key → <a class="glossary-term" href="studio-reference.html?q=Interpolation">Interpolation</a> Mode</strong>, try <strong>Linear</strong>, then <strong>Quadratic</strong>. With Quadratic selected, choose <strong>Key → Easing Type</strong> and compare <strong>Ease In</strong>, <strong>Ease Out</strong>, and <strong>Ease In Out</strong>. The interpolation on the first key controls the segment leading to the second key.</li>
-<li><strong>Check the move.</strong> Play the same frames or step to frames 7 and 19. Keep the endpoint values and frame numbers while comparing. Then try <strong>Bézier</strong> with <strong>Key → Handle Type → Auto Clamped</strong> and compare its shape. Bézier handles give you a different way to shape the slope.</li>
-</ol>
-<details class="lesson-history">
-<summary>Make your own circle path</summary>
-<p>Add a <strong>Bézier Circle</strong>. Start with a mesh at the world origin and add a <strong>Follow Path</strong> constraint targeting the circle. Enable <strong>Fixed Position</strong>. Key <strong>Offset Factor</strong> at 0 on frame 1 and 1 on frame 25. Change that channel’s interpolation in the Graph Editor. The start and finish share a position after one lap. <a href="https://docs.blender.org/manual/en/4.5/animation/constraints/relationship/follow_path.html">Blender Manual · Follow Path</a></p>
-</details>
-<p class="tool-reference"><a href="#easing-lab">Return to the motion comparison</a> · <a href="https://docs.blender.org/manual/en/5.0/editors/graph_editor/fcurves/properties.html">Blender Manual · F-curve properties</a> · <a href="https://docs.blender.org/manual/en/5.0/editors/graph_editor/fcurves/editing.html">Blender Manual · Editing F-curves</a> · <a href="tool-visuals.html#animation-curves">See the Graph Editor controls</a></p>
-</section>
-
-<details class="lesson-history">
-<summary>History · Turning spacing into a reusable rule</summary>
-<p>Animators can plan a slow start by spacing the early drawings close together. In software, a formula can do that spacing between two keys. The Blender manual credits Robert Penner’s easing equations for its preset easing curves. <a href="https://docs.blender.org/manual/en/5.0/editors/graph_editor/fcurves/properties.html">Blender Manual · Easing presets</a></p>
-</details>
 
 <section class="lesson-section" id="easing-lab" aria-labelledby="easing-lab-title">
 <h2 id="easing-lab-title">Move a shape with the curve</h2>
@@ -151,6 +96,61 @@
 <p>The lab uses Quadratic easing for the three eased presets. In Circle view, the graph shows progress along the path. Values of 0% and 100% share a position after one lap.</p>
 </details>
 </section>
+<div class="tier-controls" role="group" aria-label="Lesson tier" hidden>
+<button type="button" data-tier="understand" aria-controls="understand" aria-pressed="true">Understand</button>
+<button type="button" data-tier="explore" aria-controls="explore" aria-pressed="false">Explore</button>
+<button type="button" data-tier="technical" aria-controls="technical" aria-pressed="false">Technical</button>
+</div>
+
+<section class="tier-copy" id="understand" aria-labelledby="graph-reading">
+<h2 id="graph-reading">Read the slope</h2>
+<p>An <strong><a class="glossary-term" href="studio-reference.html?q=F-curve">F-curve</a></strong> shows how one animated property changes over time. In the straight-line example, the bottom axis shows frames and the side axis shows <strong>X Location</strong> in Blender units. A flatter part of the curve means the shape moves less each frame. A steeper part means it moves more.</p>
+<dl class="easing-terms">
+<div><dt>Linear</dt><dd>Move the same distance each frame.</dd></div>
+<div><dt>Ease In</dt><dd>Start slowly, then speed up.</dd></div>
+<div><dt>Ease Out</dt><dd>Start quickly, then slow toward the next key.</dd></div>
+<div><dt>Ease In Out</dt><dd>Start slowly, move fastest in the middle, and slow near the next key.</dd></div>
+</dl>
+</section>
+
+<section class="tier-copy" id="explore" aria-labelledby="easing-explore-title">
+<h2 id="easing-explore-title">Compare the same frame</h2>
+<ol class="project-flow">
+<li>Compare Ease In and Ease Out at frame 7. Which shape has traveled farther?</li>
+<li>Jump to frame 19 and compare the <strong>distance moved since the last frame</strong>. Which shape is moving less as it approaches the finish?</li>
+<li>Switch to Circle and open the 3D view. Choose Top to compare the spacing around each lap. Follow the ring around the shape and the dot on the graph.</li>
+</ol>
+</section>
+
+<section class="tier-copy" id="technical" aria-labelledby="easing-technical-title">
+<h2 id="easing-technical-title">Try it in Blender</h2>
+<figure class="app-shot">
+  <a href="assets/tool-visuals/blender-graph.png" aria-label="View full size. Blender Graph Editor showing channels at left and keyframe curves in the main area.">
+    <img src="assets/tool-visuals/blender-graph.png" width="2344" height="798" alt="Blender Graph Editor showing channels at left and keyframe curves in the main area." loading="lazy" decoding="async">
+    <span class="app-shot-action">View full size</span>
+  </a>
+  <figcaption>In the <strong>Graph Editor</strong>, choose a channel on the left and look for its curve in the main area.</figcaption>
+</figure>
+<p><a href="templates/animation-3d/easing-presets.blend" download>Download the Blender practice file (.blend)</a> and open it on a lab or desktop computer. Choose Cube, UV Sphere, or Cone from the Scene selector. Each of those scenes contains all four <a class="glossary-term" href="studio-reference.html?q=Easing">easing</a> presets. The Circle Path scene compares Linear and Ease Out.</p>
+<ol class="project-flow">
+<li><strong>Make the two keys.</strong> To build your own test, use <strong>Add → Mesh</strong> and add a Cube, UV Sphere, or Cone. Set the scene to 24 fps and the playback range to frames 1–25. In Object Mode, key <strong>X Location</strong> at 0 on frame 1 and at 6 on frame 25. Right-click the X field to insert a keyframe.</li>
+<li><strong>Find the curve.</strong> Change an area to <strong>Graph Editor</strong>. Select your object, expand its Location channels, and choose <strong>X Location</strong>. Use <kbd>Home</kbd> in the editor to frame the curve. In the supplied Circle Path scene, inspect the sphere’s <strong>Offset Factor</strong> curve instead.</li>
+<li><strong>Change the segment.</strong> Select the first key. In <strong>Key → <a class="glossary-term" href="studio-reference.html?q=Interpolation">Interpolation</a> Mode</strong>, try <strong>Linear</strong>, then <strong>Quadratic</strong>. With Quadratic selected, choose <strong>Key → Easing Type</strong> and compare <strong>Ease In</strong>, <strong>Ease Out</strong>, and <strong>Ease In Out</strong>. The interpolation on the first key controls the segment leading to the second key.</li>
+<li><strong>Check the move.</strong> Play the same frames or step to frames 7 and 19. Keep the endpoint values and frame numbers while comparing. Then try <strong>Bézier</strong> with <strong>Key → Handle Type → Auto Clamped</strong> and compare its shape. Bézier handles give you a different way to shape the slope.</li>
+</ol>
+<details class="lesson-history">
+<summary>Make your own circle path</summary>
+<p>Add a <strong>Bézier Circle</strong>. Start with a mesh at the world origin and add a <strong>Follow Path</strong> constraint targeting the circle. Enable <strong>Fixed Position</strong>. Key <strong>Offset Factor</strong> at 0 on frame 1 and 1 on frame 25. Change that channel’s interpolation in the Graph Editor. The start and finish share a position after one lap. <a href="https://docs.blender.org/manual/en/4.5/animation/constraints/relationship/follow_path.html">Blender Manual · Follow Path</a></p>
+</details>
+<p class="tool-reference"><a href="#easing-lab">Return to the motion comparison</a> · <a href="https://docs.blender.org/manual/en/5.0/editors/graph_editor/fcurves/properties.html">Blender Manual · F-curve properties</a> · <a href="https://docs.blender.org/manual/en/5.0/editors/graph_editor/fcurves/editing.html">Blender Manual · Editing F-curves</a> · <a href="tool-visuals.html#animation-curves">See the Graph Editor controls</a></p>
+</section>
+
+<details class="lesson-history">
+<summary>History · Turning spacing into a reusable rule</summary>
+<p>Animators can plan a slow start by spacing the early drawings close together. In software, a formula can do that spacing between two keys. The Blender manual credits Robert Penner’s easing equations for its preset easing curves. <a href="https://docs.blender.org/manual/en/5.0/editors/graph_editor/fcurves/properties.html">Blender Manual · Easing presets</a></p>
+</details>
+<p class="analog-note"><strong>Analog.</strong> Draw two paths of the same length. Mark seven frame positions on each. Space them evenly on one path and bunch them near the finish on the other.</p>
+
 
 <nav class="lesson-end" aria-label="Continue learning">
 <a class="lesson-end-next" id="next-step" href="animation-3d-arm.html#arm-comparison"><span>Next step</span><strong>Apply easing to the tool arm</strong></a>

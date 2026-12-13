@@ -34,7 +34,73 @@
 <a href="animation-3d-course.html#materials">3D Animation course guide</a><a href="#next-step">Next step</a>
 </nav>
 <nav class="section-nav page-shortcuts" aria-label="Shortcuts"><a href="animation-3d-blockout.html">Draw-first blockout</a></nav>
-<p class="analog-note"><strong>Analog.</strong> Sketch the highlight on a glazed mug and a chalky mug. Which one has a small, sharp reflection?</p>
+<section class="lesson-section" id="shader-lab" aria-labelledby="lab-title">
+<h2 id="lab-title">Wire a surface</h2>
+<div class="control-panel animation-3d-lab shader-lab" data-model-source hidden>
+<div class="lab-preview">
+<div data-model-fallback>
+<canvas id="shader-view" class="animation-3d-viewport" width="420" height="300" aria-hidden="true"></canvas>
+<p class="preview-caption">Illustrated preview under a fixed studio light</p>
+</div>
+<div class="live-model" id="live-material" data-live-model="material">
+<button type="button" class="secondary" data-model-open aria-controls="live-material-stage" aria-expanded="false" hidden>Open live 3D</button>
+<p data-model-status role="status"></p>
+<div id="live-material-stage" data-model-stage hidden>
+<p id="live-material-input-help" class="viewport-help">Use the roughness slider, presets, or shader connections to change the model under a fixed light. These controls work by touch or keyboard.</p>
+<div data-model-viewport aria-hidden="true" aria-describedby="live-material-input-help"></div>
+</div>
+</div>
+<p id="shader-status" class="lab-status" role="status"></p>
+</div>
+<div class="shader-graph" role="group" aria-label="Shader graph">
+<div class="shader-node">
+<h3>Principled BSDF</h3>
+<label for="base-color">Base color</label>
+<select data-model-sync id="base-color"><option value="teal">Teal</option><option value="clay">Clay</option><option value="slate">Slate</option></select>
+<label for="roughness">Roughness <span class="lab-value" id="roughness-value" aria-hidden="true">0.25</span></label>
+<input data-model-sync id="roughness" type="range" min="0" max="1" step="0.01" value="0.25" aria-describedby="roughness-source">
+<div class="transport shader-presets" role="group" aria-label="Roughness presets">
+<button type="button" class="secondary" data-model-sync data-roughness="0.25" aria-pressed="true">Glossy · 0.25</button>
+<button type="button" class="secondary" data-model-sync data-roughness="0.8" aria-pressed="false">Matte · 0.80</button>
+</div>
+<p id="roughness-source">Lower values give sharper reflections.</p>
+<p>Output <strong>BSDF</strong> · the surface shader</p>
+</div>
+<label class="lab-choice graph-wire" id="surface-connection" data-connected="true">
+<input data-model-sync id="surface-wire" type="checkbox" checked>
+<span class="visually-hidden">Connect BSDF to Surface</span>
+<span class="wire-preview" aria-hidden="true">
+<span class="wire-link"><strong>BSDF</strong><span class="wire-line"></span><strong>Surface</strong></span>
+<span class="wire-state" id="surface-connection-state">Connected</span>
+</span>
+</label>
+<div class="shader-node">
+<h3>Material Output</h3>
+<p>Input <strong>Surface</strong> · the shader used by the material</p>
+</div>
+<details class="shader-extra">
+<summary>Add a texture</summary>
+<div class="shader-node">
+<h3>Noise Texture</h3>
+<p>Output <strong>Fac</strong> · a number from 0 to 1 that varies across the surface</p>
+</div>
+<label class="lab-choice graph-wire" id="noise-connection" data-connected="false">
+<input data-model-sync id="noise-wire" type="checkbox">
+<span class="visually-hidden">Connect Fac to Roughness</span>
+<span class="wire-preview" aria-hidden="true">
+<span class="wire-link"><strong>Fac</strong><span class="wire-line"></span><strong>Roughness</strong></span>
+<span class="wire-state" id="noise-connection-state">Disconnected</span>
+</span>
+</label>
+</details>
+<button data-model-sync id="shader-reset" type="button" class="secondary">Reset material</button>
+</div>
+</div>
+<details class="lesson-history" id="shader-text">
+<summary>Read what the material controls change</summary>
+<p>When BSDF is disconnected from Surface, the material preview loses the shader. With it connected, low roughness gives a small, sharp highlight and high roughness spreads the highlight out. Connecting Noise Texture to Roughness makes sharp and soft highlights vary across the surface.</p>
+</details>
+</section>
 <div class="tier-controls" role="group" aria-label="Lesson tier" hidden>
 <button type="button" data-tier="understand" aria-controls="understand" aria-pressed="true">Understand</button>
 <button type="button" data-tier="explore" aria-controls="explore" aria-pressed="false">Explore</button>
@@ -104,74 +170,8 @@ roughness.default_value = 0.2
 <p>In 1982, Robert Cook and Kenneth Torrance published a reflection model that accounted for a surface’s tiny facets. A rougher surface spreads the reflected light over more directions, which usually gives a broader highlight. Keep the light fixed in the lab and compare a low and a high Roughness setting. <a href="https://www.graphics.cornell.edu/~westin/consortium-home/cook-tog.pdf">Cook and Torrance · A Reflectance Model for Computer Graphics (PDF)</a></p>
 <p><a href="#shader-lab">Test two roughness settings</a></p>
 </details>
+<p class="analog-note"><strong>Analog.</strong> Sketch the highlight on a glazed mug and a chalky mug. Which one has a small, sharp reflection?</p>
 
-<section class="lesson-section" id="shader-lab" aria-labelledby="lab-title">
-<h2 id="lab-title">Wire a surface</h2>
-<div class="control-panel animation-3d-lab shader-lab" data-model-source hidden>
-<div class="lab-preview">
-<div data-model-fallback>
-<canvas id="shader-view" class="animation-3d-viewport" width="420" height="300" aria-hidden="true"></canvas>
-<p class="preview-caption">Illustrated preview under a fixed studio light</p>
-</div>
-<div class="live-model" id="live-material" data-live-model="material">
-<button type="button" class="secondary" data-model-open aria-controls="live-material-stage" aria-expanded="false" hidden>Open live 3D</button>
-<p data-model-status role="status"></p>
-<div id="live-material-stage" data-model-stage hidden>
-<p id="live-material-input-help" class="viewport-help">Use the roughness slider, presets, or shader connections to change the model under a fixed light. These controls work by touch or keyboard.</p>
-<div data-model-viewport aria-hidden="true" aria-describedby="live-material-input-help"></div>
-</div>
-</div>
-<p id="shader-status" class="lab-status" role="status"></p>
-</div>
-<div class="shader-graph" role="group" aria-label="Shader graph">
-<div class="shader-node">
-<h3>Principled BSDF</h3>
-<label for="base-color">Base color</label>
-<select data-model-sync id="base-color"><option value="teal">Teal</option><option value="clay">Clay</option><option value="slate">Slate</option></select>
-<label for="roughness">Roughness <span class="lab-value" id="roughness-value" aria-hidden="true">0.25</span></label>
-<input data-model-sync id="roughness" type="range" min="0" max="1" step="0.01" value="0.25" aria-describedby="roughness-source">
-<div class="transport shader-presets" role="group" aria-label="Roughness presets">
-<button type="button" class="secondary" data-model-sync data-roughness="0.25" aria-pressed="true">Glossy · 0.25</button>
-<button type="button" class="secondary" data-model-sync data-roughness="0.8" aria-pressed="false">Matte · 0.80</button>
-</div>
-<p id="roughness-source">Lower values give sharper reflections.</p>
-<p>Output <strong>BSDF</strong> · the surface shader</p>
-</div>
-<label class="lab-choice graph-wire" id="surface-connection" data-connected="true">
-<input data-model-sync id="surface-wire" type="checkbox" checked>
-<span class="visually-hidden">Connect BSDF to Surface</span>
-<span class="wire-preview" aria-hidden="true">
-<span class="wire-link"><strong>BSDF</strong><span class="wire-line"></span><strong>Surface</strong></span>
-<span class="wire-state" id="surface-connection-state">Connected</span>
-</span>
-</label>
-<div class="shader-node">
-<h3>Material Output</h3>
-<p>Input <strong>Surface</strong> · the shader used by the material</p>
-</div>
-<details class="shader-extra">
-<summary>Add a texture</summary>
-<div class="shader-node">
-<h3>Noise Texture</h3>
-<p>Output <strong>Fac</strong> · a number from 0 to 1 that varies across the surface</p>
-</div>
-<label class="lab-choice graph-wire" id="noise-connection" data-connected="false">
-<input data-model-sync id="noise-wire" type="checkbox">
-<span class="visually-hidden">Connect Fac to Roughness</span>
-<span class="wire-preview" aria-hidden="true">
-<span class="wire-link"><strong>Fac</strong><span class="wire-line"></span><strong>Roughness</strong></span>
-<span class="wire-state" id="noise-connection-state">Disconnected</span>
-</span>
-</label>
-</details>
-<button data-model-sync id="shader-reset" type="button" class="secondary">Reset material</button>
-</div>
-</div>
-<details class="lesson-history" id="shader-text">
-<summary>Read what the material controls change</summary>
-<p>When BSDF is disconnected from Surface, the material preview loses the shader. With it connected, low roughness gives a small, sharp highlight and high roughness spreads the highlight out. Connecting Noise Texture to Roughness makes sharp and soft highlights vary across the surface.</p>
-</details>
-</section>
 <p><strong>Rough.</strong> Try one material change in Blender. <strong>Finalize.</strong> Keep it if the highlight helps the shape read in your shot.</p>
 <nav class="lesson-end" aria-label="Continue learning">
 <a class="lesson-end-next" id="next-step" href="animation-3d-lighting.html"><span>Next step</span><strong>Test lighting with the material fixed</strong></a>

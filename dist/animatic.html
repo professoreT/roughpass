@@ -29,7 +29,34 @@
 <a href="index.html#animation-2d-paths">2D Animation course guide</a><a href="#next-step">Next step</a>
 </nav>
 <nav class="section-nav page-shortcuts" aria-label="Shortcuts"><a href="#rough-shot-handoff">Rough-shot handoff</a><a href="#starter">Optional templates</a><a href="#vowel-map">Vowel shape map</a></nav>
-<p class="analog-note" id="analog-note"><strong>Analog.</strong> Mark a <a class="glossary-term" href="studio-reference.html?q=Beat">beat</a> on your paper thumbnails. Put a tick under the panel where the audience should see or hear the change. <a href="studio-start.html#warmup-beats">Sketch three to five sound beats first</a>. <a href="./#animation-2d-thumbnails">Optional thumbnail templates</a></p>
+<section class="lesson-section" aria-labelledby="comparison-title">
+<h2 id="comparison-title">Compare the animatics</h2>
+<div class="control-panel">
+<label for="animatic-frame">Compare frame <span class="visual-value" aria-hidden="true"><span id="animatic-frame-label">1</span> of 120 · 24 fps</span></label>
+<input id="animatic-frame" type="range" min="1" max="120" value="1">
+<div class="transport">
+<button type="button" class="secondary" id="previous-frame">Previous frame</button>
+<button type="button" class="secondary" id="next-frame">Next frame</button>
+<button type="button" id="play-animatic">Play both</button>
+</div>
+<div class="sound-control">
+<label for="listen">Sound during playback</label>
+<select id="listen"><option value="mute">Muted</option><option value="reference">Reference tap</option><option value="practice">Your Try tap</option></select>
+<p id="audio-status" role="status"></p>
+</div>
+<fieldset class="bounce-controls" id="animatic-edits" hidden>
+<legend>Adjust Your Try</legend>
+<div><label for="notice-hold">Notice hold (frames)</label><input id="notice-hold" type="number" min="12" max="60" value="36" step="1"></div>
+<div><label for="reach-hold">Reach hold (frames)</label><input id="reach-hold" type="number" min="12" max="48" value="48" step="1"></div>
+<div><label for="tap-at">Tap frame</label><input id="tap-at" type="number" min="1" max="120" value="73" step="1"></div>
+<div class="transport"><button type="button" class="secondary" id="sync-tap">Put tap on contact</button><button type="button" class="secondary" id="reset-animatic">Reset Your Try</button></div>
+</fieldset>
+</div>
+<div class="comparison animatic-comparison">
+  <section class="sample"><h3>Reference</h3><img id="reference-image" src="templates/animatic/panels/01-notice.png" width="1200" height="675" alt="The character looks toward the cup."><p id="reference-state">Notice · frames 1–36</p><p id="reference-cue">Tap on frame 85 · At contact</p></section>
+  <section class="sample"><h3>Your Try</h3><img id="practice-image" src="templates/animatic/panels/01-notice.png" width="1200" height="675" alt="The character looks toward the cup."><p id="practice-state">Notice · frames 1–36</p><p id="practice-cue">Tap on frame 73 · 12 frames early</p></section>
+</div>
+</section>
 <div class="tier-controls" role="group" aria-label="Lesson tier">
 <button type="button" data-panel="understand" aria-controls="understand" aria-pressed="true">Understand</button>
 <button type="button" data-panel="explore" aria-controls="explore" aria-pressed="false">Explore</button>
@@ -60,35 +87,8 @@
 <p><a href="#comparison-title">Compare the tap and the action</a></p>
 </details>
 
-<section class="lesson-section" aria-labelledby="comparison-title">
-<h2 id="comparison-title">Compare the animatics</h2>
-<div class="control-panel">
-<label for="animatic-frame">Compare frame <span class="visual-value" aria-hidden="true"><span id="animatic-frame-label">1</span> of 120 · 24 fps</span></label>
-<input id="animatic-frame" type="range" min="1" max="120" value="1">
-<div class="transport">
-<button type="button" class="secondary" id="previous-frame">Previous frame</button>
-<button type="button" class="secondary" id="next-frame">Next frame</button>
-<button type="button" id="play-animatic">Play both</button>
-</div>
-<div class="sound-control">
-<label for="listen">Sound during playback</label>
-<select id="listen"><option value="mute">Muted</option><option value="reference">Reference tap</option><option value="practice">Your Try tap</option></select>
-<p id="audio-status" role="status"></p>
-</div>
-<fieldset class="bounce-controls" id="animatic-edits" hidden>
-<legend>Adjust Your Try</legend>
-<div><label for="notice-hold">Notice hold (frames)</label><input id="notice-hold" type="number" min="12" max="60" value="36" step="1"></div>
-<div><label for="reach-hold">Reach hold (frames)</label><input id="reach-hold" type="number" min="12" max="48" value="48" step="1"></div>
-<div><label for="tap-at">Tap frame</label><input id="tap-at" type="number" min="1" max="120" value="73" step="1"></div>
-<div class="transport"><button type="button" class="secondary" id="sync-tap">Put tap on contact</button><button type="button" class="secondary" id="reset-animatic">Reset Your Try</button></div>
-</fieldset>
-</div>
-<div class="comparison animatic-comparison">
-  <section class="sample"><h3>Reference</h3><img id="reference-image" src="templates/animatic/panels/01-notice.png" width="1200" height="675" alt="The character looks toward the cup."><p id="reference-state">Notice · frames 1–36</p><p id="reference-cue">Tap on frame 85 · At contact</p></section>
-  <section class="sample"><h3>Your Try</h3><img id="practice-image" src="templates/animatic/panels/01-notice.png" width="1200" height="675" alt="The character looks toward the cup."><p id="practice-state">Notice · frames 1–36</p><p id="practice-cue">Tap on frame 73 · 12 frames early</p></section>
-</div>
-</section>
 
+<p class="analog-note" id="analog-note"><strong>Analog.</strong> Mark a <a class="glossary-term" href="studio-reference.html?q=Beat">beat</a> on your paper thumbnails. Put a tick under the panel where the audience should see or hear the change. <a href="studio-start.html#warmup-beats">Sketch three to five sound beats first</a>. <a href="./#animation-2d-thumbnails">Optional thumbnail templates</a></p>
 <section class="lesson-section" aria-labelledby="project-test-title">
 <h2 id="project-test-title">Try it in your project</h2>
 <ol class="project-flow" start="2">

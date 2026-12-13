@@ -34,42 +34,6 @@
 <nav class="lesson-route" aria-label="Course and next step">
 <a href="animation-3d-course.html#modeling">3D Animation course guide</a><a href="animation-3d-foundations.html#mesh">Review mesh basics</a><a href="#next-step">Next step</a>
 </nav>
-<p class="analog-note"><strong>Analog.</strong> Sketch a robot or prop from the front and side. Circle an overlap that might hide an important part. <a href="studio-start.html#warmup-form">Warm up with a front and side sketch</a>.</p>
-<div class="tier-controls" role="group" aria-label="Lesson tier" hidden>
-<button type="button" data-tier="understand" aria-controls="understand" aria-pressed="true">Understand</button>
-<button type="button" data-tier="explore" aria-controls="explore" aria-pressed="false">Explore</button>
-<button type="button" data-tier="technical" aria-controls="technical" aria-pressed="false">Technical</button>
-</div>
-<section id="understand" class="tier-copy">
-<h2>Start with the big shapes</h2>
-<p>A <strong><a class="glossary-term" href="studio-reference.html?q=Blockout">blockout</a></strong> is a rough model made from simple shapes. Its <strong><a class="glossary-term" href="studio-reference.html?q=Silhouette">silhouette</a></strong> is the outer shape you’d see in a shadow. Check which parts overlap before adding detail.</p>
-</section>
-<section id="explore" class="tier-copy">
-<h2>Change the arm, then change the camera</h2>
-<p>At <strong>Front</strong>, switch from <strong>Tucked in</strong> to <strong>Extended</strong>. Then select <strong>Side</strong> and compare again. Which view shows the arm’s position more clearly?</p>
-</section>
-<section id="technical" class="tier-copy">
-<h2>Try the same check in Blender</h2>
-<ol class="project-flow">
-<li><strong>Main form.</strong> Select a mesh in <strong>Object Mode</strong>. Press <kbd>Tab</kbd> in the viewport for <strong>Edit Mode</strong>, select all vertices, and use <strong>Mesh → Merge → At Center</strong>. Return to Object Mode to add Skin and put <a class="glossary-term" href="studio-reference.html?q=Subdivision%20surface">Subdivision Surface</a> below it. In Edit Mode, <a class="glossary-term" href="studio-reference.html?q=Extrude">extrude</a> branches with <kbd>E</kbd> and adjust their thickness with <kbd>Ctrl</kbd> + <kbd>A</kbd>.</li>
-<li><strong>Separate part.</strong> Return to <strong>Object Mode</strong> before adding a cube so it becomes its own object. Enter <strong>Edit Mode</strong> on the new cube and box-model a tool arm or accessory. Try two edits such as extrude, <a class="glossary-term" href="studio-reference.html?q=Inset">inset</a>, loop cut, or <a class="glossary-term" href="studio-reference.html?q=Bevel">bevel</a>.</li>
-<li><strong>Two views.</strong> In <strong>Object Mode</strong>, capture a front or three-quarter view and a side view. Rename the objects and save a versioned <code>.blend</code>.</li>
-</ol>
-<figure class="app-shot">
-  <a href="assets/tool-visuals/blender-skin.png" aria-label="View full size. Blender Properties shows the Skin modifier and its options.">
-    <img src="assets/tool-visuals/blender-skin.png" width="604" height="434" alt="Blender Properties shows the Skin modifier and its options." loading="lazy" decoding="async">
-    <span class="app-shot-action">View full size</span>
-  </a>
-  <figcaption>After adding <strong>Skin</strong>, look for its panel in Modifier Properties.</figcaption>
-</figure>
-<p class="tool-reference"><a href="tool-visuals.html#modifiers">Find this tool · Skin modifier</a></p>
-</section>
-<details class="lesson-history" id="history">
-<summary>History · A hand built from polygons</summary>
-<p>As a student at the University of Utah, Ed Catmull made a plaster cast of his hand and marked it into polygons for <cite>A Computer Animated Hand</cite> (1972). Breaking a complex hand into simple faces let a computer display and animate it. Rotate the robot blockout and look for which large forms do the most work in the silhouette. <a href="https://archive.computerhistory.org/resources/access/text/2014/05/102746614-05-01-acc.pdf">Computer History Museum · Ed Catmull oral history (PDF)</a></p>
-<p><a href="#silhouette-lab">Compare the robot from two views</a></p>
-</details>
-
 <section class="lesson-section" id="silhouette-lab" aria-labelledby="lab-title">
 <h2 id="lab-title">Check the robot’s outline</h2>
 <div class="control-panel animation-3d-lab" data-model-source hidden>
@@ -114,6 +78,42 @@
 <p>Make the comparison from the front first. With the arm tucked in, it merges into the body’s outline. With the arm extended, it projects beyond the body. From the side, the outline remains about the same width because the arm moves along the line of sight.</p>
 </details>
 </section>
+<div class="tier-controls" role="group" aria-label="Lesson tier" hidden>
+<button type="button" data-tier="understand" aria-controls="understand" aria-pressed="true">Understand</button>
+<button type="button" data-tier="explore" aria-controls="explore" aria-pressed="false">Explore</button>
+<button type="button" data-tier="technical" aria-controls="technical" aria-pressed="false">Technical</button>
+</div>
+<section id="understand" class="tier-copy">
+<h2>Start with the big shapes</h2>
+<p>A <strong><a class="glossary-term" href="studio-reference.html?q=Blockout">blockout</a></strong> is a rough model made from simple shapes. Its <strong><a class="glossary-term" href="studio-reference.html?q=Silhouette">silhouette</a></strong> is the outer shape you’d see in a shadow. Check which parts overlap before adding detail.</p>
+</section>
+<section id="explore" class="tier-copy">
+<h2>Change the arm, then change the camera</h2>
+<p>At <strong>Front</strong>, switch from <strong>Tucked in</strong> to <strong>Extended</strong>. Then select <strong>Side</strong> and compare again. Which view shows the arm’s position more clearly?</p>
+</section>
+<section id="technical" class="tier-copy">
+<h2>Try the same check in Blender</h2>
+<ol class="project-flow">
+<li><strong>Main form.</strong> Select a mesh in <strong>Object Mode</strong>. Press <kbd>Tab</kbd> in the viewport for <strong>Edit Mode</strong>, select all vertices, and use <strong>Mesh → Merge → At Center</strong>. Return to Object Mode to add Skin and put <a class="glossary-term" href="studio-reference.html?q=Subdivision%20surface">Subdivision Surface</a> below it. In Edit Mode, <a class="glossary-term" href="studio-reference.html?q=Extrude">extrude</a> branches with <kbd>E</kbd> and adjust their thickness with <kbd>Ctrl</kbd> + <kbd>A</kbd>.</li>
+<li><strong>Separate part.</strong> Return to <strong>Object Mode</strong> before adding a cube so it becomes its own object. Enter <strong>Edit Mode</strong> on the new cube and box-model a tool arm or accessory. Try two edits such as extrude, <a class="glossary-term" href="studio-reference.html?q=Inset">inset</a>, loop cut, or <a class="glossary-term" href="studio-reference.html?q=Bevel">bevel</a>.</li>
+<li><strong>Two views.</strong> In <strong>Object Mode</strong>, capture a front or three-quarter view and a side view. Rename the objects and save a versioned <code>.blend</code>.</li>
+</ol>
+<figure class="app-shot">
+  <a href="assets/tool-visuals/blender-skin.png" aria-label="View full size. Blender Properties shows the Skin modifier and its options.">
+    <img src="assets/tool-visuals/blender-skin.png" width="604" height="434" alt="Blender Properties shows the Skin modifier and its options." loading="lazy" decoding="async">
+    <span class="app-shot-action">View full size</span>
+  </a>
+  <figcaption>After adding <strong>Skin</strong>, look for its panel in Modifier Properties.</figcaption>
+</figure>
+<p class="tool-reference"><a href="tool-visuals.html#modifiers">Find this tool · Skin modifier</a></p>
+</section>
+<details class="lesson-history" id="history">
+<summary>History · A hand built from polygons</summary>
+<p>As a student at the University of Utah, Ed Catmull made a plaster cast of his hand and marked it into polygons for <cite>A Computer Animated Hand</cite> (1972). Breaking a complex hand into simple faces let a computer display and animate it. Rotate the robot blockout and look for which large forms do the most work in the silhouette. <a href="https://archive.computerhistory.org/resources/access/text/2014/05/102746614-05-01-acc.pdf">Computer History Museum · Ed Catmull oral history (PDF)</a></p>
+<p><a href="#silhouette-lab">Compare the robot from two views</a></p>
+</details>
+<p class="analog-note"><strong>Analog.</strong> Sketch a robot or prop from the front and side. Circle an overlap that might hide an important part. <a href="studio-start.html#warmup-form">Warm up with a front and side sketch</a>.</p>
+
 <p><strong>Rough.</strong> Try two placements for a large part of your model. <strong>Finalize.</strong> Keep the one you can read in the shot and note which view helped you decide.</p>
 <p><a href="blender-help.html#look-and-frame">Find orbit and framing controls in Blender</a></p>
 <nav class="lesson-end" aria-label="Continue learning">

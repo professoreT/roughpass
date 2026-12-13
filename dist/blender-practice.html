@@ -30,8 +30,16 @@
 </nav>
 <nav class="section-nav page-shortcuts" aria-label="Shortcuts"><a href="#blockout">Blockout steps</a></nav>
 <p class="tool-reference"><a href="blender-help.html#blender-start">Find your way around Blender</a></p>
-<p class="analog-note"><strong>Analog.</strong> Sketch the largest shape and one separate part. For the loop, draw three quick poses and mark frames 1, 5, and 9. Each pose holds four frames, and frame 12 loops back to frame 1.</p>
 
+<section class="lesson-section graphics-course-stage" id="blockout" aria-labelledby="blockout-title">
+<h2 id="blockout-title">Draw-first modeled blockout</h2>
+<ol class="project-flow">
+<li><strong>Make the main structure.</strong> Start with one vertex, add the <a class="glossary-term" href="studio-reference.html?q=Skin%20modifier">Skin modifier</a>, and extrude the structure in Edit Mode. Adjust thickness with Skin Resize.</li>
+<li><strong>Box-model a separate part.</strong> Start with a cube. Use two operations such as extrude and bevel, or inset and loop cut.</li>
+<li><strong>Check and save.</strong> Inspect the silhouette from two views, name the objects, and keep the editable <code>.blend</code> file with your notes.</li>
+</ol>
+<p><a href="blender-help.html#panic-button">Open Blender Help if an object or view disappears</a></p>
+</section>
 <div class="tier-controls" role="group" aria-label="Lesson tier">
 <button type="button" data-tier="understand" aria-controls="understand" aria-pressed="true">Understand</button>
 <button type="button" data-tier="explore" aria-controls="explore" aria-pressed="false">Explore</button>
@@ -64,15 +72,6 @@ Blender source and preview saved.</textarea>
 <p><a href="#layered-loop">Step through the three drawing poses</a></p>
 </details>
 
-<section class="lesson-section graphics-course-stage" id="blockout" aria-labelledby="blockout-title">
-<h2 id="blockout-title">Draw-first modeled blockout</h2>
-<ol class="project-flow">
-<li><strong>Make the main structure.</strong> Start with one vertex, add the <a class="glossary-term" href="studio-reference.html?q=Skin%20modifier">Skin modifier</a>, and extrude the structure in Edit Mode. Adjust thickness with Skin Resize.</li>
-<li><strong>Box-model a separate part.</strong> Start with a cube. Use two operations such as extrude and bevel, or inset and loop cut.</li>
-<li><strong>Check and save.</strong> Inspect the silhouette from two views, name the objects, and keep the editable <code>.blend</code> file with your notes.</li>
-</ol>
-<p><a href="blender-help.html#panic-button">Open Blender Help if an object or view disappears</a></p>
-</section>
 
 <section class="lesson-section graphics-course-stage" id="layered-loop" aria-labelledby="loop-title">
 <h2 id="loop-title">Step through a three-pose layered loop</h2>
@@ -97,6 +96,7 @@ Blender source and preview saved.</textarea>
 <p>In Blender, draw the first pose on Main. Move to frames 5 and 9 before inserting new blank drawing keyframes. Set the scene end to frame 12 so the last pose holds as long as the others before the loop starts again. Keep BG on one still drawing. Add an accent on its own layer if it helps the move read.</p>
 </section>
 
+<p class="analog-note"><strong>Analog.</strong> Sketch the largest shape and one separate part. For the loop, draw three quick poses and mark frames 1, 5, and 9. Each pose holds four frames, and frame 12 loops back to frame 1.</p>
 <section class="lesson-section">
 <h2>Try it in your project</h2>
 <ol class="project-flow" start="2">
