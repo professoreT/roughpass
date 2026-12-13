@@ -23,7 +23,7 @@
   min-height: 2.75rem;
   padding: .35rem .65rem;
   border: 1px solid var(--line);
-  border-radius: .4rem;
+  border-radius: var(--radius);
   color: var(--ink);
   background: var(--surface);
   box-shadow: 0 .15rem .4rem #18233830;

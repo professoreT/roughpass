@@ -11,18 +11,18 @@
 .blender-map-properties { grid-area: properties; }
 .blender-map-timeline { grid-area: timeline; }
 .blender-view-terms { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr)); gap: .55rem; max-width: 48rem; }
-.blender-editor-map > div, .blender-view-terms > div { min-width: 0; padding: .7rem .85rem; border: 1px solid var(--soft-line); border-radius: .4rem; background: var(--surface); }
+.blender-editor-map > div, .blender-view-terms > div { min-width: 0; padding: .7rem .85rem; border: 1px solid var(--soft-line); border-radius: var(--radius); background: var(--surface); }
 .blender-editor-map > div { border-block-start: 3px solid var(--teal); }
 .blender-editor-map dt, .blender-view-terms dt { font-weight: 750; }
 .blender-editor-map dd, .blender-view-terms dd { margin: .3rem 0 0; color: var(--muted); }
 .blender-viewport-demo { max-width: 40rem; }
-.blender-viewport-demo canvas { display: block; width: 100%; max-width: 30rem; border: 1px solid var(--soft-line); border-radius: .4rem; }
+.blender-viewport-demo canvas { display: block; width: 100%; max-width: 30rem; border: 1px solid var(--soft-line); border-radius: var(--radius); }
 .blender-view-controls { display: flex; flex-wrap: wrap; align-items: end; gap: .65rem .9rem; margin-block: .75rem; }
 .blender-view-controls select { padding-inline: .55rem; color: var(--ink); background: var(--surface); border: 1px solid var(--line); }
 .blender-view-toggle { display: inline-flex; align-items: center; gap: .5rem; min-height: 2.85rem; margin: 0; }
 .blender-view-toggle input { width: 1.2rem; min-height: 0; margin: 0; accent-color: var(--teal); }
 .transform-lab { max-width: 40rem; }
-.transform-view { max-width: 30rem; overflow: hidden; border: 1px solid var(--line); border-radius: .45rem; background: var(--paper); }
+.transform-view { max-width: 30rem; overflow: hidden; border: 1px solid var(--line); border-radius: var(--radius); background: var(--paper); }
 .transform-view canvas:not([hidden]) { display: block; width: 100%; height: auto; }
 .transform-view p { margin: 0; padding: .5rem .75rem; border-top: 1px solid var(--soft-line); font-variant-numeric: tabular-nums; }
 #transform-enter { margin-block-end: .5rem; }
@@ -34,6 +34,6 @@
 @media (max-width: 36rem) {
   .blender-editor-map { grid-template-columns: minmax(0, 1fr); grid-template-areas: 'viewport' 'outliner' 'properties' 'timeline'; }
 }
-.blender-orbit canvas { display: block; width: 100%; max-width: 40rem; height: auto; margin-bottom: .9rem; border: 1px solid var(--soft-line); border-radius: .4rem; }
+.blender-orbit canvas { display: block; width: 100%; max-width: 40rem; height: auto; margin-bottom: .9rem; border: 1px solid var(--soft-line); border-radius: var(--radius); }
 .blender-orbit .transport { margin-top: .55rem; }
 .blender-source { margin-top: 2rem; color: var(--muted); }

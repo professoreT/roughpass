@@ -22,7 +22,7 @@
 .drawing-scene-note { margin: .35rem 0 1rem; }
 .drawing-comparison { margin-block: 1rem .5rem; }
 .drawing-comparison .sample { --drawing-accent: var(--teal); --drawing-tint: #d7eee7; }
-.drawing-comparison .sample + .sample { --drawing-accent: var(--violet); --drawing-tint: #ece4fb; }
+.drawing-comparison .sample + .sample { --drawing-accent: var(--violet); --drawing-tint: var(--violet-paper); }
 .drawing-comparison h3 { margin: 0 0 .65rem; font-size: 1.05rem; }
 .drawing-stage {
   display: block;
@@ -31,7 +31,7 @@
   margin-bottom: .65rem;
   background: var(--paper);
   border: 1px solid var(--soft-line);
-  border-radius: .4rem;
+  border-radius: var(--radius);
 }
 .drawing-comparison .drawing-position { color: var(--ink); font-weight: 700; font-variant-numeric: tabular-nums; }
 .drawing-strip {
@@ -41,7 +41,7 @@
   margin-top: .85rem;
   padding: 2px;
   border: 1px solid var(--soft-line);
-  border-radius: .25rem;
+  border-radius: var(--radius-sm);
   background: var(--paper);
 }
 .drawing-strip span { height: .9rem; border: 1px solid var(--line); border-radius: 2px; background: var(--drawing-tint); }

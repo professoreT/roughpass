@@ -2,7 +2,7 @@
   margin-block: 1rem;
   padding: .85rem;
   border: 1px solid var(--soft-line);
-  border-radius: .55rem;
+  border-radius: var(--radius-lg);
   background: var(--surface);
 }
 #workspace-query { min-width: 0; }
@@ -21,7 +21,7 @@
   margin-block: .5rem;
   padding-inline: .8rem;
   border: 1px solid var(--soft-line);
-  border-radius: .45rem;
+  border-radius: var(--radius);
   background: var(--surface);
 }
 .workspace-fix > summary {

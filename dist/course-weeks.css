@@ -20,7 +20,7 @@
 
 .week-hand-in {
   margin-block-start: 1.5rem; padding: 1rem 1.1rem; border: 1px solid var(--soft-line);
-  border-inline-start: 4px solid var(--violet); border-radius: .4rem; background: var(--violet-paper);
+  border-inline-start: 4px solid var(--violet); border-radius: var(--radius); background: var(--violet-paper);
 }
 .week-hand-in h2 { margin-top: 0; }
 .week-assignment { font-size: 1.08rem; overflow-wrap: anywhere; }
@@ -31,7 +31,7 @@
   margin-block: 2rem 0; padding-block-start: 1rem; border-top: 1px solid var(--soft-line);
 }
 .week-pager a {
-  display: block; min-width: 0; padding: .7rem .9rem; border: 1px solid var(--soft-line); border-radius: .4rem;
+  display: block; min-width: 0; padding: .7rem .9rem; border: 1px solid var(--soft-line); border-radius: var(--radius);
   background: var(--surface); font-weight: 700; text-decoration: none; overflow-wrap: anywhere;
 }
 .week-pager a:hover, .week-pager a:focus-visible { text-decoration: underline; }
@@ -45,11 +45,11 @@
 .week-step-canvas { color: var(--muted); font-size: .9rem; }
 
 /* Course hub week list */
-.week-start-here { margin-block: 1rem; padding: .8rem 1rem; border: 1px solid var(--soft-line); border-radius: .4rem; background: var(--mint-paper); }
+.week-start-here { margin-block: 1rem; padding: .8rem 1rem; border: 1px solid var(--soft-line); border-radius: var(--radius); background: var(--mint-paper); }
 .week-start-here h3 { margin: 0 0 .25rem; }
 .week-start-here p { margin: .25rem 0; }
 .week-index { list-style: none; padding: 0; margin: 1rem 0 0; display: grid; gap: .5rem; }
-.week-index li { display: grid; grid-template-columns: minmax(0, 1fr); padding: .55rem .85rem; border: 1px solid var(--soft-line); border-radius: .4rem; background: var(--surface); }
+.week-index li { display: grid; grid-template-columns: minmax(0, 1fr); padding: .55rem .85rem; border: 1px solid var(--soft-line); border-radius: var(--radius); background: var(--surface); }
 .week-index a { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 .75rem; min-height: 2.75rem; align-content: center; font-weight: 700; overflow-wrap: anywhere; }
 .week-index-num { flex: 0 0 5.5rem; color: var(--teal); font: 700 .9rem/1.4 ui-monospace, monospace; }
 .week-index-title { flex: 1 1 14rem; min-width: 0; }
@@ -59,7 +59,7 @@
 
 .week-guide { border-top: 1px solid var(--soft-line); }
 .week-guide summary { padding-block: .65rem; }
-.week-checklist { inline-size: 100%; min-height: 0; padding: .5rem; color: var(--ink); border: 1px solid var(--line); border-radius: .4rem; font: inherit; }
+.week-checklist { inline-size: 100%; min-height: 0; padding: .5rem; color: var(--ink); border: 1px solid var(--line); border-radius: var(--radius); font: inherit; }
 
 /* Emoji and step icons */
 .week-emoji { display: inline-block; margin-inline-end: .4em; font-style: normal; }

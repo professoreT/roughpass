@@ -1,12 +1,12 @@
 /* Check Your Own Shot · page-only styles. */
-.button-link { display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0 1rem; border: 1px solid var(--line); border-radius: .45rem; background: white; color: var(--ink); font-weight: 700; text-decoration: none; cursor: pointer; }
+.button-link { display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0 1rem; border: 1px solid var(--line); border-radius: var(--radius); background: white; color: var(--ink); font-weight: 700; text-decoration: none; cursor: pointer; }
 .button-link:hover { background: var(--mint-paper); }
 .file-button { background: var(--teal); border-color: var(--teal); color: white; }
 .file-button:hover { background: #00534d; }
 #shot-file:focus-visible + p, .drop-zone:focus-within .file-button { outline: 3px solid var(--violet); outline-offset: 3px; }
 
-.privacy-note { padding: .55rem .8rem; border-inline-start: 4px solid var(--teal); background: var(--mint-paper); border-radius: .4rem; }
-.drop-zone { display: grid; gap: .5rem; justify-items: start; padding: 1.25rem; border: 2px dashed var(--line); border-radius: .75rem; background: var(--surface); }
+.privacy-note { padding: .55rem .8rem; border-inline-start: 4px solid var(--teal); background: var(--mint-paper); border-radius: var(--radius); }
+.drop-zone { display: grid; gap: .5rem; justify-items: start; padding: 1.25rem; border: 2px dashed var(--line); border-radius: var(--radius-xl); background: var(--surface); }
 .drop-zone.is-over { border-color: var(--teal); background: var(--mint-paper); }
 .drop-zone p { margin: 0; color: var(--muted); }
 .load-options { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem .75rem; }

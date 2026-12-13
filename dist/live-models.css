@@ -8,7 +8,7 @@
   aspect-ratio: 16 / 10;
   overflow: hidden;
   border: 1px solid var(--line);
-  border-radius: .5rem;
+  border-radius: var(--radius-lg);
   background: #edf3f8;
 }
 .live-model [data-model-viewport] canvas { display: block; width: 100%; height: 100%; }
@@ -17,5 +17,5 @@
 .live-model .lab-choice input { width: 1.2rem; height: 1.2rem; min-height: 0; margin: 0; accent-color: var(--teal); }
 .transport button kbd {
   display: inline-grid; place-items: center; min-inline-size: 1.3em; margin-inline-start: .3em; padding: 0 .25em;
-  border: 1px solid var(--line); border-radius: .25rem; background: var(--paper); font: 600 .8em/1.4 ui-monospace, monospace;
+  border: 1px solid var(--line); border-radius: var(--radius-sm); background: var(--paper); font: 600 .8em/1.4 ui-monospace, monospace;
 }

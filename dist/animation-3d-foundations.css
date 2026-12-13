@@ -8,17 +8,17 @@
 .foundation-terms div {
   padding: .75rem;
   border: 1px solid var(--soft-line);
-  border-radius: .45rem;
+  border-radius: var(--radius);
   background: var(--surface);
 }
 .foundation-terms dt { font-weight: 750; }
 .foundation-terms dd { margin: .3rem 0 0; }
 .foundation-apps a { display: inline-block; margin-top: .25rem; }
 .foundation-anatomy { max-width: 42rem; margin: .75rem 0; }
-.foundation-anatomy img { display: block; width: 100%; border: 1px solid var(--soft-line); border-radius: .45rem; }
+.foundation-anatomy img { display: block; width: 100%; border: 1px solid var(--soft-line); border-radius: var(--radius); }
 .foundation-anatomy figcaption { display: flex; flex-wrap: wrap; gap: .25rem 1.1rem; padding-block: .5rem; }
 .foundation-shapes { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 5.35rem), 1fr)); gap: .5rem; max-width: 25rem; margin-block: .65rem; }
-.foundation-shapes div { padding: .65rem .35rem; border: 1px solid var(--soft-line); border-radius: .45rem; background: var(--surface); text-align: center; }
+.foundation-shapes div { padding: .65rem .35rem; border: 1px solid var(--soft-line); border-radius: var(--radius); background: var(--surface); text-align: center; }
 .foundation-shapes dd { margin: .15rem 0 0; }
 .foundation-shape { display: block; width: 2.1rem; height: 2.1rem; margin: 0 auto .35rem; background: var(--teal); }
 .shape-tri { clip-path: polygon(50% 0, 100% 96%, 0 96%); }
@@ -31,7 +31,7 @@
   height: auto;
   margin: .75rem auto;
   border: 1px solid var(--soft-line);
-  border-radius: .45rem;
+  border-radius: var(--radius);
   background: var(--paper);
 }
 .foundation-lab button[aria-pressed="true"] {
