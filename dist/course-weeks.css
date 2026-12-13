@@ -76,4 +76,12 @@
 .path-cards > li { padding: .8rem 1rem; border: 1px solid var(--soft-line); border-radius: var(--radius); background: var(--surface); }
 .path-cards h3 { margin: 0 0 .3rem; font-size: 1.1rem; }
 .path-cards p { margin: .3rem 0; }
+/* Icon finder: GDevelop event icons with their names */
+.icon-finder { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr)); gap: .5rem; margin-block: 1rem; padding: 0; list-style: none; }
+.icon-finder > li { display: grid; grid-template-columns: 2.5rem minmax(0, 1fr); gap: .1rem .7rem; align-items: start; padding: .6rem .75rem; border: 1px solid var(--soft-line); border-radius: var(--radius); background: var(--surface); }
+.icon-finder img { grid-row: span 2; width: 2.5rem; height: 2.5rem; border-radius: var(--radius-sm, 4px); background: #25252f; padding: .3rem; }
+.icon-finder strong { overflow-wrap: anywhere; }
+.icon-finder span { color: var(--muted); font-size: .92rem; }
+.figure-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr)); gap: .6rem; max-inline-size: 48rem; }
+.figure-row .week-step-figure { margin: 0; }
 .path-cards .path-tag { display: inline-block; margin-block-end: .3rem; color: var(--teal); font: 700 .85rem/1.4 ui-monospace, monospace; }

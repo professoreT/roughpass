@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GDevelop Reference · Rough Pass</title>
+<meta name="description" content="GDevelop in pictures: the screen, the event icons, how to think in events, how to test, the Motion Kit, dialogue, and how to share your project.">
+<link rel="icon" type="image/png" href="assets/rough-pass-icon.png">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="timing.css">
+<link rel="stylesheet" href="course-weeks.css">
+<script src="disclosure-links.js" defer></script>
+<script src="glossary-data.js" defer></script>
+<script src="glossary-preview.js" defer></script>
+<script src="site-footer.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<header class="site-header"><div class="wrap bar">
+<a class="brand" href="./"><span class="brand-mark" aria-hidden="true"></span>Rough Pass</a>
+<nav aria-label="Main"><a href="index.html#courses">Classes</a><a href="index.html#search">Search</a><a href="studio-reference.html">Glossary</a><a href="app-manuals.html">App manuals</a></nav>
+<span class="draft">Draft · For Review</span>
+</div></header>
+<main class="wrap lesson course-week" id="main" tabindex="-1">
+<p class="eyebrow">App reference · Digital Media</p>
+<h1>GDevelop Reference</h1>
+<p class="lede">GDevelop runs in a browser at <a href="https://editor.gdevelop.io">editor.gdevelop.io</a>, with nothing to install. Find a screen, an icon, or a fix, then get back to building.</p>
+
+<section class="first-pass" id="first-pass" aria-labelledby="first-pass-title">
+  <h2 id="first-pass-title"><span class="week-emoji" aria-hidden="true">🚀</span>Start with one rule</h2>
+  <p><strong>See it.</strong> Every event reads: <em>when this is true</em> (condition) → <em>do this</em> (action).</p>
+  <p><strong>Try it.</strong> Add <strong>The cursor/touch is on an object</strong> → <strong>Hide</strong> a caption, then press Preview.</p>
+  <p><strong>Check it.</strong> The caption hides only when you point at the object, not anywhere else.</p>
+  <nav aria-label="First practice links"><a href="#screen-events">The events sheet</a><a href="#icons">Icon finder</a></nav>
+</section>
+
+<nav class="section-nav" aria-label="On this page">
+<a href="#screen">The screen</a><a href="#icons">Icon finder</a><a href="#think">Think in events</a><a href="#iterate">Test and fix</a><a href="#motion">Motion Kit</a><a href="#dialogue">Dialogue</a><a href="#share">Share it</a><a href="#look-up">Look it up</a>
+</nav>
+
+<section class="lesson-section" id="screen" aria-labelledby="screen-title">
+<h2 id="screen-title"><span class="week-emoji" aria-hidden="true">🖥️</span>The screen in ten pictures</h2>
+<p>Screens are from the web editor, December 2026. If a button has moved, search for the name in <strong>bold</strong>.</p>
+<ol class="week-steps">
+<li id="screen-home">
+<h3><img class="week-step-icon" src="assets/icons/versions.svg" width="24" height="24" alt="">Home: where projects live</h3>
+<figure class="week-step-figure">
+<img src="assets/gdevelop/01-home-create.jpg" width="1200" height="573" loading="lazy" alt="GDevelop home screen, Create tab, with the Create new game button and a project list.">
+<figcaption>Pink numbers on the picture match the list below.</figcaption>
+</figure>
+<ol><li><strong>Create</strong> lists your games.</li><li><strong>Create new game</strong> starts one. Pick an empty project for the labs.</li><li><strong>Save</strong> (<kbd>Ctrl</kbd> + <kbd>S</kbd>). Saving to <strong>GDevelop Cloud</strong> follows you to any computer. The web editor doesn’t save by itself.</li></ol>
+</li>
+<li id="screen-project-menu">
+<h3><img class="week-step-icon" src="assets/icons/folder.svg" width="24" height="24" alt="">The project menu (☰, top left)</h3>
+<figure class="week-step-figure">
+<img src="assets/gdevelop/02-project-menu.jpg" width="1200" height="573" loading="lazy" alt="GDevelop project menu open, showing Game settings, Global variables, and the Scenes list with a start-scene flag.">
+<figcaption>Pink numbers on the picture match the list below.</figcaption>
+</figure>
+<ol><li><strong>Game settings</strong>: name, window size, icons.</li><li><strong>Global variables</strong>: values that survive a scene change.</li><li><strong>Scenes</strong>: every page or screen is a scene. <strong>+</strong> adds one.</li><li>The <strong>flag</strong> marks the start scene, the one a published game opens on.</li></ol>
+</li>
+<li id="screen-scene-editor">
+<h3><img class="week-step-icon" src="assets/icons/layers.svg" width="24" height="24" alt="">The scene editor: placing things</h3>
+<figure class="week-step-figure">
+<img src="assets/gdevelop/03-scene-editor.jpg" width="1200" height="573" loading="lazy" alt="GDevelop scene editor with a button selected, the Properties panel, the canvas, the Objects panel and the Preview button.">
+<figcaption>Pink numbers on the picture match the list below.</figcaption>
+</figure>
+<ol><li><strong>Properties</strong> of what’s selected. <strong>0, 0 is the top-left corner</strong> and Y grows downward.</li><li>The <strong>canvas</strong>: each thing placed here is an <strong>instance</strong>.</li><li><strong>Objects</strong>: the kinds of things in this scene. One object can have many instances.</li><li><strong>Preview</strong> runs the scene.</li><li>A scene and its events open as separate <strong>tabs</strong>.</li></ol>
+</li>
+<li id="screen-new-object">
+<h3><img class="week-step-icon" src="assets/icons/build.svg" width="24" height="24" alt="">Adding an object</h3>
+<figure class="week-step-figure">
+<img src="assets/gdevelop/04-new-object.jpg" width="1200" height="573" loading="lazy" alt="GDevelop New object dialog with Sprite, Text and the Asset Store.">
+<figcaption>Pink numbers on the picture match the list below.</figcaption>
+</figure>
+<ol><li><strong>New object from scratch</strong>: the kinds you’ll use.</li><li><strong>Sprite</strong> for almost everything: panels, characters, balloons, buttons. <strong>Text</strong> for captions.</li><li>The <strong>Asset Store</strong> has free art for testing. Use your own art for graded work.</li></ol>
+</li>
+<li id="screen-events">
+<h3><img class="week-step-icon" src="assets/icons/target.svg" width="24" height="24" alt="">The events sheet: the logic</h3>
+<figure class="week-step-figure">
+<img src="assets/gdevelop/05-events-sheet.jpg" width="1200" height="573" loading="lazy" alt="GDevelop events sheet with conditions on the left, actions on the right, an inverted condition and an Or block.">
+<figcaption>Pink numbers on the picture match the list below.</figcaption>
+</figure>
+<ol><li><strong>Conditions</strong> (left): “when this is true…”</li><li><strong>Actions</strong> (right): “…do this.”</li><li>A small <strong>red icon</strong> on a condition means it’s <strong>inverted</strong>: “when this is NOT true.”</li><li><strong>Or</strong> blocks group conditions where any one can be true.</li><li><strong>Add a new event</strong>.</li></ol>
+</li>
+<li id="screen-search">
+<h3><img class="week-step-icon" src="assets/icons/eye.svg" width="24" height="24" alt="">Finding a condition or action</h3>
+<figure class="week-step-figure">
+<img src="assets/gdevelop/06-add-condition-search.jpg" width="1200" height="573" loading="lazy" alt="GDevelop condition search with results and the grey category path under each one.">
+<figcaption>Pink numbers on the picture match the list below.</figcaption>
+</figure>
+<ol><li>Type what you want in the <strong>search</strong> box.</li><li>Read the grey path under each result to be sure it’s the right one. Search “cursor on object”, not “cursor on”.</li></ol>
+</li>
+<li id="screen-setup">
+<h3><img class="week-step-icon" src="assets/icons/check.svg" width="24" height="24" alt="">Setting up a condition</h3>
+<figure class="week-step-figure">
+<img src="assets/gdevelop/07-condition-setup.jpg" width="1200" height="573" loading="lazy" alt="GDevelop condition setup with the object chooser, the Invert condition switch, a description and the Ok button.">
+<figcaption>Pink numbers on the picture match the list below.</figcaption>
+</figure>
+<ol><li>Choose the <strong>object</strong> it’s about.</li><li><strong>Invert condition</strong> flips it to NOT.</li><li>The description says exactly what it tests. Read it.</li><li><strong>Ok</strong> adds it.</li></ol>
+</li>
+<li id="screen-add-event">
+<h3><img class="week-step-icon" src="assets/icons/note.svg" width="24" height="24" alt="">Other kinds of events</h3>
+<figure class="week-step-figure">
+<img src="assets/gdevelop/10-add-event-menu.jpg" width="1200" height="573" loading="lazy" alt="GDevelop add event menu listing event types including Javascript code.">
+<figcaption>Pink numbers on the picture match the list below.</figcaption>
+</figure>
+<ol><li>The <strong>⊕</strong> button (<kbd>Shift</kbd> + <kbd>W</kbd>) lists every kind of event.</li><li><strong>Javascript code</strong> adds a box for code. The Motion Kit uses it.</li></ol>
+</li>
+<li id="screen-preview">
+<h3><img class="week-step-icon" src="assets/icons/screen.svg" width="24" height="24" alt="">Preview and its menu</h3>
+<figure class="week-step-figure">
+<img src="assets/gdevelop/11-preview-menu.jpg" width="1200" height="573" loading="lazy" alt="GDevelop Preview menu with Use this scene to start all previews and Start Preview and Debugger.">
+<figcaption>Pink numbers on the picture match the list below.</figcaption>
+</figure>
+<ol><li><strong>Preview</strong> runs the scene you have open now, not the start scene.</li><li><strong>Use this scene to start all previews</strong> pins one scene.</li><li><strong>Start Preview and Debugger</strong> shows live variable values.</li></ol>
+</li>
+<li id="screen-variables">
+<h3><img class="week-step-icon" src="assets/icons/repeat.svg" width="24" height="24" alt="">Global variables</h3>
+<figure class="week-step-figure">
+<img src="assets/gdevelop/12-global-variables.jpg" width="1200" height="573" loading="lazy" alt="GDevelop global variables dialog with a Number variable named Clues set to 0.">
+<figcaption>Pink numbers on the picture match the list below.</figcaption>
+</figure>
+<ol><li><strong>Add variable</strong>: name it, pick Number or Text, set a starting value.</li><li><strong>Scene variables</strong> reset when the scene starts. <strong>Global variables</strong> keep their value across scenes.</li></ol>
+</li>
+</ol>
+<p><strong>Object vs instance:</strong> the object is the rubber stamp, instances are the prints. Events name the object, and conditions decide which prints they mean.</p>
+</section>
+
+<section class="lesson-section" id="icons" aria-labelledby="icons-title">
+<h2 id="icons-title"><span class="week-emoji" aria-hidden="true">🔎</span>Icon finder</h2>
+<p>These icons sit beside conditions and actions in the events sheet. Type the name into the search box to add one. A small red icon means the condition is inverted (NOT).</p>
+<ul class="icon-finder">
+<li><img src="assets/gdevelop/icons/icon-start.png" width="64" height="64" alt=""><strong>At the beginning of the scene</strong><span>Runs once when the scene starts. Setup goes here.</span></li>
+<li><img src="assets/gdevelop/icons/icon-mouse.png" width="64" height="64" alt=""><strong>Mouse button released · Cursor X position</strong><span>Something about the mouse or a touch.</span></li>
+<li><img src="assets/gdevelop/icons/icon-keyboard.png" width="64" height="64" alt=""><strong>Key just pressed</strong><span>Something about the keyboard.</span></li>
+<li><img src="assets/gdevelop/icons/icon-cursor-on.png" width="64" height="64" alt=""><strong>The cursor/touch is on an object</strong><span>The pointer is over a thing: a hotspot.</span></li>
+<li><img src="assets/gdevelop/icons/icon-timer.png" width="64" height="64" alt=""><strong>Start (or reset) a scene timer · Value of a scene timer</strong><span>A clock you start and check.</span></li>
+<li><img src="assets/gdevelop/icons/icon-wait.png" width="64" height="64" alt=""><strong>Wait X seconds</strong><span>Pause, then do the next actions.</span></li>
+<li><img src="assets/gdevelop/icons/icon-variable.png" width="64" height="64" alt=""><strong>Change variable value · Variable value</strong><span>Memory: a number or text the game keeps.</span></li>
+<li><img src="assets/gdevelop/icons/icon-visibility.png" width="64" height="64" alt=""><strong>Hide · Show · Visibility</strong><span>Make something appear or disappear.</span></li>
+<li><img src="assets/gdevelop/icons/icon-sound.png" width="64" height="64" alt=""><strong>Play a sound</strong><span>A short sound effect.</span></li>
+<li><img src="assets/gdevelop/icons/icon-music.png" width="64" height="64" alt=""><strong>Play a music file</strong><span>A longer track, often looping.</span></li>
+<li><img src="assets/gdevelop/icons/icon-change-scene.png" width="64" height="64" alt=""><strong>Change the scene</strong><span>Go to another page or screen.</span></li>
+<li><img src="assets/gdevelop/icons/icon-text.png" width="64" height="64" alt=""><strong>Change the text of</strong><span>Change what a caption says. Search “Modify the text”.</span></li>
+<li><img src="assets/gdevelop/icons/icon-position.png" width="64" height="64" alt=""><strong>Position</strong><span>Move a thing to an X, Y spot.</span></li>
+<li><img src="assets/gdevelop/icons/icon-animation.png" width="64" height="64" alt=""><strong>Change the animation</strong><span>Switch a sprite to another set of frames.</span></li>
+<li><img src="assets/gdevelop/icons/icon-create.png" width="64" height="64" alt=""><strong>Create an object</strong><span>Put a new copy of something on screen.</span></li>
+<li><img src="assets/gdevelop/icons/icon-delete.png" width="64" height="64" alt=""><strong>Delete the object</strong><span>Remove it from the scene.</span></li>
+<li><img src="assets/gdevelop/icons/icon-collision.png" width="64" height="64" alt=""><strong>Collision (2D)</strong><span>Two things are touching.</span></li>
+<li><img src="assets/gdevelop/icons/icon-once.png" width="64" height="64" alt=""><strong>Trigger once while true</strong><span>Do it one time, not every frame.</span></li>
+</ul>
+<p class="week-step-links"><a href="studio-reference.html">More words in the glossary</a></p>
+</section>
+
+<section class="lesson-section" id="think" aria-labelledby="think-title">
+<h2 id="think-title"><span class="week-emoji" aria-hidden="true">🧠</span>Think in events</h2>
+<ul class="path-cards">
+<li><h3><img class="week-step-icon" src="assets/icons/clock.svg" width="24" height="24" alt="">The loop</h3><p>About 60 times a second, GDevelop reads the events <strong>top to bottom</strong>, runs the actions whose conditions are true, then draws the screen. “Is pressed” repeats every frame; “was just pressed” happens once. Setup goes in <strong>At the beginning of the scene</strong>.</p></li>
+<li><h3><img class="week-step-icon" src="assets/icons/target.svg" width="24" height="24" alt="">Conditions pick</h3><p><em>The cursor is on Clue</em> → <em>Delete Clue</em> deletes only the clue under the mouse. With no condition about Clue, it deletes them all. When an action hits too many things or too few, picking is usually why.</p></li>
+<li><h3><img class="week-step-icon" src="assets/icons/check.svg" width="24" height="24" alt="">AND and OR</h3><p>All conditions in one event must be true. For OR, use an <strong>If one of these conditions is true</strong> block.</p></li>
+<li><h3><img class="week-step-icon" src="assets/icons/layers.svg" width="24" height="24" alt="">Sub-events</h3><p>An event inside another runs only when its parent is true, and keeps the parent’s picked objects: “when this, then check that.”</p></li>
+<li><h3><img class="week-step-icon" src="assets/icons/repeat.svg" width="24" height="24" alt="">Variables are memory</h3><p>Events forget everything between frames except variables and object state. Store it: <em>Change the variable Clues: add 1</em>. Test it: <em>Variable Clues = 2</em>.</p></li>
+</ul>
+</section>
+
+<section class="lesson-section" id="iterate" aria-labelledby="iterate-title">
+<h2 id="iterate-title"><span class="week-emoji" aria-hidden="true">🔁</span>Test and fix</h2>
+<p>A small change you’ve tested beats a big change you haven’t.</p>
+<ol class="week-steps">
+<li><h3>Change one thing</h3><p>One event, one condition, one number.</p></li>
+<li><h3>Preview right away</h3><p>Open the scene you changed first.</p></li>
+<li><h3>Test every row</h3><p>Use the lab’s test table, including the rows that should do nothing.</p></li>
+<li><h3>Say it out loud</h3><p>“Every frame, top to bottom… this condition is true because… so this action runs…”</p></li>
+<li><h3>Still stuck?</h3><p>Start Preview and Debugger and watch the variable, or disable events one at a time (select and press <kbd>D</kbd>) until the bug goes away.</p></li>
+<li><h3>Save</h3><p><kbd>Ctrl</kbd> + <kbd>S</kbd> once it works.</p></li>
+</ol>
+</section>
+
+<section class="lesson-section" id="motion" aria-labelledby="motion-title">
+<h2 id="motion-title"><span class="week-emoji" aria-hidden="true">🎥</span>Motion Kit</h2>
+<p>One block of JavaScript you paste once. After that, one short line gives you a camera glide, a balloon pop, a slow push-in, a shake, or a fade.</p>
+<div class="figure-row">
+<figure class="week-step-figure"><img src="assets/gdevelop/13-motion-panel1.jpg" width="941" height="422" loading="lazy" alt="Motion comic preview framed on panel 1."><figcaption>Start on panel 1</figcaption></figure>
+<figure class="week-step-figure"><img src="assets/gdevelop/14-motion-mid-glide.jpg" width="941" height="422" loading="lazy" alt="Camera mid-glide between panel 1 and panel 2."><figcaption>The camera glides</figcaption></figure>
+<figure class="week-step-figure"><img src="assets/gdevelop/15-motion-panel2-pop.jpg" width="941" height="422" loading="lazy" alt="Panel 2 framed with a speech balloon popped in."><figcaption>Panel 2, balloon pops</figcaption></figure>
+</div>
+<ol class="week-steps">
+<li id="kit-install">
+<h3><img class="week-step-icon" src="assets/icons/upload.svg" width="24" height="24" alt="">Install it once per scene</h3>
+<p>Download <a href="assets/gdevelop/motion-kit.js" download>motion-kit.js</a>. Add a <strong>Javascript code</strong> event at the very top of the events sheet with no condition, paste the whole file in, and fold it away.</p>
+<figure class="week-step-figure">
+<img src="assets/gdevelop/08-js-kit-settings.jpg" width="1200" height="573" loading="lazy" alt="Motion Kit pasted into a JavaScript code event, showing the CHANGE HERE settings block.">
+<figcaption>The kit pasted in. Settings sit between the CHANGE HERE lines.</figcaption>
+</figure>
+</li>
+<li id="kit-first">
+<h3><img class="week-step-icon" src="assets/icons/curve.svg" width="24" height="24" alt="">Your first move</h3>
+<p>In <strong>At the beginning of the scene</strong>, add a JavaScript sub-event:</p>
+<pre><code>const mk = runtimeScene.mk;
+mk.panels(["Panel1", "Panel2", "Panel3"]); // your panel names, in reading order
+mk.fadeIn();</code></pre>
+<p>Then <strong>Key “Right” was just pressed</strong> → <code>runtimeScene.mk.next();</code> and <strong>Key “Left”</strong> → <code>runtimeScene.mk.prev();</code></p>
+<figure class="week-step-figure">
+<img src="assets/gdevelop/09-js-sub-event.jpg" width="1200" height="573" loading="lazy" alt="A start event with a JavaScript code sub-event calling the Motion Kit.">
+<figcaption>A start event with a JavaScript sub-event.</figcaption>
+</figure>
+</li>
+<li id="kit-feel">
+<h3><img class="week-step-icon" src="assets/icons/clock.svg" width="24" height="24" alt="">Change the feel</h3>
+<p><code>panelTime</code> (1.2 s) sets glide speed, <code>panelEase</code> its shape, <code>popTime</code> the balloon pop. Change one number, Preview, compare.</p>
+<p>More moves: <code>pop("Balloon")</code>, <code>shake(25, 0.5)</code>, <code>kenBurns()</code>, <code>parallax("Far", 0.3)</code>, <code>goToScene("Page2")</code>.</p>
+</li>
+</ol>
+</section>
+
+<section class="lesson-section" id="dialogue" aria-labelledby="dialogue-title">
+<h2 id="dialogue-title"><span class="week-emoji" aria-hidden="true">💬</span>Dialogue and choices</h2>
+<p>GDevelop’s <strong>Dialogue Tree</strong> extension reads a Yarn file. In the action <strong>Load dialogue tree from a JSON file</strong>, the <strong>Create with Yarn</strong> button opens a story editor. Write choices as <code>[[Open the door|Door]]</code>.</p>
+<ul>
+<li>Show text lines and choice lines in separate events, one for each line type.</li>
+<li>Add an event with the condition <strong>Selected option has changed</strong>. Without it, confirming a choice does nothing.</li>
+<li>For a simple branch, a <strong>variable</strong> and two scenes often does the job with less setup.</li>
+</ul>
+</section>
+
+<section class="lesson-section week-hand-in" id="share" aria-labelledby="share-title">
+<h2 id="share-title"><span class="week-emoji" aria-hidden="true">📤</span>Share it</h2>
+<p><strong>Share</strong> → <strong>Publish</strong> → <strong>gd.games</strong> gives you a link in one step. For an itch.io page or a short video, follow the steps on one page.</p>
+<p class="week-step-links"><a href="share-your-work.html">Share your work</a></p>
+</section>
+
+<section class="lesson-section" id="look-up" aria-labelledby="look-up-title">
+<h2 id="look-up-title"><span class="week-emoji" aria-hidden="true">📚</span>Look it up</h2>
+<p class="week-step-links"><a href="https://wiki.gdevelop.io/gdevelop5/interface/">Tour of the editor</a><a href="https://wiki.gdevelop.io/gdevelop5/events/">How events work</a><a href="https://wiki.gdevelop.io/gdevelop5/events/object-picking/">Object picking</a><a href="https://wiki.gdevelop.io/gdevelop5/all-features/variables/">Variables</a><a href="https://wiki.gdevelop.io/gdevelop5/all-features/timers-and-time/">Timers and time</a><a href="https://wiki.gdevelop.io/gdevelop5/interface/scene-editor/layers-and-cameras/">Layers and cameras</a><a href="https://wiki.gdevelop.io/gdevelop5/objects/sprite/">Sprite objects</a><a href="https://wiki.gdevelop.io/gdevelop5/objects/text/">Text objects</a><a href="https://wiki.gdevelop.io/gdevelop5/interface/debugger/">Debugger</a><a href="https://wiki.gdevelop.io/gdevelop5/events/js-code/">JavaScript code events</a><a href="https://wiki.gdevelop.io/gdevelop5/all-features/dialogue-tree/">Dialogue Tree (Yarn)</a><a href="https://easings.net">Easing previews</a></p>
+</section>
+</main>
+<footer class="site-footer">
+<div class="wrap">
+<div class="footer-layout">
+<div>
+<p class="footer-motto"><span class="footer-nib" aria-hidden="true">✒️</span>Art is your right.</p>
+<p class="footer-credit-text">Built for the community by Professor T.</p>
+</div>
+<div>
+<p class="footer-label" id="footer-resources">Resources</p>
+<nav class="footer-links" aria-labelledby="footer-resources">
+<a href="index.html#courses">Classes</a>
+<a href="studio-files.html">Files &amp; OneDrive</a>
+<a href="studio-reference.html">Glossary &amp; shortcuts</a>
+<a href="app-manuals.html">App manuals</a>
+<a href="interface-help.html">Fix your workspace</a>
+<a href="shot-check.html">Check your shot</a>
+<a href="accessibility.html">Rough Pass Accessibility</a>
+</nav>
+</div>
+<div>
+<p class="footer-label">Something broken?</p>
+<a class="footer-contact-link" href="https://github.com/professoreT/roughpass/issues">Tell Professor T</a>
+</div>
+</div>
+<div class="footer-meta">
+<p>Rough Pass · <time data-footer-year datetime="2026">2026</time></p>
+</div>
+</div>
+</footer>
+</body>
+</html>
