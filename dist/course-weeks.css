@@ -71,6 +71,9 @@
 .week-step-figure img { display: block; inline-size: 100%; block-size: auto; border: 1px solid var(--soft-line); border-radius: var(--radius); background: var(--surface); }
 .week-step-figure figcaption { margin-block-start: .3rem; color: var(--muted); font-size: .9rem; }
 
+/* Code samples scroll inside their own box on narrow screens */
+.course-week pre { max-inline-size: 100%; overflow-x: auto; padding: .6rem .75rem; border: 1px solid var(--soft-line); border-radius: var(--radius); background: var(--surface); }
+
 /* Choice cards (pick one path) */
 .path-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); gap: .75rem; margin-block: 1rem; padding: 0; list-style: none; }
 .path-cards > li { padding: .8rem 1rem; border: 1px solid var(--soft-line); border-radius: var(--radius); background: var(--surface); }
