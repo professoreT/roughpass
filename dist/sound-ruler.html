@@ -21,7 +21,7 @@
 <a class="skip" href="#main">Skip to main content</a>
 <header class="site-header"><div class="wrap bar">
 <a class="brand" href="./"><span class="brand-mark" aria-hidden="true"></span>Rough Pass</a>
-<nav aria-label="Lesson navigation"><a href="index.html#search">Search Rough Pass</a><a href="timing.html">Timing</a><a href="#guides">App guides</a></nav>
+<nav aria-label="Main"><a href="index.html#courses">Classes</a><a href="index.html#search">Search</a><a href="studio-reference.html">Glossary</a><a href="app-manuals.html">App manuals</a></nav>
 <span class="draft">Draft · For Review</span>
 </div></header>
 <main class="wrap lesson" id="main" tabindex="-1">
@@ -29,9 +29,32 @@
 <h1>Sound as a Ruler</h1>
 <p class="lede">How do you make a bounce land exactly on the sound?</p>
 <nav class="lesson-route" aria-label="Course and next step">
-<a href="index.html#animation-2d-paths">2D Animation course guide</a><a href="#next-step">Next step</a>
+<a href="animation-2d-course.html#animation-2d-paths">2D Animation course guide</a><a href="#next-step">Next step</a>
 </nav>
-<p class="analog-note" id="analog-note"><strong>Analog · 10 min.</strong> Play the track with your eyes closed and tap the table on every hit. Draw a line, mark a tick for each hit, then thumbnail the ball touching the floor on each tick.</p>
+<nav class="section-nav page-shortcuts" aria-label="Shortcuts"><a href="#in-your-app">Do it in your app</a></nav>
+<section class="lesson-section" aria-labelledby="sound-title">
+<h2 id="sound-title">Land the bounce on the sound</h2>
+<div class="rp-demo" id="sound-demo">
+<div class="rp-stage">
+<canvas id="sound-canvas" width="640" height="360" role="img" aria-label="A ball bouncing across the floor in time with a sound track" aria-describedby="sound-describe"></canvas>
+<p class="visually-hidden" id="sound-describe"></p>
+<p class="rp-stage-hint">Sound on. Drag the numbered keys onto the orange ♪ marks. Keyboard: Tab to a key, then ← and → move it one frame (Shift for 4). Comma and period step frames; K plays.</p>
+</div>
+<div id="sound-timeline"></div>
+<div id="sound-toggles"></div>
+<p id="sound-check"></p>
+<table class="sound-offsets">
+<caption>Sound against picture</caption>
+<thead><tr><th scope="col">Hit</th><th scope="col">Sound frame</th><th scope="col">Contact frame</th><th scope="col">Offset</th></tr></thead>
+<tbody id="sound-offsets"></tbody>
+</table>
+<div class="transport rp-actions">
+<button type="button" class="secondary" id="sound-reset">Reset the contacts</button>
+<a class="button-link" href="assets/audio/hit-track.wav" download>Download the track (WAV)</a>
+<a class="button-link" href="assets/audio/hit-track.mp3" download>MP3</a>
+</div>
+</div>
+</section>
 <div class="tier-controls" role="group" aria-label="Lesson tier">
 <button type="button" data-tier="understand" aria-pressed="true" aria-controls="understand">Understand</button>
 <button type="button" data-tier="explore" aria-pressed="false" aria-controls="explore">Explore</button>
@@ -56,29 +79,6 @@
 <p>Each bounce here uses the same gravity, so a short gap between hits gives a low, quick bounce and a long gap gives a tall one. That is why the timing of the sound decides the spacing of the drawings.</p>
 </section>
 
-<section class="lesson-section" aria-labelledby="sound-title">
-<h2 id="sound-title">Land the bounce on the sound</h2>
-<div class="rp-demo" id="sound-demo">
-<div class="rp-stage">
-<canvas id="sound-canvas" width="640" height="360" role="img" aria-label="A ball bouncing across the floor in time with a sound track" aria-describedby="sound-describe"></canvas>
-<p class="visually-hidden" id="sound-describe"></p>
-<p class="rp-stage-hint">Sound on. Drag the numbered keys onto the orange ♪ marks. Keyboard: Tab to a key, then ← and → move it one frame (Shift for 4). Comma and period step frames; K plays.</p>
-</div>
-<div id="sound-timeline"></div>
-<div id="sound-toggles"></div>
-<p id="sound-check"></p>
-<table class="sound-offsets">
-<caption>Sound against picture</caption>
-<thead><tr><th scope="col">Hit</th><th scope="col">Sound frame</th><th scope="col">Contact frame</th><th scope="col">Offset</th></tr></thead>
-<tbody id="sound-offsets"></tbody>
-</table>
-<div class="transport rp-actions">
-<button type="button" class="secondary" id="sound-reset">Reset the contacts</button>
-<a class="button-link" href="assets/audio/hit-track.wav" download>Download the track (WAV)</a>
-<a class="button-link" href="assets/audio/hit-track.mp3" download>MP3</a>
-</div>
-</div>
-</section>
 
 <section class="lesson-section" id="in-your-app" aria-labelledby="in-your-app-title">
 <h2 id="in-your-app-title">Do it in your app · 60 min</h2>
@@ -97,6 +97,7 @@
 <p>Every impact, cut and music accent in your short lands on a frame you can find this way. Start your film folder with a <strong>sound map</strong>: one line per sound, with its time and frame, for example “door slam · 2.25 s · frame 55”.</p>
 </section>
 
+<p class="analog-note" id="analog-note"><strong>Analog · 10 min.</strong> Play the track with your eyes closed and tap the table on every hit. Draw a line, mark a tick for each hit, then thumbnail the ball touching the floor on each tick.</p>
 <section class="lesson-section" aria-labelledby="project-test-title">
 <h2 id="project-test-title">Bring to class</h2>
 <ol class="project-flow">
@@ -108,7 +109,7 @@
 </section>
 <nav class="lesson-end" aria-label="Continue learning">
 <a class="lesson-end-next" id="next-step" href="timing.html"><span>Next step</span><strong>Timing and spacing: shape the bounce</strong></a>
-<a href="index.html#animation-2d-paths">2D Animation course guide</a>
+<a href="animation-2d-course.html#animation-2d-paths">2D Animation course guide</a>
 </nav>
 </main>
 <footer class="site-footer">
@@ -120,7 +121,13 @@
 </div>
 <div>
 <p class="footer-label" id="footer-resources">Resources</p>
-<nav class="footer-links" aria-labelledby="footer-resources">
+<nav class="footer-links" aria-labelledby="footer-resources">
+<a href="index.html#courses">Classes</a>
+<a href="studio-files.html">Files &amp; OneDrive</a>
+<a href="studio-reference.html">Glossary &amp; shortcuts</a>
+<a href="app-manuals.html">App manuals</a>
+<a href="interface-help.html">Fix your workspace</a>
+<a href="shot-check.html">Check your shot</a>
 <a href="accessibility.html">Rough Pass Accessibility</a>
 </nav>
 </div>

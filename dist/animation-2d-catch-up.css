@@ -6,13 +6,13 @@
 .catch-up-stage {
   margin-block: .65rem;
   border: 1px solid var(--line);
-  border-radius: .6rem;
+  border-radius: var(--radius-lg);
   background: var(--surface);
 }
 
 .catch-up-stage > summary {
   padding-inline: clamp(.75rem, 3vw, 1rem);
-  border-radius: .55rem;
+  border-radius: var(--radius-lg);
   background: var(--mint-paper);
   color: var(--ink);
   font-size: 1.125rem;
@@ -38,7 +38,7 @@
   display: block;
   inline-size: 100%;
   border: 1px solid var(--soft-line);
-  border-radius: .3rem;
+  border-radius: var(--radius-sm);
 }
 
 .catch-up-stage figcaption {

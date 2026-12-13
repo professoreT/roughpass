@@ -18,7 +18,7 @@
 <a class="skip" href="#main">Skip to main content</a>
 <header class="site-header"><div class="wrap bar">
 <a class="brand" href="./"><span class="brand-mark" aria-hidden="true"></span>Rough Pass</a>
-<nav aria-label="Lesson navigation"><a href="index.html#search">Search Rough Pass</a><a href="animatic.html">Animatic</a><a href="#guides">App guides</a></nav>
+<nav aria-label="Main"><a href="index.html#courses">Classes</a><a href="index.html#search">Search</a><a href="studio-reference.html">Glossary</a><a href="app-manuals.html">App manuals</a></nav>
 <span class="draft">Draft · For Review</span>
 </div></header>
 <main class="wrap lesson" id="main" tabindex="-1">
@@ -26,9 +26,35 @@
 <h1>Check a Rough Shot Before Cleanup</h1>
 <p class="lede">Can you tell when the fingertips touch the cup?</p>
 <nav class="lesson-route" aria-label="Course and next step">
-<a href="index.html#animation-2d-paths">2D Animation course guide</a><a href="#next-step">Next step</a>
+<a href="animation-2d-course.html#animation-2d-paths">2D Animation course guide</a><a href="#next-step">Next step</a>
 </nav>
-<p class="analog-note" id="analog-note"><strong>Analog.</strong> Thumbnail the moment that’s hard to read on paper. Circle what gets lost and sketch one change beside it. <a href="./#animation-2d-thumbnails">Optional thumbnail templates</a></p>
+<nav class="section-nav page-shortcuts" aria-label="Shortcuts"><a href="#guides">App guides</a></nav>
+<section class="lesson-section" aria-labelledby="compare-rough">
+<h2 id="compare-rough">Compare the rough passes</h2>
+<div class="control-panel">
+<label for="rough-frame">Compare frame <span class="visual-value" aria-hidden="true"><span id="rough-frame-label">85</span> of 120</span></label>
+<input id="rough-frame" type="range" min="1" max="120" value="85" aria-describedby="rough-cue">
+<div class="transport">
+<button type="button" class="secondary" id="back-frame">Previous frame</button>
+<button type="button" class="secondary" id="forward-frame">Next frame</button>
+<button type="button" class="secondary" id="cue-frame">Go to tap cue</button>
+<button type="button" id="play-rough">Play from start</button>
+</div>
+<p id="rough-cue">Tap cue · Frame 85</p>
+</div>
+<div class="comparison rough-comparison">
+<section class="sample"><h3>Reference</h3><canvas id="reference-shot" width="960" height="540" aria-hidden="true"></canvas><p id="reference-readout"></p></section>
+<section class="sample"><h3>Your Try</h3><canvas id="practice-shot" width="960" height="540" aria-hidden="true"></canvas><p id="practice-readout"></p></section>
+</div>
+<fieldset class="bounce-controls" id="rough-adjustments" hidden>
+<legend>Adjust Your Try</legend>
+<div><label for="rough-background">Background</label><select id="rough-background"><option value="busy">Busy</option><option value="simple">Simple</option></select></div>
+<div><label for="table-height">Table height</label><select id="table-height"><option value="-42" selected>Low</option><option value="0">Middle</option><option value="56">High</option></select></div>
+<div><label for="character-position">Character position (%) <span class="visual-value" aria-hidden="true"><span id="position-value">42</span></span></label><input id="character-position" type="range" min="38" max="52" value="42" step="1"><p>Move toward the cup by increasing the position.</p></div>
+<div class="transport"><button type="button" id="check-rough">Check the fix</button><button type="button" class="secondary" id="reset-rough">Reset Your Try</button></div>
+<p id="rough-feedback" role="status"></p>
+</fieldset>
+</section>
 <div class="tier-controls" role="group" aria-label="Lesson tier">
 <button type="button" data-tier="understand" aria-controls="understand" aria-pressed="true">Understand</button>
 <button type="button" data-tier="explore" aria-controls="explore" aria-pressed="false">Explore</button>
@@ -63,32 +89,6 @@
 <p><a href="#compare-rough">Check the rough contact pose</a></p>
 </details>
 
-<section class="lesson-section" aria-labelledby="compare-rough">
-<h2 id="compare-rough">Compare the rough passes</h2>
-<div class="control-panel">
-<label for="rough-frame">Compare frame <span class="visual-value" aria-hidden="true"><span id="rough-frame-label">85</span> of 120</span></label>
-<input id="rough-frame" type="range" min="1" max="120" value="85" aria-describedby="rough-cue">
-<div class="transport">
-<button type="button" class="secondary" id="back-frame">Previous frame</button>
-<button type="button" class="secondary" id="forward-frame">Next frame</button>
-<button type="button" class="secondary" id="cue-frame">Go to tap cue</button>
-<button type="button" id="play-rough">Play from start</button>
-</div>
-<p id="rough-cue">Tap cue · Frame 85</p>
-</div>
-<div class="comparison rough-comparison">
-<section class="sample"><h3>Reference</h3><canvas id="reference-shot" width="960" height="540" aria-hidden="true"></canvas><p id="reference-readout"></p></section>
-<section class="sample"><h3>Your Try</h3><canvas id="practice-shot" width="960" height="540" aria-hidden="true"></canvas><p id="practice-readout"></p></section>
-</div>
-<fieldset class="bounce-controls" id="rough-adjustments" hidden>
-<legend>Adjust Your Try</legend>
-<div><label for="rough-background">Background</label><select id="rough-background"><option value="busy">Busy</option><option value="simple">Simple</option></select></div>
-<div><label for="table-height">Table height</label><select id="table-height"><option value="-42" selected>Low</option><option value="0">Middle</option><option value="56">High</option></select></div>
-<div><label for="character-position">Character position (%) <span class="visual-value" aria-hidden="true"><span id="position-value">42</span></span></label><input id="character-position" type="range" min="38" max="52" value="42" step="1"><p>Move toward the cup by increasing the position.</p></div>
-<div class="transport"><button type="button" id="check-rough">Check the fix</button><button type="button" class="secondary" id="reset-rough">Reset Your Try</button></div>
-<p id="rough-feedback" role="status"></p>
-</fieldset>
-</section>
 <section class="lesson-section" id="guides">
 <h2>App quick guides</h2>
 <details><summary>2Dope</summary><p>Keep the storyboard nearby in <strong class="step-label"><img class="step-icon" src="assets/tool-visuals/2dope-board.svg" width="26" height="26" loading="lazy" decoding="async" alt=""><span>Story</span></strong> and use <strong class="step-label"><img class="step-icon" src="assets/tool-visuals/2dope-draw.svg" width="26" height="26" loading="lazy" decoding="async" alt=""><span>Draw</span></strong> or <strong class="step-label"><img class="step-icon" src="assets/tool-visuals/2dope-time.svg" width="26" height="26" loading="lazy" decoding="async" alt=""><span>Timing</span></strong> to step through the rough reach. Check whether the hand reads at the <a class="glossary-term" href="studio-reference.html?q=Contact%20pose">contact frame</a>.</p></details>
@@ -104,6 +104,7 @@
 <details><summary>Blender Grease Pencil</summary><p>Check the rough reach through the camera. Temporarily hide the background to check the silhouette, then use the timeline to compare the contact frame with the cue.</p></details>
 <p><a href="animatic.html">Review the timing and listen to the tap in the animatic</a></p>
 </section>
+<p class="analog-note" id="analog-note"><strong>Analog.</strong> Thumbnail the moment that’s hard to read on paper. Circle what gets lost and sketch one change beside it. <a href="animation-2d-course.html#animation-2d-thumbnails">Optional thumbnail templates</a></p>
 <section class="lesson-section" aria-labelledby="project-test-title">
 <h2 id="project-test-title">Try it in your project</h2>
 <ol class="project-flow" start="2">
@@ -114,7 +115,7 @@
 </section>
 <nav class="lesson-end" aria-label="Continue learning">
 <a class="lesson-end-next" id="next-step" href="editing.html"><span>Next step</span><strong>Screen the rough cut</strong></a>
-<a href="index.html#animation-2d-paths">2D Animation course guide</a>
+<a href="animation-2d-course.html#animation-2d-paths">2D Animation course guide</a>
 </nav>
 </main>
 <footer class="site-footer">
@@ -126,7 +127,13 @@
 </div>
 <div>
 <p class="footer-label" id="footer-resources">Resources</p>
-<nav class="footer-links" aria-labelledby="footer-resources">
+<nav class="footer-links" aria-labelledby="footer-resources">
+<a href="index.html#courses">Classes</a>
+<a href="studio-files.html">Files &amp; OneDrive</a>
+<a href="studio-reference.html">Glossary &amp; shortcuts</a>
+<a href="app-manuals.html">App manuals</a>
+<a href="interface-help.html">Fix your workspace</a>
+<a href="shot-check.html">Check your shot</a>
 <a href="accessibility.html">Rough Pass Accessibility</a>
 </nav>
 </div>

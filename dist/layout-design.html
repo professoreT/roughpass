@@ -22,7 +22,7 @@
 <a class="skip" href="#main">Skip to main content</a>
 <header class="site-header"><div class="wrap bar">
 <a class="brand" href="./"><span class="brand-mark" aria-hidden="true"></span>Rough Pass</a>
-<nav aria-label="Lesson navigation"><a href="index.html#search">Search Rough Pass</a><a href="#upa">UPA design reference</a></nav>
+<nav aria-label="Main"><a href="index.html#courses">Classes</a><a href="index.html#search">Search</a><a href="studio-reference.html">Glossary</a><a href="app-manuals.html">App manuals</a></nav>
 <span class="draft">Draft · For Review</span>
 </div></header>
 <main class="wrap lesson" id="main" tabindex="-1">
@@ -30,10 +30,36 @@
 <h1>Layout, Staging, and Design</h1>
 <p class="lede">Where do you want the audience to look when the action happens?</p>
 <nav class="lesson-route" aria-label="Course and next step">
-<a href="index.html#animation-2d-paths">2D Animation course guide</a><a href="#next-step">Next step</a>
+<a href="animation-2d-course.html#animation-2d-paths">2D Animation course guide</a><a href="#next-step">Next step</a>
 </nav>
-<p class="analog-note" id="analog-note"><strong>Analog.</strong> Use a paper thumbnail from your board. Block in the <a class="glossary-term" href="studio-reference.html?q=Foreground%2C%20middle%20ground%2C%20and%20background">foreground and background</a> with simple shapes, then circle where you want the eye to go first. <a href="./#animation-2d-thumbnails">Optional thumbnail templates</a></p>
+<nav class="section-nav page-shortcuts" aria-label="Shortcuts"><a href="#upa">UPA design reference</a></nav>
 
+<section class="lesson-section" aria-labelledby="layout-practice">
+<h2 id="layout-practice">Compare the staging</h2>
+<div class="control-panel">
+<div class="layout-controls">
+<div><label for="layout-mode">Study</label><select id="layout-mode"><option value="character">Character · Reach for the light</option><option value="abstract">Abstract shapes · Open and close</option></select></div>
+</div>
+<div class="comparison layout-pair">
+<section class="sample"><h3>Reference</h3><canvas id="reference-layout" width="640" height="360" aria-hidden="true"></canvas><p id="reference-layout-caption"></p></section>
+<section class="sample"><h3>Your Try</h3><canvas id="practice-layout" width="640" height="360" aria-hidden="true"></canvas><p id="practice-layout-caption"></p></section>
+</div>
+<div class="transport layout-poses" role="group" aria-label="Blocking poses">
+<button type="button" class="secondary" data-pose="0" aria-pressed="false">Start</button>
+<button type="button" class="secondary" data-pose="1" aria-pressed="true">Action</button>
+<button type="button" class="secondary" data-pose="2" aria-pressed="false">Finish</button>
+<button type="button" id="play-layout">Play three poses</button>
+</div>
+<div id="layout-adjustments" hidden>
+<div class="layout-controls">
+<div><label for="foreground-placement">Foreground position<span class="visually-hidden"> as a percentage</span> <span class="visual-value" aria-hidden="true"><span id="foreground-value">50%</span></span></label>
+<input id="foreground-placement" type="range" min="8" max="92" step="1" value="50"></div>
+<div><label for="layout-silhouette">Subject design</label><select id="layout-silhouette"><option value="open">Open silhouette</option><option value="compact">Compact silhouette</option></select></div>
+</div>
+<button type="button" id="reset-layout" class="secondary">Reset Your Try</button>
+</div>
+</div>
+</section>
 <div class="tier-controls" role="group" aria-label="Lesson tier">
 <button type="button" data-tier="understand" aria-pressed="true" aria-controls="understand">Understand</button>
 <button type="button" data-tier="explore" aria-pressed="false" aria-controls="explore">Explore</button>
@@ -68,32 +94,6 @@
 <p><a href="#layout-practice">Try the abstract staging study</a></p>
 </details>
 
-<section class="lesson-section" aria-labelledby="layout-practice">
-<h2 id="layout-practice">Compare the staging</h2>
-<div class="control-panel">
-<div class="layout-controls">
-<div><label for="layout-mode">Study</label><select id="layout-mode"><option value="character">Character · Reach for the light</option><option value="abstract">Abstract shapes · Open and close</option></select></div>
-</div>
-<div class="comparison layout-pair">
-<section class="sample"><h3>Reference</h3><canvas id="reference-layout" width="640" height="360" aria-hidden="true"></canvas><p id="reference-layout-caption"></p></section>
-<section class="sample"><h3>Your Try</h3><canvas id="practice-layout" width="640" height="360" aria-hidden="true"></canvas><p id="practice-layout-caption"></p></section>
-</div>
-<div class="transport layout-poses" role="group" aria-label="Blocking poses">
-<button type="button" class="secondary" data-pose="0" aria-pressed="false">Start</button>
-<button type="button" class="secondary" data-pose="1" aria-pressed="true">Action</button>
-<button type="button" class="secondary" data-pose="2" aria-pressed="false">Finish</button>
-<button type="button" id="play-layout">Play three poses</button>
-</div>
-<div id="layout-adjustments" hidden>
-<div class="layout-controls">
-<div><label for="foreground-placement">Foreground position<span class="visually-hidden"> as a percentage</span> <span class="visual-value" aria-hidden="true"><span id="foreground-value">50%</span></span></label>
-<input id="foreground-placement" type="range" min="8" max="92" step="1" value="50"></div>
-<div><label for="layout-silhouette">Subject design</label><select id="layout-silhouette"><option value="open">Open silhouette</option><option value="compact">Compact silhouette</option></select></div>
-</div>
-<button type="button" id="reset-layout" class="secondary">Reset Your Try</button>
-</div>
-</div>
-</section>
 
 <section class="lesson-section" id="parallax-study" aria-labelledby="parallax-title" data-model-source>
 <h2 id="parallax-title">Move the camera through layered space</h2>
@@ -134,6 +134,7 @@
 <p>Try it on paper or in your drawing app. Make two three-tone thumbnails of one shot. Change only the value behind the action, then compare where your eye goes first.</p>
 </details>
 
+<p class="analog-note" id="analog-note"><strong>Analog.</strong> Use a paper thumbnail from your board. Block in the <a class="glossary-term" href="studio-reference.html?q=Foreground%2C%20middle%20ground%2C%20and%20background">foreground and background</a> with simple shapes, then circle where you want the eye to go first. <a href="animation-2d-course.html#animation-2d-thumbnails">Optional thumbnail templates</a></p>
 <section class="lesson-section" id="production">
 <h2>Try it in your project</h2>
 <ol class="project-flow" start="2">
@@ -168,7 +169,7 @@
 
 <nav class="lesson-end" aria-label="Continue learning">
 <a class="lesson-end-next" id="next-step" href="animatic.html"><span>Next step</span><strong>Time the animatic</strong></a>
-<a href="index.html#animation-2d-paths">2D Animation course guide</a>
+<a href="animation-2d-course.html#animation-2d-paths">2D Animation course guide</a>
 </nav>
 </main>
 <footer class="site-footer">
@@ -180,7 +181,13 @@
 </div>
 <div>
 <p class="footer-label" id="footer-resources">Resources</p>
-<nav class="footer-links" aria-labelledby="footer-resources">
+<nav class="footer-links" aria-labelledby="footer-resources">
+<a href="index.html#courses">Classes</a>
+<a href="studio-files.html">Files &amp; OneDrive</a>
+<a href="studio-reference.html">Glossary &amp; shortcuts</a>
+<a href="app-manuals.html">App manuals</a>
+<a href="interface-help.html">Fix your workspace</a>
+<a href="shot-check.html">Check your shot</a>
 <a href="accessibility.html">Rough Pass Accessibility</a>
 </nav>
 </div>

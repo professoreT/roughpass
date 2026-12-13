@@ -1,5 +1,5 @@
 /* Sound as a Ruler · page-only styles. */
-.button-link { display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0 1rem; border: 1px solid var(--line); border-radius: .45rem; background: white; color: var(--ink); font-weight: 700; text-decoration: none; }
+.button-link { display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0 1rem; border: 1px solid var(--line); border-radius: var(--radius); background: white; color: var(--ink); font-weight: 700; text-decoration: none; }
 .button-link:hover { background: var(--mint-paper); }
 
 .sound-offsets { max-width: 34rem; margin-top: .75rem; }

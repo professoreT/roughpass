@@ -21,7 +21,7 @@
 <a class="skip" href="#main">Skip to main content</a>
 <header class="site-header"><div class="wrap bar">
 <a class="brand" href="./"><span class="brand-mark" aria-hidden="true"></span>Rough Pass</a>
-<nav aria-label="Lesson navigation"><a href="index.html#search">Search Rough Pass</a><a href="timing.html#bounce">Bouncing ball</a><a href="#guides">App guides</a></nav>
+<nav aria-label="Main"><a href="index.html#courses">Classes</a><a href="index.html#search">Search</a><a href="studio-reference.html">Glossary</a><a href="app-manuals.html">App manuals</a></nav>
 <span class="draft">Draft · For Review</span>
 </div></header>
 <main class="wrap lesson" id="main" tabindex="-1">
@@ -29,10 +29,27 @@
 <h1>Same Keys, Different Breakdown</h1>
 <p class="lede">How can one middle drawing change the way a hand reaches for a mug?</p>
 <nav class="lesson-route" aria-label="Course and next step">
-<a href="index.html#animation-2d-paths">2D Animation course guide</a><a href="#next-step">Next step</a>
+<a href="animation-2d-course.html#animation-2d-paths">2D Animation course guide</a><a href="#next-step">Next step</a>
 </nav>
-<p class="analog-note" id="analog-note"><strong>Analog.</strong> Thumbnail the start, middle, and end poses on paper. Draw an arrow through them to show the path you expect. <a href="studio-start.html#warmup-poses">Try the pose and hold warm-up</a>. <a href="./#animation-2d-thumbnails">Optional thumbnail templates</a></p>
+<nav class="section-nav page-shortcuts" aria-label="Shortcuts"><a href="timing.html#bounce">Bouncing ball</a><a href="#guides">App guides</a></nav>
 
+<section class="lesson-section" id="compare-reaches" aria-labelledby="compare-reaches-title">
+<h2 id="compare-reaches-title">Arc the reach over the counter</h2>
+<div class="rp-demo" id="reach-demo">
+<div class="rp-stage">
+<canvas id="reach-canvas" width="640" height="360" tabindex="0" role="slider" aria-label="Breakdown hand position" aria-describedby="reach-describe reach-keys-help"></canvas>
+<p class="rp-stage-hint" id="reach-keys-help">Drag the lime hand on the ◆ breakdown frame. Keyboard: focus the stage, then use the arrow keys (Shift for 5 px). Comma and period step frames; K plays.</p>
+<p class="visually-hidden" id="reach-describe"></p>
+</div>
+<div id="reach-timeline"></div>
+<div id="reach-spacing"></div>
+<div id="reach-toggles"></div>
+<p id="reach-check"></p>
+<div class="transport rp-actions">
+<button type="button" class="secondary" id="reach-reset">Reset Your Try</button>
+</div>
+</div>
+</section>
 <div class="tier-controls" role="group" aria-label="Lesson tier">
 <button type="button" data-tier="understand" aria-pressed="true" aria-controls="understand">Understand</button>
 <button type="button" data-tier="explore" aria-pressed="false" aria-controls="explore">Explore</button>
@@ -58,23 +75,6 @@
 <p class="tool-reference"><a href="tool-visuals.html#timelines">Find this tool · Timing and Flipbook</a></p>
 </section>
 
-<section class="lesson-section" id="compare-reaches" aria-labelledby="compare-reaches-title">
-<h2 id="compare-reaches-title">Arc the reach over the counter</h2>
-<div class="rp-demo" id="reach-demo">
-<div class="rp-stage">
-<canvas id="reach-canvas" width="640" height="360" tabindex="0" role="slider" aria-label="Breakdown hand position" aria-describedby="reach-describe reach-keys-help"></canvas>
-<p class="rp-stage-hint" id="reach-keys-help">Drag the lime hand on the ◆ breakdown frame. Keyboard: focus the stage, then use the arrow keys (Shift for 5 px). Comma and period step frames; K plays.</p>
-<p class="visually-hidden" id="reach-describe"></p>
-</div>
-<div id="reach-timeline"></div>
-<div id="reach-spacing"></div>
-<div id="reach-toggles"></div>
-<p id="reach-check"></p>
-<div class="transport rp-actions">
-<button type="button" class="secondary" id="reach-reset">Reset Your Try</button>
-</div>
-</div>
-</section>
 <details class="lesson-history" id="history">
 <summary>History · McCay’s split system</summary>
 <p>For <cite>Gertie the Dinosaur</cite> (1914), Winsor McCay planned important positions and filled in the action between them. A middle drawing can decide the path even when the start and finish stay fixed. <a href="https://www.loc.gov/static/programs/national-film-preservation-board/documents/gertie.pdf">Library of Congress · Gertie the Dinosaur essay (PDF)</a></p>
@@ -99,6 +99,7 @@
 <h2 id="film-title">Use it in your film</h2>
 <p>Every hero action in your short, a grab, a turn, a jump, is a start, an end and a breakdown that decides the path. Plan those three drawings first and trace the arc before you in-between. It is the fastest way to make motion feel alive.</p>
 </section>
+<p class="analog-note" id="analog-note"><strong>Analog.</strong> Thumbnail the start, middle, and end poses on paper. Draw an arrow through them to show the path you expect. <a href="studio-start.html#warmup-poses">Try the pose and hold warm-up</a>. <a href="animation-2d-course.html#animation-2d-thumbnails">Optional thumbnail templates</a></p>
 <section class="lesson-section" aria-labelledby="project-test-title">
 <h2 id="project-test-title">Bring to class</h2>
 <ol class="project-flow">
@@ -111,7 +112,7 @@
 </section>
 <nav class="lesson-end" aria-label="Continue learning">
 <a class="lesson-end-next" id="next-step" href="weight.html"><span>Next step</span><strong>Check weight and foot contact</strong></a>
-<a href="index.html#animation-2d-paths">2D Animation course guide</a>
+<a href="animation-2d-course.html#animation-2d-paths">2D Animation course guide</a>
 </nav>
 </main>
 <footer class="site-footer">
@@ -123,7 +124,13 @@
 </div>
 <div>
 <p class="footer-label" id="footer-resources">Resources</p>
-<nav class="footer-links" aria-labelledby="footer-resources">
+<nav class="footer-links" aria-labelledby="footer-resources">
+<a href="index.html#courses">Classes</a>
+<a href="studio-files.html">Files &amp; OneDrive</a>
+<a href="studio-reference.html">Glossary &amp; shortcuts</a>
+<a href="app-manuals.html">App manuals</a>
+<a href="interface-help.html">Fix your workspace</a>
+<a href="shot-check.html">Check your shot</a>
 <a href="accessibility.html">Rough Pass Accessibility</a>
 </nav>
 </div>

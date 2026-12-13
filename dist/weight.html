@@ -21,7 +21,7 @@
 <a class="skip" href="#main">Skip to main content</a>
 <header class="site-header"><div class="wrap bar">
 <a class="brand" href="./"><span class="brand-mark" aria-hidden="true"></span>Rough Pass</a>
-<nav aria-label="Lesson navigation"><a href="index.html#search">Search Rough Pass</a><a href="breakdowns.html">Breakdowns</a><a href="#guides">App guides</a></nav>
+<nav aria-label="Main"><a href="index.html#courses">Classes</a><a href="index.html#search">Search</a><a href="studio-reference.html">Glossary</a><a href="app-manuals.html">App manuals</a></nav>
 <span class="draft">Draft · For Review</span>
 </div></header>
 <main class="wrap lesson" id="main" tabindex="-1">
@@ -29,9 +29,26 @@
 <h1>Weight and Foot Contact</h1>
 <p class="lede">What makes a step feel like it lands on the ground?</p>
 <nav class="lesson-route" aria-label="Course and next step">
-<a href="index.html#animation-2d-paths">2D Animation course guide</a><a href="#next-step">Next step</a>
+<a href="animation-2d-course.html#animation-2d-paths">2D Animation course guide</a><a href="#next-step">Next step</a>
 </nav>
-<p class="analog-note" id="analog-note"><strong>Analog.</strong> Thumbnail two moments on paper. Show where the foot lands and where the weight settles. Mark the ground with one line. <a href="./#animation-2d-thumbnails">Optional thumbnail templates</a></p>
+<nav class="section-nav page-shortcuts" aria-label="Shortcuts"><a href="breakdowns.html">Breakdowns</a><a href="#guides">App guides</a></nav>
+<section class="lesson-section" aria-labelledby="step-title">
+<h2 id="step-title">Plant the foot</h2>
+<div class="rp-demo" id="step-demo">
+<div class="rp-stage">
+<canvas id="step-canvas" width="640" height="360" tabindex="0" role="slider" aria-label="Lime shoe position on the nearest key frame" aria-valuemin="240" aria-valuemax="360" aria-describedby="step-describe step-keys-help"></canvas>
+<p class="rp-stage-hint" id="step-keys-help">Drag the lime shoe on a ◆ key. Keyboard: focus the stage, then use ← and → (Shift for 5 px). Comma and period step frames; K plays.</p>
+<p class="visually-hidden" id="step-describe"></p>
+</div>
+<div id="step-timeline"></div>
+<div id="step-toggles"></div>
+<p id="step-check"></p>
+<div class="transport rp-actions">
+<button type="button" class="secondary" id="ice-step">Try ice</button>
+<button type="button" class="secondary" id="reset-step">Reset Your Try</button>
+</div>
+</div>
+</section>
 <div class="tier-controls" role="group" aria-label="Lesson tier">
 <button type="button" data-tier="understand" aria-pressed="true" aria-controls="understand">Understand</button>
 <button type="button" data-tier="explore" aria-pressed="false" aria-controls="explore">Explore</button>
@@ -56,23 +73,6 @@
 <p>This study isolates foot placement. The pose, timing, and reaction of the body help sell how heavy a step feels.</p>
 <p class="tool-reference"><a href="tool-visuals.html#timelines">Find this tool · Timing and Flipbook</a></p>
 </section>
-<section class="lesson-section" aria-labelledby="step-title">
-<h2 id="step-title">Plant the foot</h2>
-<div class="rp-demo" id="step-demo">
-<div class="rp-stage">
-<canvas id="step-canvas" width="640" height="360" tabindex="0" role="slider" aria-label="Lime shoe position on the nearest key frame" aria-valuemin="240" aria-valuemax="360" aria-describedby="step-describe step-keys-help"></canvas>
-<p class="rp-stage-hint" id="step-keys-help">Drag the lime shoe on a ◆ key. Keyboard: focus the stage, then use ← and → (Shift for 5 px). Comma and period step frames; K plays.</p>
-<p class="visually-hidden" id="step-describe"></p>
-</div>
-<div id="step-timeline"></div>
-<div id="step-toggles"></div>
-<p id="step-check"></p>
-<div class="transport rp-actions">
-<button type="button" class="secondary" id="ice-step">Try ice</button>
-<button type="button" class="secondary" id="reset-step">Reset Your Try</button>
-</div>
-</div>
-</section>
 <details class="lesson-history" id="history">
 <summary>History · A walk broken into photographs</summary>
 <p>In the 1880s, Eadweard Muybridge photographed walks in sequence for <cite>Animal Locomotion</cite>. In the walking plate, find the moment the shoe touches the ground and the moment the body passes over it. <a href="https://www.loc.gov/pictures/item/92502807/">Library of Congress · Muybridge locomotion plate</a></p>
@@ -95,6 +95,7 @@
 <details><summary>Blender Grease Pencil</summary><p>Check the foot in camera view and use onion skinning to compare the contact poses. If the camera moves, use a mark on the ground plane to check where the foot is planted.</p></details>
 <details><summary>Reading</summary><p>Richard Williams, <cite>The Animator’s Survival Kit</cite>, “Walks” (pp. 102–108), for contact and passing positions.</p></details>
 </section>
+<p class="analog-note" id="analog-note"><strong>Analog.</strong> Thumbnail two moments on paper. Show where the foot lands and where the weight settles. Mark the ground with one line. <a href="animation-2d-course.html#animation-2d-thumbnails">Optional thumbnail templates</a></p>
 <section class="lesson-section" aria-labelledby="project-test-title">
 <h2 id="project-test-title">Try it in your project</h2>
 <ol class="project-flow" start="2">
@@ -105,7 +106,7 @@
 </section>
 <nav class="lesson-end" aria-label="Continue learning">
 <a class="lesson-end-next" id="next-step" href="game-animation.html"><span>Next step</span><strong>Apply foot contact to a game action</strong></a>
-<a href="index.html#animation-2d-paths">2D Animation course guide</a>
+<a href="animation-2d-course.html#animation-2d-paths">2D Animation course guide</a>
 </nav>
 </main>
 <footer class="site-footer">
@@ -117,7 +118,13 @@
 </div>
 <div>
 <p class="footer-label" id="footer-resources">Resources</p>
-<nav class="footer-links" aria-labelledby="footer-resources">
+<nav class="footer-links" aria-labelledby="footer-resources">
+<a href="index.html#courses">Classes</a>
+<a href="studio-files.html">Files &amp; OneDrive</a>
+<a href="studio-reference.html">Glossary &amp; shortcuts</a>
+<a href="app-manuals.html">App manuals</a>
+<a href="interface-help.html">Fix your workspace</a>
+<a href="shot-check.html">Check your shot</a>
 <a href="accessibility.html">Rough Pass Accessibility</a>
 </nav>
 </div>

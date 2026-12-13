@@ -1,3 +1,11 @@
+// The 2D Animation guide moved off the home page; keep old links working.
+function followMoved2d() {
+  const moved = location.hash.match(/^#animation-2d-(first-pass|catch-up|paths|thumbnails|midterm|midterm-history|final)$/);
+  if (moved) location.replace('animation-2d-course.html#' + (moved[1] === 'first-pass' ? 'first-pass' : 'animation-2d-' + moved[1]));
+}
+followMoved2d();
+window.addEventListener('hashchange', followMoved2d);
+const topics = document.querySelector('#topics');
 const form = document.querySelector('#search');
 const query = document.querySelector('#query');
 const courseTitle = document.querySelector('#course-title');
@@ -290,7 +298,8 @@ function applySearch(value) {
   query.value = value;
   appliedQuery = value;
   filterTopics();
-  courseTitle.textContent = results.textContent ? 'Search results' : 'Find your class';
+  courseTitle.textContent = results.textContent ? 'Search results' : 'All class topics';
+  topics.hidden = !results.textContent && !hashInTopics();
   share.hidden = !results.textContent;
   shareFallback.hidden = true;
   shareStatus.textContent = '';
@@ -402,5 +411,17 @@ window.addEventListener('popstate', () => window.setTimeout(restoreSearch, 0));
 window.addEventListener('pageshow', event => {
   if (event.persisted) window.setTimeout(restoreSearch, 0);
 });
+// The full topic lists are the search index: show them for a search or a link into them.
+function hashInTopics() {
+  const target = location.hash.length > 1 && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+  return Boolean(target && topics.contains(target));
+}
+function revealHashTarget() {
+  if (!hashInTopics()) return;
+  topics.hidden = false;
+  document.getElementById(decodeURIComponent(location.hash.slice(1))).scrollIntoView();
+}
+window.addEventListener('hashchange', revealHashTarget);
 restoreSearch();
+revealHashTarget();
 document.querySelector('#search-live-option').hidden = false;

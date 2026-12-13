@@ -5,7 +5,7 @@
   gap: .65rem;
   margin-block: .85rem;
 }
-.easing-terms div { padding: .7rem; border: 1px solid var(--soft-line); border-radius: .4rem; background: var(--surface); }
+.easing-terms div { padding: .7rem; border: 1px solid var(--soft-line); border-radius: var(--radius); background: var(--surface); }
 .easing-terms dt { font-weight: 750; }
 .easing-terms dd { margin: .2rem 0 0; }
 .easing-settings {
@@ -34,7 +34,7 @@
   width: 100%;
   height: auto;
   border: 1px solid var(--soft-line);
-  border-radius: .45rem;
+  border-radius: var(--radius);
   background: var(--paper);
 }
 .easing-preview { margin-block: .5rem; }
@@ -67,7 +67,7 @@
   overflow: hidden;
   margin-bottom: .55rem;
   border: 1px solid var(--soft-line);
-  border-radius: .45rem;
+  border-radius: var(--radius);
   background: var(--paper);
 }
 .easing-viewport::after {
@@ -82,7 +82,7 @@
   position: absolute;
   inset: .4rem auto auto .4rem;
   padding: .15rem .4rem;
-  border-radius: .25rem;
+  border-radius: var(--radius-sm);
   background: var(--surface);
   color: var(--ink);
   font-size: .875rem;

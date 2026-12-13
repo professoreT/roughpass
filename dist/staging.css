@@ -6,7 +6,7 @@
 .shot[data-view="layout"] .guides { display: inline; }
 .shot[data-view="background"] .wall, .shot[data-view="background"] .floor, .shot[data-view="background"] .window, .shot[data-view="background"] .shelf { display: inline; }
 .shot[data-view="storyboard"] :is(.figure, .head, .arm, .cup) { background: white; }
-#blocking select { font: inherit; min-height: 2.85rem; border: 1px solid var(--line); background: white; color: var(--ink); border-radius: .4rem; padding: .35rem .6rem; margin-right: .5rem; }
+#blocking select { font: inherit; min-height: 2.85rem; border: 1px solid var(--line); background: white; color: var(--ink); border-radius: var(--radius); padding: .35rem .6rem; margin-right: .5rem; }
 .set { position: absolute; inset: 0; container-type: inline-size; }
 .shot[data-crop="tight"] .set { width: 145%; left: -32.625%; top: -22.5%; bottom: -22.5%; }
 .set span { position: absolute; display: block; }

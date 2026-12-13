@@ -18,7 +18,7 @@
 <a class="skip" href="#main">Skip to main content</a>
 <header class="site-header"><div class="wrap bar">
 <a class="brand" href="./"><span class="brand-mark" aria-hidden="true"></span>Rough Pass</a>
-<nav aria-label="Lesson navigation"><a href="index.html#search">Search Rough Pass</a><a href="#bounce">Bouncing ball</a><a href="#guides">App quick guides</a></nav>
+<nav aria-label="Main"><a href="index.html#courses">Classes</a><a href="index.html#search">Search</a><a href="studio-reference.html">Glossary</a><a href="app-manuals.html">App manuals</a></nav>
 <span class="draft">Draft · For Review</span>
 </div></header>
 <main class="wrap lesson" id="main" tabindex="-1">
@@ -28,44 +28,9 @@
 <p class="lede">Why does my animation jump when it stops?</p>
 </header>
 <nav class="lesson-route" aria-label="Course and next step">
-<a href="index.html#animation-2d-paths">2D Animation course guide</a><a href="#next-step">Next step</a>
+<a href="animation-2d-course.html#animation-2d-paths">2D Animation course guide</a><a href="#next-step">Next step</a>
 </nav>
-<p class="analog-note" id="analog-note"><strong>Analog.</strong> Thumbnail two versions of the same move on paper. Add dots for the frame positions and crowd the last few dots together on one. <a href="./#animation-2d-thumbnails">Optional thumbnail templates</a></p>
-<div class="tier-controls" role="group" aria-label="Lesson tier">
-<button type="button" data-tier="understand" aria-pressed="true" aria-controls="understand">Understand</button>
-<button type="button" data-tier="explore" aria-pressed="false" aria-controls="explore">Explore</button>
-<button type="button" data-tier="technical" aria-pressed="false" aria-controls="technical">Technical</button>
-</div>
-<section id="understand" class="tier-copy">
-<section class="quick-read" id="quick-read-spacing" aria-labelledby="quick-read-spacing-title">
-  <div>
-    <h2 id="quick-read-spacing-title">Quick read · Timing and spacing</h2>
-    <p>Take one step on every beat. Shorter steps make you slow down while the beat stays steady. In the demo, each step is the distance the ball moves between frames.</p>
-    <nav class="quick-read-links" aria-label="Timing and spacing next steps">
-      <a href="#try-spacing">Try a smoother stop</a>
-      <a href="#frame-chart">Read the frame chart</a>
-    </nav>
-  </div>
-  <div class="quick-read-figures">
-    <figure><img src="assets/quick-read/spacing-even.png" width="560" height="276" alt="Five footprints with equal gaps from start to finish." decoding="async"><figcaption>Same-size steps</figcaption></figure>
-    <figure><img src="assets/quick-read/spacing-ease-out.png" width="560" height="276" alt="Five footprints cover the same distance, with the smallest gaps near the finish." decoding="async"><figcaption>Shorter steps near the end</figcaption></figure>
-  </div>
-</section>
-<h2>Same duration. Different motion.</h2>
-<p>On paper, mark a start and a finish. Where would you put the last few drawings if a ball were slowing to a stop? <a class="glossary-term" href="studio-reference.html?q=Timing">Timing</a> tells us when each drawing appears. <a class="glossary-term" href="studio-reference.html?q=Spacing">Spacing</a> tells us how far the ball moves between drawings.</p>
-<p>The examples below travel the same distance in seven frames. Select <strong>Play both</strong> to compare them, or step through the last three frames. Notice how the gaps shrink in the reference.</p>
-</section>
-<section id="explore" class="tier-copy" hidden>
-<h2 id="try-spacing">Try a smoother stop</h2>
-<p>Your Try stalls at frame 5, then lurches. Drag the 5 and 6 markers, type positions, or choose <strong>Try a smoother stop</strong>. The stop reads as smooth when every gap from frame 3 to frame 7 is smaller than the one before. <strong>Check it</strong> tells you when it is.</p>
-</section>
-<section id="technical" class="tier-copy" hidden>
-<h2>Read the frame chart</h2>
-<p>Each row shows the object’s position as a percentage of the path and the distance it moved since the previous frame. Smaller distances near the end produce a gradual stop. Use the numbers as a reference while you draw.</p>
-<a href="#frame-chart">Go to the frame chart</a>
-<p class="tool-reference"><a href="tool-visuals.html#timelines">Find this tool · Timing and Flipbook</a></p>
-</section>
-
+<nav class="section-nav page-shortcuts" aria-label="Shortcuts"><a href="#bounce">Bouncing ball</a><a href="#guides">App quick guides</a></nav>
 <section class="lab" id="motion-comparison" aria-label="Motion comparison">
 <div class="control-panel">
   <div><label for="frame">Compare frame <span class="visual-value" aria-hidden="true"><span id="frame-number">1</span> of 7</span></label><input id="frame" type="range" min="1" max="7" value="1"></div>
@@ -107,6 +72,42 @@
 <p>In the starting Your Try, the gaps from frame 3 on are 20%, 6%, 19%, and 3%. The ball stalls, lurches, then stops dead. Try frame 5 at 86% and frame 6 at 95%. Those gaps become 20%, 14%, 9%, and 5%. Each gap is now smaller than the one before, so the ball slows into the stop without speeding up again. <a href="#frame-chart">Compare every frame in the chart</a>.</p>
 </details>
 </section>
+<div class="tier-controls" role="group" aria-label="Lesson tier">
+<button type="button" data-tier="understand" aria-pressed="true" aria-controls="understand">Understand</button>
+<button type="button" data-tier="explore" aria-pressed="false" aria-controls="explore">Explore</button>
+<button type="button" data-tier="technical" aria-pressed="false" aria-controls="technical">Technical</button>
+</div>
+<section id="understand" class="tier-copy">
+<section class="quick-read" id="quick-read-spacing" aria-labelledby="quick-read-spacing-title">
+  <div>
+    <h2 id="quick-read-spacing-title">Quick read · Timing and spacing</h2>
+    <p>Take one step on every beat. Shorter steps make you slow down while the beat stays steady. In the demo, each step is the distance the ball moves between frames.</p>
+    <nav class="quick-read-links" aria-label="Timing and spacing next steps">
+      <a href="#try-spacing">Try a smoother stop</a>
+      <a href="#frame-chart">Read the frame chart</a>
+    </nav>
+  </div>
+  <div class="quick-read-figures">
+    <figure><img src="assets/quick-read/spacing-even.png" width="560" height="276" alt="Five footprints with equal gaps from start to finish." decoding="async"><figcaption>Same-size steps</figcaption></figure>
+    <figure><img src="assets/quick-read/spacing-ease-out.png" width="560" height="276" alt="Five footprints cover the same distance, with the smallest gaps near the finish." decoding="async"><figcaption>Shorter steps near the end</figcaption></figure>
+  </div>
+</section>
+<h2>Same duration. Different motion.</h2>
+<p>On paper, mark a start and a finish. Where would you put the last few drawings if a ball were slowing to a stop? <a class="glossary-term" href="studio-reference.html?q=Timing">Timing</a> tells us when each drawing appears. <a class="glossary-term" href="studio-reference.html?q=Spacing">Spacing</a> tells us how far the ball moves between drawings.</p>
+<p>The examples below travel the same distance in seven frames. Select <strong>Play both</strong> to compare them, or step through the last three frames. Notice how the gaps shrink in the reference.</p>
+</section>
+<section id="explore" class="tier-copy" hidden>
+<h2 id="try-spacing">Try a smoother stop</h2>
+<p>Your Try stalls at frame 5, then lurches. Drag the 5 and 6 markers, type positions, or choose <strong>Try a smoother stop</strong>. The stop reads as smooth when every gap from frame 3 to frame 7 is smaller than the one before. <strong>Check it</strong> tells you when it is.</p>
+</section>
+<section id="technical" class="tier-copy" hidden>
+<h2>Read the frame chart</h2>
+<p>Each row shows the object’s position as a percentage of the path and the distance it moved since the previous frame. Smaller distances near the end produce a gradual stop. Use the numbers as a reference while you draw.</p>
+<a href="#frame-chart">Go to the frame chart</a>
+<p class="tool-reference"><a href="tool-visuals.html#timelines">Find this tool · Timing and Flipbook</a></p>
+</section>
+
+<p class="analog-note" id="analog-note"><strong>Analog.</strong> Thumbnail two versions of the same move on paper. Add dots for the frame positions and crowd the last few dots together on one. <a href="animation-2d-course.html#animation-2d-thumbnails">Optional thumbnail templates</a></p>
 <section class="lesson-section" aria-labelledby="project-test-title">
 <h2 id="project-test-title">Try it in your project</h2>
 <ol class="project-flow" start="2">
@@ -118,7 +119,7 @@
 
 <section id="bounce" class="lesson-section">
 <h2>Bouncing ball</h2>
-<p class="analog-note"><strong>Analog.</strong> Thumbnail the release, floor contact, and top of the rebound on paper. Mark where you expect drawings to bunch up. <a href="./#animation-2d-thumbnails">Optional thumbnail templates</a></p>
+<p class="analog-note"><strong>Analog.</strong> Thumbnail the release, floor contact, and top of the rebound on paper. Mark where you expect drawings to bunch up. <a href="animation-2d-course.html#animation-2d-thumbnails">Optional thumbnail templates</a></p>
 <details class="lesson-history" id="history">
 <summary>History · Galileo and the gaps between frames</summary>
 <p>Galileo used inclined planes to study acceleration in the 1600s. In an idealized fall from rest, doubling the time quadruples the distance. At a constant <a class="glossary-term" href="studio-reference.html?q=Frame%20rate">frame rate</a>, that acceleration shows up as larger gaps between positions. <a href="https://catalogue.museogalileo.it/indepth/GalileosLawFallingBodies.html">Museo Galileo · The law of falling bodies</a></p>
@@ -179,7 +180,7 @@
 
 <nav class="lesson-end" aria-label="Continue learning">
 <a class="lesson-end-next" id="next-step" href="animatic.html#comparison-title"><span>Next step</span><strong>Apply timing to an animatic</strong></a>
-<a href="index.html#animation-2d-paths">2D Animation course guide</a>
+<a href="animation-2d-course.html#animation-2d-paths">2D Animation course guide</a>
 </nav>
 </main>
 <footer class="site-footer">
@@ -191,7 +192,13 @@
 </div>
 <div>
 <p class="footer-label" id="footer-resources">Resources</p>
-<nav class="footer-links" aria-labelledby="footer-resources">
+<nav class="footer-links" aria-labelledby="footer-resources">
+<a href="index.html#courses">Classes</a>
+<a href="studio-files.html">Files &amp; OneDrive</a>
+<a href="studio-reference.html">Glossary &amp; shortcuts</a>
+<a href="app-manuals.html">App manuals</a>
+<a href="interface-help.html">Fix your workspace</a>
+<a href="shot-check.html">Check your shot</a>
 <a href="accessibility.html">Rough Pass Accessibility</a>
 </nav>
 </div>
