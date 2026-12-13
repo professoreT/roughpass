@@ -127,7 +127,7 @@ ${w.goals.map((g) => `<li>${g}</li>`).join('\n')}
 </section>
 
 <nav class="section-nav" aria-label="On this page">
-<a href="#steps">This week’s steps</a><a href="#hand-in">Hand it in</a><a href="#go-deeper">Go deeper</a><a href="#catch-up">Missed this week?</a>
+<a href="#steps">This week’s steps</a><a href="#hand-in">Hand it in</a><a href="#go-deeper">Go deeper</a><a href="#catch-up">Catch up</a>
 </nav>
 
 <section class="lesson-section" id="steps" aria-labelledby="steps-title">
@@ -154,7 +154,7 @@ ${deeper}
 </section>
 
 <details class="course-catch-up" id="catch-up">
-<summary>${emo('🩹')}Missed this week?</summary>
+<summary>${emo('🔁')}Catch up on this week</summary>
 <ol class="catch-up-steps">
 <li><strong>What we practiced.</strong> ${w.catchUp.practiced}</li>
 <li><strong>What to try.</strong> ${w.catchUp.try}</li>
