@@ -1,0 +1,22 @@
+[
+  {
+    "name": "rp-timing-1.gif",
+    "src": "dist/assets/simple/demos/rp-timing-1.gif"
+  },
+  {
+    "name": "rp-timing-2.gif",
+    "src": "dist/assets/simple/demos/rp-timing-2.gif"
+  },
+  {
+    "name": "spacing-guide-1920x1080.png",
+    "src": "dist/templates/animation-2d/spacing-guide-1920x1080.png"
+  },
+  {
+    "name": "bounce-guide-1920x1080.png",
+    "src": "dist/templates/animation-2d/bounce-guide-1920x1080.png"
+  },
+  {
+    "name": "timing-guides-print.pdf",
+    "src": "dist/templates/animation-2d/timing-guides-print.pdf"
+  }
+]

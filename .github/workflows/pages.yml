@@ -29,6 +29,8 @@ jobs:
         run: node scripts/check-studio-reference.mjs
       - name: Check week pages are current and their links resolve
         run: node scripts/build-weeks.mjs --check
+      - name: Check simple lessons, Templates & files pages and Canvas copies are current
+        run: node scripts/build-lessons.mjs --check
       - uses: actions/configure-pages@v6
       - uses: actions/upload-pages-artifact@v5
         with:
