@@ -18,5 +18,45 @@
   {
     "name": "timing-guides-print.pdf",
     "src": "dist/templates/animation-2d/timing-guides-print.pdf"
+  },
+  {
+    "name": "rp-animation-2d-easing-1.gif",
+    "src": "dist/assets/simple/demos/rp-animation-2d-easing-1.gif"
+  },
+  {
+    "name": "easing-holds-guide-1920x1080.png",
+    "src": "dist/templates/animation-2d/easing-holds-guide-1920x1080.png"
+  },
+  {
+    "name": "rp-anticipation-1.gif",
+    "src": "dist/assets/simple/demos/rp-anticipation-1.gif"
+  },
+  {
+    "name": "anticipation-guide-1920x1080.png",
+    "src": "dist/templates/animation-2d/anticipation-guide-1920x1080.png"
+  },
+  {
+    "name": "hit-track.wav",
+    "src": "dist/assets/audio/hit-track.wav"
+  },
+  {
+    "name": "hit-track.mp3",
+    "src": "dist/assets/audio/hit-track.mp3"
+  },
+  {
+    "name": "rp-breakdowns-1.gif",
+    "src": "dist/assets/simple/demos/rp-breakdowns-1.gif"
+  },
+  {
+    "name": "breakdown-arc-guide-1920x1080.png",
+    "src": "dist/templates/animation-2d/breakdown-arc-guide-1920x1080.png"
+  },
+  {
+    "name": "rp-weight-1.gif",
+    "src": "dist/assets/simple/demos/rp-weight-1.gif"
+  },
+  {
+    "name": "foot-plant-guide-1920x1080.png",
+    "src": "dist/templates/animation-2d/foot-plant-guide-1920x1080.png"
   }
 ]

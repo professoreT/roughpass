@@ -81,7 +81,7 @@ const stepHead = (n, id, text) => `<h2 id="${id}"><span class="step-number" aria
 const gifName = (slug, i) => `rp-${slug}-${i + 1}.gif`;
 
 function demoHtml(demo) {
-  const tracks = demo.tracks.map((t) => `<div class="demo-track" data-frames="${esc(JSON.stringify(t.frames))}">
+  const tracks = demo.tracks.map((t) => `<div class="demo-track" data-frames="${esc(JSON.stringify(t.frames))}"${t.mark != null ? ` data-mark="${t.mark}"` : ''}${t.block ? ` data-block="${esc(JSON.stringify(t.block))}"` : ''}>
 <span class="demo-label">${esc(t.label)}${t.note ? ` <small>· ${esc(t.note)}</small>` : ''}</span>
 <div class="demo-stage"></div>
 </div>`).join('\n');
@@ -282,6 +282,22 @@ function renderCanvas(course, l) {
 }
 
 // ---------- build ----------
+// A demo with a guide also makes a 1920x1080 draw-over PNG (scripts/render-demo-gifs.py) that
+// becomes a download card, so every motion lesson has a file to use in the app.
+const courses = [];
+for (const id of courseIds) {
+  const course = (await import(pathToFileURL(join(root, 'content', 'lessons', `${id}.mjs`)))).default;
+  courses.push(course);
+  for (const l of course.lessons) for (const b of l.try) {
+    const g = b.demo?.guide;
+    if (!g || files[g.key]) continue;
+    files[g.key] = {
+      course: id, group: 'draw-over', title: g.title, label: 'Download PNG',
+      path: `templates/${id}/${g.key}-1920x1080.png`, preview: `assets/simple/${g.key}.webp`,
+      meta: `PNG · 1920 × 1080 · ${course.appsShort}`, text: g.text, use: [`${l.slug}.html`, l.title],
+    };
+  }
+}
 const outputs = new Map(); // path relative to repo root → text
 const demos = [];
 const canvasFiles = {};
@@ -294,7 +310,7 @@ for (const id of courseIds) {
     outputs.set(`canvas-export/${id}/rp-${l.slug}.md`, md);
     for (const u of used) canvasFiles[id].set(u.name, u.src);
     let i = 0;
-    for (const b of l.try) if (b.demo) demos.push({name: gifName(l.slug, i++), ...b.demo});
+    for (const b of l.try) if (b.demo) demos.push({name: gifName(l.slug, i++), course: id, lesson: l.title, ...b.demo});
   }
   outputs.set(`dist/${course.id}-files.html`, renderFilesPage(course));
   outputs.set(`canvas-export/${id}/files.json`, JSON.stringify([...canvasFiles[id]].map(([name, src]) => ({name, src})), null, 2) + '\n');
@@ -319,7 +335,8 @@ for (const [file, markup] of outputs) {
 for (const id of courseIds) for (const [name, src] of canvasFiles[id]) {
   if (!src.includes('/demos/') && !existsSync(join(root, src))) problems.push(`canvas ${id}: ${src} (missing file for ${name})`);
 }
-const missingGifs = demos.filter((d) => !existsSync(join(site, 'assets', 'simple', 'demos', d.name)));
+const missingGifs = demos.filter((d) => !existsSync(join(site, 'assets', 'simple', 'demos', d.name))
+  || (d.guide && !existsSync(join(site, 'templates', d.course, `${d.guide.key}-1920x1080.png`))));
 
 let stale = 0;
 for (const [file, text] of outputs) {

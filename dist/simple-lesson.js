@@ -7,11 +7,29 @@
     const tracks = [...demo.querySelectorAll('.demo-track')].map(track => {
       const frames = JSON.parse(track.dataset.frames).map(f => Array.isArray(f) ? f : [f, 0, 1, 1]);
       const stage = track.querySelector('.demo-stage');
-      frames.forEach(([x, y], i) => {
+      // A floor mark (where a foot should stay) and a block (something to arc over).
+      if (track.dataset.mark) {
+        const mark = document.createElement('span');
+        mark.className = 'floor-mark';
+        mark.style.left = track.dataset.mark + '%';
+        stage.append(mark);
+      }
+      if (track.dataset.block) {
+        const [x0, x1, h] = JSON.parse(track.dataset.block);
+        const block = document.createElement('span');
+        block.className = 'block';
+        Object.assign(block.style, {left: x0 + '%', width: (x1 - x0) + '%', height: `calc(${h}% * .78)`});
+        stage.append(block);
+      }
+      // One ghost per drawing: a held drawing (same spot as the frame before) gets no new ghost.
+      let drawing = 0;
+      frames.forEach(([x, y, sx, sy], i) => {
+        const prev = frames[i - 1];
+        if (prev && prev[0] === x && prev[1] === y && prev[2] === sx && prev[3] === sy) return;
         const ghost = document.createElement('span');
         ghost.className = 'ghost';
         ghost.setAttribute('aria-hidden', 'true');
-        ghost.textContent = i + 1;
+        ghost.textContent = ++drawing;
         ghost.style.left = x + '%';
         ghost.style.bottom = `calc(${y}% * .78)`;
         stage.append(ghost);

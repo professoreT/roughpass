@@ -2,12 +2,53 @@
 // Text may hold simple inline HTML (strong, code, kbd, links). Keep each part short.
 const EVEN_7 = [0, 16.7, 33.3, 50, 66.7, 83.3, 100];
 const SLOW_STOP_7 = [0, 30, 55, 75, 88, 96, 100];
+const r1 = (n) => Math.round(n * 10) / 10;
+const flat = (xs) => xs.map((x) => [x, 0, 1, 1]);
+
+// Ease out over 12 steps, then the same move held on twos and on threes.
+const EASE_OUT_13 = Array.from({length: 13}, (_, i) => r1(100 * (1 - (1 - i / 12) ** 2)));
+const onTwos = EASE_OUT_13.map((_, i) => EASE_OUT_13[i === 12 ? 12 : i - (i % 2)]);
+const onThrees = EASE_OUT_13.map((_, i) => EASE_OUT_13[i === 12 ? 12 : i - (i % 3)]);
+
+// A reach from the rest pose to the mug over 13 frames: slow out, slow in.
+const easeInOut = (t) => (t < 0.5 ? 2 * t * t : 1 - 2 * (1 - t) ** 2);
+const REACH = Array.from({length: 13}, (_, i) => easeInOut(i / 12));
+const reachStraight = REACH.map((s) => [r1(5 + 85 * s), 0, 1, 1]);
+const reachArc = REACH.map((s) => [r1(5 + 85 * s), r1(70 * Math.sin(Math.PI * s)), 1, 1]);
+
+// The same three steps for every "draw over the guide" exercise, in each app.
+function guideSteps(png, frames, layer, extra = {}) {
+  return {
+    animate: [
+      `Choose <strong>File › Import › Import to Stage</strong> and pick <code>${png}</code>. Name the layer <strong>guide</strong> and click its lock icon.`,
+      `On the guide layer, click frame ${frames} and press <kbd>F5</kbd> so the guide shows on every frame.`,
+      `Add a layer named <strong>${layer}</strong>. On frame 1, draw on circle 1.`,
+      extra.animate || 'Turn on <strong>Onion Skin</strong> under the Timeline. Press <kbd>F7</kbd> for a blank keyframe and draw on the next circle. Repeat for every circle.',
+      'Press <kbd>Enter</kbd> to play. Hide the guide layer (eye icon) before you export.',
+    ],
+    tahoma: [
+      `Drag <code>${png}</code> into the first column of the Xsheet.`,
+      `Select the guide’s cells from frame 1 to frame ${frames} and choose <strong>Cells › Fill In Empty Cells</strong>, so the guide shows on every frame.`,
+      'Click column 2, frame 1, pick the <strong>Brush</strong> tool and draw on circle 1.',
+      extra.tahoma || 'Turn on onion skin, then draw on the next frame and the next circle until every circle has a drawing.',
+      'Press Play under the viewer. Turn off the guide column’s preview toggle before you render.',
+    ],
+    dreams: [
+      `Save <code>${png}</code> to Photos or Files, then insert it into a 1920 × 1080 movie on its own track.`,
+      'Add a new track for your drawings and switch to <strong>Flipbook</strong>.',
+      'Turn on onion skin in the Flipbook settings so you can see the last drawing.',
+      extra.dreams || 'Draw on circle 1, then one drawing per circle in order.',
+      'Tap Play. Hide the guide track before you export.',
+    ],
+  };
+}
 
 export default {
   id: 'animation-2d',
   name: '2D Animation',
   hub: ['animation-2d-course.html#animation-2d-paths', '2D Animation course guide'],
   apps: [['animate', 'Adobe Animate'], ['tahoma', 'Tahoma2D'], ['dreams', 'Procreate Dreams']],
+  appsShort: 'Animate, Tahoma2D, Dreams',
   canvas: {builder: 'curriculum-cc', course: 'dma20'},
   fileGroups: [
     {id: 'draw-over', name: 'Draw over', intro: 'PNG guides to put on a locked layer in your app. Hide the layer before you export.'},
@@ -97,6 +138,178 @@ export default {
       ],
       related: 'More motion practice: <a href="animation-2d-easing.html">easing on ones, twos and threes</a> · <a href="breakdowns.html">breakdowns</a> · <a href="anticipation.html">anticipation</a>',
       next: ['animatic.html#comparison-title', 'Apply timing to an animatic'],
+    },
+
+    {
+      slug: 'animation-2d-easing',
+      title: 'Easing on Ones, Twos and Threes',
+      lede: 'Same move, fewer drawings. Holding each drawing for two or three frames saves work and changes the feel.',
+      ids: {try: 'drawing-easing-lab'},
+      try: [{
+        text: 'All three balls make the same slow-stop move in <strong>13 frames</strong>. The top one gets a new drawing every frame. The others hold each drawing for 2 or 3 frames. Count the dashed circles: that is how many drawings each one needs.',
+        demo: {
+          fps: 8,
+          alt: 'Three balls make the same easing move. On ones the ball moves every frame with 13 drawings. On twos it steps every second frame with 7 drawings. On threes it jumps every third frame with 5 drawings.',
+          tracks: [
+            {label: 'On ones', note: 'a new drawing every frame', frames: flat(EASE_OUT_13)},
+            {label: 'On twos', note: 'each drawing held 2 frames', frames: flat(onTwos)},
+            {label: 'On threes', note: 'each drawing held 3 frames', frames: flat(onThrees)},
+          ],
+          guide: {key: 'easing-holds-guide', title: 'Ones, twos and threes guide', text: 'The same slow stop drawn on ones, twos and threes, with every drawing numbered.'},
+        },
+        takeaway: '<a class="glossary-term" href="studio-reference.html?q=Easing">Easing</a> decides where each drawing goes. Ones, twos or threes decide how long each drawing stays. Slow, quiet moves read fine on twos. Fast moves often need ones.',
+      }],
+      apps: {
+        intro: 'Draw the <strong>On twos</strong> row from the <a href="#downloads">guide</a>, holding each drawing for two frames.',
+        steps: guideSteps('easing-holds-guide-1920x1080.png', 13, 'ball', {
+          animate: 'Turn on <strong>Onion Skin</strong>. Press <kbd>F7</kbd> two frames later for each new drawing, so every drawing holds for two frames. Draw on the next circle each time.',
+          tahoma: 'Turn on onion skin. Draw on frames 1, 3, 5, 7, 9, 11 and 13, then select the column and use <strong>Cells › Fill In Empty Cells</strong> so each drawing holds for two frames.',
+          dreams: 'Draw one drawing per circle, then drag each drawing’s frame handle so it lasts two frames.',
+        }),
+        after: 'Play it next to the same move on ones. Which one would you keep for a slow, calm move?',
+      },
+      downloads: ['easing-holds-guide'],
+      check: [
+        'Your ball starts and stops on the same frames as the guide.',
+        'On twos, every drawing stays on screen for exactly two frames.',
+        'The drawings still bunch together near the stop.',
+      ],
+      moreLead: 'Draw the first and last pose of a move. Between them, draw three poses evenly, then a second version with the poses crowded near the end.',
+      more: [
+        {id: 'drawing-easing-text', summary: 'Compare the moves in numbers', html: `<p>At 24 fps the move lasts about half a second. On ones it needs 13 drawings, on twos 7, and on threes 5. Each version stops in the same place on the same frame.</p>
+<table><caption>Position along the path, in percent</caption>
+<thead><tr><th scope="col">Frame</th><th scope="col">Ones</th><th scope="col">Twos</th><th scope="col">Threes</th></tr></thead>
+<tbody>${EASE_OUT_13.map((e, i) => `<tr><td>${i + 1}</td><td>${e}</td><td>${onTwos[i]}</td><td>${onThrees[i]}</td></tr>`).join('')}</tbody>
+</table>`},
+        {summary: 'Ease in, ease out, ease in-out', html: '<p><strong>Ease out</strong> starts fast and settles. <strong>Ease in</strong> starts slow and speeds up. <strong>Ease in-out</strong> is slow at both ends. Pick the one that matches what the object is doing: a thrown ball eases out of the throw, a car eases in as it starts.</p>'},
+        {summary: 'History · from exposure sheets to timeline blocks', html: '<p>An exposure sheet told the camera operator how many frames to shoot each drawing. A digital timeline shows the same choice as a block with a length. Animating quiet moments on twos saves drawings for the fast moments that need them.</p>'},
+      ],
+      related: 'Start with <a href="timing.html">Timing and Spacing</a> if spacing is new.',
+      next: ['animatic.html#comparison-title', 'Check the timing of a full shot in the animatic'],
+    },
+
+    {
+      slug: 'anticipation',
+      title: 'Anticipation and Follow-Through',
+      lede: 'Before a big move, go the other way first. After it, let it overshoot a little and settle.',
+      ids: {try: 'hit-practice'},
+      try: [{
+        text: 'Both balls launch on <strong>frame 7</strong>. The bottom one squashes back first, stretches as it moves, overshoots the finish and settles.',
+        demo: {
+          fps: 8,
+          alt: 'Two balls launch on frame 7. The top one just slides and stops dead. The bottom one squashes back first, stretches as it moves, overshoots the finish and settles back.',
+          tracks: [
+            {label: 'No anticipation', note: 'starts and stops suddenly', frames: flat([10, 10, 10, 10, 10, 10, 35, 60, 85, 90, 90, 90, 90, 90, 90, 90])},
+            {label: 'Wind-up and settle', note: 'back first, overshoot after', frames: [[10, 0, 1, 1], [10, 0, 1, 1], [8, 0, 1.08, 0.92], [6, 0, 1.15, 0.85], [5, 0, 1.2, 0.8], [5, 0, 1.2, 0.8], [30, 0, 0.85, 1.15], [55, 0, 0.85, 1.15], [80, 0, 0.9, 1.1], [95, 0, 1, 1], [97, 0, 1, 1], [94, 0, 1, 1], [91, 0, 1, 1], [90, 0, 1, 1], [90, 0, 1, 1], [90, 0, 1, 1]]},
+          ],
+          guide: {key: 'anticipation-guide', title: 'Anticipation guide', text: 'A wind-up, a launch on frame 7 and a settle, next to the same move without them.'},
+        },
+        takeaway: '<a class="glossary-term" href="studio-reference.html?q=Anticipation">Anticipation</a> tells the audience something is about to happen. <a class="glossary-term" href="studio-reference.html?q=Follow-through">Follow-through</a> shows the move had force. Keep the main hit on the same frame and add the wind-up before it.',
+      }],
+      apps: {
+        intro: 'Draw the <strong>Wind-up and settle</strong> row from the <a href="#downloads">guide</a>. Squash on the wind-up, stretch on the fast frames.',
+        steps: guideSteps('anticipation-guide-1920x1080.png', 16, 'ball'),
+        after: 'Want a sound cue? Import the <a href="#downloads">hit track</a> and put the launch drawing on a hit.',
+      },
+      downloads: ['anticipation-guide', 'hit-track'],
+      check: [
+        'The ball moves back a little before it launches.',
+        'The launch happens on the same frame in both versions.',
+        'The ball goes past the finish, then settles back.',
+      ],
+      moreLead: 'Thumbnail three poses for any action: the wind-up, the hit and the settle. Stick figures are fine.',
+      more: [
+        {summary: 'Where you see it', html: '<p>A jump starts with a crouch. A throw starts with the arm going back. A door slam ends with a small bounce. Anything heavy or fast needs more wind-up; anything light needs less.</p>'},
+        {summary: 'History · Neighbours (1952)', html: '<p>In <cite>Neighbours</cite>, Norman McLaren animated live actors one frame at a time, a technique called pixilation. Every big move gets a clear pose before it. <a href="https://www.nfb.ca/film/neighbours_voisins/">National Film Board of Canada · Neighbours</a></p>'},
+      ],
+      related: 'Time your hits to sound in <a href="sound-ruler.html">Sound ruler</a>.',
+      next: ['animatic.html#comparison-title', 'Time a cue in an animatic'],
+    },
+
+    {
+      slug: 'breakdowns',
+      title: 'Keys and Breakdowns',
+      lede: 'Same start, same finish. The drawing in the middle decides the path.',
+      ids: {try: 'compare-reaches'},
+      try: [{
+        text: 'A hand reaches past a counter in <strong>13 frames</strong>. Both versions have the same first and last drawing. Only the middle drawing, the <strong>breakdown</strong>, is different.',
+        demo: {
+          bounce: true, fps: 8,
+          alt: 'Two hands travel from left to right past a counter. The top one moves in a straight line and passes through the counter. The bottom one lifts into an arc over the counter because its middle drawing is higher.',
+          tracks: [
+            {label: 'Low breakdown', note: 'slides through the counter', frames: reachStraight, block: [55, 72, 35]},
+            {label: 'Lifted breakdown', note: 'arcs over it', frames: reachArc, block: [55, 72, 35]},
+          ],
+          guide: {key: 'breakdown-arc-guide', title: 'Breakdown arc guide', text: 'Start, finish and two breakdowns for a reach over a counter, with every drawing numbered.'},
+        },
+        takeaway: 'Draw the <a class="glossary-term" href="studio-reference.html?q=Key%20pose">keys</a> first, then the <a class="glossary-term" href="studio-reference.html?q=Breakdown">breakdown</a>, then the in-betweens. A lifted breakdown turns a slide into an <a class="glossary-term" href="studio-reference.html?q=Arcs">arc</a>.',
+      }],
+      apps: {
+        intro: 'Draw the <strong>Lifted breakdown</strong> row from the <a href="#downloads">guide</a>: drawing 1, drawing 13, then drawing 7, then the rest.',
+        steps: guideSteps('breakdown-arc-guide-1920x1080.png', 13, 'hand', {
+          animate: 'Turn on <strong>Onion Skin</strong>. Draw circle 13 on frame 13, then circle 7 on frame 7. Fill in the other circles with <kbd>F7</kbd> keyframes.',
+          tahoma: 'Turn on onion skin. Draw frame 13, then frame 7, then fill in the frames between them.',
+          dreams: 'Draw circle 1, circle 7 and circle 13 first, then fill in the drawings between them.',
+        }),
+        after: 'Then put a dot on the hand in every drawing on a new layer. Any dot that leaves the curve is a drawing to fix.',
+      },
+      downloads: ['breakdown-arc-guide'],
+      check: [
+        'The first and last drawings match the guide.',
+        'The middle drawing lifts the hand over the counter.',
+        'Dots on every drawing make one smooth curve.',
+      ],
+      moreLead: 'Thumbnail the start, middle and end pose of a reach. Draw one arrow through all three to show the path.',
+      more: [
+        {summary: 'Keys, breakdowns and in-betweens', html: '<p><strong>Keys</strong> are the story poses: start and finish. The <strong>breakdown</strong> is the drawing in between that decides the path and the feel. <strong>In-betweens</strong> fill the gaps, closer together near the keys and wider in the middle.</p>'},
+        {summary: 'History · Gertie the Dinosaur (1914)', html: '<p>Winsor McCay planned the important positions first and filled in the action between them. <a href="https://www.loc.gov/static/programs/national-film-preservation-board/documents/gertie2.pdf">Library of Congress · Gertie the Dinosaur essay (PDF)</a></p>'},
+        {summary: 'Reading', html: '<p>Richard Williams, <cite>The Animator’s Survival Kit</cite>, “Extremes and Breakdowns” (p. 48) and “Keys” (p. 57).</p>'},
+      ],
+      related: 'Check a finished shot with <a href="shot-check.html">Check your shot</a>.',
+      next: ['weight.html', 'Check weight and foot contact'],
+    },
+
+    {
+      slug: 'weight',
+      title: 'Weight and Foot Contact',
+      lede: 'A step feels heavy when the foot stays put while the body moves over it.',
+      ids: {try: 'step-title'},
+      try: [{
+        text: 'The ball is a heel taking one step. Watch the <strong>purple mark</strong> on the floor. Does the heel stay on it, or slide?',
+        demo: {
+          fps: 8,
+          alt: 'Two heels take a step. The top one lands on a purple floor mark and stays there for eight frames before lifting. The bottom one lands on the mark and keeps sliding forward, as if on ice.',
+          tracks: [
+            {label: 'Planted', note: 'stays on the mark', mark: 40, frames: [[10, 0, 1, 1], [22, 6, 1, 1], [34, 4, 1, 1], ...Array(8).fill([40, 0, 1, 1]), [44, 8, 1, 1], [56, 16, 1, 1], [70, 10, 1, 1], [82, 0, 1, 1], [82, 0, 1, 1]]},
+            {label: 'Sliding', note: 'skates across the mark', mark: 40, frames: [[10, 0, 1, 1], [22, 6, 1, 1], [34, 4, 1, 1], ...[40, 43, 46, 49, 52, 55, 58, 61].map((x) => [x, 0, 1, 1]), [64, 8, 1, 1], [72, 16, 1, 1], [80, 10, 1, 1], [82, 0, 1, 1], [82, 0, 1, 1]]},
+          ],
+          guide: {key: 'foot-plant-guide', title: 'Foot plant guide', text: 'One step with the heel planted on a floor mark for eight frames.'},
+        },
+        takeaway: 'While a foot holds the body’s <a class="glossary-term" href="studio-reference.html?q=Weight">weight</a>, it does not move. Put a mark where it lands and check every drawing against it.',
+      }],
+      apps: {
+        intro: 'Draw the <strong>Planted</strong> row from the <a href="#downloads">guide</a>. Drawing 4 lands on the purple mark and holds there for 8 frames.',
+        steps: guideSteps('foot-plant-guide-1920x1080.png', 16, 'foot', {
+          animate: 'Turn on <strong>Onion Skin</strong>. Draw circles 1 to 4 on frames 1 to 4 with <kbd>F7</kbd>. Click frame 11 and press <kbd>F5</kbd> so drawing 4 holds still, then draw circles 5 to 8 on frames 12 to 15.',
+          tahoma: 'Turn on onion skin. Draw circles 1 to 4 on frames 1 to 4. Leave frames 5 to 11 empty and fill them with <strong>Cells › Fill In Empty Cells</strong> so drawing 4 holds, then draw circles 5 to 8 on frames 12 to 15.',
+          dreams: 'Draw circles 1 to 4, drag drawing 4’s frame handle so it lasts 8 frames, then draw circles 5 to 8.',
+        }),
+        after: 'In your own walk, draw a small mark on a separate layer where each foot lands, and step through to check for slides.',
+      },
+      downloads: ['foot-plant-guide'],
+      check: [
+        'The heel lands on the mark.',
+        'It stays exactly on the mark until it lifts.',
+        'Nothing slides when you step through frame by frame.',
+      ],
+      moreLead: 'Draw a ground line and two moments: where the foot lands and where the weight settles.',
+      more: [
+        {id: 'walk-cycle', summary: 'The four poses of a walk', html: '<ol><li><strong>Contact.</strong> The front heel touches the ground. Mark it.</li><li><strong>Down.</strong> Weight loads onto that leg and the hips drop.</li><li><strong>Passing.</strong> The other leg swings past while the planted foot stays put.</li><li><strong>Up.</strong> The body rises and the heel peels off before the next contact.</li></ol>'},
+        {summary: 'History · Muybridge’s walking photographs', html: '<p>In the 1880s, Eadweard Muybridge photographed people walking, one picture at a time. Find the frame where the shoe lands and the frames where it stays still. <a href="https://www.loc.gov/pictures/item/2002719474/">Library of Congress · Muybridge locomotion plate</a></p>'},
+        {summary: 'Reading', html: '<p>Richard Williams, <cite>The Animator’s Survival Kit</cite>, “Walks” (pp. 102–108).</p>'},
+      ],
+      related: 'Plan the path first in <a href="breakdowns.html">Keys and Breakdowns</a>.',
+      next: ['game-animation.html', 'Apply foot contact to a game action'],
     },
   ],
 };

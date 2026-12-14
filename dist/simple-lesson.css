@@ -24,6 +24,8 @@
 .motion-demo .ghost { border: 2px dashed var(--line); opacity: .55; display: grid; place-items: center; font-size: .75rem; color: var(--muted); }
 .motion-demo .ball { border: 3px solid var(--ink); background: var(--lime); }
 .motion-demo.hide-ghosts .ghost { display: none; }
+.motion-demo .floor-mark { position: absolute; bottom: -.55rem; inline-size: .5rem; block-size: .9rem; margin-left: -.25rem; border-radius: 2px; background: var(--violet); }
+.motion-demo .block { position: absolute; bottom: 0; border: 2px solid var(--ink); border-bottom: 0; border-radius: var(--radius-sm) var(--radius-sm) 0 0; background: #c9d7e3; }
 .demo-controls { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; margin-top: .9rem; }
 .demo-controls button { min-height: 2.75rem; }
 .demo-controls label { display: inline-flex; align-items: center; gap: .45rem; min-height: 2.75rem; font-weight: 700; cursor: pointer; }
