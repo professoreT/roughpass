@@ -118,6 +118,16 @@ function renderLesson(course, l) {
     b.heading ? `<h3${b.id ? ` id="${b.id}"` : ''}>${b.heading}</h3>` : '',
     b.text ? `<p>${b.text}</p>` : '',
     b.demo ? demoHtml(b.demo) : '',
+    b.compare ? `<div class="compare-row">
+${b.compare.map((c) => `<figure><img src="${esc(c.img)}" width="640" height="360" loading="lazy" alt="${esc(c.alt)}"><figcaption>${c.label}</figcaption></figure>`).join('\n')}
+</div>` : '',
+    b.choice ? `<div class="choice" data-choice>
+<p class="choice-q">${b.choice.question}</p>
+<div class="choice-options">
+${b.choice.options.map((o) => `<button type="button" class="secondary" data-correct="${o.correct ? 'yes' : 'no'}" data-feedback="${esc(o.feedback)}">${o.label}</button>`).join('\n')}
+</div>
+<p class="choice-feedback" role="status"></p>
+</div>` : '',
     b.image ? `<figure class="week-step-figure"><img src="${esc(b.image[0])}" width="${b.image[2]}" height="${b.image[3]}" loading="lazy" alt="${esc(b.image[1])}"></figure>` : '',
     b.takeaway ? `<p class="try-takeaway"${b.takeawayId ? ` id="${b.takeawayId}"` : ''}><strong>The idea:</strong> ${b.takeaway}</p>` : '',
   ].filter(Boolean).join('\n')).join('\n\n');
@@ -248,6 +258,19 @@ function renderCanvas(course, l) {
       const name = gifName(l.slug, gif++);
       used.push({name, src: `dist/assets/simple/demos/${name}`});
       out.push(`![${b.demo.alt}](${name})\n`);
+    }
+    if (b.compare) {
+      for (const c of b.compare) {
+        const name = basename(c.img);
+        used.push({name, src: `dist/${c.img}`});
+        out.push(`**${toCanvasInline(c.label)}**\n\n![${c.alt}](${name})\n`);
+      }
+    }
+    if (b.choice) {
+      out.push(`**Try this:** ${toCanvasInline(b.choice.question)}\n`);
+      out.push(b.choice.options.map((o) => `- ${toCanvasInline(o.label)}`).join('\n') + '\n');
+      const right = b.choice.options.find((o) => o.correct);
+      out.push(`*Answer: ${toCanvasInline(right.label)}. ${toCanvasInline(right.feedback)}*\n`);
     }
     if (b.image) {
       const name = basename(b.image[0]);

@@ -109,6 +109,17 @@
     });
   }
 
+  // ---------- One-tap question: say why, right or wrong ----------
+  for (const choice of document.querySelectorAll('[data-choice]')) {
+    const feedback = choice.querySelector('.choice-feedback');
+    for (const b of choice.querySelectorAll('button[data-correct]')) b.addEventListener('click', () => {
+      for (const other of choice.querySelectorAll('button[data-correct]')) other.setAttribute('aria-pressed', String(other === b));
+      const right = b.dataset.correct === 'yes';
+      feedback.className = 'choice-feedback ' + (right ? 'is-right' : 'is-wrong');
+      feedback.textContent = (right ? 'Yes. ' : 'Not quite. ') + b.dataset.feedback;
+    });
+  }
+
   // ---------- Open a closed "More" box when a link points inside it ----------
   function openTarget() {
     const target = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1)));

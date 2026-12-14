@@ -311,5 +311,126 @@ export default {
       related: 'Plan the path first in <a href="breakdowns.html">Keys and Breakdowns</a>.',
       next: ['game-animation.html', 'Apply foot contact to a game action'],
     },
+
+    {
+      slug: 'storyboarding',
+      title: 'Storyboarding Fundamentals',
+      lede: 'Each panel has one job: show the viewer the next thing they need to know.',
+      ids: {try: 'board-text', apps: 'practice-title'},
+      try: [{
+        text: 'Three panels tell one small story: a character <strong>notices</strong> a cup, <strong>reaches</strong>, and <strong>touches</strong> it.',
+        compare: [
+          {img: 'assets/simple/panel-01-notice.png', alt: 'Panel 1: the character sits and looks at a cup on a table.', label: '1 · Notice'},
+          {img: 'assets/simple/panel-02-reach.png', alt: 'Panel 2: the character stretches an arm toward the cup.', label: '2 · Reach'},
+          {img: 'assets/simple/panel-03-arrive.png', alt: 'Panel 3: the character’s hand touches the cup.', label: '3 · Contact'},
+        ],
+        choice: {
+          question: 'Cut panel 1. What does the viewer lose?',
+          options: [
+            {label: 'Why the hand moves', correct: true, feedback: 'Without the look first, the reach has no reason. Show the cause before the effect.'},
+            {label: 'Where the table is', feedback: 'Panels 2 and 3 still show the table. What they don’t show is the character noticing the cup.'},
+            {label: 'Nothing', feedback: 'Panel 1 is the reason for the reach. Without it, the hand just moves.'},
+          ],
+        },
+        takeaway: 'Show the cause, then the effect. Under each panel, write the action, the camera and any sound.',
+      }],
+      apps: {
+        intro: 'Board three panels of your own idea, one drawing per panel, each held long enough to read.',
+        steps: {
+          animate: [
+            'Make a new 1920 × 1080 document at 24 fps.',
+            'On frame 1, draw panel 1. Click frame 24 and press <kbd>F5</kbd> to hold it for one second.',
+            'Click frame 25, press <kbd>F7</kbd> and draw panel 2. Hold it to frame 48. Do the same for panel 3.',
+            'Press <kbd>Enter</kbd> to play. Does each panel stay up long enough to read?',
+          ],
+          tahoma: [
+            'Make a new 1920 × 1080 scene at 24 fps.',
+            'Click column 1, frame 1 and draw panel 1.',
+            'Draw panel 2 on frame 25 and panel 3 on frame 49. Select frames 1 to 72 and choose <strong>Cells › Fill In Empty Cells</strong> so each panel holds.',
+            'Press Play. Does each panel stay up long enough to read?',
+          ],
+          dreams: [
+            'Make a new 1920 × 1080 movie and switch to <strong>Flipbook</strong>.',
+            'Draw panel 1, then panel 2, then panel 3, one drawing each.',
+            'Drag each drawing’s frame handle so it lasts about one second.',
+            'Tap Play. Does each panel stay up long enough to read?',
+          ],
+        },
+        after: 'Prefer paper? Print the <a href="#downloads">storyboard worksheet</a> and photograph it.',
+      },
+      downloads: ['storyboard-worksheet', 'thumbnail-notes'],
+      check: [
+        'A classmate can tell what happens from the panels alone.',
+        'The cause comes before the effect.',
+        'Each panel has a note: action, camera, sound.',
+      ],
+      moreLead: 'Thumbnail a setup, a reveal and a reaction. Under each, jot the action and any camera or sound cue.',
+      more: [
+        {id: 'board-production-notes', summary: 'What to write under each panel', html: '<ul><li><strong>Label:</strong> SEQ 01 · SC 01 · SH 01 · P 02.</li><li><strong>Action:</strong> what the viewer sees. “Right hand reaches screen right toward the cup.”</li><li><strong>Camera:</strong> the framing, and whether it holds or moves. “Medium-wide, hold.”</li><li><strong>Sound:</strong> dialogue, sound effects and music, each on its own line.</li><li><strong>Time:</strong> how long the panel stays up, in seconds or frames.</li></ul>'},
+        {summary: 'Shot sizes and keeping direction', html: '<p>Start wide to show where things are, then move closer when a detail matters. Keep the cup on the same side of the screen across a cut, so the viewer doesn’t get turned around.</p>'},
+        {summary: 'History · Miyazaki’s shot plans', html: '<p>The Academy Museum’s Hayao Miyazaki exhibition paired storyboards with finished cels. A board lets a team change the order with a few sketches. <a href="https://www.academymuseum.org/exhibitions/hayao-miyazaki">Academy Museum · Hayao Miyazaki exhibition</a></p>'},
+        {summary: 'Reading', html: '<p>Marcos Mateu-Mestre, <a href="https://titanbooks.com/5227-framed-ink/"><cite>Framed Ink</cite></a>. Pixar in a Box: <a href="https://www.khanacademy.org/computing/pixar/storytelling/film-grammar/v/storyboarding-scene">Storyboarding</a> and <a href="https://www.khanacademy.org/partner-content/hass-storytelling/storytelling-pixar-in-a-box/ah-piab-film-grammar/v/basic-shot-type">Basic shot types</a>.</p>'},
+      ],
+      related: 'Frame each panel in <a href="staging.html">Storyboard to Layout</a>.',
+      next: ['animatic.html', 'Time your panels in an animatic'],
+    },
+
+    {
+      slug: 'staging',
+      title: 'Storyboard to Layout',
+      lede: 'Frame the shot so the viewer can see what the character is reaching for.',
+      ids: {try: 'compare-shots'},
+      try: [{
+        text: 'The same reach, framed two ways.',
+        compare: [
+          {img: 'assets/simple/staging-wide.png', alt: 'Wide shot: the character, the arm and the cup on the table are all in frame.', label: 'Wide'},
+          {img: 'assets/simple/staging-tight.png', alt: 'Tight shot: the character’s head and arm fill the frame. The cup is cut off at the right edge.', label: 'Tight'},
+        ],
+        choice: {
+          question: 'Which shot shows what the hand is reaching for?',
+          options: [
+            {label: 'Wide', correct: true, feedback: 'The cup is in frame, so the reach reads. Leave room for the longest part of the action.'},
+            {label: 'Tight', feedback: 'The cup is cut off at the edge, so the viewer can’t see the goal.'},
+          ],
+        },
+        takeaway: 'Keep the character, the target and the path between them in frame. Leave room for the longest reach.',
+      }],
+      apps: {
+        intro: 'Lay out one shot from your board on three layers so you can move things around.',
+        steps: {
+          animate: [
+            'Make a new 1920 × 1080 document. Add three layers: <strong>background</strong>, <strong>prop</strong> and <strong>character</strong>.',
+            'Draw a rough room on background and a cup on prop.',
+            'On character, draw the pose at its <strong>furthest reach</strong>.',
+            'Is the hand, the cup and the space between them inside the stage? If not, move the layers or make the shot wider.',
+          ],
+          tahoma: [
+            'Make a new 1920 × 1080 scene. Use three columns: background, prop and character.',
+            'Draw a rough room in column 1 and a cup in column 2.',
+            'In column 3, draw the pose at its <strong>furthest reach</strong>.',
+            'Turn on the camera box. Is the hand, the cup and the space between them inside it? If not, move a column or widen the camera.',
+          ],
+          dreams: [
+            'Make a new 1920 × 1080 movie with three tracks: background, prop and character.',
+            'Draw a rough room on background and a cup on prop.',
+            'On character, draw the pose at its <strong>furthest reach</strong>.',
+            'Is the hand, the cup and the space between them on screen? If not, move a track or make the shot wider.',
+          ],
+        },
+      },
+      downloads: ['thumbnail-notes'],
+      check: [
+        'The target is in frame.',
+        'The furthest reach fits without touching the edge.',
+        'Background, prop and character are on separate layers.',
+      ],
+      moreLead: 'Draw a camera rectangle on paper. Place the character and the target, then draw an arrow for the longest movement.',
+      more: [
+        {summary: 'Board, layout, background', html: '<ul><li><strong>Storyboard:</strong> which moments the viewer sees.</li><li><strong>Layout:</strong> where the camera, character and prop sit in the frame.</li><li><strong>Background:</strong> the space behind the action, with enough contrast around the hand and cup to read.</li></ul>'},
+        {summary: 'History · Lotte Reiniger’s cut-paper staging', html: '<p>Lotte Reiniger animated jointed silhouettes for <cite>The Adventures of Prince Achmed</cite> (1926), on a lit glass table under a camera. Try it: keep the background still, move the figure, and find where the reach has the clearest outline. <a href="https://www.bfi.org.uk/sight-and-sound/features/scissors-make-films-lotte-reiniger-creating-her-magical-animations/">BFI · Reiniger explains her process</a></p>'},
+      ],
+      related: 'Plan the panels first in <a href="storyboarding.html">Storyboarding Fundamentals</a>.',
+      next: ['animatic.html', 'Put the shot in an animatic'],
+    },
   ],
 };

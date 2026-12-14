@@ -58,5 +58,41 @@
   {
     "name": "foot-plant-guide-1920x1080.png",
     "src": "dist/templates/animation-2d/foot-plant-guide-1920x1080.png"
+  },
+  {
+    "name": "panel-01-notice.png",
+    "src": "dist/assets/simple/panel-01-notice.png"
+  },
+  {
+    "name": "panel-02-reach.png",
+    "src": "dist/assets/simple/panel-02-reach.png"
+  },
+  {
+    "name": "panel-03-arrive.png",
+    "src": "dist/assets/simple/panel-03-arrive.png"
+  },
+  {
+    "name": "storyboard-worksheet.pdf",
+    "src": "dist/templates/animatic/storyboard-worksheet.pdf"
+  },
+  {
+    "name": "storyboard-worksheet.txt",
+    "src": "dist/templates/animatic/storyboard-worksheet.txt"
+  },
+  {
+    "name": "thumbnail-notes.pdf",
+    "src": "dist/templates/thumbnail-notes/thumbnail-notes.pdf"
+  },
+  {
+    "name": "thumbnail-notes.txt",
+    "src": "dist/templates/thumbnail-notes/thumbnail-notes.txt"
+  },
+  {
+    "name": "staging-wide.png",
+    "src": "dist/assets/simple/staging-wide.png"
+  },
+  {
+    "name": "staging-tight.png",
+    "src": "dist/assets/simple/staging-tight.png"
   }
 ]
