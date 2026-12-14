@@ -129,10 +129,10 @@ function setUpMediaComparison(panel) {
 
 function setUpLayout(example) {
   const pages = [
-    {title: 'Tide Pool Club', text: 'A small field guide for a shoreline walk.', alt: 'An illustrated tide pool surrounded by pebbles.'},
-    {title: 'Look closer', text: 'Pause at the edge and look for one tiny detail.', alt: 'A magnifying glass beside an illustrated pebble.'},
-    {title: 'Leave it here', text: 'Observe from a safe spot. Leave what you find in place.', alt: 'Three pebbles sitting in shallow water.'},
-    {title: 'See you at low tide', text: 'Words and illustrations by Rough Pass. A practice zine for Computer Graphics.', alt: 'A lime badge with two waves and three dots.'},
+    {title: 'Open Door', text: 'A small zine about a front door.', alt: 'A closed green front door in its frame.'},
+    {title: 'Knock first', text: 'Pause and listen before you walk in.', alt: 'The closed door with a ring knocker and three sound lines beside it.'},
+    {title: 'Come on in', text: 'Hold the door for the next person.', alt: 'The door swung open with light spilling onto the floor.'},
+    {title: 'See you inside', text: 'Words and pictures by Rough Pass. A practice zine for Computer Graphics.', alt: 'A lime badge with a small door in the middle.'},
   ];
   const pageChoice = byId('zine-page');
   const change = byId('zine-change');
@@ -150,7 +150,7 @@ function setUpLayout(example) {
       preview.querySelector('.zine-headline').textContent = page.title;
       preview.querySelector('.zine-copy').textContent = page.text;
       const image = preview.querySelector('img');
-      image.src = `assets/graphics/tide-page-${pageIndex + 1}.png`;
+      image.src = `assets/graphics/door-page-${pageIndex + 1}.png`;
       image.alt = page.alt;
     }
     previews[1].classList.toggle('headline-over-art', overlap);

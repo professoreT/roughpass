@@ -105,7 +105,7 @@ export default {
       ],
       firstPass: {
         title: 'Start with one cover',
-        see: 'Look at the Tide Pool Club cover in two versions. Only the headline moves.',
+        see: 'Look at the Open Door zine cover in two versions. Only the headline moves.',
         try: 'In Your Try, put the headline on its own line above the art.',
         check: 'Ask yourself what you read first. The title should win.',
         links: [['zine-layout.html#zine-comparison', 'Compare the two covers'], ['studio-start.html#warmup-cover', 'Warm-up · Guide the eye']],

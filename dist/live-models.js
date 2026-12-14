@@ -110,61 +110,60 @@ function uv(root) {
   };
 }
 
-function tidePool(root) {
-  const basin = mesh(new CylinderGeometry(2.1, 1.92, .28, 12), '#577c8a', root);
-  basin.position.y = -.26;
-  const water = mesh(new CylinderGeometry(1.76, 1.76, .045, 24), '#80c9bd', root);
-  water.position.y = -.1;
-  const rocks = [
-    [-1.58, -.88, .27], [-.65, -1.7, .22], [.24, -1.75, .16],
-    [1.35, -1.16, .3], [1.78, -.12, .2], [1.28, 1.24, .28],
-    [-.52, 1.67, .18], [-1.44, 1.04, .25],
-  ];
-  for (const [x, z, size] of rocks) {
-    const stone = mesh(new CylinderGeometry(size * .6, size, size * 1.2, 5), '#9f9ebb', root);
-    stone.position.set(x, .13, z);
-    stone.rotation.y = x;
+function door(root) {
+  const floor = mesh(new BoxGeometry(4.6, .08, 3.6), '#c9d7e3', root);
+  floor.position.y = -.04;
+  for (const [x, w, h, y] of [[-.72, .14, 2.3, 1.15], [.72, .14, 2.3, 1.15], [0, 1.58, .14, 2.37]]) {
+    const post = mesh(new BoxGeometry(w, h, .22), '#e8eef3', root);
+    post.position.set(x, y, 0);
   }
+  // The door turns on a hinge at its left edge.
+  const hinge = new Group();
+  hinge.position.set(-.65, 0, 0);
+  root.add(hinge);
+  const panel = mesh(new BoxGeometry(1.3, 2.3, .1), '#0b6b62', hinge);
+  panel.position.set(.65, 1.15, 0);
+  const knob = mesh(new SphereGeometry(.07, 16, 12), '#d9f77a', hinge);
+  knob.position.set(1.12, 1.1, .1);
+  const keyhole = mesh(new CylinderGeometry(.035, .035, .02, 16), ink, hinge);
+  keyhole.rotation.x = Math.PI / 2;
+  keyhole.position.set(1.12, .95, .06);
   const clickable = [];
-  const marks = [
-    {id: 'ring', x: -1.05, z: -.38, color: '#e7bf76'},
-    {id: 'stripe', x: .86, z: -.48, color: '#d1b4ee'},
-    {id: 'dot', x: .07, z: .94, color: '#a9cfdc'},
+  const keys = [
+    {id: 'round', x: -1.1, color: '#e7bf76', bow: new CylinderGeometry(.2, .2, .07, 24)},
+    {id: 'square', x: 0, color: '#d1b4ee', bow: new BoxGeometry(.36, .07, .36)},
+    {id: 'triangle', x: 1.1, color: '#a9cfdc', bow: new CylinderGeometry(.24, .24, .07, 3)},
   ];
-  const markerGroups = new Map();
-  for (const {id, x, z, color} of marks) {
+  const keyGroups = new Map();
+  for (const {id, x, color, bow} of keys) {
     const group = new Group();
-    group.position.set(x, .1, z);
+    group.position.set(x, .05, 1.25);
     root.add(group);
-    const marker = mesh(new CylinderGeometry(.36, .43, .29, 12), color, group);
-    marker.userData.marker = id;
-    clickable.push(marker);
-    markerGroups.set(id, group);
-    if (id === 'ring') {
-      const ring = mesh(new TorusGeometry(.178, .035, 8, 24), ink, group);
-      ring.rotation.x = Math.PI / 2;
-      ring.position.y = .168;
-    } else if (id === 'stripe') {
-      for (const offset of [-.115, 0, .115]) {
-        const stripe = mesh(new BoxGeometry(.36, .027, .05), ink, group);
-        stripe.position.set(0, .159, offset);
-      }
-    } else {
-      const dot = mesh(new CylinderGeometry(.085, .085, .02, 12), ink, group);
-      dot.position.y = .158;
+    const head = mesh(bow, color, group);
+    const shaft = mesh(new BoxGeometry(.07, .05, .5), color, group);
+    shaft.position.z = .42;
+    const tooth = mesh(new BoxGeometry(.13, .05, .07), color, group);
+    tooth.position.set(.07, 0, .58);
+    for (const part of [head, shaft, tooth]) {
+      part.userData.marker = id;
+      clickable.push(part);
     }
+    keyGroups.set(id, group);
   }
-  const outline = mesh(new TorusGeometry(.45, .023, 8, 32), '#18334c', root);
+  const outline = mesh(new TorusGeometry(.42, .023, 8, 32), '#18334c', root);
   outline.rotation.x = Math.PI / 2;
   return {
-    framing: [2.25, 1.5],
-    shot: [1.5, 6.1, 6.3],
+    target: [0, .9, .5],
+    framing: [2.3, 1.6],
+    shot: [2.4, 2.8, 6.4],
     clickable,
-    update({selection}) {
+    update({selection, open}) {
+      hinge.rotation.y = open ? -1.7 : 0;
       outline.visible = Boolean(selection);
       if (selection) {
-        outline.position.copy(markerGroups.get(selection).position);
-        outline.position.y = -.055;
+        outline.position.copy(keyGroups.get(selection).position);
+        outline.position.z += .2;
+        outline.position.y = .02;
       }
     },
   };
@@ -291,7 +290,7 @@ function parallax(root) {
   };
 }
 
-const studies = {cuff, blockout, uv, 'tide-pool': tidePool, lighting, material: materialStudy, projection, parallax};
+const studies = {cuff, blockout, uv, door, lighting, material: materialStudy, projection, parallax};
 
 export function createLiveStudy(kind, parts) {
   const root = new Group();

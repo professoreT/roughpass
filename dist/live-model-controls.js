@@ -31,16 +31,16 @@
     // Same rules as the 2D starter's state map: Ready -> Clue -> Solved, and only Reset leaves Solved.
     function pick(marker) {
       if (solved) {
-        gameStatus.textContent = 'Signal found. Reset to play again.';
+        gameStatus.textContent = 'The door is open. Reset to play again.';
         return;
       }
       selection = marker;
-      if (!clueShown) gameStatus.textContent = 'Reveal the clue to find out which marker to choose.';
-      else if (marker === 'stripe') {
+      if (!clueShown) gameStatus.textContent = 'Reveal the clue to find out which key fits.';
+      else if (marker === 'round') {
         solved = true;
-        gameStatus.textContent = 'Match found. The striped marker has three lines. Reset to try again.';
-      } else gameStatus.textContent = 'Try again. Look for the marker with three stripes.';
-      viewer?.update({selection});
+        gameStatus.textContent = 'It fits. The round key opens the door. Reset to try again.';
+      } else gameStatus.textContent = 'That key does not fit. Look for the key that matches the round keyhole.';
+      viewer?.update({selection, open: solved});
     }
 
     function close(message) {
@@ -66,7 +66,7 @@
         const active = source.querySelector('[data-uv-columns][aria-pressed="true"]');
         viewer.update({columns: Number(active.dataset.uvColumns)});
       }
-      if (kind === 'tide-pool') viewer.update({selection});
+      if (kind === 'door') viewer.update({selection, open: solved});
       if (readers[kind]) viewer.update(readers[kind](source));
     }
 
@@ -110,13 +110,13 @@
       if (button.dataset.modelMarker) pick(button.dataset.modelMarker);
       if (button.hasAttribute('data-model-clue') && !solved) {
         clueShown = true;
-        gameStatus.textContent = 'Clue: Find the marker with three stripes.';
+        gameStatus.textContent = 'Clue: The keyhole is round.';
       }
       if (button.hasAttribute('data-model-reset')) {
         clueShown = false;
         solved = false;
         selection = '';
-        gameStatus.textContent = 'Reveal the clue or choose a marker.';
+        gameStatus.textContent = 'Reveal the clue or choose a key.';
         sync();
       }
     });

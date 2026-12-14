@@ -1,0 +1,27 @@
+OPEN THE DOOR · STATE MAP
+
+Goal
+Find the key that fits the lock.
+
+Ready
+Reveal clue makes the clue visible and moves to Clue.
+Any key gives feedback to reveal the clue first.
+
+Clue
+The round key moves to Solved: the door opens.
+Any other key gives feedback and leaves the player in Clue.
+
+Solved
+The door is open. Another choice leaves the scene in Solved.
+
+Any state
+Reset returns to Ready, closes the door and hides the clue.
+
+Handoff
+Door pictures · assets/door-closed.png and assets/door-open.png
+Editable text and button labels · index.html
+States and rules · scene.js
+Layout and cue appearance · screen.css
+
+For a new project, decide what the audience sees for each state.
+Record the pixel size of exported art and the frame rate of any sequence.

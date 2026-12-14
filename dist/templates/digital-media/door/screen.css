@@ -22,17 +22,17 @@ button { min-height: 2.75rem; min-width: 2.75rem; padding: .45rem .65rem; border
 :focus-visible { outline: 3px solid var(--violet); outline-offset: 3px; }
 fieldset { min-inline-size: 0; margin: .8rem 0 0; border: 1px solid var(--line); border-radius: .35rem; }
 legend { font-weight: 700; }
-.markers { display: flex; flex-wrap: wrap; gap: .45rem; }
-.markers button, #reset { background: white; border-color: var(--line); color: var(--ink); }
-.markers button { display: inline-flex; align-items: center; gap: .35rem; }
+.keys { display: flex; flex-wrap: wrap; gap: .45rem; }
+.keys button, #reset { background: white; border-color: var(--line); color: var(--ink); }
+.keys button { display: inline-flex; align-items: center; gap: .35rem; }
 .symbol { display: inline-block; height: 1rem; width: 1rem; }
-.symbol.stripes { background: repeating-linear-gradient(135deg, var(--ink) 0 2px, transparent 2px 4px); }
-.symbol.dots { background: radial-gradient(circle, var(--ink) 1.2px, transparent 1.7px) 0 0 / .48rem .48rem; }
-.symbol.wave { line-height: .9; font-size: 1.2rem; }
+.symbol.round { border: 2px solid var(--ink); border-radius: 50%; background: #e7bf76; }
+.symbol.square { border: 2px solid var(--ink); background: #d1b4ee; }
+.symbol.triangle { background: var(--ink); clip-path: polygon(50% 0, 100% 100%, 0 100%); }
 #status { padding: .6rem; background: #e8f5ef; border-radius: .35rem; }
 #status.is-solved { background: var(--lime); }
 @media (max-width: 40rem) { .scene { grid-template-columns: minmax(0, 1fr); } }
 @media (prefers-reduced-motion: no-preference) {
-  .is-solved img { animation: signal .4s ease-out; }
-  @keyframes signal { from { opacity: .58; } to { opacity: 1; } }
+  .is-solved img { animation: open-door .4s ease-out; }
+  @keyframes open-door { from { opacity: .58; } to { opacity: 1; } }
 }

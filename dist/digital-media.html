@@ -266,10 +266,10 @@
 <div class="control-panel" id="repair-lab" hidden>
 <h3>Explore a missing image</h3>
 <label for="asset-path">Path used by the prototype</label>
-<select id="asset-path"><option value="missing">assets/tidepool.png</option><option value="correct">assets/tide-pool.png</option></select>
-<p>The image uses the <a class="glossary-term" href="studio-reference.html?q=Relative%20path">relative path</a> <code>assets/tide-pool.png</code>.</p>
+<select id="asset-path"><option value="missing">assets/door-close.png</option><option value="correct">assets/door-closed.png</option></select>
+<p>The image uses the <a class="glossary-term" href="studio-reference.html?q=Relative%20path">relative path</a> <code>assets/door-closed.png</code>.</p>
 <p id="repair-result" role="status">Image missing. Compare the two filenames.</p>
-<img id="repair-image" src="templates/digital-media/tide-pool/assets/tide-pool.png" alt="A rocky tide pool with small shapes around its edge." width="800" height="500" hidden>
+<img id="repair-image" src="templates/digital-media/door/assets/door-closed.png" alt="A closed green door in its frame." width="800" height="500" hidden>
 </div>
 <details class="digital-media-technical" id="handoff-steps">
 <summary>Technical · Open the working and broken copies</summary>
@@ -299,18 +299,18 @@
 <p><strong>Understand.</strong> A short <a class="glossary-term" href="studio-reference.html?q=Game%20loop">playable loop</a> has a goal, a choice, <a class="glossary-term" href="studio-reference.html?q=Feedback">feedback</a>, and a way to retry. A wrong choice tells the player what they can do next.</p>
 <p class="analog-note"><strong>Analog.</strong> Sketch the goal and three moments in the player’s view. Add a branch for a wrong choice and an arrow back to the start.</p>
 <div class="control-panel">
-<h3>Explore Tide Pool Signal</h3>
-<p>Try a marker, reveal the clue, then find the match. What does the feedback tell you?</p>
+<h3>Explore Open the Door</h3>
+<p>Try a key, reveal the clue, then find the key that fits. What does the feedback tell you?</p>
 <div data-model-source>
 <figure class="digital-media-pool-preview" data-model-fallback>
-<img src="assets/course-previews/digital-media.webp" width="640" height="336" loading="lazy" alt="A tide pool with three markers. One has a ring, one has three stripes, and one has a dot.">
+<img src="assets/course-previews/digital-media.webp" width="640" height="336" loading="lazy" alt="A closed green door with a round keyhole, next to three keys: one round, one square, and one triangle.">
 </figure>
-<div class="live-model" id="live-tide-pool" data-live-model="tide-pool">
-<button type="button" class="secondary" data-model-open aria-controls="live-tide-pool-stage" aria-expanded="false" hidden>Open live 3D</button>
+<div class="live-model" id="live-door" data-live-model="door">
+<button type="button" class="secondary" data-model-open aria-controls="live-door-stage" aria-expanded="false" hidden>Open live 3D</button>
 <p data-model-status role="status"></p>
-<div id="live-tide-pool-stage" data-model-stage hidden>
-<p id="live-tide-pool-input-help" class="viewport-help">Click or tap the scene to enter. Then drag to orbit or tap a marker. Press Escape or tap Exit 3D controls to leave. The marker and camera buttons also work by touch or keyboard. With 3D controls on, scroll or pinch to zoom, use the arrow keys to orbit, + and − to zoom, and 1, 3, or 7 for Front, Side, or Top, like Blender’s number pad.</p>
-<div data-model-viewport aria-hidden="true" aria-describedby="live-tide-pool-input-help"></div>
+<div id="live-door-stage" data-model-stage hidden>
+<p id="live-door-input-help" class="viewport-help">Click or tap the scene to enter. Then drag to orbit or tap a key. Press Escape or tap Exit 3D controls to leave. The key and camera buttons also work by touch or keyboard. With 3D controls on, scroll or pinch to zoom, use the arrow keys to orbit, + and − to zoom, and 1, 3, or 7 for Front, Side, or Top, like Blender’s number pad.</p>
+<div data-model-viewport aria-hidden="true" aria-describedby="live-door-input-help"></div>
 <div class="transport" role="group" aria-label="3D camera">
 <button type="button" class="secondary" data-model-orbit="front">Front <kbd>1</kbd></button>
 <button type="button" class="secondary" data-model-orbit="side">Side <kbd>3</kbd></button>
@@ -321,22 +321,22 @@
 <button type="button" class="secondary" data-model-orbit="zoom-out" aria-label="Zoom out">Zoom −</button>
 <button type="button" class="secondary" data-model-orbit="reset">Reset view</button>
 </div>
-<div class="transport" role="group" aria-label="Test a tide pool marker">
+<div class="transport" role="group" aria-label="Try a key">
 <button type="button" data-model-clue>Reveal clue</button>
-<button type="button" class="secondary" data-model-marker="ring">Ring</button>
-<button type="button" class="secondary" data-model-marker="stripe">Stripes</button>
-<button type="button" class="secondary" data-model-marker="dot">Dot</button>
+<button type="button" class="secondary" data-model-marker="round">Round key</button>
+<button type="button" class="secondary" data-model-marker="square">Square key</button>
+<button type="button" class="secondary" data-model-marker="triangle">Triangle key</button>
 <button type="button" class="secondary" data-model-reset>Reset game</button>
 </div>
-<p data-model-game-status role="status">Reveal the clue or choose a marker.</p>
+<p data-model-game-status role="status">Reveal the clue or choose a key.</p>
 </div>
 </div>
 </div>
-<a class="digital-media-primary" href="templates/digital-media/tide-pool/index.html" target="_blank" rel="noopener">Play the 2D starter in a new tab</a>
+<a class="digital-media-primary" href="templates/digital-media/door/index.html" target="_blank" rel="noopener">Play the 2D starter in a new tab</a>
 </div>
 <details class="digital-media-technical" id="play-steps">
 <summary>Technical · Carry the same rule into an engine</summary>
-<p>In the 3D example, <a class="glossary-term" href="studio-reference.html?q=Raycasting">raycasting</a> identifies the marker you tap.</p>
+<p>In the 3D example, <a class="glossary-term" href="studio-reference.html?q=Raycasting">raycasting</a> identifies the key you tap.</p>
 <p>Start with the same goal, button labels, image, and state map. In Godot, connect a button <a class="glossary-term" href="studio-reference.html?q=Signal%20or%20event">signal</a> to the response. For Unity, try a UI Button click. In Unreal, use a UMG Widget Blueprint for the controls.</p>
 <div class="app-shot-grid">
 <figure class="app-shot">
@@ -377,7 +377,7 @@
 <h2 id="starter-title">Optional · Browser starter and repair copy</h2>
 <p>Download the working <a class="glossary-term" href="studio-reference.html?q=Prototype">prototype</a>, a repair exercise, and a state map you can reuse in a different tool.</p>
 <div class="transport">
-<a class="digital-media-primary" href="templates/digital-media/tide-pool/index.html" target="_blank" rel="noopener">Play Tide Pool Signal in a new tab</a>
+<a class="digital-media-primary" href="templates/digital-media/door/index.html" target="_blank" rel="noopener">Play Open the Door in a new tab</a>
 <a class="digital-media-text-link" href="templates/digital-media/rough-pass-digital-media-starter.zip" download>Download the starter ZIP</a>
 </div>
 <p>Play from this page on an iPad. To edit the files, extract the ZIP, then use a browser editor that previews the full folder or a text editor and browser on a lab computer. <a href="studio-files.html#zip-project">Open the ZIP on your device</a>.</p>
