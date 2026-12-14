@@ -703,5 +703,238 @@ export default {
       related: 'Plan holds in <a href="animation-2d-easing.html">Easing on Ones, Twos and Threes</a>.',
       next: ['animation-2d-course.html', 'Back to the course guide'],
     },
+
+    {
+      slug: 'cinematography',
+      title: 'Show the Viewer Where to Look',
+      lede: 'A glance, a cut and a cup. Each shot answers the question the last one raised.',
+      ids: {try: 'stage-cut'},
+      try: [{
+        text: 'Wide shows where we are. Medium shows the glance. The insert shows what the character sees.',
+        compare: [
+          {img: 'assets/simple/cine-wide.png', alt: 'Wide shot: the character sits in a room with a cup on a table to the right.', label: '1 · Wide'},
+          {img: 'assets/simple/cine-medium.png', alt: 'Medium shot: the character’s head and shoulders. The eye looks to the right.', label: '2 · Medium · the glance'},
+          {img: 'assets/simple/cine-insert.png', alt: 'Insert: a close-up of the cup on the table.', label: '3 · Insert'},
+        ],
+        choice: {
+          question: 'The character looks screen right. For the insert to make sense, where should the cup be in the wide shot?',
+          options: [
+            {label: 'Screen right', correct: true, feedback: 'The eyeline points to it, so the cut connects. Keep it on that side across the cuts.'},
+            {label: 'Screen left', feedback: 'Then the glance points away from the cup, and the insert feels like a different place.'},
+          ],
+        },
+        takeaway: 'Each cut follows a look or an action. Keep things on the same side of the screen across a cut.',
+      }],
+      apps: {
+        intro: 'Board three shots of your own: wide, the glance, and the insert. Put the <a href="#downloads">framing guide</a> on a locked layer.',
+        steps: {
+          animate: [
+            'Make a new 1920 × 1080 document. Import the framing guide to the stage on a locked <strong>guide</strong> layer.',
+            'On a <strong>board</strong> layer, draw the wide shot on frame 1. Keep the action inside the action-safe box.',
+            'Press <kbd>F7</kbd> on frame 25 and draw the medium glance. Press <kbd>F7</kbd> on frame 49 and draw the insert.',
+            'Hide the guide and press <kbd>Enter</kbd>. Does the look lead you to the object?',
+          ],
+          tahoma: [
+            'Make a new 1920 × 1080 scene. Drag the framing guide into column 1 and fill it to frame 72.',
+            'In column 2, draw the wide shot on frame 1, inside the action-safe box.',
+            'Draw the glance on frame 25 and the insert on frame 49. Fill the gaps with <strong>Cells › Fill In Empty Cells</strong>.',
+            'Turn off the guide column and press Play. Does the look lead you to the object?',
+          ],
+          dreams: [
+            'Make a new 1920 × 1080 movie. Insert the framing guide on its own track.',
+            'On a Flipbook track, draw the wide shot inside the action-safe box.',
+            'Draw the glance, then the insert. Make each last about a second.',
+            'Hide the guide track and tap Play. Does the look lead you to the object?',
+          ],
+        },
+      },
+      downloads: ['frame-guides', 'animatic-starter'],
+      check: [
+        'The glance points toward the object.',
+        'The object stays on the same side across the cuts.',
+        'Nothing important sits outside the action-safe box.',
+      ],
+      moreLead: 'Thumbnail two shots on paper. Draw arrows for where the character looks or moves in each.',
+      more: [
+        {id: 'frame-guides', summary: 'Frame size and safe areas', html: '<p>Work at 1920 × 1080 (16:9). Action safe keeps key gestures and props 5% in from each edge; title safe keeps text 10% in. The thirds grid helps place the subject with room in the direction it looks.</p>'},
+        {summary: 'Crossing the line', html: '<p>Draw a line through the character and the cup. Keep the camera on one side of it. To cross, show the camera moving across, or cut to a shot straight down the line first.</p>'},
+        {summary: 'History · Ozu and the eyeline', html: '<p>Yasujirō Ozu often cut between speakers without matching eyelines the usual Hollywood way, and let placement and framing organize the scene. <a href="https://www.bfi.org.uk/sight-and-sound/features/ozu-yasujiro-tofu-maker">BFI · Ozu’s framing and eyelines</a></p>'},
+      ],
+      related: 'Plan the panels in <a href="storyboarding.html">Storyboarding Fundamentals</a>.',
+      next: ['layout-design.html', 'Make the action stand out'],
+    },
+
+    {
+      slug: 'layout-design',
+      title: 'Layout, Staging, and Design',
+      lede: 'Make the important pose easy to see: clear space, a clear outline, and contrast behind it.',
+      ids: {try: 'layout-value', apps: 'layout-practice'},
+      try: [{
+        text: 'The same reach in gray. Only the wall behind it changes.',
+        compare: [
+          {img: 'assets/simple/value-light.png', alt: 'The reach in gray on a light wall. The dark figure and arm stand out clearly.', label: 'Light wall'},
+          {img: 'assets/simple/value-low.png', alt: 'The same reach on a middle-gray wall. The figure almost disappears into it.', label: 'Wall close to the figure’s value'},
+        ],
+        choice: {
+          question: 'In which one do you see the arm first?',
+          options: [
+            {label: 'Light wall', correct: true, feedback: 'Strong light–dark contrast behind the action pulls the eye to it.'},
+            {label: 'Middle-gray wall', feedback: 'The figure and wall are almost the same value, so the outline gets lost.'},
+          ],
+        },
+        takeaway: 'Put the action where the contrast is strongest and the space around it is clear.',
+      }],
+      apps: {
+        intro: 'Lay out one shot on three layers, then test its values in gray.',
+        steps: {
+          animate: [
+            'Make three layers: <strong>background</strong>, <strong>character</strong> and <strong>foreground</strong>.',
+            'Block each in with flat shapes. Draw the character at its most important pose.',
+            'Choose <strong>File › Export › Export Image</strong> and view the frame in grayscale (any image viewer or your phone’s mono filter).',
+            'Can you find the pose in a second? If not, lighten or darken the background behind it, or move the foreground aside.',
+          ],
+          tahoma: [
+            'Use three columns: background, character and foreground.',
+            'Block each in with flat shapes. Draw the character at its most important pose.',
+            'Export one frame and open it in grayscale (any image viewer or your phone’s mono filter).',
+            'Can you find the pose in a second? If not, change the background value behind it, or move the foreground aside.',
+          ],
+          dreams: [
+            'Make three tracks: background, character and foreground.',
+            'Block each in with flat shapes. Draw the character at its most important pose.',
+            'Export a frame and view it in grayscale, for example with a mono photo filter.',
+            'Can you find the pose in a second? If not, change the background value behind it, or move the foreground aside.',
+          ],
+        },
+      },
+      downloads: ['thumbnail-notes'],
+      check: [
+        'The pose reads in gray.',
+        'Nothing in the foreground covers the action.',
+        'Background, character and foreground are on separate layers.',
+      ],
+      moreLead: 'Block in a paper thumbnail with three values: light, middle, dark. Circle where you want the eye to go first.',
+      more: [
+        {id: 'parallax-study', summary: 'Parallax: near layers move more', html: '<p>When the camera slides sideways, near things cross more of the frame than the subject, and far things barely move. Put foreground, subject and background on separate layers and move them at different speeds.</p>'},
+        {summary: 'Open and compact silhouettes', html: '<p>Leave a gap between an arm and the body so the pose reads as a shape. Sketch an open and a compact version at thumbnail size and pick the one you can read in motion.</p>'},
+        {id: 'history', summary: 'History · Ink painting and UPA', html: '<p><cite>Little Tadpoles Look for Mama</cite> (1960) brought ink painting into animation; soft forms stay readable because of placement and open space. <a href="https://acas.world/2018/06/14/walking-our-own-path-and-making-innovations-in-chinese-animated-filmmaking/">Association for Chinese Animation Studies</a></p><p>UPA used flat color, simple silhouettes and open space. <a href="https://content.ucpress.edu/title/9780520298132/9780520298132_intro.pdf">Dan Bashara on UPA’s graphic style (PDF)</a> · <a href="https://www.moma.org/calendar/events/8557">MoMA on <cite>The Tell-Tale Heart</cite></a></p>'},
+      ],
+      related: 'Plan the cut in <a href="cinematography.html">Show the Viewer Where to Look</a>.',
+      next: ['rough-shot.html', 'Test the shot as a rough'],
+    },
+
+    {
+      slug: 'rough-shot',
+      title: 'Check a Rough Shot Before Cleanup',
+      lede: 'Before you clean up, check that the action reads at speed.',
+      ids: {try: 'contact-check', apps: 'guides'},
+      try: [{
+        text: 'Both are the contact frame: the fingertips touch the cup, on the frame of the tap sound.',
+        compare: [
+          {img: 'assets/simple/rough-busy.png', alt: 'Contact frame over a busy background of colored dots. The hand and cup are hard to pick out.', label: 'Busy background'},
+          {img: 'assets/simple/rough-simple.png', alt: 'The same contact frame over a plain wall. The hand clearly touches the cup.', label: 'Simple background'},
+        ],
+        choice: {
+          question: 'Which one shows the touch clearly?',
+          options: [
+            {label: 'Busy background', feedback: 'The dots compete with the hand and cup, so the touch gets lost.'},
+            {label: 'Simple background', correct: true, feedback: 'Check roughs on a plain background first. Add detail once the action reads.'},
+          ],
+        },
+        takeaway: 'Fix one thing at a time: the silhouette, then contact, then the sound on that frame.',
+      }],
+      apps: {
+        intro: 'Run these checks on your own rough shot.',
+        steps: {
+          animate: [
+            'Hide the background layer (eye icon).',
+            'Press <kbd>Enter</kbd> to play at full speed. Does the action read?',
+            'Step with <kbd>,</kbd> and <kbd>.</kbd> to find the first frame where the hand touches the prop.',
+            'Is the sound keyframe on that same frame? If not, move one of them.',
+          ],
+          tahoma: [
+            'Turn off the background column’s preview toggle.',
+            'Press Play at full speed. Does the action read?',
+            'Step frame by frame to find the first frame where the hand touches the prop.',
+            'Does the sound column’s hit start on that same frame? If not, move one of them.',
+          ],
+          dreams: [
+            'Hide the background track.',
+            'Tap Play. Does the action read at speed?',
+            'Scrub to the first frame where the hand touches the prop.',
+            'Does the sound start on that frame? If not, slide the sound or the drawing.',
+          ],
+        },
+        after: 'Then show the background again and check the touch still reads.',
+      },
+      downloads: ['lamp-rough', 'animatic-starter'],
+      check: [
+        'The hand reads at normal size and speed.',
+        'You know the first frame of contact.',
+        'The sound lands on that frame.',
+      ],
+      moreLead: 'Thumbnail the moment that’s hard to read. Circle what gets lost and sketch one fix beside it.',
+      more: [
+        {summary: 'History · A pencil test before cleanup', html: '<p>The Academy Film Archive keeps pencil tests from Sally Cruikshank, who made <cite>Quasi at the Quackadero</cite> (1975). A pencil test plays rough drawings in order so you can fix movement before cleanup. <a href="https://www.oscars.org/film-archive/collections/sally-cruikshank-and-jon-davison-collection">Academy Film Archive · Sally Cruikshank collection</a></p>'},
+      ],
+      related: 'Time the tap first in <a href="animatic.html">Storyboard to Animatic</a>.',
+      next: ['editing.html', 'Cut the shots together'],
+    },
+
+    {
+      slug: 'editing',
+      title: 'Editing and Pacing',
+      lede: 'A cut decides when the viewer learns something. A hold gives them time to read it.',
+      ids: {try: 'test-cut', apps: 'edit-practice'},
+      try: [{
+        text: 'A five-second cut at 24 fps: <strong>setup</strong> frames 1–48, <strong>action</strong> 49–96 (a light comes on), <strong>result</strong> 97–120.',
+        choice: {
+          question: 'Viewers say they miss the light coming on. The cut must stay 5 seconds. What do you change?',
+          options: [
+            {label: 'Hold the result longer, take frames from the setup', correct: true, feedback: 'The action keeps its 48 frames and the viewer gets more time to read the change.'},
+            {label: 'Shorten the action', feedback: 'That gives the change even less time. Take frames from the setup instead.'},
+            {label: 'Add another shot', feedback: 'A new shot takes time from the others. Give the result a longer hold first.'},
+          ],
+        },
+        takeaway: 'Give each shot one job: set up, change, react. Then give the last shot enough time to land.',
+      }],
+      apps: {
+        intro: 'Retime one cut in your animatic. Keep the total length the same.',
+        steps: {
+          animate: [
+            'Open your animatic. Write down each shot’s first and last frame.',
+            'Pick the shot where the change happens. Add 8 frames to the shot after it by pressing <kbd>F5</kbd> inside it.',
+            'Remove 8 frames from the first shot (<kbd>Shift</kbd>+<kbd>F5</kbd>), so the total stays the same.',
+            'Press <kbd>Enter</kbd>. Ask a classmate when they noticed the change.',
+          ],
+          tahoma: [
+            'Open your animatic. Write down each shot’s first and last frame in the Xsheet.',
+            'Make the shot after the change 8 frames longer by dragging the end of its cells down.',
+            'Remove 8 frames from the first shot, so the total stays the same.',
+            'Press Play. Ask a classmate when they noticed the change.',
+          ],
+          dreams: [
+            'Open your animatic and note each shot’s length.',
+            'Drag the end of the shot after the change to make it 8 frames longer.',
+            'Trim 8 frames from the first shot, so the total stays the same.',
+            'Tap Play. Ask a classmate when they noticed the change.',
+          ],
+        },
+        after: 'Export the final film and play it in a separate player before you hand it in.',
+      },
+      downloads: ['animatic-starter'],
+      check: [
+        'Each shot has one job.',
+        'A classmate can say what changed and when.',
+        'The total length didn’t change.',
+      ],
+      moreLead: 'On your thumbnail sheet, circle a cut and jot how long the viewer needs to read the shot before it.',
+      more: [
+        {summary: 'Cutting in DaVinci Resolve', html: '<p>Import your clips to the Media Pool, drag them to the timeline in order, and trim with the edit tools. Export a small review copy with <strong>File › Quick Export › H.264</strong>.</p>'},
+        {id: 'history', summary: 'History · Man with a Movie Camera (1929)', html: '<p>Editor Yelizaveta Svilova and director Dziga Vertov built rhythms from everyday images. A cut’s effect depends on what follows it and how long it stays up. <a href="https://www.bfi.org.uk/film/cacbb2df-be18-5e59-b5c3-f0eb9ea3a90d/man-with-a-movie-camera">BFI · Man with a Movie Camera</a></p>'},
+      ],
+      related: 'Check each shot first in <a href="rough-shot.html">Check a Rough Shot</a>.',
+      next: ['animation-2d-course.html', 'Back to the course guide'],
+    },
   ],
 };

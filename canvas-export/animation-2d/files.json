@@ -114,5 +114,37 @@
   {
     "name": "rp-game-animation-1.gif",
     "src": "dist/assets/simple/demos/rp-game-animation-1.gif"
+  },
+  {
+    "name": "cine-wide.png",
+    "src": "dist/assets/simple/cine-wide.png"
+  },
+  {
+    "name": "cine-medium.png",
+    "src": "dist/assets/simple/cine-medium.png"
+  },
+  {
+    "name": "cine-insert.png",
+    "src": "dist/assets/simple/cine-insert.png"
+  },
+  {
+    "name": "storyboard-guides-1920x1080.png",
+    "src": "dist/templates/storyboard-guides-1920x1080.png"
+  },
+  {
+    "name": "value-light.png",
+    "src": "dist/assets/simple/value-light.png"
+  },
+  {
+    "name": "value-low.png",
+    "src": "dist/assets/simple/value-low.png"
+  },
+  {
+    "name": "rough-busy.png",
+    "src": "dist/assets/simple/rough-busy.png"
+  },
+  {
+    "name": "rough-simple.png",
+    "src": "dist/assets/simple/rough-simple.png"
   }
 ]
