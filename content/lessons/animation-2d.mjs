@@ -569,5 +569,139 @@ export default {
       related: 'Check your drawings with <a href="shot-check.html">Check your shot</a>.',
       next: ['vocal-timing.html', 'Time a line of dialogue'],
     },
+
+    {
+      slug: 'vocal-timing',
+      title: 'Vocal Timing and Mouth Shapes',
+      lede: 'Lip sync is a few clear shapes, on time, held long enough to read.',
+      ids: {try: 'mouth-shapes'},
+      try: [
+        {
+          text: 'You don’t need one drawing per letter. Four vowel shapes and a closed mouth cover most lines.',
+          image: ['assets/devkit-vowel-shape-map.png', 'Vowel shape map. Open: map, ah. Spread: see, keep. Rounded: food, moon. Relaxed: the first vowel in about. M, B and P close the lips.', 840, 1200],
+        },
+        {
+          text: 'The word “map” starts on frame 30.',
+          choice: {
+            question: 'Where should the mouth start to move?',
+            options: [
+              {label: 'Frame 27 to 30', correct: true, feedback: 'On the sound or up to 3 frames before reads in sync. Early looks right; late looks dubbed.'},
+              {label: 'Frame 33', feedback: 'Three frames after the sound looks dubbed. Move the mouth earlier, never later.'},
+            ],
+          },
+        },
+        {
+          text: 'You drew a mouth shape that lasts only 1 frame.',
+          choice: {
+            question: 'Will the viewer see it?',
+            options: [
+              {label: 'Yes', feedback: 'At 24 fps, a 1-frame shape mostly flickers by. Hold each shape at least 2 frames.'},
+              {label: 'Barely', correct: true, feedback: 'Hold every shape at least 2 frames, and close the mouth in the pauses.'},
+            ],
+          },
+          takeaway: 'Open on the loudest vowel, close for M, B, P and the pauses, and hold every shape at least 2 frames.',
+        },
+      ],
+      apps: {
+        intro: 'Lip sync the <a href="#downloads">vocal line</a>, or record your own 5-second line on your phone.',
+        steps: {
+          animate: [
+            'Make a new 1920 × 1080 document at 24 fps. Import the line to the Library and put it on a <strong>sound</strong> layer with <strong>Sync</strong> set to <strong>Stream</strong>.',
+            'Drag the playhead slowly. Write down the frame where each word starts.',
+            'Draw the head on a <strong>head</strong> layer. Add a <strong>mouth</strong> layer above it.',
+            'On the mouth layer, put a keyframe (<kbd>F7</kbd>) on each word’s start frame, or 1 to 3 frames before, and draw its shape from the map.',
+            'Press <kbd>Enter</kbd> to play with sound. Nudge any word that feels late.',
+          ],
+          tahoma: [
+            'Make a new 1920 × 1080 scene at 24 fps. Drag the line into the Xsheet so it gets a sound column.',
+            'Step down the frames and write down where each word starts.',
+            'Draw the head in one column. Use the next column for the mouth.',
+            'In the mouth column, draw each word’s shape on its start frame, or 1 to 3 frames before. Fill the gaps with <strong>Cells › Fill In Empty Cells</strong>.',
+            'Press Play with sound on. Nudge any word that feels late.',
+          ],
+          dreams: [
+            'Make a new 1920 × 1080 movie at 24 fps. Insert the line on its own track.',
+            'Scrub slowly and write down where each word starts.',
+            'Draw the head on one track and the mouth on a Flipbook track above it.',
+            'Draw one mouth per word and drag each so it starts on its word, or 1 to 3 frames before.',
+            'Tap Play. Nudge any word that feels late.',
+          ],
+        },
+        after: 'Then add one head tilt or brow lift on the strongest word.',
+      },
+      downloads: ['vocal-line', 'vowel-map'],
+      check: [
+        'Each mouth starts on its word, or up to 3 frames before.',
+        'The mouth closes for M, B, P and in the pauses.',
+        'No shape lasts only 1 frame.',
+      ],
+      moreLead: 'Listen to the line three times. Mark where each word starts, the loudest vowel, and the pauses. Draw one mouth per word with its frame number under it.',
+      more: [
+        {summary: 'History · Drawing to a recorded voice', html: '<p>Once sound film arrived in the late 1920s, studios recorded voices first. Animators read the track frame by frame and wrote the sounds onto exposure sheets, so every mouth landed on the right frame.</p>'},
+        {summary: 'Bring to class', html: '<ul><li>Your line as an MP4 with sound.</li><li>A sound map: each word, its frame, and the shape you chose.</li><li>One question: which word still feels late, and by how many frames?</li></ul>'},
+        {summary: 'Reading', html: '<p>Richard Williams, <cite>The Animator’s Survival Kit</cite>, pp. 304–308 and 314, on mouth shapes, phrasing and attitude.</p>'},
+      ],
+      related: 'Find hits by frame in <a href="sound-ruler.html">Sound as a Ruler</a>.',
+      next: ['animatic.html', 'Put the line in an animatic'],
+    },
+
+    {
+      slug: 'game-animation',
+      title: 'Game Animation and Economy of Motion',
+      lede: 'Spend your drawings where the player needs to see that the action worked.',
+      ids: {try: 'game-practice'},
+      try: [{
+        text: 'A hand presses a switch (the <strong>purple mark</strong>). Both versions hit it on the same frame. One spends its drawings on the press. The other holds three poses.',
+        demo: {
+          fps: 12,
+          alt: 'Two hands press a switch at a purple mark. The top one pulls back, shoots forward, squashes on contact and eases back. The bottom one jumps between three held poses: ready, contact and back.',
+          tracks: [
+            {label: 'Drawings on the press', note: 'wind-up, squash, recover', mark: 60, frames: [[20, 0, 1, 1], [12, 0, 1, 1], [36, 0, 1, 1], [60, 0, 1, 1], [62, 0, 0.75, 1.2], [62, 0, 0.75, 1.2], [62, 0, 0.75, 1.2], [62, 0, 0.75, 1.2], [62, 0, 0.75, 1.2], [50, 0, 1, 1], [50, 0, 1, 1], [36, 0, 1, 1], [36, 0, 1, 1], [20, 0, 1, 1], [20, 0, 1, 1]]},
+            {label: 'Sparse', note: 'three held poses', mark: 60, frames: [[20, 0, 1, 1], [20, 0, 1, 1], [20, 0, 1, 1], [60, 0, 1, 1], [60, 0, 1, 1], [60, 0, 1, 1], [60, 0, 1, 1], [60, 0, 1, 1], [60, 0, 1, 1], [20, 0, 1, 1], [20, 0, 1, 1], [20, 0, 1, 1], [20, 0, 1, 1], [20, 0, 1, 1], [20, 0, 1, 1]]},
+          ],
+        },
+        takeaway: 'Keep the contact on the same frame as the game event. Then add drawings only where they make the press easier to read: the wind-up and the squash.',
+      }],
+      apps: {
+        intro: 'Animate a 15-frame button press at 12 fps. The hand touches the switch on frame 4.',
+        steps: {
+          animate: [
+            'Make a new document at 12 fps. Draw a switch on a locked <strong>switch</strong> layer.',
+            'On a <strong>hand</strong> layer, draw three poses: ready on frame 1, contact on frame 4, back to ready on frame 10. Hold each with <kbd>F5</kbd> to frame 15.',
+            'Play it. This is the sparse version.',
+            'Now add a pull-back on frame 2 and a squash on frame 5 with <kbd>F7</kbd>. Contact stays on frame 4.',
+            'Play both. Which press reads better?',
+          ],
+          tahoma: [
+            'Make a new scene at 12 fps. Draw a switch in column 1 and fill it to frame 15.',
+            'In column 2, draw ready on frame 1, contact on frame 4, ready on frame 10. Fill the gaps with <strong>Cells › Fill In Empty Cells</strong>.',
+            'Play it. This is the sparse version.',
+            'Now draw a pull-back on frame 2 and a squash on frame 5. Contact stays on frame 4.',
+            'Play both. Which press reads better?',
+          ],
+          dreams: [
+            'Make a new movie at 12 fps. Draw a switch on its own track.',
+            'On a Flipbook track, draw ready, contact and ready. Make them last 3, 6 and 6 frames.',
+            'Play it. This is the sparse version.',
+            'Now add a pull-back before contact and a squash after it, keeping contact on frame 4.',
+            'Play both. Which press reads better?',
+          ],
+        },
+        after: 'Export each pose or the strip as PNGs for your game engine.',
+      },
+      downloads: [],
+      check: [
+        'Contact happens on frame 4 in both versions.',
+        'The extra drawings are on the wind-up and the squash.',
+        'The player can tell when they can press again.',
+      ],
+      moreLead: 'Thumbnail three beats: input, contact and ready again. Star the cue the player needs to notice.',
+      more: [
+        {summary: 'Ticks, drawings and the screen', html: '<p>A game updates on a clock of <strong>ticks</strong>, often 60 a second. A drawing can hold for many ticks, like an X-sheet. Your drawing plan changes what the player sees between events; the game keeps those events on the same ticks.</p><p>In Godot, <code>AnimatedSprite2D</code> uses <code>SpriteFrames</code> to store drawings and their durations. <a href="https://docs.godotengine.org/en/stable/classes/class_spriteframes.html">Godot SpriteFrames documentation</a></p>'},
+        {summary: 'History · Pac-Man, Prince of Persia, Another World', html: '<ul><li><strong>Pac-Man (1980):</strong> one opening-and-closing mouth tells you the action. <a href="https://www.gamedeveloper.com/audio/postmortem-i-pac-man-i-iwatani-s-rhapsody-in-yellow">Iwatani’s postmortem</a></li><li><strong>Prince of Persia (1989):</strong> Jordan Mechner traced video of his brother for the moves. <a href="https://www.jordanmechner.com/en/library/">Mechner’s reference footage</a></li><li><strong>Another World (1991):</strong> Éric Chahi used bold shapes and timing for tension. <a href="https://www.gdcvault.com/play/1014630/classic-game-postmortem-out-of">Chahi’s GDC postmortem</a></li></ul>'},
+      ],
+      related: 'Plan holds in <a href="animation-2d-easing.html">Easing on Ones, Twos and Threes</a>.',
+      next: ['animation-2d-course.html', 'Back to the course guide'],
+    },
   ],
 };

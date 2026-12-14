@@ -55,6 +55,11 @@ export default {
     path: 'assets/audio/vocal-line.wav', label: 'Download WAV', preview: 'assets/simple/vocal-line.webp',
     meta: 'WAV · any app with audio', text: 'One spoken line for mouth shapes and acting.', use: ['vocal-timing.html', 'Vocal timing'],
   },
+  'vowel-map': {
+    course: 'animation-2d', group: 'print', title: 'Vowel shape map',
+    path: 'assets/devkit-vowel-shape-map.png', label: 'Download PNG', preview: 'assets/simple/vowel-map.webp',
+    meta: 'PNG · print or keep beside you', text: 'Four mouth shapes and the lips-closed M, B, P.', use: ['vocal-timing.html', 'Vocal timing'],
+  },
   'animatic-starter': {
     course: 'animation-2d', group: 'starters', title: 'Storyboard and animatic starter',
     path: 'templates/devkit-storyboard-animatic-starter.zip', label: 'Download ZIP', preview: 'assets/simple/animatic-starter.webp',
