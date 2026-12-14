@@ -432,5 +432,142 @@ export default {
       related: 'Plan the panels first in <a href="storyboarding.html">Storyboarding Fundamentals</a>.',
       next: ['animatic.html', 'Put the shot in an animatic'],
     },
+
+    {
+      slug: 'animatic',
+      title: 'Storyboard to Animatic',
+      lede: 'Put your panels on a timeline with rough sound, and check that they tell the same story.',
+      ids: {try: 'comparison-title'},
+      try: [{
+        text: 'A five-second animatic at 24 fps. Each panel holds for a set number of frames. A cup <strong>tap</strong> is the only sound.',
+        compare: [
+          {img: 'assets/simple/panel-01-notice.png', alt: 'Panel 1: the character looks at a cup on the table.', label: 'Frames 1–36 · Notice'},
+          {img: 'assets/simple/panel-02-reach.png', alt: 'Panel 2: the character reaches toward the cup.', label: 'Frames 37–84 · Reach'},
+          {img: 'assets/simple/panel-03-arrive.png', alt: 'Panel 3: the hand touches the cup.', label: 'Frames 85–120 · Contact'},
+        ],
+        choice: {
+          question: 'On which frame should the tap play?',
+          options: [
+            {label: 'Frame 73', feedback: 'That’s 12 frames before the hand arrives. The viewer hears a tap with nothing touching.'},
+            {label: 'Frame 85', correct: true, feedback: 'Frame 85 is the first frame of Contact, so sound and picture agree.'},
+            {label: 'Frame 97', feedback: 'That’s half a second after contact. The tap feels late and disconnected.'},
+          ],
+        },
+        takeaway: 'Line the sound up with the panel where the change happens. If you change a hold, move the sound with it.',
+      }],
+      apps: {
+        intro: 'Rebuild this animatic from the <a href="#downloads">starter</a>, then swap in your own panels.',
+        steps: {
+          animate: [
+            'Unzip the starter. Make a new 1920 × 1080 document at 24 fps.',
+            'Choose <strong>File › Import › Import to Stage</strong> for each panel: <code>01</code> on frame 1, <code>02</code> on frame 37, <code>03</code> on frame 85. Use <kbd>F7</kbd> for a blank keyframe before each one.',
+            'Click frame 120 and press <kbd>F5</kbd> so the last panel holds.',
+            'Add a layer named <strong>sound</strong>. Import the WAV to the Library, then click frame 85 on that layer, press <kbd>F7</kbd> and drag the WAV onto the stage. Set its <strong>Sync</strong> to <strong>Stream</strong>.',
+            'Press <kbd>Enter</kbd> to play. Does the tap land when the hand touches?',
+          ],
+          tahoma: [
+            'Unzip the starter. Make a new 1920 × 1080 scene at 24 fps.',
+            'Drag the three panel PNGs into column 1 at frames 1, 37 and 85.',
+            'Select frames 1 to 120 in that column and choose <strong>Cells › Fill In Empty Cells</strong>.',
+            'Drag the WAV into column 2 and move it so it starts on frame 85.',
+            'Press Play. Does the tap land when the hand touches?',
+          ],
+          dreams: [
+            'Unzip the starter in Files. Make a new 1920 × 1080 movie at 24 fps.',
+            'Insert the three panels on one track. Make them last 36, 48 and 36 frames.',
+            'Insert the WAV on its own track and drag it to start where panel 3 starts.',
+            'Tap Play. Does the tap land when the hand touches?',
+          ],
+        },
+        after: 'Now change how long Notice holds. Move the tap so it still lands on the first frame of Contact.',
+      },
+      downloads: ['animatic-starter', 'storyboard-worksheet', 'lamp-rough'],
+      check: [
+        'Each panel stays up long enough to read.',
+        'The sound lands on the panel where the change happens.',
+        'The whole shot plays at 24 fps from frame 1.',
+      ],
+      moreLead: 'Mark a beat under your paper thumbnails: a tick under the panel where the viewer should see or hear the change.',
+      more: [
+        {id: 'starter', summary: 'What’s in the starter', html: '<p>Three PNG panels, a timing chart (CSV) and a short WAV of the cup tap. Read <code>START-HERE.txt</code> first. If your app counts from frame 0, place the panels at 0, 36 and 84.</p>'},
+        {id: 'rough-shot-handoff', summary: 'From animatic to rough shot', html: '<ol><li><strong>Make.</strong> Pick one shot. Block its start, change and result with simple shapes at the planned frames.</li><li><strong>Share.</strong> Send a playable clip with the shot ID, length and the frame of the key change.</li><li><strong>Check.</strong> A teammate drops it into the cut and checks that the length and the change match the animatic.</li></ol><p>Sample note: SH02 v02 · 1920 × 1080 · 24 fps · 3 seconds · switch clicks on frame 49.</p>'},
+        {id: 'lamp-transcript', summary: 'The lamp rough shot, frame by frame', html: '<ul><li>Frames 1–24: the lamp is off.</li><li>Frames 25–48: a hand reaches toward the switch.</li><li>Frame 49: the switch clicks and the light comes on.</li><li>Frames 50–72: the lit lamp holds.</li></ul>'},
+        {id: 'vowel-map', summary: 'Mouth shapes for a line of dialogue', html: '<p>Say the line out loud first and find the stressed vowel. A few clear mouth shapes carry the phrase. M, B and P all close the lips. <a href="assets/devkit-vowel-shape-map.png">Save the vowel shape map (PNG)</a>. More in <a href="vocal-timing.html">Vocal timing</a>.</p>'},
+        {id: '2dope-story', summary: 'Using 2Dope instead', html: '<p>In 2Dope, set up the three panels in Story, then use Timing to check the holds against the chart. <a href="app-manuals.html">Find the 2Dope manual</a>.</p>'},
+        {id: 'history', summary: 'History · Begone Dull Care (1949)', html: '<p>The Oscar Peterson Trio recorded the music first. Evelyn Lambart and Norman McLaren then painted and scratched straight onto film to follow the rhythm. <a href="https://www.nfb.ca/film/begone_dull_care/">National Film Board of Canada · Begone Dull Care</a></p>'},
+      ],
+      related: 'Find hits by frame in <a href="sound-ruler.html">Sound as a Ruler</a>.',
+      next: ['rough-shot.html', 'Turn one shot into a rough shot'],
+    },
+
+    {
+      slug: 'sound-ruler',
+      title: 'Sound as a Ruler',
+      lede: 'Every sound happens on a frame. Find the frame, and you know where the contact goes.',
+      ids: {try: 'seconds-to-frames'},
+      try: [
+        {
+          text: 'At 24 fps, one second is 24 frames. Frames start at 1, so: <strong>frame = seconds × 24 + 1</strong>.',
+          choice: {
+            question: 'A clap happens at 1.25 seconds. Which frame?',
+            options: [
+              {label: 'Frame 25', feedback: 'Frame 25 is 1 second. 1.25 × 24 = 30, plus 1 is 31.'},
+              {label: 'Frame 30', feedback: 'Close. 1.25 × 24 = 30, but frames start at 1, so add 1.'},
+              {label: 'Frame 31', correct: true, feedback: '1.25 × 24 = 30, plus 1 because frames start at 1.'},
+            ],
+          },
+        },
+        {
+          text: 'A bouncing ball touches the floor <strong>3 frames after</strong> the drum hit.',
+          choice: {
+            question: 'How will it feel?',
+            options: [
+              {label: 'In sync', feedback: 'Three frames late is enough to notice. On the hit, or one or two frames before, feels in sync.'},
+              {label: 'Late and sluggish', correct: true, feedback: 'Landing after the sound feels slow. Move the contact onto the hit, or one frame before it.'},
+            ],
+          },
+          takeaway: 'Put each contact on the hit frame, or one frame before. Close hits mean short, low bounces; far-apart hits mean tall ones.',
+        },
+      ],
+      apps: {
+        intro: 'Animate a 4-second bounce to the <a href="#downloads">hit track</a>. Put the ball on the floor on every hit.',
+        steps: {
+          animate: [
+            'Make a new 1920 × 1080 document at 24 fps.',
+            'Choose <strong>File › Import › Import to Library</strong> and pick the WAV. Add a layer named <strong>sound</strong>, select frame 1, and pick the WAV under <strong>Sound</strong> in the Properties panel. Set <strong>Sync</strong> to <strong>Stream</strong>.',
+            'Drag the playhead slowly. Where the waveform jumps up is a hit. Write down each hit’s frame.',
+            'On a <strong>ball</strong> layer, draw the ball on the floor on each hit frame, then the top of each bounce halfway between.',
+            'Fill in the in-betweens and press <kbd>Enter</kbd> to play with sound.',
+          ],
+          tahoma: [
+            'Make a new 1920 × 1080 scene at 24 fps.',
+            'Drag the WAV into the Xsheet. It gets its own sound column.',
+            'Step down the frames and watch the waveform in the sound column. Where it jumps is a hit. Write down each hit’s frame.',
+            'In another column, draw the ball on the floor on each hit frame, then the top of each bounce halfway between.',
+            'Fill in the in-betweens and press Play with sound on.',
+          ],
+          dreams: [
+            'Make a new 1920 × 1080 movie at 24 fps.',
+            'Insert the WAV from Files onto its own track.',
+            'Scrub the playhead slowly. Where the waveform jumps is a hit. Write down each hit’s frame.',
+            'On a Flipbook track, draw the ball on the floor at each hit, then the top of each bounce halfway between.',
+            'Fill in the in-betweens and tap Play.',
+          ],
+        },
+        after: 'Start a <strong>sound map</strong> for your film: one line per sound, like “door slam · 2.25 s · frame 55”.',
+      },
+      downloads: ['hit-track', 'bounce-guide'],
+      check: [
+        'The ball touches the floor on every hit, or one frame before.',
+        'Short gaps between hits give low bounces, long gaps tall ones.',
+        'You wrote down the frame of every hit.',
+      ],
+      moreLead: 'Play the track with your eyes closed and tap the table on every hit. Draw a line with a tick for each hit, then thumbnail the ball on each tick.',
+      more: [
+        {summary: 'Bring to class', html: '<ul><li>Your 4-second bounce as an MP4 with the track.</li><li>Your sound map: the frame of each hit and each contact.</li><li>One question: which contact still feels early or late, and by how many frames?</li></ul>'},
+      ],
+      related: 'Check your drawings with <a href="shot-check.html">Check your shot</a>.',
+      next: ['vocal-timing.html', 'Time a line of dialogue'],
+    },
   ],
 };

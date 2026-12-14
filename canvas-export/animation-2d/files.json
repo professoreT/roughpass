@@ -94,5 +94,13 @@
   {
     "name": "staging-tight.png",
     "src": "dist/assets/simple/staging-tight.png"
+  },
+  {
+    "name": "devkit-storyboard-animatic-starter.zip",
+    "src": "dist/templates/devkit-storyboard-animatic-starter.zip"
+  },
+  {
+    "name": "SH02_Lamp_Rough_v02.mp4",
+    "src": "dist/assets/SH02_Lamp_Rough_v02.mp4"
   }
 ]
