@@ -1,0 +1,103 @@
+// Simple lesson pattern: motion demos, one-app-at-a-time steps, and check lists.
+(() => {
+  // ---------- 1 · Try it: tracks that play in sync ----------
+  // Each [data-motion-demo] holds .demo-track elements whose data-frames is a list of
+  // [x%, y%, scaleX, scaleY] per frame (y is height above the floor).
+  for (const demo of document.querySelectorAll('[data-motion-demo]')) {
+    const tracks = [...demo.querySelectorAll('.demo-track')].map(track => {
+      const frames = JSON.parse(track.dataset.frames).map(f => Array.isArray(f) ? f : [f, 0, 1, 1]);
+      const stage = track.querySelector('.demo-stage');
+      frames.forEach(([x, y], i) => {
+        const ghost = document.createElement('span');
+        ghost.className = 'ghost';
+        ghost.setAttribute('aria-hidden', 'true');
+        ghost.textContent = i + 1;
+        ghost.style.left = x + '%';
+        ghost.style.bottom = `calc(${y}% * .78)`;
+        stage.append(ghost);
+      });
+      const ball = document.createElement('span');
+      ball.className = 'ball';
+      ball.setAttribute('aria-hidden', 'true');
+      stage.append(ball);
+      return {frames, ball};
+    });
+    const count = Math.max(...tracks.map(t => t.frames.length));
+    const playButton = demo.querySelector('[data-demo-play]');
+    const stepButton = demo.querySelector('[data-demo-step]');
+    const ghostToggle = demo.querySelector('[data-demo-ghosts]');
+    const readout = demo.querySelector('.demo-frame');
+    const fps = Number(demo.dataset.fps || 8);
+    let frame = 0;
+    let timer;
+
+    function show() {
+      for (const {frames, ball} of tracks) {
+        const [x, y, sx, sy] = frames[Math.min(frame, frames.length - 1)];
+        ball.style.left = x + '%';
+        ball.style.bottom = `calc(${y}% * .78)`;
+        ball.style.transform = `scale(${sx}, ${sy})`;
+      }
+      if (readout) readout.textContent = `Frame ${frame + 1} of ${count}`;
+    }
+    function stop() {
+      clearTimeout(timer);
+      timer = undefined;
+      playButton.textContent = 'Play';
+      playButton.setAttribute('aria-pressed', 'false');
+    }
+    function tick() {
+      frame = (frame + 1) % count;
+      show();
+      // Hold the last frame so the stop is easy to see.
+      timer = setTimeout(tick, frame === count - 1 ? 900 : 1000 / fps);
+    }
+    playButton.addEventListener('click', () => {
+      if (timer) return stop();
+      playButton.textContent = 'Pause';
+      playButton.setAttribute('aria-pressed', 'true');
+      timer = setTimeout(tick, 1000 / fps);
+    });
+    stepButton?.addEventListener('click', () => { stop(); frame = (frame + 1) % count; show(); });
+    ghostToggle?.addEventListener('change', () => demo.classList.toggle('hide-ghosts', !ghostToggle.checked));
+    show();
+    // Autoplay only when motion is welcome and the demo is on screen.
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {
+      const seen = new IntersectionObserver(entries => {
+        if (entries.some(e => e.isIntersecting) && !timer && !demo.dataset.autoplayed) {
+          demo.dataset.autoplayed = 'yes';
+          playButton.click();
+        }
+      }, {threshold: .6});
+      seen.observe(demo);
+    }
+  }
+
+  // ---------- 2 · Do it in your app: show one app, remember the choice ----------
+  for (const picker of document.querySelectorAll('[data-app-picker]')) {
+    const key = 'rough-pass-app-' + picker.dataset.appPicker;
+    const buttons = [...picker.querySelectorAll('button[data-app]')];
+    const panels = [...document.querySelectorAll(`[data-app-panel="${picker.dataset.appPicker}"]`)];
+    function choose(app) {
+      for (const b of buttons) b.setAttribute('aria-pressed', String(b.dataset.app === app));
+      for (const p of panels) p.hidden = p.dataset.app !== app;
+    }
+    let saved = '';
+    try { saved = localStorage.getItem(key) || ''; } catch {}
+    choose(buttons.some(b => b.dataset.app === saved) ? saved : buttons[0].dataset.app);
+    for (const b of buttons) b.addEventListener('click', () => {
+      choose(b.dataset.app);
+      try { localStorage.setItem(key, b.dataset.app); } catch {}
+    });
+  }
+
+  // ---------- Open a closed "More" box when a link points inside it ----------
+  function openTarget() {
+    const target = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    if (!target) return;
+    for (let el = target; el; el = el.parentElement) if (el.tagName === 'DETAILS') el.open = true;
+    target.scrollIntoView();
+  }
+  addEventListener('hashchange', openTarget);
+  openTarget();
+})();
